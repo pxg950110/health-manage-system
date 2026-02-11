@@ -63,7 +63,7 @@ public class UserController {
     @Operation(summary = "更新用户偏好设置", description = "更新当前登录用户的偏好设置")
     public Result<Void> updateCurrentUserPreferences(@Valid @RequestBody UpdatePreferencesRequest request) {
         userService.updateCurrentUserPreferences(request);
-        return Result.success("偏好设置更新成功");
+        return Result.success("偏好设置更新成功", null);
     }
 
     /**

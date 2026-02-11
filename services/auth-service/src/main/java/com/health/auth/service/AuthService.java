@@ -191,4 +191,46 @@ public class AuthService {
             log.info("用户登出成功: userId={}", tokenEntity.getUserId());
         }
     }
+
+    /**
+     * 修改密码
+     */
+    @Transactional
+    public void changePassword(ChangePasswordRequest request, Long userId) {
+        // 验证新密码和确认密码是否一致
+        if (!request.getNewPassword().equals(request.getConfirmPassword())) {
+            throw new BusinessException("新密码和确认密码不一致");
+        }
+
+        // 查找用户
+        User user = userMapper.selectById(userId);
+        if (user == null) {
+            throw new BusinessException("用户不存在");
+        }
+
+        // 验证旧密码
+        if (!passwordEncoder.matches(request.getOldPassword(), user.getHashedPassword())) {
+            throw new BusinessException("旧密码错误");
+        }
+
+        // 检查新密码是否与旧密码相同
+        if (passwordEncoder.matches(request.getNewPassword(), user.getHashedPassword())) {
+            throw new BusinessException("新密码不能与旧密码相同");
+        }
+
+        // 更新密码
+        user.setHashedPassword(passwordEncoder.encode(request.getNewPassword()));
+        userMapper.updateById(user);
+
+        log.info("用户修改密码成功: userId={}", userId);
+
+        // 撤销所有该用户的Refresh Token，强制重新登录
+        LambdaQueryWrapper<RefreshToken> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(RefreshToken::getUserId, userId);
+        queryWrapper.eq(RefreshToken::getIsRevoked, false);
+        refreshTokenMapper.selectList(queryWrapper).forEach(token -> {
+            token.setIsRevoked(true);
+            refreshTokenMapper.updateById(token);
+        });
+    }
 }

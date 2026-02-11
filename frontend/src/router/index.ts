@@ -48,6 +48,16 @@ const router = createRouter({
           path: 'disease-center/:disease',
           name: 'DiseaseCenter',
           component: () => import('@/views/DiseaseCenter.vue')
+        },
+        {
+          path: 'profile',
+          name: 'Profile',
+          component: () => import('@/views/Profile.vue')
+        },
+        {
+          path: 'change-password',
+          name: 'ChangePassword',
+          component: () => import('@/views/ChangePassword.vue')
         }
       ]
     }

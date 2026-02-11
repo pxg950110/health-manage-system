@@ -5,6 +5,7 @@ export interface User {
   username: string
   email: string
   is_active: boolean
+  avatar_url?: string
   created_at: string
 }
 
@@ -35,5 +36,12 @@ export const authApi = {
   logout: (refreshToken: string) => apiClient.post('/auth/logout', null, {
     params: { refresh_token: refreshToken }
   }),
-  getMe: () => apiClient.get<User>('/auth/me')
+  getMe: () => apiClient.get<User>('/auth/me'),
+  changePassword: (data: ChangePasswordRequest) => apiClient.post('/auth/change-password', data)
+}
+
+export interface ChangePasswordRequest {
+  oldPassword: string
+  newPassword: string
+  confirmPassword: string
 }

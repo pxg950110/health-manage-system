@@ -2,6 +2,7 @@ package com.health.auth.controller;
 
 import com.health.auth.dto.*;
 import com.health.auth.service.AuthService;
+import com.health.common.context.UserContext;
 import com.health.common.dto.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -76,7 +77,18 @@ public class AuthController {
         if (request != null && request.getRefreshToken() != null) {
             authService.logout(request.getRefreshToken());
         }
-        return Result.success("登出成功");
+        return Result.success("登出成功", null);
+    }
+
+    /**
+     * 修改密码
+     */
+    @PostMapping("/change-password")
+    @Operation(summary = "修改密码", description = "用户修改自己的登录密码")
+    public Result<Void> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+        Long userId = UserContext.getUserId();
+        authService.changePassword(request, userId);
+        return Result.success("密码修改成功", null);
     }
 
     /**

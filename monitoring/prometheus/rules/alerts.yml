@@ -1,0 +1,214 @@
+groups:
+  - name: service_health
+    interval: 30s
+    rules:
+      # 服务可用性告警
+      - alert: ServiceDown
+        expr: up{job=~".*service"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: service
+        annotations:
+          summary: "服务 {{ $labels.job }} 宕机"
+          description: "{{ $labels.job }} 服务已宕机超过1分钟"
+
+      # 服务高错误率告警
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) by (service)
+            /
+            sum(rate(http_server_requests_seconds_count[5m])) by (service)
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: service
+        annotations:
+          summary: "服务 {{ $labels.service }} 错误率过高"
+          description: "{{ $labels.service }} 5xx错误率超过5%，持续5分钟"
+
+  - name: response_time
+    interval: 30s
+    rules:
+      # API响应时间告警
+      - alert: HighResponseTime
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_server_requests_seconds_bucket[5m])) by (service, le)
+          ) > 1
+        for: 10m
+        labels:
+          severity: warning
+          component: performance
+        annotations:
+          summary: "服务 {{ $labels.service }} 响应时间过长"
+          description: "{{ $labels.service }} P95响应时间超过1秒，持续10分钟"
+
+      # 慢查询告警
+      - alert: SlowDatabaseQueries
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(hikaricp_connections_active[5m])) by (service)
+          ) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          component: database
+        annotations:
+          summary: "数据库连接池使用率过高"
+          description: "{{ $labels.service }} 数据库连接池使用率超过80%"
+
+  - name: jvm_metrics
+    interval: 30s
+    rules:
+      # JVM堆内存使用告警
+      - alert: HighHeapMemoryUsage
+        expr: |
+          (
+            jvm_memory_used_bytes{area="heap"}
+            /
+            jvm_memory_max_bytes{area="heap"}
+          ) > 0.9
+        for: 5m
+        labels:
+          severity: warning
+          component: jvm
+        annotations:
+          summary: "JVM堆内存使用率过高"
+          description: "{{ $labels.service }} JVM堆内存使用率超过90%"
+
+      # GC时间过长告警
+      - alert: LongGcPause
+        expr: |
+          rate(jvm_gc_pause_seconds_sum[5m])
+          /
+          rate(jvm_gc_pause_seconds_count[5m])
+          > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          component: jvm
+        annotations:
+          summary: "GC停顿时间过长"
+          description: "{{ $labels.service }} 平均GC停顿时间超过100ms"
+
+      # 线程数告警
+      - alert: HighThreadCount
+        expr: jvm_threads_live_threads > 500
+        for: 10m
+        labels:
+          severity: warning
+          component: jvm
+        annotations:
+          summary: "活动线程数过多"
+          description: "{{ $labels.service }} 活动线程数超过500"
+
+  - name: rate_limiting
+    interval: 30s
+    rules:
+      # 限流触发告警
+      - alert: HighRateLimitHits
+        expr: |
+          sum(rate(rate_limit_requests_denied_total[5m])) by (service)
+          > 10
+        for: 5m
+        labels:
+          severity: info
+          component: gateway
+        annotations:
+          summary: "{{ $labels.service }} 限流触发频繁"
+          description: "{{ $labels.service }} 每秒拒绝请求数超过10"
+
+  - name: circuit_breaker
+    interval: 30s
+    rules:
+      # 熔断器打开告警
+      - alert: CircuitBreakerOpen
+        expr: resilience4j_circuitbreaker_state{state="open"} == 1
+        for: 1m
+        labels:
+          severity: critical
+          component: circuit_breaker
+        annotations:
+          summary: "熔断器 {{ $labels.name }} 已打开"
+          description: "服务 {{ $labels.service }} 的熔断器 {{ $labels.name }} 已打开超过1分钟"
+
+  - name: system_resources
+    interval: 30s
+    rules:
+      # CPU使用率告警
+      - alert: HighCPUUsage
+        expr: |
+          100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+          > 80
+        for: 10m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "CPU使用率过高"
+          description: "{{ $labels.instance }} CPU使用率超过80%"
+
+      # 磁盘空间告警
+      - alert: LowDiskSpace
+        expr: |
+          (
+            node_filesystem_avail_bytes{mountpoint="/"}
+            /
+            node_filesystem_size_bytes{mountpoint="/"}
+          ) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "磁盘空间不足"
+          description: "{{ $labels.instance }} 磁盘剩余空间少于10%"
+
+      # 内存使用率告警
+      - alert: HighMemoryUsage
+        expr: |
+          (
+            node_memory_MemAvailable_bytes
+            /
+            node_memory_MemTotal_bytes
+          ) < 0.1
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "可用内存不足"
+          description: "{{ $labels.instance }} 可用内存少于10%"
+
+  - name: ai_service
+    interval: 30s
+    rules:
+      # AI API调用失败告警
+      - alert: HighAIFailureRate
+        expr: |
+          (
+            sum(rate(ai_api_requests_failed_total[5m]))
+            /
+            sum(rate(ai_api_requests_total[5m]))
+          ) > 0.2
+        for: 5m
+        labels:
+          severity: warning
+          component: ai_service
+        annotations:
+          summary: "AI API失败率过高"
+          description: "AI API调用失败率超过20%"
+
+      # AI API成本告警
+      - alert: HighAICost
+        expr: |
+          sum(increase(ai_api_cost_total[1h])) > 100
+        labels:
+          severity: warning
+          component: ai_service
+        annotations:
+          summary: "AI API成本过高"
+          description: "过去1小时AI API成本超过$100"

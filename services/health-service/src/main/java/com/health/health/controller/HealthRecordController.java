@@ -79,6 +79,6 @@ public class HealthRecordController {
     public Result<Void> deleteHealthRecord(
             @Parameter(description = "记录ID") @PathVariable Long recordId) {
         healthRecordService.deleteHealthRecord(recordId);
-        return Result.success("健康记录删除成功");
+        return Result.success("健康记录删除成功", null);
     }
 }

@@ -11,6 +11,8 @@ import com.health.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,9 +26,13 @@ public class UserService {
 
     private final UserMapper userMapper;
 
+    // 缓存名称
+    private static final String CACHE_NAME_USER = "user";
+
     /**
      * 获取用户资料
      */
+    @Cacheable(value = CACHE_NAME_USER, key = "#userId", unless = "#result == null")
     public UserProfileDTO getUserProfile(Long userId) {
         User user = getUserById(userId);
         return convertToDTO(user);
@@ -47,6 +53,7 @@ public class UserService {
      * 更新用户资料
      */
     @Transactional
+    @CacheEvict(value = CACHE_NAME_USER, key = "#userId")
     public UserProfileDTO updateProfile(Long userId, UpdateProfileRequest request) {
         User user = getUserById(userId);
 
@@ -88,6 +95,7 @@ public class UserService {
      * 更新用户偏好设置
      */
     @Transactional
+    @CacheEvict(value = CACHE_NAME_USER, key = "#userId")
     public void updatePreferences(Long userId, UpdatePreferencesRequest request) {
         User user = getUserById(userId);
         user.setPreferences(request.getPreferences());
