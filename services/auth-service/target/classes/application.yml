@@ -7,7 +7,7 @@ spring:
 
   cloud:
     nacos:
-      server-addr: 127.0.0.1:30848
+      server-addr: host.docker.internal:30848
       username: nacos
       password: fGEhhdnFdh
       discovery:
@@ -22,7 +22,7 @@ spring:
 
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://127.0.0.1:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    url: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
     username: postgres
     password: 123456
     type: com.alibaba.druid.pool.DruidDataSource
@@ -38,7 +38,7 @@ spring:
 
   data:
     redis:
-      host: 127.0.0.1
+      host: host.docker.internal
       port: 6379
       password:
 

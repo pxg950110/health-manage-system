@@ -10,15 +10,6 @@ services:
     ports:
       - "8080:8080"
     environment:
-      # 使用外部Nacos
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
-      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
-      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
-      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -35,18 +26,6 @@ services:
     ports:
       - "8081:8081"
     environment:
-      # 使用外部Nacos和PostgreSQL
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
-      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
-      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
-      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
-      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 123456
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -62,19 +41,6 @@ services:
     container_name: health_user_service
     ports:
       - "8082:8082"
-    environment:
-      # 使用外部Nacos和PostgreSQL
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
-      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
-      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
-      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
-      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 123456
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
@@ -90,18 +56,6 @@ services:
     ports:
       - "8083:8083"
     environment:
-      # 使用外部Nacos和PostgreSQL
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
-      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
-      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
-      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
-      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 123456
       AI_SERVICE_URL: http://ai-service:8085
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -118,18 +72,6 @@ services:
     ports:
       - "8084:8084"
     environment:
-      # 使用外部Nacos和PostgreSQL
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
-      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
-      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
-      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
-      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
-      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
-      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 123456
       AI_SERVICE_URL: http://ai-service:8085
     extra_hosts:
       - "host.docker.internal:host-gateway"

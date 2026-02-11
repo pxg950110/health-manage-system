@@ -7,7 +7,7 @@ spring:
 
   cloud:
     nacos:
-      server-addr: 127.0.0.1:30848
+      server-addr: host.docker.internal:30848
       username: nacos
       password: fGEhhdnFdh
       discovery:
@@ -86,7 +86,7 @@ spring:
 
   data:
     redis:
-      host: 127.0.0.1
+      host: host.docker.internal
       port: 6379
       password:
 
