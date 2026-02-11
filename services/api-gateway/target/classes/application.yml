@@ -7,15 +7,18 @@ spring:
 
   cloud:
     nacos:
+      server-addr: 127.0.0.1:30848
+      username: nacos
+      password: fGEhhdnFdh
       discovery:
-        server-addr: nacos:8848
-        namespace: public
+        enabled: true
+        namespace: dev
         group: DEFAULT_GROUP
       config:
-        server-addr: nacos:8848
-        file-extension: yml
-        namespace: public
+        enabled: true
+        namespace: dev
         group: DEFAULT_GROUP
+        file-extension: yml
 
     gateway:
       # 跨域配置由CorsConfig处理
@@ -80,6 +83,12 @@ spring:
             allowedHeaders: "*"
             allowCredentials: true
             maxAge: 3600
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:
 
 # JWT配置
 jwt:

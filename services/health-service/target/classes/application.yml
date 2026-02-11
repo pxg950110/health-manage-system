@@ -7,21 +7,24 @@ spring:
 
   cloud:
     nacos:
+      server-addr: 127.0.0.1:30848
+      username: nacos
+      password: fGEhhdnFdh
       discovery:
-        server-addr: nacos:8848
-        namespace: public
+        enabled: true
+        namespace: dev
         group: DEFAULT_GROUP
       config:
-        server-addr: nacos:8848
-        file-extension: yml
-        namespace: public
+        enabled: true
+        namespace: dev
         group: DEFAULT_GROUP
+        file-extension: yml
 
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://postgres:5432/health_db
+    url: jdbc:postgresql://127.0.0.1:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
     username: postgres
-    password: postgres
+    password: 123456
     type: com.alibaba.druid.pool.DruidDataSource
     druid:
       initial-size: 5
@@ -32,6 +35,12 @@ spring:
       test-while-idle: true
       test-on-borrow: false
       test-on-return: false
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:
 
 # AI服务配置
 ai:

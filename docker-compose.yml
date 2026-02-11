@@ -1,74 +1,6 @@
 version: '3.8'
 
 services:
-  # MySQL for Nacos
-  mysql:
-    image: mysql:8.0
-    container_name: health_mysql
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: nacos_config
-      TZ: Asia/Shanghai
-    volumes:
-      - mysql_data:/var/lib/mysql
-    networks:
-      - health_network
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  # Nacos Server
-  nacos:
-    image: nacos/nacos-server:v2.3.0
-    container_name: health_nacos
-    environment:
-      MODE: standalone
-      SPRING_DATASOURCE_PLATFORM: mysql
-      MYSQL_SERVICE_HOST: mysql
-      MYSQL_SERVICE_PORT: 3306
-      MYSQL_SERVICE_DB_NAME: nacos_config
-      MYSQL_SERVICE_USER: root
-      MYSQL_SERVICE_PASSWORD: root
-      NACOS_AUTH_ENABLE: false
-      TZ: Asia/Shanghai
-    ports:
-      - "8848:8848"
-      - "9848:9848"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - health_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
-  # PostgreSQL Database
-  postgres:
-    image: postgres:16-alpine
-    container_name: health_postgres
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: health_db
-      TZ: Asia/Shanghai
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./services/database/init.sql:/docker-entrypoint-initdb.d/init.sql
-    ports:
-      - "5432:5432"
-    networks:
-      - health_network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   # API Gateway
   api-gateway:
     build:
@@ -78,22 +10,21 @@ services:
     ports:
       - "8080:8080"
     environment:
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: nacos:8848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: nacos:8848
+      # 使用外部Nacos
+      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
+      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
+      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
+      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
-    depends_on:
-      nacos:
-        condition: service_healthy
-      postgres:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
+    restart: unless-stopped
 
   # Auth Service
   auth-service:
@@ -104,25 +35,24 @@ services:
     ports:
       - "8081:8081"
     environment:
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: nacos:8848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: nacos:8848
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/health_db
+      # 使用外部Nacos和PostgreSQL
+      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
+      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
+      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
+      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_PASSWORD: 123456
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
-    depends_on:
-      nacos:
-        condition: service_healthy
-      postgres:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8081/auth/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
+    restart: unless-stopped
 
   # User Service
   user-service:
@@ -133,24 +63,23 @@ services:
     ports:
       - "8082:8082"
     environment:
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: nacos:8848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: nacos:8848
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/health_db
+      # 使用外部Nacos和PostgreSQL
+      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
+      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
+      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
+      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
-    depends_on:
-      nacos:
-        condition: service_healthy
-      postgres:
-        condition: service_healthy
+      SPRING_DATASOURCE_PASSWORD: 123456
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8082/user/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
+    restart: unless-stopped
 
   # Health Service
   health-service:
@@ -161,27 +90,24 @@ services:
     ports:
       - "8083:8083"
     environment:
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: nacos:8848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: nacos:8848
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/health_db
+      # 使用外部Nacos和PostgreSQL
+      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
+      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
+      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
+      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_PASSWORD: 123456
       AI_SERVICE_URL: http://ai-service:8085
-    depends_on:
-      nacos:
-        condition: service_healthy
-      postgres:
-        condition: service_healthy
-      ai-service:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8083/health/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
+    restart: unless-stopped
 
   # Questionnaire Service
   questionnaire-service:
@@ -192,27 +118,24 @@ services:
     ports:
       - "8084:8084"
     environment:
-      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: nacos:8848
-      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: nacos:8848
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/health_db
+      # 使用外部Nacos和PostgreSQL
+      SPRING_CLOUD_NACOS_DISCOVERY_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_CONFIG_SERVER_ADDR: 127.0.0.1:30848
+      SPRING_CLOUD_NACOS_DISCOVERY_USERNAME: nacos
+      SPRING_CLOUD_NACOS_DISCOVERY_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_CONFIG_USERNAME: nacos
+      SPRING_CLOUD_NACOS_CONFIG_PASSWORD: fGEhhdnFdh
+      SPRING_CLOUD_NACOS_DISCOVERY_NAMESPACE: dev
+      SPRING_CLOUD_NACOS_CONFIG_NAMESPACE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_DATASOURCE_PASSWORD: 123456
       AI_SERVICE_URL: http://ai-service:8085
-    depends_on:
-      nacos:
-        condition: service_healthy
-      postgres:
-        condition: service_healthy
-      ai-service:
-        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8084/questionnaire/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
-      start_period: 60s
+    restart: unless-stopped
 
   # AI Service (Python FastAPI)
   ai-service:
@@ -227,12 +150,7 @@ services:
       DEBUG: "false"
     networks:
       - health_network
-    healthcheck:
-      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8085/health')"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+    restart: unless-stopped
 
   # Frontend (Nginx)
   frontend:
@@ -243,21 +161,10 @@ services:
     volumes:
       - ./frontend/dist:/usr/share/nginx/html
       - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-    depends_on:
-      api-gateway:
-        condition: service_healthy
     networks:
       - health_network
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+    restart: unless-stopped
 
 networks:
   health_network:
     driver: bridge
-
-volumes:
-  mysql_data:
-  postgres_data:
