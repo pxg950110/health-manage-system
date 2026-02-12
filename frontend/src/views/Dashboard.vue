@@ -7,7 +7,7 @@
             <el-icon class="stat-icon blue"><Document /></el-icon>
             <div>
               <div class="stat-value">{{ stats.questionnaires }}</div>
-              <div class="stat-label">Questionnaires</div>
+              <div class="stat-label">{{ $t('nav.questionnaires') }}</div>
             </div>
           </div>
         </el-card>
@@ -18,7 +18,7 @@
             <el-icon class="stat-icon green"><Files /></el-icon>
             <div>
               <div class="stat-value">{{ stats.healthRecords }}</div>
-              <div class="stat-label">Health Records</div>
+              <div class="stat-label">{{ $t('nav.healthRecords') }}</div>
             </div>
           </div>
         </el-card>
@@ -29,7 +29,7 @@
             <el-icon class="stat-icon purple"><MagicStick /></el-icon>
             <div>
               <div class="stat-value">{{ stats.aiAnalyses }}</div>
-              <div class="stat-label">AI Analyses</div>
+              <div class="stat-label">{{ $t('ai.aiAnalysis') }}</div>
             </div>
           </div>
         </el-card>
@@ -40,7 +40,7 @@
             <el-icon class="stat-icon orange"><TrendCharts /></el-icon>
             <div>
               <div class="stat-value">{{ stats.riskLevel }}</div>
-              <div class="stat-label">Risk Level</div>
+              <div class="stat-label">{{ $t('ai.riskAssessment') }}</div>
             </div>
           </div>
         </el-card>
@@ -52,21 +52,21 @@
         <el-card>
           <template #header>
             <div class="card-header">
-              <span>Quick Actions</span>
+              <span>{{ $t('dashboard.recommendations') }}</span>
             </div>
           </template>
           <div class="quick-actions">
             <el-button type="primary" @click="$router.push('/questionnaires')">
               <el-icon><Document /></el-icon>
-              Take Questionnaire
+              {{ $t('questionnaire.fillQuestionnaire') }}
             </el-button>
             <el-button type="success" @click="$router.push('/health-records')">
               <el-icon><Plus /></el-icon>
-              Add Health Record
+              {{ $t('health.addRecord') }}
             </el-button>
             <el-button type="warning" @click="$router.push('/ai-analysis')">
               <el-icon><MagicStick /></el-icon>
-              AI Analysis
+              {{ $t('ai.aiAnalysis') }}
             </el-button>
           </div>
         </el-card>
@@ -75,7 +75,7 @@
         <el-card>
           <template #header>
             <div class="card-header">
-              <span>Recent Activity</span>
+              <span>{{ $t('dashboard.recentActivities') }}</span>
             </div>
           </template>
           <el-timeline>
@@ -95,20 +95,23 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { questionnairesApi } from '@/api/questionnaires'
 import { healthApi, aiApi } from '@/api/health'
+
+const { t } = useI18n()
 
 const stats = ref({
   questionnaires: 0,
   healthRecords: 0,
   aiAnalyses: 0,
-  riskLevel: 'Low'
+  riskLevel: t('questionnaire.low')
 })
 
 const recentActivities = ref([
-  { id: 1, description: 'Completed health questionnaire', timestamp: '2 hours ago' },
-  { id: 2, description: 'AI analysis completed', timestamp: '5 hours ago' },
-  { id: 3, description: 'New health record added', timestamp: '1 day ago' }
+  { id: 1, description: t('questionnaire.submitQuestionnaire'), timestamp: t('time.hour', { n: 2 }) + ' ' + t('time.ago') },
+  { id: 2, description: t('ai.analysisCompleted'), timestamp: t('time.hour', { n: 5 }) + ' ' + t('time.ago') },
+  { id: 3, description: t('health.addRecord'), timestamp: t('time.day', { n: 1 }) + ' ' + t('time.ago') }
 ])
 
 onMounted(async () => {
@@ -123,7 +126,7 @@ onMounted(async () => {
       questionnaires: questionnaires.data.length,
       healthRecords: records.data.length,
       aiAnalyses: analyses.data.length,
-      riskLevel: 'Low'
+      riskLevel: t('questionnaire.low')
     }
   } catch (error) {
     console.error('Error fetching dashboard data:', error)

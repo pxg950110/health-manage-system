@@ -3,8 +3,11 @@
     <el-card class="login-card">
       <template #header>
         <div class="card-header">
-          <h2>Health Management System</h2>
-          <p>Sign in to your account</p>
+          <div class="language-switcher-wrapper">
+            <LanguageSwitcher />
+          </div>
+          <h2>{{ $t('common.appName') }}</h2>
+          <p>{{ $t('auth.welcomeBack') }}</p>
         </div>
       </template>
 
@@ -18,7 +21,7 @@
         <el-form-item prop="username">
           <el-input
             v-model="form.username"
-            placeholder="Username"
+            :placeholder="$t('auth.username')"
             prefix-icon="User"
             size="large"
           />
@@ -28,7 +31,7 @@
           <el-input
             v-model="form.password"
             type="password"
-            placeholder="Password"
+            :placeholder="$t('auth.password')"
             prefix-icon="Lock"
             size="large"
             show-password
@@ -44,14 +47,14 @@
             style="width: 100%"
             @click="handleLogin"
           >
-            Sign In
+            {{ $t('auth.login') }}
           </el-button>
         </el-form-item>
       </el-form>
 
       <div class="footer-links">
-        <span>Don't have an account?</span>
-        <router-link to="/register">Sign up</router-link>
+        <span>{{ $t('auth.noAccount') }}</span>
+        <router-link to="/register">{{ $t('auth.goToRegister') }}</router-link>
       </div>
     </el-card>
   </div>
@@ -60,11 +63,14 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const { t } = useI18n()
 const formRef = ref<FormInstance>()
 const loading = ref(false)
 
@@ -74,8 +80,8 @@ const form = reactive({
 })
 
 const rules: FormRules = {
-  username: [{ required: true, message: 'Please enter your username', trigger: 'blur' }],
-  password: [{ required: true, message: 'Please enter your password', trigger: 'blur' }]
+  username: [{ required: true, message: t('auth.usernameRequired'), trigger: 'blur' }],
+  password: [{ required: true, message: t('auth.passwordRequired'), trigger: 'blur' }]
 }
 
 async function handleLogin() {
@@ -86,10 +92,10 @@ async function handleLogin() {
       loading.value = true
       try {
         await authStore.login(form)
-        ElMessage.success('Login successful!')
+        ElMessage.success(t('auth.loginSuccess'))
         router.push('/')
       } catch (error: any) {
-        ElMessage.error(error.response?.data?.detail || 'Login failed')
+        ElMessage.error(error.response?.data?.detail || t('auth.loginFailed'))
       } finally {
         loading.value = false
       }
@@ -116,6 +122,13 @@ async function handleLogin() {
 
 .card-header {
   text-align: center;
+  position: relative;
+}
+
+.language-switcher-wrapper {
+  position: absolute;
+  top: -8px;
+  right: 0;
 }
 
 .card-header h2 {

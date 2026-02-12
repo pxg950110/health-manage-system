@@ -3,8 +3,11 @@
     <el-card class="register-card">
       <template #header>
         <div class="card-header">
-          <h2>Create an Account</h2>
-          <p>Join the Health Management System</p>
+          <div class="language-switcher-wrapper">
+            <LanguageSwitcher />
+          </div>
+          <h2>{{ $t('auth.createAccount') }}</h2>
+          <p>{{ $t('common.appName') }}</p>
         </div>
       </template>
 
@@ -18,7 +21,7 @@
         <el-form-item prop="username">
           <el-input
             v-model="form.username"
-            placeholder="Username"
+            :placeholder="$t('auth.username')"
             prefix-icon="User"
             size="large"
           />
@@ -28,7 +31,7 @@
           <el-input
             v-model="form.email"
             type="email"
-            placeholder="Email"
+            :placeholder="$t('auth.email')"
             prefix-icon="Message"
             size="large"
           />
@@ -38,7 +41,7 @@
           <el-input
             v-model="form.password"
             type="password"
-            placeholder="Password"
+            :placeholder="$t('auth.password')"
             prefix-icon="Lock"
             size="large"
             show-password
@@ -49,7 +52,7 @@
           <el-input
             v-model="form.confirmPassword"
             type="password"
-            placeholder="Confirm Password"
+            :placeholder="$t('auth.confirmPassword')"
             prefix-icon="Lock"
             size="large"
             show-password
@@ -65,14 +68,14 @@
             style="width: 100%"
             @click="handleRegister"
           >
-            Create Account
+            {{ $t('auth.register') }}
           </el-button>
         </el-form-item>
       </el-form>
 
       <div class="footer-links">
-        <span>Already have an account?</span>
-        <router-link to="/login">Sign in</router-link>
+        <span>{{ $t('auth.hasAccount') }}</span>
+        <router-link to="/login">{{ $t('auth.goToLogin') }}</router-link>
       </div>
     </el-card>
   </div>
@@ -81,11 +84,14 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const { t } = useI18n()
 const formRef = ref<FormInstance>()
 const loading = ref(false)
 
@@ -98,9 +104,9 @@ const form = reactive({
 
 const validatePass = (rule: any, value: any, callback: any) => {
   if (value === '') {
-    callback(new Error('Please enter your password'))
+    callback(new Error(t('auth.passwordRequired')))
   } else if (value.length < 6) {
-    callback(new Error('Password must be at least 6 characters'))
+    callback(new Error(t('auth.passwordLengthError')))
   } else {
     if (form.confirmPassword !== '') {
       formRef.value?.validateField('confirmPassword')
@@ -111,9 +117,9 @@ const validatePass = (rule: any, value: any, callback: any) => {
 
 const validatePass2 = (rule: any, value: any, callback: any) => {
   if (value === '') {
-    callback(new Error('Please confirm your password'))
+    callback(new Error(t('auth.confirmPassword') + ' ' + t('common.required')))
   } else if (value !== form.password) {
-    callback(new Error('Passwords do not match'))
+    callback(new Error(t('auth.passwordMismatch')))
   } else {
     callback()
   }
@@ -121,12 +127,12 @@ const validatePass2 = (rule: any, value: any, callback: any) => {
 
 const rules: FormRules = {
   username: [
-    { required: true, message: 'Please enter a username', trigger: 'blur' },
-    { min: 3, max: 20, message: 'Username must be 3-20 characters', trigger: 'blur' }
+    { required: true, message: t('auth.usernameRequired'), trigger: 'blur' },
+    { min: 3, max: 20, message: t('validation.minLength', { field: t('auth.username'), min: 3, max: 20 }), trigger: 'blur' }
   ],
   email: [
-    { required: true, message: 'Please enter your email', trigger: 'blur' },
-    { type: 'email', message: 'Please enter a valid email', trigger: 'blur' }
+    { required: true, message: t('auth.emailRequired'), trigger: 'blur' },
+    { type: 'email', message: t('auth.emailFormatError'), trigger: 'blur' }
   ],
   password: [{ required: true, validator: validatePass, trigger: 'blur' }],
   confirmPassword: [{ required: true, validator: validatePass2, trigger: 'blur' }]
@@ -144,10 +150,10 @@ async function handleRegister() {
           email: form.email,
           password: form.password
         })
-        ElMessage.success('Account created successfully! Please login.')
+        ElMessage.success(t('auth.registerSuccess') + '! ' + t('auth.goToLogin'))
         router.push('/login')
       } catch (error: any) {
-        ElMessage.error(error.response?.data?.detail || 'Registration failed')
+        ElMessage.error(error.response?.data?.detail || t('auth.registerFailed'))
       } finally {
         loading.value = false
       }
@@ -174,6 +180,13 @@ async function handleRegister() {
 
 .card-header {
   text-align: center;
+  position: relative;
+}
+
+.language-switcher-wrapper {
+  position: absolute;
+  top: -8px;
+  right: 0;
 }
 
 .card-header h2 {

@@ -3,7 +3,7 @@
     <el-aside width="250px">
       <div class="logo">
         <el-icon><Monitor /></el-icon>
-        <span>Health System</span>
+        <span>{{ $t('common.appName') }}</span>
       </div>
       <el-menu
         :default-active="activeMenu"
@@ -12,19 +12,23 @@
       >
         <el-menu-item index="/">
           <el-icon><HomeFilled /></el-icon>
-          <span>Dashboard</span>
+          <span>{{ $t('nav.dashboard') }}</span>
         </el-menu-item>
         <el-menu-item index="/questionnaires">
           <el-icon><Document /></el-icon>
-          <span>Questionnaires</span>
+          <span>{{ $t('nav.questionnaires') }}</span>
         </el-menu-item>
         <el-menu-item index="/health-records">
           <el-icon><Files /></el-icon>
-          <span>Health Records</span>
+          <span>{{ $t('nav.healthRecords') }}</span>
         </el-menu-item>
         <el-menu-item index="/ai-analysis">
           <el-icon><MagicStick /></el-icon>
-          <span>AI Analysis</span>
+          <span>{{ $t('nav.aiAnalysis') }}</span>
+        </el-menu-item>
+        <el-menu-item index="/profile">
+          <el-icon><User /></el-icon>
+          <span>{{ $t('nav.userCenter') }}</span>
         </el-menu-item>
       </el-menu>
     </el-aside>
@@ -34,16 +38,21 @@
         <div class="header-content">
           <h2>{{ pageTitle }}</h2>
           <div class="user-section">
+            <LanguageSwitcher />
             <span>{{ authStore.user?.username }}</span>
             <el-dropdown @command="handleCommand">
-              <el-avatar :size="32" style="cursor: pointer">
+              <el-avatar :size="32" :src="userAvatarUrl" style="cursor: pointer">
                 {{ authStore.user?.username?.[0].toUpperCase() }}
               </el-avatar>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item command="logout">
+                  <el-dropdown-item command="profile">
+                    <el-icon><User /></el-icon>
+                    {{ $t('common.profile') }}
+                  </el-dropdown-item>
+                  <el-dropdown-item command="logout" divided>
                     <el-icon><SwitchButton /></el-icon>
-                    Logout
+                    {{ $t('common.logout') }}
                   </el-dropdown-item>
                 </el-dropdown-menu>
               </template>
@@ -60,39 +69,57 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { cancelAllRequests } from '@/api/client'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
+const { t } = useI18n()
 
 const activeMenu = computed(() => route.path)
 
+// 监听路由变化，取消未完成的请求
+watch(route, () => {
+  cancelAllRequests()
+})
+
 const pageTitle = computed(() => {
   const titles: Record<string, string> = {
-    '/': 'Dashboard',
-    '/questionnaires': 'Questionnaires',
-    '/health-records': 'Health Records',
-    '/ai-analysis': 'AI Analysis'
+    '/': t('nav.dashboard'),
+    '/questionnaires': t('nav.questionnaires'),
+    '/health-records': t('nav.healthRecords'),
+    '/ai-analysis': t('nav.aiAnalysis'),
+    '/profile': t('nav.userCenter')
   }
-  return titles[route.path] || 'Health Management System'
+  return titles[route.path] || t('common.appName')
+})
+
+// 获取用户头像URL
+const userAvatarUrl = computed(() => {
+  const user = authStore.user as any
+  return user?.avatar_url || ''
 })
 
 async function handleCommand(command: string) {
   if (command === 'logout') {
     try {
-      await ElMessageBox.confirm('Are you sure you want to logout?', 'Confirm', {
+      await ElMessageBox.confirm(t('messages.confirmLogout'), t('common.confirm'), {
         type: 'warning'
       })
       await authStore.logout()
-      ElMessage.success('Logged out successfully')
+      ElMessage.success(t('auth.logoutSuccess'))
       router.push('/login')
     } catch (error) {
       // User canceled
     }
+  } else if (command === 'profile') {
+    router.push('/profile')
   }
 }
 </script>
