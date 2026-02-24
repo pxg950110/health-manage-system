@@ -2,9 +2,9 @@ version: '3.8'
 
 services:
   # API Gateway
-  api-gateway:
+  health-gateway:
     build:
-      context: ./services/api-gateway
+      context: ./services/health-gateway
       dockerfile: Dockerfile
     container_name: health_api_gateway
     ports:
@@ -18,9 +18,9 @@ services:
     restart: unless-stopped
 
   # Auth Service
-  auth-service:
+  health-auth-service:
     build:
-      context: ./services/auth-service
+      context: ./services/health-auth-service
       dockerfile: Dockerfile
     container_name: health_auth_service
     ports:
@@ -34,9 +34,9 @@ services:
     restart: unless-stopped
 
   # User Service
-  user-service:
+  health-user-service:
     build:
-      context: ./services/user-service
+      context: ./services/health-user-service
       dockerfile: Dockerfile
     container_name: health_user_service
     ports:
@@ -48,15 +48,15 @@ services:
     restart: unless-stopped
 
   # Health Service
-  health-service:
+  health-data-service:
     build:
-      context: ./services/health-service
+      context: ./services/health-data-service
       dockerfile: Dockerfile
-    container_name: health_service
+    container_name: health_data_service
     ports:
       - "8083:8083"
     environment:
-      AI_SERVICE_URL: http://ai-service:8085
+      AI_SERVICE_URL: http://health-ai-service:8085
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
@@ -64,15 +64,15 @@ services:
     restart: unless-stopped
 
   # Questionnaire Service
-  questionnaire-service:
+  health-questionnaire-service:
     build:
-      context: ./services/questionnaire-service
+      context: ./services/health-questionnaire-service
       dockerfile: Dockerfile
     container_name: health_questionnaire_service
     ports:
       - "8084:8084"
     environment:
-      AI_SERVICE_URL: http://ai-service:8085
+      AI_SERVICE_URL: http://health-ai-service:8085
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
@@ -80,15 +80,16 @@ services:
     restart: unless-stopped
 
   # AI Service (Python FastAPI)
-  ai-service:
+  health-ai-service:
     build:
-      context: ./services/ai-service
+      context: ./services/health-ai-service
       dockerfile: Dockerfile
     container_name: health_ai_service
     ports:
       - "8085:8085"
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ZHIPUAI_API_KEY: ${ZHIPUAI_API_KEY:-}
       DEBUG: "false"
     networks:
       - health_network

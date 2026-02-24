@@ -104,16 +104,18 @@ git clone <repository-url>
 cd health-management-system
 ```
 
-### 2. 配置环境变量
+### 2. 选择启动方式
 
-创建 `.env` 文件（可选）：
+#### 方式一：Docker Compose (推荐)
+
+创建 `.env` 文件：
 
 ```bash
 # Anthropic API Key (用于Claude AI)
 ANTHROPIC_API_KEY=your_api_key_here
 ```
 
-### 3. 启动服务
+启动所有服务：
 
 ```bash
 # 启动所有服务
@@ -126,16 +128,58 @@ docker-compose ps
 docker-compose logs -f
 ```
 
+#### 方式二：本地开发环境
+
+详见 [环境配置说明](docs/ENVIRONMENT_SETUP.md)
+
+**启动步骤：**
+
+1. **启动基础设施** (PostgreSQL, Redis) - 使用外部Nacos
+   ```bash
+   docker-compose -f docker-compose.local.yml up -d
+   ```
+
+2. **验证服务**
+   ```bash
+   # 访问 Nacos 控制台
+   # http://localhost:8848/nacos (nacos/fGEhhdnFdh)
+   ```
+
+3. **启动应用服务**
+
+   **Windows:**
+   ```cmd
+   # CMD
+   scripts\start-local.bat
+
+   # PowerShell
+   scripts\start-local.ps1
+   ```
+
+   **Linux/Mac:**
+   ```bash
+   chmod +x scripts/start-local.sh scripts/stop-local.sh
+   ./scripts/start-local.sh
+   ```
+
 ### 4. 访问服务
 
 | 服务 | 地址 | 说明 |
 |------|------|------|
 | 前端 | http://localhost | Vue3前端 |
 | API网关 | http://localhost:8080 | 统一入口 |
-| Nacos控制台 | http://localhost:8848/nacos | 服务注册中心 |
-| Swagger文档 | http://localhost:8081/swagger-ui.html | 认证服务API |
+| Nacos控制台 | http://host:30848/nacos | 服务注册中心 (nacos/fGEhhdnFdh) |
+| Swagger-Health | http://localhost:8083/swagger-ui.html | 健康服务API |
+| Swagger-Auth | http://localhost:8081/swagger-ui.html | 认证服务API |
 
-Nacos 默认账号/密码: `nacos/nacos`
+**服务注册**: 启动后服务会自动注册到 Nacos，可在控制台查看
+
+**本地开发环境配置：**
+- Nacos: `localhost:30848`
+- 数据库: `localhost:5432`
+- Redis: `localhost:6379`
+
+Nacos 默认账号/密码: `nacos/fGEhhdnFdh`
 
 ### 5. 初始化数据
 
@@ -154,18 +198,60 @@ curl -X POST http://localhost:8080/api/auth/register \
 
 ## 本地开发
 
-### 后端服务开发
+> 详细的环境配置说明请参考：[环境配置指南](docs/ENVIRONMENT_SETUP.md)
+> 服务命名统一标准请参考：[服务命名标准](docs/SERVICE_NAMING_STANDARDS.md)
+> 当前服务命名分析请参考：[服务命名分析](docs/SERVICE_NAMING_ANALYSIS.md)
+
+### 2. 配置环境变量
+
+创建 `.env` 文件配置外部服务地址：
+
+```bash
+# 复制环境变量示例文件
+cp .env.example .env
+
+# 编辑 .env 文件，配置以下信息：
+# - DB_HOST, DB_PORT, DB_NAME: PostgreSQL 配置
+# - REDIS_HOST, REDIS_PORT: Redis 配置
+# - ANTHROPIC_API_KEY: Claude AI API Key（可选）
+```
+
+**注意：** `.env` 文件包含敏感信息，请勿提交到版本控制
+
+### 快速启动
+
+1. **启动基础设施** (PostgreSQL, Redis) - 使用外部Nacos
+   ```bash
+   docker-compose -f docker-compose.local.yml up -d
+   ```
+
+2. **初始化数据库**
+   ```bash
+   # Windows
+   psql -h localhost -U postgres -d postgres -f services/database/init.sql
+
+   # Linux/Mac
+   psql -h localhost -U postgres -d postgres -f services/database/init.sql
+   ```
+
+3. **启动Java服务**
+   - Windows: `scripts\start-local.bat`
+   - Linux/Mac: `./scripts/start-local.sh`
+
+4. **访问服务**
+   - API Gateway: http://localhost:8080
+   - Health Service: http://localhost:8083/swagger-ui.html
+
+### 单个服务开发
 
 ```bash
 # 进入服务目录
 cd services/auth-service
 
-# 编译打包
-mvn clean package
+# 指定环境启动
+mvn spring-boot:run -Dspring-boot.run.profiles=local
 
-# 运行服务
-java -jar target/auth-service-1.0.0.jar
-```
+# 或使用IDE启动，设置环境变量: SPRING_PROFILES_ACTIVE=local
 
 ### Python AI服务开发
 

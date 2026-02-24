@@ -50,7 +50,55 @@
   - 自动降级响应
   - 状态转换监控
 
-### 3. ✅ 单元测试 (TEST-001)
+### 3. ✅ 科室和员工字典管理 (USER-006)
+
+**数据库设计：**
+- `sys_department` 科室表：支持层级结构（父子科室）
+  - 科室类型：临床、医技、行政、后勤
+  - 状态管理：启用/禁用
+  - 系统内置标识
+
+- `sys_staff` 员工表：
+  - 工号、姓名、所属科室
+  - 职位、职称
+  - 联系方式、性别
+  - 在职状态
+
+**后端实现：**
+- `Department.java` / `Staff.java`: 实体类
+- `DepartmentRepository.java` / `StaffRepository.java`: 数据访问层
+- `DepartmentService.java` / `StaffService.java`: 业务逻辑层
+  - CRUD操作
+  - 层级查询（子科室）
+  - 按科室查询员工
+  - 系统内置数据保护
+
+- `DepartmentController.java` / `StaffController.java`: REST API
+  - 科室管理：增删改查、获取子科室、按类型查询
+  - 员工管理：增删改查、按科室查询、在职状态筛选
+
+**初始数据：**
+- 12个科室：内科、外科、妇产科、儿科、医技科、行政部、后勤部等
+- 5名员工：张三、李四、王五、赵六、钱七
+
+**API接口：**
+| 接口 | 方法 | 描述 |
+|------|------|------|
+| /departments | GET | 获取所有科室 |
+| /departments/{id} | GET | 获取科室详情 |
+| /departments/{id}/children | GET | 获取子科室 |
+| /departments/type/{type} | GET | 按类型获取科室 |
+| /departments | POST | 创建科室 |
+| /departments/{id} | PUT | 更新科室 |
+| /departments/{id} | DELETE | 删除科室 |
+| /staff | GET | 获取所有员工 |
+| /staff/{id} | GET | 获取员工详情 |
+| /staff/department/{deptId} | GET | 按科室获取员工 |
+| /staff | POST | 创建员工 |
+| /staff/{id} | PUT | 更新员工 |
+| /staff/{id} | DELETE | 删除员工 |
+
+### 4. ✅ 单元测试 (TEST-001)
 
 **认证服务测试 (`AuthServiceTest.java`)：**
 - 用户注册（成功、用户名已存在、邮箱已存在）
@@ -77,7 +125,7 @@
 - 日期范围查询
 - 健康统计
 
-### 4. ✅ API集成测试指南 (TEST-003)
+### 5. ✅ API集成测试指南 (TEST-003)
 
 **文档：`docs/api-test-guide.md`**
 - 所有API端点的测试用例
@@ -85,7 +133,7 @@
 - 性能测试指标
 - 自动化测试命令
 
-### 5. ✅ CI/CD配置 (OPS-005)
+### 6. ✅ CI/CD配置 (OPS-005)
 
 **GitHub Actions工作流 (`.github/workflows/ci-cd.yml`)：**
 - 代码质量检查（Checkstyle、SpotBugs）
@@ -95,7 +143,7 @@
 - 安全扫描（Trivy）
 - 自动化部署（测试/生产环境）
 
-### 6. ✅ 监控配置 (OPS-007)
+### 7. ✅ 监控配置 (OPS-007)
 
 **Prometheus配置：**
 - `monitoring/prometheus/prometheus.yml`: 服务发现和抓取配置
@@ -279,4 +327,5 @@ mvn test jacoco:report
 
 | 日期 | 版本 | 更新内容 |
 |------|------|----------|
+| 2026-02-14 | 1.1 | 新增科室和员工字典管理功能 |
 | 2024-XX-XX | 1.0 | 完成修改密码功能、限流熔断、测试用例、CI/CD、监控配置 |
