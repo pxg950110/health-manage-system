@@ -14,12 +14,13 @@
     <description>Microservices-based Health Management System</description>
 
     <modules>
-        <module>common</module>
-        <module>api-gateway</module>
-        <module>auth-service</module>
-        <module>user-service</module>
-        <module>health-service</module>
-        <module>questionnaire-service</module>
+        <module>health-common</module>
+        <module>health-gateway</module>
+        <module>health-auth-service</module>
+        <module>health-user-service</module>
+        <module>health-data-service</module>
+        <module>health-questionnaire-service</module>
+        <module>health-management-service</module>
     </modules>
 
     <properties>
@@ -34,7 +35,6 @@
         <spring-cloud-alibaba.version>2023.0.0.0-RC1</spring-cloud-alibaba.version>
 
         <!-- Database -->
-        <mybatis-plus.version>3.5.5</mybatis-plus.version>
         <postgresql.version>42.7.1</postgresql.version>
         <druid.version>1.2.21</druid.version>
 
@@ -52,7 +52,7 @@
         <jackson.version>2.16.1</jackson.version>
 
         <!-- Lombok -->
-        <lombok.version>1.18.30</lombok.version>
+        <lombok.version>1.18.34</lombok.version>
 
         <!-- Test -->
         <junit.version>5.10.1</junit.version>
@@ -85,13 +85,6 @@
                 <version>${spring-cloud-alibaba.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
-            </dependency>
-
-            <!-- MyBatis Plus -->
-            <dependency>
-                <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
-                <version>${mybatis-plus.version}</version>
             </dependency>
 
             <!-- PostgreSQL Driver -->
@@ -152,11 +145,16 @@
                 <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
                 <version>2.3.0</version>
             </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
+                <version>2.3.0</version>
+            </dependency>
 
             <!-- Common Module -->
             <dependency>
                 <groupId>com.health</groupId>
-                <artifactId>common</artifactId>
+                <artifactId>health-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
@@ -212,16 +210,6 @@
                         </excludes>
                     </configuration>
                 </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.12.1</version>
-                    <configuration>
-                        <source>${java.version}</source>
-                        <target>${java.version}</target>
-                        <encoding>${project.build.sourceEncoding}</encoding>
-                    </configuration>
-                </plugin>
             </plugins>
         </pluginManagement>
 
@@ -229,6 +217,19 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.1</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
             </plugin>
         </plugins>
     </build>
