@@ -1,17 +1,10 @@
 package com.health.health.common.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.util.List;
 
 /**
  * 分页结果封装类
  */
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class PageResult<T> {
 
     /**
@@ -49,6 +42,18 @@ public class PageResult<T> {
      */
     private Boolean hasPrevious;
 
+    public PageResult() {}
+
+    public PageResult(Integer page, Integer size, Long total, Integer totalPages, List<T> records, Boolean hasNext, Boolean hasPrevious) {
+        this.page = page;
+        this.size = size;
+        this.total = total;
+        this.totalPages = totalPages;
+        this.records = records;
+        this.hasNext = hasNext;
+        this.hasPrevious = hasPrevious;
+    }
+
     /**
      * 构建分页结果
      */
@@ -68,9 +73,32 @@ public class PageResult<T> {
     }
 
     /**
+     * 简化版构建分页结果
+     */
+    public static <T> PageResult<T> success(List<T> records, Long total) {
+        return of(1, records.size() > 0 ? records.size() : 10, total, records);
+    }
+
+    /**
      * 空分页结果
      */
     public static <T> PageResult<T> empty() {
         return of(1, 10, 0L, List.of());
     }
+
+    // Getters and Setters
+    public Integer getPage() { return page; }
+    public void setPage(Integer page) { this.page = page; }
+    public Integer getSize() { return size; }
+    public void setSize(Integer size) { this.size = size; }
+    public Long getTotal() { return total; }
+    public void setTotal(Long total) { this.total = total; }
+    public Integer getTotalPages() { return totalPages; }
+    public void setTotalPages(Integer totalPages) { this.totalPages = totalPages; }
+    public List<T> getRecords() { return records; }
+    public void setRecords(List<T> records) { this.records = records; }
+    public Boolean getHasNext() { return hasNext; }
+    public void setHasNext(Boolean hasNext) { this.hasNext = hasNext; }
+    public Boolean getHasPrevious() { return hasPrevious; }
+    public void setHasPrevious(Boolean hasPrevious) { this.hasPrevious = hasPrevious; }
 }

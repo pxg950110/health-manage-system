@@ -1,10 +1,21 @@
 package com.health.management.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import java.time.LocalDateTime;
 
+/**
+ * 员工字典实体类
+ * <p>
+ * 用于记录系统中的员工/医护人员信息
+ * </p>
+ *
+ * @author Health Management System
+ * @since 1.0.0
+ */
 @Entity
 @Table(name = "dict_staff")
+@Data
 public class DictStaff {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,6 +27,12 @@ public class DictStaff {
     @Column(name = "staff_name", nullable = false, length = 100)
     private String staffName;
 
+    /**
+     * 员工姓名（别名）
+     */
+    @Column(name = "name", length = 100)
+    private String name;
+
     @Column(length = 10)
     private String gender;
 
@@ -25,14 +42,32 @@ public class DictStaff {
     @Column(name = "dept_name", length = 100)
     private String deptName;
 
+    /**
+     * 部门ID
+     */
+    @Column(name = "department_id")
+    private Long departmentId;
+
     @Column(length = 50)
     private String title;
 
     @Column(name = "title_level", length = 20)
     private String titleLevel;
 
+    /**
+     * 职位
+     */
+    @Column(name = "position", length = 50)
+    private String position;
+
     @Column(length = 20)
     private String phone;
+
+    /**
+     * 邮箱
+     */
+    @Column(name = "email", length = 100)
+    private String email;
 
     @Column(name = "id_card", length = 18)
     private String idCard;
@@ -42,6 +77,24 @@ public class DictStaff {
 
     @Column(name = "employment_type", length = 20)
     private String employmentType;
+
+    /**
+     * 专科
+     */
+    @Column(name = "specialty", length = 100)
+    private String specialty;
+
+    /**
+     * 简介
+     */
+    @Column(name = "introduction", columnDefinition = "TEXT")
+    private String introduction;
+
+    /**
+     * 是否专家
+     */
+    @Column(name = "is_expert")
+    private Boolean isExpert = false;
 
     @Column(name = "is_active")
     private Boolean isActive = true;
@@ -63,35 +116,18 @@ public class DictStaff {
         updatedAt = LocalDateTime.now();
     }
 
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public String getStaffCode() { return staffCode; }
-    public void setStaffCode(String staffCode) { this.staffCode = staffCode; }
-    public String getStaffName() { return staffName; }
-    public void setStaffName(String staffName) { this.staffName = staffName; }
-    public String getGender() { return gender; }
-    public void setGender(String gender) { this.gender = gender; }
-    public String getDeptCode() { return deptCode; }
-    public void setDeptCode(String deptCode) { this.deptCode = deptCode; }
-    public String getDeptName() { return deptName; }
-    public void setDeptName(String deptName) { this.deptName = deptName; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getTitleLevel() { return titleLevel; }
-    public void setTitleLevel(String titleLevel) { this.titleLevel = titleLevel; }
-    public String getPhone() { return phone; }
-    public void setPhone(String phone) { this.phone = phone; }
-    public String getIdCard() { return idCard; }
-    public void setIdCard(String idCard) { this.idCard = idCard; }
-    public String getPracticeNo() { return practiceNo; }
-    public void setPracticeNo(String practiceNo) { this.practiceNo = practiceNo; }
-    public String getEmploymentType() { return employmentType; }
-    public void setEmploymentType(String employmentType) { this.employmentType = employmentType; }
-    public Boolean getIsActive() { return isActive; }
-    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    /**
+     * 获取员工姓名（返回staffName或name）
+     */
+    public String getName() {
+        return staffName != null ? staffName : name;
+    }
+
+    /**
+     * 设置员工姓名（同时设置staffName）
+     */
+    public void setName(String name) {
+        this.name = name;
+        this.staffName = name;
+    }
 }

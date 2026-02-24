@@ -46,12 +46,16 @@ public class InpatientAdmission {
     @Column(name = "discharge_diagnosis", columnDefinition = "TEXT")
     private String dischargeDiagnosis;
 
+    @Column(length = 20)
+    private String status;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+        if (status == null) status = "admitted";
     }
 
     // Getters and Setters
@@ -81,6 +85,8 @@ public class InpatientAdmission {
     public void setAdmissionDiagnosis(String admissionDiagnosis) { this.admissionDiagnosis = admissionDiagnosis; }
     public String getDischargeDiagnosis() { return dischargeDiagnosis; }
     public void setDischargeDiagnosis(String dischargeDiagnosis) { this.dischargeDiagnosis = dischargeDiagnosis; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

@@ -15,8 +15,6 @@ public class Terminology {
     private String code;
     @Column(nullable = false, length = 200)
     private String name;
-    @Column(length = 50)
-    private String code;
     @Column(name = "english_name", length = 200)
     private String englishName;
     @Column(length = 50)
@@ -57,8 +55,6 @@ public class Terminology {
     public void setCode(String code) { this.code = code; }
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
-    public String getCode() { return code; }
-    public void setCode(String code) { this.code = code; }
     public String getEnglishName() { return englishName; }
     public void setEnglishName(String englishName) { this.englishName = englishName; }
     public String getAbbreviation() { return abbreviation; }

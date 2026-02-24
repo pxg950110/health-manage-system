@@ -1,10 +1,27 @@
 package com.health.management.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import java.time.LocalDateTime;
 
+/**
+ * 门诊就诊记录实体类
+ * <p>
+ * 用于记录患者的门诊就诊信息，包括：
+ * <ul>
+ *   <li>基本信息：就诊号、就诊日期、科室、医生</li>
+ *   <li>病史信息：主诉、现病史、既往史</li>
+ *   <li>诊断信息：诊断文本</li>
+ *   <li>诊疗计划：治疗方案</li>
+ * </ul>
+ * </p>
+ *
+ * @author Health Management System
+ * @since 1.0.0
+ */
 @Entity
 @Table(name = "outpatient_visits")
+@Data
 public class OutpatientVisit {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,37 +57,39 @@ public class OutpatientVisit {
     @Column(columnDefinition = "TEXT")
     private String presentIllness;
 
+    /**
+     * 既往史
+     */
+    @Column(name = "past_history", columnDefinition = "TEXT")
+    private String pastHistory;
+
+    /**
+     * 体格检查
+     */
+    @Column(name = "physical_exam", columnDefinition = "TEXT")
+    private String physicalExam;
+
+    /**
+     * 诊断文本
+     */
+    @Column(name = "diagnosis_text", columnDefinition = "TEXT")
+    private String diagnosisText;
+
+    /**
+     * 治疗方案
+     */
+    @Column(name = "treatment_plan", columnDefinition = "TEXT")
+    private String treatmentPlan;
+
+    @Column(length = 20)
+    private String status;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+        if (status == null) status = "completed";
     }
-
-    // Getters and Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public Long getPatientId() { return patientId; }
-    public void setPatientId(Long patientId) { this.patientId = patientId; }
-    public String getVisitNo() { return visitNo; }
-    public void setVisitNo(String visitNo) { this.visitNo = visitNo; }
-    public java.time.LocalDate getVisitDate() { return visitDate; }
-    public void setVisitDate(java.time.LocalDate visitDate) { this.visitDate = visitDate; }
-    public String getDeptCode() { return deptCode; }
-    public void setDeptCode(String deptCode) { this.deptCode = deptCode; }
-    public String getDeptName() { return deptName; }
-    public void setDeptName(String deptName) { this.deptName = deptName; }
-    public Long getDoctorId() { return doctorId; }
-    public void setDoctorId(Long doctorId) { this.doctorId = doctorId; }
-    public String getDoctorName() { return doctorName; }
-    public void setDoctorName(String doctorName) { this.doctorName = doctorName; }
-    public String getVisitType() { return visitType; }
-    public void setVisitType(String visitType) { this.visitType = visitType; }
-    public String getChiefComplaint() { return chiefComplaint; }
-    public void setChiefComplaint(String chiefComplaint) { this.chiefComplaint = chiefComplaint; }
-    public String getPresentIllness() { return presentIllness; }
-    public void setPresentIllness(String presentIllness) { this.presentIllness = presentIllness; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

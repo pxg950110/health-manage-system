@@ -1,6 +1,7 @@
 package com.health.management.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -10,29 +11,65 @@ public class DictLabItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "item_code", unique = true, nullable = false, length = 50)
-    private String itemCode;
+    @Column(name = "lab_code", unique = true, nullable = false, length = 50)
+    private String labCode;
 
-    @Column(name = "item_name", nullable = false, length = 200)
-    private String itemName;
+    @Column(name = "loinc_code", length = 50)
+    private String loincCode;
 
-    @Column(name = "item_class", length = 50)
-    private String itemClass;
+    @Column(name = "lab_name", nullable = false, length = 200)
+    private String labName;
 
-    @Column(name = "item_type", length = 50)
-    private String itemType;
+    @Column(name = "lab_name_en", length = 200)
+    private String labNameEn;
 
-    @Column(name = "sample_type", length = 50)
-    private String sampleType;
+    @Column(name = "lab_category", length = 50)
+    private String labCategory;
 
-    @Column(name = "reference_low")
-    private String referenceLow;
+    @Column(name = "lab_subcategory", length = 50)
+    private String labSubcategory;
 
-    @Column(name = "reference_high")
-    private String referenceHigh;
+    @Column(name = "specimen_type", length = 50)
+    private String specimenType;
+
+    @Column(name = "specimen_volume", length = 50)
+    private String specimenVolume;
+
+    @Column(name = "container_type", length = 50)
+    private String containerType;
+
+    @Column(name = "storage_condition", length = 100)
+    private String storageCondition;
+
+    @Column(name = "test_method", length = 100)
+    private String testMethod;
 
     @Column(name = "unit", length = 50)
     private String unit;
+
+    @Column(name = "ref_range_male", length = 100)
+    private String refRangeMale;
+
+    @Column(name = "ref_range_female", length = 100)
+    private String refRangeFemale;
+
+    @Column(name = "ref_range_child", length = 100)
+    private String refRangeChild;
+
+    @Column(name = "panic_low", length = 50)
+    private String panicLow;
+
+    @Column(name = "panic_high", length = 50)
+    private String panicHigh;
+
+    @Column(name = "price", precision = 10, scale = 2)
+    private BigDecimal price;
+
+    @Column(name = "tat")
+    private Integer tat;
+
+    @Column(name = "clinical_significance", columnDefinition = "TEXT")
+    private String clinicalSignificance;
 
     @Column(name = "is_active")
     private Boolean isActive = true;
@@ -60,22 +97,46 @@ public class DictLabItem {
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
-    public String getItemCode() { return itemCode; }
-    public void setItemCode(String itemCode) { this.itemCode = itemCode; }
-    public String getItemName() { return itemName; }
-    public void setItemName(String itemName) { this.itemName = itemName; }
-    public String getItemClass() { return itemClass; }
-    public void setItemClass(String itemClass) { this.itemClass = itemClass; }
-    public String getItemType() { return itemType; }
-    public void setItemType(String itemType) { this.itemType = itemType; }
-    public String getSampleType() { return sampleType; }
-    public void setSampleType(String sampleType) { this.sampleType = sampleType; }
-    public String getReferenceLow() { return referenceLow; }
-    public void setReferenceLow(String referenceLow) { this.referenceLow = referenceLow; }
-    public String getReferenceHigh() { return referenceHigh; }
-    public void setReferenceHigh(String referenceHigh) { this.referenceHigh = referenceHigh; }
+    public String getLabCode() { return labCode; }
+    public void setLabCode(String labCode) { this.labCode = labCode; }
+    public String getLoincCode() { return loincCode; }
+    public void setLoincCode(String loincCode) { this.loincCode = loincCode; }
+    public String getLabName() { return labName; }
+    public void setLabName(String labName) { this.labName = labName; }
+    public String getLabNameEn() { return labNameEn; }
+    public void setLabNameEn(String labNameEn) { this.labNameEn = labNameEn; }
+    public String getLabCategory() { return labCategory; }
+    public void setLabCategory(String labCategory) { this.labCategory = labCategory; }
+    public String getLabSubcategory() { return labSubcategory; }
+    public void setLabSubcategory(String labSubcategory) { this.labSubcategory = labSubcategory; }
+    public String getSpecimenType() { return specimenType; }
+    public void setSpecimenType(String specimenType) { this.specimenType = specimenType; }
+    public String getSpecimenVolume() { return specimenVolume; }
+    public void setSpecimenVolume(String specimenVolume) { this.specimenVolume = specimenVolume; }
+    public String getContainerType() { return containerType; }
+    public void setContainerType(String containerType) { this.containerType = containerType; }
+    public String getStorageCondition() { return storageCondition; }
+    public void setStorageCondition(String storageCondition) { this.storageCondition = storageCondition; }
+    public String getTestMethod() { return testMethod; }
+    public void setTestMethod(String testMethod) { this.testMethod = testMethod; }
     public String getUnit() { return unit; }
     public void setUnit(String unit) { this.unit = unit; }
+    public String getRefRangeMale() { return refRangeMale; }
+    public void setRefRangeMale(String refRangeMale) { this.refRangeMale = refRangeMale; }
+    public String getRefRangeFemale() { return refRangeFemale; }
+    public void setRefRangeFemale(String refRangeFemale) { this.refRangeFemale = refRangeFemale; }
+    public String getRefRangeChild() { return refRangeChild; }
+    public void setRefRangeChild(String refRangeChild) { this.refRangeChild = refRangeChild; }
+    public String getPanicLow() { return panicLow; }
+    public void setPanicLow(String panicLow) { this.panicLow = panicLow; }
+    public String getPanicHigh() { return panicHigh; }
+    public void setPanicHigh(String panicHigh) { this.panicHigh = panicHigh; }
+    public BigDecimal getPrice() { return price; }
+    public void setPrice(BigDecimal price) { this.price = price; }
+    public Integer getTat() { return tat; }
+    public void setTat(Integer tat) { this.tat = tat; }
+    public String getClinicalSignificance() { return clinicalSignificance; }
+    public void setClinicalSignificance(String clinicalSignificance) { this.clinicalSignificance = clinicalSignificance; }
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
     public Integer getSortOrder() { return sortOrder; }

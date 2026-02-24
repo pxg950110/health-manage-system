@@ -32,6 +32,8 @@ public class AiTagModel {
     private java.math.BigDecimal recall;
     @Column(name = "f1_score")
     private java.math.BigDecimal f1Score;
+    private java.math.BigDecimal accuracy;
+    private java.math.BigDecimal precision;
     @Column(columnDefinition = "jsonb")
     private String config;
     @Column(name = "is_active")
@@ -66,6 +68,10 @@ public class AiTagModel {
     public void setRecall(java.math.BigDecimal recall) { this.recall = recall; }
     public java.math.BigDecimal getF1Score() { return f1Score; }
     public void setF1Score(java.math.BigDecimal f1Score) { this.f1Score = f1Score; }
+    public java.math.BigDecimal getAccuracy() { return accuracy; }
+    public void setAccuracy(java.math.BigDecimal accuracy) { this.accuracy = accuracy; }
+    public java.math.BigDecimal getPrecision() { return precision; }
+    public void setPrecision(java.math.BigDecimal precision) { this.precision = precision; }
     public String getConfig() { return config; }
     public void setConfig(String config) { this.config = config; }
     public Boolean getIsActive() { return isActive; }

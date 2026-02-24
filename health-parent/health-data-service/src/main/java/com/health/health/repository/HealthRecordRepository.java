@@ -14,5 +14,4 @@ public interface HealthRecordRepository extends JpaRepository<HealthRecord, Long
     Page<HealthRecord> findByUserIdAndDataType(Long userId, String dataType, Pageable pageable);
     List<HealthRecord> findByUserId(Long userId);
     List<HealthRecord> findByUserIdAndDataType(Long userId, String dataType);
-    List<HealthRecord> findByUserIdAndDataType(Long userId, String dataType, Pageable pageable);
 }

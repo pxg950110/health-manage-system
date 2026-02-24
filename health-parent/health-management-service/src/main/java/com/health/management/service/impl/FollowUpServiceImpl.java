@@ -39,8 +39,9 @@ public class FollowUpServiceImpl implements FollowUpService {
     @Transactional
     public FollowUpRecord create(FollowUpRecord record) {
         // 验证慢病档案存在
-        ChronicDiseaseRecord chronic = chronicRecordRepository.findById(record.getChronicRecordId())
-            .orElseThrow(() -> new RuntimeException("慢病档案不存在: " + record.getChronicRecordId()));
+        Long chronicRecordId = record.getChronicRecordId();
+        ChronicDiseaseRecord chronic = chronicRecordRepository.findById(chronicRecordId)
+            .orElseThrow(() -> new RuntimeException("慢病档案不存在: " + chronicRecordId));
         
         record.setPatientId(chronic.getPatientId());
         if (record.getFollowUpDate() == null) {

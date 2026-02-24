@@ -1,6 +1,7 @@
 package com.health.management.controller;
 
 import com.health.health.common.dto.Result;
+import com.health.management.entity.Tag;
 import com.health.management.entity.Terminology;
 import com.health.management.entity.TerminologyCategory;
 import com.health.management.repository.TagRepository;
@@ -119,7 +120,7 @@ public class TerminologyController {
 
     @Operation(summary = "搜索术语", description = "搜索医学术语")
     @GetMapping("/terminologies/search")
-    public PageResult<Terminology> searchTerminologies(
+    public Result<Page<Terminology>> searchTerminologies(
             @Parameter(description = "分类ID") @RequestParam(required = false) Long categoryId,
             @Parameter(description = "关键词") @RequestParam(required = false) String keyword,
             @Parameter(description = "是否激活") @RequestParam(required = false) Boolean isActive,
@@ -222,7 +223,7 @@ public class TerminologyController {
 
     @Operation(summary = "搜索标签", description = "搜索标签")
     @GetMapping("/tags/search")
-    public PageResult<Tag> searchTags(
+    public Result<Page<Tag>> searchTags(
             @Parameter(description = "分类ID") @RequestParam(required = false) Long categoryId,
             @Parameter(description = "关键词") @RequestParam(required = false) String keyword,
             @Parameter(description = "是否激活") @RequestParam(required = false) Boolean isActive,

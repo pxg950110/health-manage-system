@@ -17,6 +17,18 @@ public class DictExamItem {
     @Column(name = "exam_name", nullable = false, length = 200)
     private String examName;
 
+    @Column(name = "exam_name_en", length = 200)
+    private String examNameEn;
+
+    @Column(name = "exam_category", length = 50)
+    private String examCategory;
+
+    @Column(name = "exam_subcategory", length = 50)
+    private String examSubcategory;
+
+    @Column(name = "exam_part", length = 100)
+    private String examPart;
+
     @Column(name = "exam_class", length = 50)
     private String examClass;
 
@@ -80,6 +92,14 @@ public class DictExamItem {
     public void setExamCode(String examCode) { this.examCode = examCode; }
     public String getExamName() { return examName; }
     public void setExamName(String examName) { this.examName = examName; }
+    public String getExamNameEn() { return examNameEn; }
+    public void setExamNameEn(String examNameEn) { this.examNameEn = examNameEn; }
+    public String getExamCategory() { return examCategory; }
+    public void setExamCategory(String examCategory) { this.examCategory = examCategory; }
+    public String getExamSubcategory() { return examSubcategory; }
+    public void setExamSubcategory(String examSubcategory) { this.examSubcategory = examSubcategory; }
+    public String getExamPart() { return examPart; }
+    public void setExamPart(String examPart) { this.examPart = examPart; }
     public String getExamClass() { return examClass; }
     public void setExamClass(String examClass) { this.examClass = examClass; }
     public String getExamType() { return examType; }

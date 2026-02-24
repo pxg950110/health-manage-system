@@ -27,8 +27,6 @@
             <groupId>com.health</groupId>
             <artifactId>health-common</artifactId>
             <version>1.0.0</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../health-common/target/health-common-1.0.0.jar</systemPath>
         </dependency>
 
         <dependency>

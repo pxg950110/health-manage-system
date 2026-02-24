@@ -54,7 +54,9 @@
       "Bash(ren:*)",
       "Bash(test:*)",
       "Bash(grep:*)",
-      "Bash(npm view:*)"
+      "Bash(npm view:*)",
+      "Bash(1)",
+      "Bash(Select-Object:*)"
     ]
   }
 }

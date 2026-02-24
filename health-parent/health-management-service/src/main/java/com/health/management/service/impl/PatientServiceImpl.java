@@ -140,8 +140,8 @@ public class PatientServiceImpl implements PatientService {
     public void addTags(Long patientId, List<Long> tagIds) {
         Patient patient = patientRepository.findById(patientId)
             .orElseThrow(() -> new RuntimeException("患者不存在: " + patientId));
-        
-        List<Long> currentTags = parseJsonToList(patient.getTags());
+
+        List<Long> currentTags = parseJsonToLongList(patient.getTags());
         for (Long tagId : tagIds) {
             if (!currentTags.contains(tagId)) {
                 currentTags.add(tagId);
@@ -156,8 +156,8 @@ public class PatientServiceImpl implements PatientService {
     public void removeTags(Long patientId, List<Long> tagIds) {
         Patient patient = patientRepository.findById(patientId)
             .orElseThrow(() -> new RuntimeException("患者不存在: " + patientId));
-        
-        List<Long> currentTags = parseJsonToList(patient.getTags());
+
+        List<Long> currentTags = parseJsonToLongList(patient.getTags());
         currentTags.removeAll(tagIds);
         patient.setTags(convertListToJson(currentTags));
         patientRepository.save(patient);

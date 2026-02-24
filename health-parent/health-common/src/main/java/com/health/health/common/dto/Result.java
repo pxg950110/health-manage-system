@@ -61,6 +61,13 @@ public class Result<T> {
     }
 
     /**
+     * 失败响应（带数据）
+     */
+    public static <T> Result<T> error(String message, T data) {
+        return new Result<>(500, message, data, System.currentTimeMillis());
+    }
+
+    /**
      * 失败响应（自定义状态码）
      */
     public static <T> Result<T> error(Integer code, String message) {

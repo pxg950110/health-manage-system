@@ -239,7 +239,8 @@ public class AnomalyDetectionService {
 
     private List<HealthRecord> getRecentHealthRecords(Long userId, String dataType, int limit) {
         PageRequest pageRequest = PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "recordedAt"));
-        return healthRecordRepository.findByUserIdAndDataType(userId, dataType, pageRequest);
+        Page<HealthRecord> page = healthRecordRepository.findByUserIdAndDataType(userId, dataType, pageRequest);
+        return page.getContent();
     }
 
     private AlertPreference getAlertPreference(Long userId) {
