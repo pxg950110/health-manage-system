@@ -1,0 +1,195 @@
+package com.health.questionnaire.controller;
+
+import com.health.questionnaire.dto.*;
+import com.health.questionnaire.service.QuestionnaireService;
+import com.health.health.common.dto.PageResult;
+import com.health.health.common.dto.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@Slf4j
+@RestController
+@RequestMapping("/questionnaire")
+@RequiredArgsConstructor
+@Tag(name = "问卷接口", description = "问卷模板管理和用户问卷填写相关接口")
+public class QuestionnaireController {
+
+    private final QuestionnaireService questionnaireService;
+
+    // ==================== 问卷模板接口 ====================
+
+    @GetMapping("/templates")
+    @Operation(summary = "获取问卷模板列表", description = "获取所有激活的问卷模板列表")
+    public Result<List<QuestionnaireTemplateDTO>> getActiveTemplates() {
+        List<QuestionnaireTemplateDTO> templates = questionnaireService.getActiveTemplates();
+        return Result.success(templates);
+    }
+
+    @GetMapping("/templates/disease/{diseaseType}")
+    @Operation(summary = "按疾病类型获取问卷模板", description = "根据疾病类型获取问卷模板列表")
+    public Result<List<QuestionnaireTemplateDTO>> getTemplatesByDiseaseType(
+            @Parameter(description = "疾病类型") @PathVariable String diseaseType) {
+        List<QuestionnaireTemplateDTO> templates = questionnaireService.getTemplatesByDiseaseType(diseaseType);
+        return Result.success(templates);
+    }
+
+    @GetMapping("/templates/{templateId}")
+    @Operation(summary = "获取问卷模板详情", description = "根据ID获取问卷模板详细信息")
+    public Result<QuestionnaireTemplateDTO> getTemplateById(
+            @Parameter(description = "模板ID") @PathVariable Long templateId) {
+        QuestionnaireTemplateDTO template = questionnaireService.getTemplateById(templateId);
+        return Result.success(template);
+    }
+
+    @PostMapping("/templates")
+    @Operation(summary = "创建问卷模板", description = "创建新的问卷模板")
+    public Result<QuestionnaireTemplateDTO> createTemplate(@Valid @RequestBody CreateTemplateRequest request) {
+        QuestionnaireTemplateDTO template = questionnaireService.createTemplate(request);
+        return Result.success("问卷模板创建成功", template);
+    }
+
+    @PutMapping("/templates/{templateId}")
+    @Operation(summary = "更新问卷模板", description = "更新问卷模板信息")
+    public Result<QuestionnaireTemplateDTO> updateTemplate(
+            @Parameter(description = "模板ID") @PathVariable Long templateId,
+            @Valid @RequestBody CreateTemplateRequest request) {
+        QuestionnaireTemplateDTO template = questionnaireService.updateTemplate(templateId, request);
+        return Result.success("问卷模板更新成功", template);
+    }
+
+    @DeleteMapping("/templates/{templateId}")
+    @Operation(summary = "删除问卷模板", description = "软删除问卷模板")
+    public Result<Void> deleteTemplate(
+            @Parameter(description = "模板ID") @PathVariable Long templateId) {
+        questionnaireService.deleteTemplate(templateId);
+        return Result.success("问卷模板删除成功", null);
+    }
+
+    // ==================== 版本管理接口 ====================
+
+    @PostMapping("/templates/{templateId}/versions")
+    @Operation(summary = "创建问卷新版本", description = "基于现有模板创建新版本")
+    public Result<QuestionnaireTemplateDTO> createNewVersion(
+            @Parameter(description = "模板ID") @PathVariable Long templateId) {
+        QuestionnaireTemplateDTO template = questionnaireService.createNewVersion(templateId);
+        return Result.success("问卷新版本创建成功", template);
+    }
+
+    @GetMapping("/templates/{templateId}/versions")
+    @Operation(summary = "获取问卷版本列表", description = "获取同一问卷的所有版本")
+    public Result<List<QuestionnaireTemplateDTO>> getTemplateVersions(
+            @Parameter(description = "模板ID") @PathVariable Long templateId) {
+        List<QuestionnaireTemplateDTO> versions = questionnaireService.getTemplateVersions(templateId);
+        return Result.success(versions);
+    }
+
+    // ==================== 问题管理接口 ====================
+
+    @GetMapping("/templates/{templateId}/questions")
+    @Operation(summary = "获取模板问题列表", description = "获取问卷模板的所有问题")
+    public Result<List<QuestionDTO>> getTemplateQuestions(
+            @Parameter(description = "模板ID") @PathVariable Long templateId) {
+        List<QuestionDTO> questions = questionnaireService.getTemplateQuestions(templateId);
+        return Result.success(questions);
+    }
+
+    @PostMapping("/questions")
+    @Operation(summary = "添加问题", description = "向问卷模板添加新问题")
+    public Result<QuestionDTO> addQuestion(@Valid @RequestBody CreateQuestionRequest request) {
+        QuestionDTO question = questionnaireService.addQuestion(request);
+        return Result.success("问题添加成功", question);
+    }
+
+    @PutMapping("/questions/{questionId}")
+    @Operation(summary = "更新问题", description = "更新问题信息")
+    public Result<QuestionDTO> updateQuestion(
+            @Parameter(description = "问题ID") @PathVariable Long questionId,
+            @Valid @RequestBody CreateQuestionRequest request) {
+        QuestionDTO question = questionnaireService.updateQuestion(questionId, request);
+        return Result.success("问题更新成功", question);
+    }
+
+    @DeleteMapping("/questions/{questionId}")
+    @Operation(summary = "删除问题", description = "删除问题")
+    public Result<Void> deleteQuestion(
+            @Parameter(description = "问题ID") @PathVariable Long questionId) {
+        questionnaireService.deleteQuestion(questionId);
+        return Result.success("问题删除成功", null);
+    }
+
+    @PutMapping("/templates/{templateId}/questions/reorder")
+    @Operation(summary = "重排问题顺序", description = "重新排序问卷问题")
+    public Result<Void> reorderQuestions(
+            @Parameter(description = "模板ID") @PathVariable Long templateId,
+            @RequestBody List<Long> questionIds) {
+        questionnaireService.reorderQuestions(templateId, questionIds);
+        return Result.success("问题顺序更新成功", null);
+    }
+
+    // ==================== 用户问卷接口 ====================
+
+    @PostMapping("/submit")
+    @Operation(summary = "提交问卷答案", description = "提交或更新用户问卷答案")
+    public Result<UserQuestionnaireDTO> submitQuestionnaire(@Valid @RequestBody SubmitQuestionnaireRequest request) {
+        UserQuestionnaireDTO questionnaire = questionnaireService.submitQuestionnaire(request);
+        return Result.success("问卷提交成功", questionnaire);
+    }
+
+    @GetMapping("/user")
+    @Operation(summary = "获取用户问卷列表", description = "分页获取当前用户的问卷列表")
+    public Result<PageResult<UserQuestionnaireDTO>> getUserQuestionnaires(
+            @Parameter(description = "当前页") @RequestParam(defaultValue = "1") Integer current,
+            @Parameter(description = "每页大小") @RequestParam(defaultValue = "10") Integer size,
+            @Parameter(description = "状态") @RequestParam(required = false) String status) {
+        PageResult<UserQuestionnaireDTO> result = questionnaireService.getUserQuestionnaires(current, size, status);
+        return Result.success(result);
+    }
+
+    @GetMapping("/user/{questionnaireId}")
+    @Operation(summary = "获取用户问卷详情", description = "根据ID获取用户问卷详细信息")
+    public Result<UserQuestionnaireDTO> getUserQuestionnaire(
+            @Parameter(description = "问卷ID") @PathVariable Long questionnaireId) {
+        UserQuestionnaireDTO questionnaire = questionnaireService.getUserQuestionnaireById(questionnaireId);
+        return Result.success(questionnaire);
+    }
+
+    @PostMapping("/analyze/{questionnaireId}")
+    @Operation(summary = "分析问卷答案", description = "调用AI服务对问卷答案进行分析")
+    public Result<UserQuestionnaireDTO> analyzeQuestionnaire(
+            @Parameter(description = "问卷ID") @PathVariable Long questionnaireId) {
+        UserQuestionnaireDTO questionnaire = questionnaireService.analyzeQuestionnaire(questionnaireId);
+        return Result.success("问卷分析完成", questionnaire);
+    }
+
+    // ==================== 统计接口 ====================
+
+    @GetMapping("/templates/{templateId}/statistics")
+    @Operation(summary = "获取问卷统计", description = "获取问卷模板的填写统计数据")
+    public Result<QuestionnaireStatisticsDTO> getTemplateStatistics(
+            @Parameter(description = "模板ID") @PathVariable Long templateId) {
+        QuestionnaireStatisticsDTO statistics = questionnaireService.getTemplateStatistics(templateId);
+        return Result.success(statistics);
+    }
+
+    @GetMapping("/statistics")
+    @Operation(summary = "获取所有问卷统计", description = "获取所有激活问卷模板的统计数据")
+    public Result<List<QuestionnaireStatisticsDTO>> getAllTemplateStatistics() {
+        List<QuestionnaireStatisticsDTO> statistics = questionnaireService.getAllTemplateStatistics();
+        return Result.success(statistics);
+    }
+
+    // ==================== 健康检查 ====================
+
+    @GetMapping("/health")
+    @Operation(summary = "健康检查", description = "检查服务运行状态")
+    public Result<String> health() {
+        return Result.success("Questionnaire Service is running", "OK");
+    }
+}

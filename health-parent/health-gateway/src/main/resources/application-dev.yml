@@ -1,0 +1,97 @@
+# 开发环境配置 - API Gateway
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER:host.docker.internal}:30848
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:dev-nacos-password}
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+      config:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=2
+        - id: health-user-service
+          uri: lb://health-user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=2
+        - id: health-service
+          uri: lb://health-service
+          predicates:
+            - Path=/api/health/**
+          filters:
+            - StripPrefix=2
+        - id: questionnaire-service
+          uri: lb://questionnaire-service
+          predicates:
+            - Path=/api/questionnaire/**
+          filters:
+            - StripPrefix=2
+        - id: ai-service
+          uri: ${AI_SERVICE_URL:http://ai-service:8085}
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=2
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+jwt:
+  secret: ${JWT_SECRET:health-management-system-secret-key-2024-change-in-production-environment}
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+logging:
+  level:
+    root: INFO
+    com.health.gateway: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+springdoc:
+  swagger-ui:
+    enabled: true
+  info:
+    title: API Gateway (Dev)
+    version: 1.0.0-DEV

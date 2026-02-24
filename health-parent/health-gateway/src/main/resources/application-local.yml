@@ -1,0 +1,194 @@
+# 本地开发环境配置 - API Gateway
+server:
+  port: 8080
+
+spring:
+  application:
+    name: health-gateway
+  main:
+    web-application-type: reactive
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.mybatis.spring.boot.autoconfigure.MybatisAutoConfiguration
+
+  cloud:
+    nacos:
+      server-addr: localhost:30848
+      username: nacos
+      password: fGEhhdnFdh
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+      config:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # Swagger API 文档路由 - 认证服务
+        - id: health-auth-service-swagger
+          uri: lb://health-auth-service
+          predicates:
+            - Path=/v3/api-docs/health-auth-service/**
+          filters:
+            - RewritePath=/v3/api-docs/health-auth-service/?(?<segment>.*), /v3/api-docs/$\{segment}
+
+        # Swagger API 文档路由 - 用户服务
+        - id: health-user-service-swagger
+          uri: lb://health-user-service
+          predicates:
+            - Path=/v3/api-docs/health-user-service/**
+          filters:
+            - RewritePath=/v3/api-docs/health-user-service/?(?<segment>.*), /v3/api-docs/$\{segment}
+
+        # Swagger API 文档路由 - 健康管理服务
+        - id: health-data-service-swagger
+          uri: lb://health-data-service
+          predicates:
+            - Path=/v3/api-docs/health-data-service/**
+          filters:
+            - RewritePath=/v3/api-docs/health-data-service/?(?<segment>.*), /v3/api-docs/$\{segment}
+
+        # Swagger API 文档路由 - 问卷服务
+        - id: health-questionnaire-service-swagger
+          uri: lb://health-questionnaire-service
+          predicates:
+            - Path=/v3/api-docs/health-questionnaire-service/**
+          filters:
+            - RewritePath=/v3/api-docs/health-questionnaire-service/?(?<segment>.*), /v3/api-docs/$\{segment}
+
+        # Swagger API 文档路由 - AI服务
+        - id: health-ai-service-swagger
+          uri: lb://health-ai-service
+          predicates:
+            - Path=/v3/api-docs/health-ai-service/**
+          filters:
+            - RewritePath=/v3/api-docs/health-ai-service/?(?<segment>.*), /v3/api-docs/$\{segment}
+
+        # Swagger API 文档路由 - 医疗管理服务
+        - id: health-management-service-swagger
+          uri: lb://health-management-service
+          predicates:
+            - Path=/v3/api-docs/health-management-service/**
+          filters:
+            - RewritePath=/v3/api-docs/health-management-service/?(?<segment>.*), /v3/api-docs/$\{segment}
+
+        # 认证服务路由
+        - id: health-auth-service
+          uri: lb://health-auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+
+        # 用户服务路由
+        - id: health-user-service
+          uri: lb://health-user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+
+        # 健康管理服务路由
+        - id: health-data-service
+          uri: lb://health-data-service
+          predicates:
+            - Path=/api/health/**
+          filters:
+            - StripPrefix=1
+
+        # 问卷服务路由
+        - id: health-questionnaire-service
+          uri: lb://health-questionnaire-service
+          predicates:
+            - Path=/api/questionnaire/**
+          filters:
+            - StripPrefix=1
+
+        # AI服务路由
+        - id: health-ai-service
+          uri: lb://health-ai-service
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=1
+
+        # 医疗管理服务路由
+        - id: health-management-service
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/management/**
+          filters:
+            - StripPrefix=1
+
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+# JWT配置
+jwt:
+  secret: local-dev-secret-key-change-in-production
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.health.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    enabled: true
+    urls:
+      - name: 认证服务
+        url: /v3/api-docs/health-auth-service
+      - name: 用户服务
+        url: /v3/api-docs/health-user-service
+      - name: 健康数据服务
+        url: /v3/api-docs/health-data-service
+      - name: 问卷服务
+        url: /v3/api-docs/health-questionnaire-service
+      - name: AI服务
+        url: /v3/api-docs/health-ai-service
+      - name: 医疗管理服务
+        url: /v3/api-docs/health-management-service
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  info:
+    title: Health Gateway (Local)
+    version: 1.0.0-LOCAL

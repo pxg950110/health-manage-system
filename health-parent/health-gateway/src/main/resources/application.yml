@@ -1,0 +1,166 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    nacos:
+      server-addr: host.docker.internal:30848
+      username: nacos
+      password: fGEhhdnFdh
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+      config:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+        import-check:
+          enabled: false
+
+    gateway:
+      # 跨域配置由CorsConfig处理
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+      routes:
+        # 认证服务路由
+        - id: health-auth-service
+          uri: lb://health-auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+
+        # 用户服务路由
+        - id: health-user-service
+          uri: lb://health-user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+
+        # 健康管理服务路由
+        - id: health-data-service
+          uri: lb://health-data-service
+          predicates:
+            - Path=/api/health/**
+          filters:
+            - StripPrefix=1
+
+        # 问卷服务路由
+        - id: health-questionnaire-service
+          uri: lb://health-questionnaire-service
+          predicates:
+            - Path=/api/questionnaire/**
+          filters:
+            - StripPrefix=1
+
+        # AI服务路由
+        - id: health-ai-service
+          uri: lb://health-ai-service
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=1
+
+      # 全局CORS配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+  data:
+    redis:
+      host: host.docker.internal
+      port: 6379
+      password:
+  config:
+    activate:
+      on-profile: local
+
+# JWT配置
+jwt:
+  secret: health-management-system-secret-key-2024-change-in-production-environment
+  expiration: 86400000        # 24小时 (毫秒)
+  refresh-expiration: 604800000  # 7天 (毫秒)
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.health.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 管理端点配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+
+# OpenAPI配置 - 聚合所有微服务的API文档
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    display-request-duration: true
+    display-operation-id: true
+    default-models-expand-depth: 2
+    default-model-expand-depth: 2
+    try-it-out-enabled: true
+  # 聚合各个微服务的OpenAPI文档
+  group-configs:
+    - group: health-auth-service
+      paths-to-match: /api/auth/**
+      display-name: 认证服务
+    - group: health-user-service
+      paths-to-match: /api/user/**
+      display-name: 用户服务
+    - group: health-data-service
+      paths-to-match: /api/health/**
+      display-name: 健康数据服务
+    - group: health-questionnaire-service
+      paths-to-match: /api/questionnaire/**
+      display-name: 问卷服务
+  # 配置各个服务的OpenAPI文档地址
+  webjars:
+    prefix: /webjars
+  show-actuator: false
+  info:
+    title: 健康管理系统 API
+    description: 统一API文档中心 - 聚合所有微服务的API接口
+    version: 1.0.0
+    contact:
+      name: Health Management System
+      email: support@health.com
+
+# 网关配置
+spring.cloud.gateway.httpclient:
+  connect-timeout: 5000
+  response-timeout: 30s

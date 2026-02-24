@@ -1,0 +1,192 @@
+# ============================================================================
+# 本地开发环境 Docker Compose 配置
+# Local Development Environment - Docker Compose
+# ============================================================================
+# 使用方式:
+#   docker-compose -f docker-compose.local.yml up -d
+# 注意：PostgreSQL 和 Redis 已在外部部署，此处不启动
+# ============================================================================
+
+version: '3.8'
+
+services:
+  # PostgreSQL 数据库（已外部部署，此处不启动）
+  # 如需本地数据库，请取消下面的注释并删除 networks
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: health_postgres_local
+  #   ports:
+  #     - "5432:5432"
+  #   environment:
+  #     POSTGRES_DB: health_dev
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: 123456
+  #     POSTGRES_INITDB_ARGS: "-E UTF8"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #     # 初始化脚本
+  #     - ./services/database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+  #     - ./services/database/disease-data-center-schema.sql:/docker-entrypoint-initdb.d/02-disease-schema.sql
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U postgres"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+  #   networks:
+  #     - health_local_network
+
+  # Redis（已外部部署，此处不启动）
+  # 如需本地Redis，请取消下面的注释并删除 networks
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: health_redis_local
+  #   ports:
+  #     - "6379:6379"
+  #   command: redis-server --appendonly yes
+  #   volumes:
+  #     - redis_data:/data
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 3s
+  #     retries: 5
+  #   networks:
+  #     - health_local_network
+
+  # PgAdmin (数据库管理工具 - 可选）
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: health_pgadmin_local
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@health.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres:
+        condition: service_healthy
+    networks:
+      - health_local_network
+    profiles:
+      - tools
+
+  # Redis Commander (Redis管理工具 - 可选）
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: health_redis_commander_local
+    ports:
+      - "8081:8081"
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    depends_on:
+      - redis:
+        condition: service_healthy
+    networks:
+      - health_local_network
+    profiles:
+      - tools
+
+volumes:
+  # postgres_data:
+  #   driver: local
+  redis_data:
+  #   driver: local
+  # nacos_data:
+  #   driver: local
+  pgadmin_data:
+  #   driver: local
+
+networks:
+  # 连接到外部Docker网络（如果PostgreSQL/Redis在外部）
+  health_local_network:
+    driver: bridge
+    # external: true
+
+  # Nacos (使用外部已部署的Nacos，不在此启动)
+  # 如需本地Nacos，取消下面注释
+  # nacos:
+  #   image: nacos/nacos-server:v2.3.0
+  #   container_name: health_nacos_local
+  #   ports:
+  #     - "8848:8848"
+  #     - "9848:9848"
+  #     - "30848:30848"
+  #   environment:
+  #     MODE: standalone
+  #     SPRING_DATASOURCE_PLATFORM: postgresql
+  #     MYSQL_SERVICE_HOST: postgres
+  #     MYSQL_SERVICE_DB_NAME: nacos_dev
+  #     MYSQL_SERVICE_USER: postgres
+  #     MYSQL_SERVICE_PASSWORD: 123456
+  #     JVM_XMS: 256m
+  #     JVM_XMX: 512m
+  #     # Nacos Web 控制台密码
+  #     NACOS_AUTH_ENABLE: true
+  #     NACOS_AUTH_TOKEN: SecretKey012345678901234567890123456789
+  #     NACOS_AUTH_IDENTITY_KEY: fGEhhdnFdh
+  #     NACOS_AUTH_IDENTITY_VALUE: fGEhhdnFdh
+  #   volumes:
+  #     - nacos_data:/home/nacos/data
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+  #   networks:
+  #     - health_local_network
+
+  # PgAdmin (可选，用于数据库管理)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: health_pgadmin_local
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@health.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - health_local_network
+    profiles:
+      - tools
+
+  # Redis Commander (可选，用于Redis管理)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: health_redis_commander_local
+    ports:
+      - "8081:8081"
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    depends_on:
+      - redis
+    networks:
+      - health_local_network
+    profiles:
+      - tools
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  # nacos_data:  # 使用外部Nacos，不需要本地volume
+  #   driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  health_local_network:
+    driver: bridge
+    # 连接到外部Docker网络（如果Nacos在其他网络）
+    # external: true

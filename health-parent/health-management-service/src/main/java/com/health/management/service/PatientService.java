@@ -1,0 +1,48 @@
+package com.health.management.service;
+
+import com.health.management.dto.CreatePatientRequest;
+import com.health.management.dto.PatientDTO;
+import com.health.management.entity.Patient;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.util.List;
+import java.util.Map;
+
+public interface PatientService {
+    
+    PatientDTO createPatient(CreatePatientRequest request);
+    
+    PatientDTO updatePatient(Long id, CreatePatientRequest request);
+    
+    PatientDTO getPatientById(Long id);
+    
+    PatientDTO getPatientByPatientNo(String patientNo);
+    
+    Page<PatientDTO> searchPatients(String name, String patientNo, String phone, 
+                                     String status, String riskLevel, Pageable pageable);
+    
+    Page<PatientDTO> getPatientsByStatus(String status, Pageable pageable);
+    
+    Page<PatientDTO> getPatientsByRiskLevel(String riskLevel, Pageable pageable);
+    
+    Page<PatientDTO> getPatientsByDepartment(Long departmentId, Pageable pageable);
+    
+    void updatePatientStatus(Long id, String status);
+    
+    void updatePatientRiskLevel(Long id, String riskLevel);
+    
+    void assignDoctor(Long patientId, Long doctorId);
+    
+    void assignNurse(Long patientId, Long nurseId);
+    
+    void addTags(Long patientId, List<Long> tagIds);
+    
+    void removeTags(Long patientId, List<Long> tagIds);
+    
+    void deletePatient(Long id);
+    
+    Map<String, Long> getPatientStatistics();
+    
+    String generatePatientNo();
+}

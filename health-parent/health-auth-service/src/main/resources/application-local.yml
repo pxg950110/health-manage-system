@@ -1,0 +1,61 @@
+# 本地开发环境配置 - Auth Service
+server:
+  port: 8081
+
+spring:
+  application:
+    name: health-auth-service
+
+  cloud:
+    nacos:
+      server-addr: localhost:30848
+      username: nacos
+      password: fGEhhdnFdh
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        ip: 127.0.0.1
+      config:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:health_dev}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123456}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+# JWT配置
+jwt:
+  secret: local-dev-secret-key-change-in-production
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+logging:
+  level:
+    root: INFO
+    com.health.auth: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+springdoc:
+  swagger-ui:
+    enabled: true
+  info:
+    title: Auth Service API (Local)
+    version: 1.0.0-LOCAL

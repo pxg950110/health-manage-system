@@ -1,0 +1,881 @@
+<template>
+  <div class="app-layout">
+    <aside class="sidebar" :class="{ collapsed: sidebarCollapsed }">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 8v8l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="16" cy="16" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <Transition name="fade">
+            <span v-if="!sidebarCollapsed" class="logo-text">{{ $t('common.appName') }}</span>
+          </Transition>
+        </div>
+        <button class="collapse-btn" @click="sidebarCollapsed = !sidebarCollapsed">
+          <el-icon><Fold v-if="!sidebarCollapsed" /><Expand v-else /></el-icon>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <span v-if="!sidebarCollapsed" class="nav-section-title">{{ $t('nav.mainMenu') }}</span>
+          <ul class="nav-list">
+            <template v-for="item in menuItems" :key="item.path">
+              <li
+                v-if="!item.children"
+                class="nav-item"
+                :class="{ active: isActiveMenu(item.path) }"
+                @click="handleMenuClick(item)"
+              >
+                <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                <Transition name="fade">
+                  <span v-if="!sidebarCollapsed" class="nav-text">{{ $t(item.title) }}</span>
+                </Transition>
+                <span v-if="!sidebarCollapsed && item.badge" class="nav-badge">{{ item.badge }}</span>
+              </li>
+              
+              <li v-else class="nav-group" :class="{ expanded: expandedMenus.includes(item.path) }">
+                <div 
+                  class="nav-item nav-parent"
+                  :class="{ active: isGroupActive(item) }"
+                  @click="toggleSubMenu(item)"
+                >
+                  <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                  <Transition name="fade">
+                    <span v-if="!sidebarCollapsed" class="nav-text">{{ $t(item.title) }}</span>
+                  </Transition>
+                  <el-icon v-if="!sidebarCollapsed" class="nav-arrow">
+                    <ArrowRight />
+                  </el-icon>
+                </div>
+                <Transition name="submenu">
+                  <ul v-if="!sidebarCollapsed && expandedMenus.includes(item.path)" class="nav-submenu">
+                    <li
+                      v-for="child in item.children"
+                      :key="child.path"
+                      class="nav-item nav-sub-item"
+                      :class="{ active: isActiveMenu(child.path) }"
+                      @click="handleMenuClick(child)"
+                    >
+                      <el-icon class="nav-icon"><component :is="child.icon" /></el-icon>
+                      <span class="nav-text">{{ $t(child.title) }}</span>
+                    </li>
+                  </ul>
+                </Transition>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="main-container">
+      <header class="app-header">
+        <div class="header-left">
+          <div class="breadcrumb">
+            <el-icon class="breadcrumb-icon"><Location /></el-icon>
+            <span>{{ $t(pageTitle) }}</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <LanguageSwitcher />
+          <el-dropdown trigger="click" @command="handleUserCommand">
+            <button class="user-dropdown-btn">
+              <el-avatar :size="28">
+                {{ authStore.user?.username?.[0]?.toUpperCase() }}
+              </el-avatar>
+              <el-icon class="dropdown-arrow"><ArrowDown /></el-icon>
+            </button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="profile">
+                  <el-icon><User /></el-icon>
+                  {{ $t('common.profile') }}
+                </el-dropdown-item>
+                <el-dropdown-item command="settings">
+                  <el-icon><Setting /></el-icon>
+                  {{ $t('common.settings') }}
+                </el-dropdown-item>
+                <el-dropdown-item divided command="logout">
+                  <el-icon class="logout-icon"><SwitchButton /></el-icon>
+                  {{ $t('common.logout') }}
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
+      </header>
+
+      <div class="tabs-container" v-if="tabsStore.tabs.length > 1">
+        <div class="tabs-wrapper">
+          <div
+            v-for="tab in tabsStore.tabs"
+            :key="tab.path"
+            class="tab-item"
+            :class="{ active: tab.path === tabsStore.activeTabPath }"
+            @click="handleTabClick(tab)"
+            @contextmenu.prevent="showContextMenu($event, tab)"
+          >
+            <el-icon v-if="tab.icon" class="tab-icon"><component :is="tab.icon" /></el-icon>
+            <span class="tab-title">{{ $t(tab.title) }}</span>
+            <button
+              v-if="tab.closable"
+              class="tab-close"
+              @click.stop="handleTabClose(tab)"
+            >
+              <el-icon><Close /></el-icon>
+            </button>
+          </div>
+        </div>
+        <div class="tabs-actions">
+          <el-dropdown trigger="click" @command="handleTabsCommand">
+            <button class="tabs-more-btn">
+              <el-icon><ArrowDown /></el-icon>
+            </button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="refresh">
+                  <el-icon><Refresh /></el-icon>
+                  {{ $t('tabs.refresh') }}
+                </el-dropdown-item>
+                <el-dropdown-item command="closeOther">
+                  <el-icon><Close /></el-icon>
+                  {{ $t('tabs.closeOther') }}
+                </el-dropdown-item>
+                <el-dropdown-item command="closeRight">
+                  <el-icon><DArrowRight /></el-icon>
+                  {{ $t('tabs.closeRight') }}
+                </el-dropdown-item>
+                <el-dropdown-item divided command="closeAll">
+                  <el-icon><CircleClose /></el-icon>
+                  {{ $t('tabs.closeAll') }}
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
+      </div>
+
+      <main class="app-main">
+        <router-view v-slot="{ Component, route }">
+          <Transition name="page" mode="out-in">
+            <keep-alive :include="cachedViews">
+              <component :is="Component" :key="route.path" />
+            </keep-alive>
+          </Transition>
+        </router-view>
+      </main>
+    </div>
+
+    <Teleport to="body">
+      <div
+        v-if="contextMenuVisible"
+        class="context-menu"
+        :style="contextMenuStyle"
+      >
+        <div class="context-menu-item" @click="handleContextAction('refresh')">
+          <el-icon><Refresh /></el-icon>
+          {{ $t('tabs.refresh') }}
+        </div>
+        <div class="context-menu-item" @click="handleContextAction('close')">
+          <el-icon><Close /></el-icon>
+          {{ $t('tabs.close') }}
+        </div>
+        <div class="context-menu-item" @click="handleContextAction('closeOther')">
+          <el-icon><FolderClose /></el-icon>
+          {{ $t('tabs.closeOther') }}
+        </div>
+        <div class="context-menu-item" @click="handleContextAction('closeRight')">
+          <el-icon><DArrowRight /></el-icon>
+          {{ $t('tabs.closeRight') }}
+        </div>
+      </div>
+    </Teleport>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRouter, useRoute, RouteLocationNormalized } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { useAuthStore } from '@/stores/auth'
+import { useTabsStore, TabItem } from '@/stores/tabs'
+import { cancelAllRequests } from '@/api/client'
+import { getMenuRoutes, getRouteMetaMaps } from '@/router'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+
+interface MenuItem {
+  path: string
+  title: string
+  icon: string
+  badge?: string
+  children?: MenuItem[]
+}
+
+const router = useRouter()
+const route = useRoute()
+const authStore = useAuthStore()
+const tabsStore = useTabsStore()
+const { t } = useI18n()
+
+const sidebarCollapsed = ref(false)
+const cachedViews = ref<string[]>([])
+const contextMenuVisible = ref(false)
+const contextMenuStyle = ref<Record<string, string>>({})
+const selectedTab = ref<TabItem | null>(null)
+const expandedMenus = ref<string[]>(['/settings'])
+
+const menuItems: MenuItem[] = getMenuRoutes()
+const { titleMap: routeTitleMap, iconMap: routeIconMap } = getRouteMetaMaps()
+
+const pageTitle = computed(() => {
+  const basePath = '/' + route.path.split('/')[1]
+  return routeTitleMap[route.path] || routeTitleMap[basePath] || 'common.appName'
+})
+
+function isActiveMenu(path: string) {
+  if (path === '/') {
+    return route.path === '/'
+  }
+  return route.path.startsWith(path)
+}
+
+function isGroupActive(item: MenuItem) {
+  if (item.children) {
+    return item.children.some(child => route.path.startsWith(child.path))
+  }
+  return false
+}
+
+function toggleSubMenu(item: MenuItem) {
+  if (sidebarCollapsed.value) return
+  
+  const index = expandedMenus.value.indexOf(item.path)
+  if (index > -1) {
+    expandedMenus.value.splice(index, 1)
+  } else {
+    expandedMenus.value.push(item.path)
+  }
+}
+
+function handleMenuClick(item: MenuItem) {
+  if (route.path !== item.path) {
+    router.push(item.path)
+  }
+}
+
+function handleTabClick(tab: TabItem) {
+  if (tab.path !== route.path) {
+    tabsStore.setActiveTab(tab.path)
+    router.push(tab.path)
+  }
+}
+
+function handleTabClose(tab: TabItem) {
+  const newPath = tabsStore.closeTab(tab.path)
+  if (newPath && newPath !== route.path) {
+    router.push(newPath)
+  }
+}
+
+function handleTabsCommand(command: string) {
+  switch (command) {
+    case 'refresh':
+      router.go(0)
+      break
+    case 'closeOther':
+      tabsStore.closeOtherTabs(tabsStore.activeTabPath)
+      break
+    case 'closeRight':
+      tabsStore.closeRightTabs(tabsStore.activeTabPath)
+      break
+    case 'closeAll':
+      const path = tabsStore.closeAllTabs()
+      if (path !== route.path) {
+        router.push(path)
+      }
+      break
+  }
+}
+
+function showContextMenu(event: MouseEvent, tab: TabItem) {
+  selectedTab.value = tab
+  contextMenuStyle.value = {
+    left: `${event.clientX}px`,
+    top: `${event.clientY}px`
+  }
+  contextMenuVisible.value = true
+}
+
+function hideContextMenu() {
+  contextMenuVisible.value = false
+  selectedTab.value = null
+}
+
+function handleContextAction(action: string) {
+  if (!selectedTab.value) return
+
+  switch (action) {
+    case 'refresh':
+      if (selectedTab.value.path === route.path) {
+        router.go(0)
+      }
+      break
+    case 'close':
+      if (selectedTab.value.closable) {
+        const newPath = tabsStore.closeTab(selectedTab.value.path)
+        if (newPath && newPath !== route.path) {
+          router.push(newPath)
+        }
+      }
+      break
+    case 'closeOther':
+      tabsStore.closeOtherTabs(selectedTab.value.path)
+      if (route.path !== selectedTab.value.path) {
+        router.push(selectedTab.value.path)
+      }
+      break
+    case 'closeRight':
+      tabsStore.closeRightTabs(selectedTab.value.path)
+      break
+  }
+  hideContextMenu()
+}
+
+async function handleUserCommand(command: string) {
+  switch (command) {
+    case 'profile':
+      router.push('/profile')
+      break
+    case 'settings':
+      router.push('/profile')
+      break
+    case 'logout':
+      try {
+        await ElMessageBox.confirm(t('messages.confirmLogout'), t('common.confirm'), {
+          type: 'warning'
+        })
+        await authStore.logout()
+        ElMessage.success(t('auth.logoutSuccess'))
+        router.push('/login')
+      } catch {
+        // User canceled
+      }
+      break
+  }
+}
+
+function addRouteTab(currentRoute: RouteLocationNormalized) {
+  const basePath = '/' + currentRoute.path.split('/')[1]
+  const title = routeTitleMap[currentRoute.path] || routeTitleMap[basePath] || 'common.appName'
+  const icon = routeIconMap[currentRoute.path] || routeIconMap[basePath]
+  tabsStore.addTab(currentRoute, title, icon)
+}
+
+watch(route, (newRoute) => {
+  cancelAllRequests()
+  addRouteTab(newRoute)
+  
+  for (const item of menuItems) {
+    if (item.children) {
+      const hasActiveChild = item.children.some(child => newRoute.path.startsWith(child.path))
+      if (hasActiveChild && !expandedMenus.value.includes(item.path)) {
+        expandedMenus.value.push(item.path)
+      }
+    }
+  }
+}, { immediate: true })
+
+onMounted(() => {
+  tabsStore.initTabs()
+  document.addEventListener('click', hideContextMenu)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', hideContextMenu)
+})
+</script>
+
+<style scoped>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700&display=swap');
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #1a1f36 0%, #252d4a 100%);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 100;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+  width: 72px;
+}
+
+.sidebar-header {
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  color: #00d4aa;
+  flex-shrink: 0;
+}
+
+.logo-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.logo-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.collapse-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.nav-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 12px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 4px;
+  color: rgba(255, 255, 255, 0.65);
+  position: relative;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 212, 170, 0.3);
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: #fff;
+  border-radius: 0 3px 3px 0;
+}
+
+.nav-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.nav-group {
+  margin-bottom: 4px;
+}
+
+.nav-parent {
+  position: relative;
+}
+
+.nav-arrow {
+  margin-left: auto;
+  font-size: 14px;
+  transition: transform 0.3s;
+}
+
+.nav-group.expanded .nav-arrow {
+  transform: rotate(90deg);
+}
+
+.nav-submenu {
+  list-style: none;
+  padding: 4px 0 4px 20px;
+  margin: 0;
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  margin-left: 26px;
+}
+
+.nav-sub-item {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.nav-sub-item .nav-icon {
+  font-size: 18px;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  height: 60px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+  z-index: 50;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1f36;
+}
+
+.breadcrumb-icon {
+  color: #00d4aa;
+  font-size: 18px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border: none;
+  background: transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.user-dropdown-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+  color: #909399;
+}
+
+.logout-icon {
+  color: #ff6b6b;
+}
+
+.tabs-container {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 0 16px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tabs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.tabs-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tabs-wrapper::-webkit-scrollbar-thumb {
+  background: #dcdfe6;
+  border-radius: 2px;
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.tab-item:hover {
+  background: #e8f5f1;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 212, 170, 0.25);
+}
+
+.tab-icon {
+  font-size: 14px;
+}
+
+.tab-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tab-close {
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  opacity: 0.6;
+  transition: all 0.2s;
+}
+
+.tab-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.tab-item.active .tab-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tabs-actions {
+  display: flex;
+  align-items: center;
+}
+
+.tabs-more-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #606266;
+  transition: all 0.2s;
+}
+
+.tabs-more-btn:hover {
+  background: #f5f7fa;
+  color: #1a1f36;
+}
+
+.app-main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+}
+
+.context-menu {
+  position: fixed;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 6px;
+  z-index: 9999;
+  min-width: 140px;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #1a1f36;
+  transition: all 0.15s;
+}
+
+.context-menu-item:hover {
+  background: #f5f7fa;
+  color: #00d4aa;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.submenu-enter-active,
+.submenu-leave-active {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.submenu-enter-from,
+.submenu-leave-to {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.submenu-enter-to,
+.submenu-leave-from {
+  max-height: 200px;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: all 0.25s ease-out;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+:deep(.el-dropdown-menu__item) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+:deep(.el-dropdown-menu__item .el-icon) {
+  font-size: 16px;
+}
+</style>

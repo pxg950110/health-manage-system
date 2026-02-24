@@ -68,3 +68,7 @@ logs/
 # OS
 Thumbs.db
 .DS_Store
+
+# Custom
+health-parent/health-ai-service/pip-*
+health-parent/health-ai-service/tmp**

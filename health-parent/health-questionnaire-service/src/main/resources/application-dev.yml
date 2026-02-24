@@ -1,0 +1,66 @@
+# 开发环境配置 - Questionnaire Service
+server:
+  port: 8084
+
+spring:
+  application:
+    name: questionnaire-service
+
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER:host.docker.internal}:30848
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:dev-nacos-password}
+      discovery:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+      config:
+        enabled: true
+        namespace: dev
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${DB_HOST:host.docker.internal}:5432/${DB_NAME:health_dev}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123456}
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+
+  data:
+    redis:
+      host: ${REDIS_HOST:host.docker.internal}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+ai:
+  service:
+    url: ${AI_SERVICE_URL:http://ai-service:8085}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+logging:
+  level:
+    root: INFO
+    com.health.questionnaire: DEBUG
+
+springdoc:
+  swagger-ui:
+    enabled: true
+  info:
+    title: Questionnaire Service API (Dev)
+    version: 1.0.0-DEV
