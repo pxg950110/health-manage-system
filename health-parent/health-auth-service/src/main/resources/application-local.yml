@@ -1,6 +1,6 @@
 # 本地开发环境配置 - Auth Service
 server:
-  port: 8081
+  port: 9101
 
 spring:
   application:
@@ -24,7 +24,7 @@ spring:
 
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:health_dev}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:postgres}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:123456}
     hikari:

@@ -1,5 +1,5 @@
 server:
-  port: 8083
+  port: 9103
 
 spring:
   main:
@@ -53,7 +53,7 @@ spring:
 
 ai:
   service:
-    url: http://localhost:8085
+    url: http://localhost:9105
 
 logging:
   level:

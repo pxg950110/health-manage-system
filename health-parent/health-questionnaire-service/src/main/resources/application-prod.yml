@@ -1,6 +1,6 @@
 # 生产环境配置 - Questionnaire Service
 server:
-  port: ${SERVER_PORT:8084}
+  port: ${SERVER_PORT:9104}
   shutdown: graceful
 
 spring:

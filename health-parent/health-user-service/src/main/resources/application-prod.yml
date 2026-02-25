@@ -1,6 +1,6 @@
 # 生产环境配置 - User Service
 server:
-  port: ${SERVER_PORT:8082}
+  port: ${SERVER_PORT:9102}
   shutdown: graceful
 
 spring:

@@ -1,6 +1,6 @@
 # 本地开发环境配置 - Questionnaire Service
 server:
-  port: 8084
+  port: 9104
 
 spring:
   application:
@@ -42,7 +42,7 @@ spring:
 # AI服务配置
 ai:
   service:
-    url: http://localhost:8085
+    url: http://localhost:9105
 
 spring:
   jpa:

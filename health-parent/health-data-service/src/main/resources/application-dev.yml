@@ -5,7 +5,7 @@
 # ============================================================================
 
 server:
-  port: 8083
+  port: 9103
 
 spring:
   application:
@@ -53,7 +53,7 @@ spring:
 # AI服务配置
 ai:
   service:
-    url: ${AI_SERVICE_URL:http://ai-service:8085}
+    url: ${AI_SERVICE_URL:http://ai-service:9105}
 
 # JPA配置
 spring:

@@ -1,6 +1,6 @@
 # 开发环境配置 - API Gateway
 server:
-  port: 8080
+  port: 9100
 
 spring:
   application:
@@ -52,7 +52,7 @@ spring:
           filters:
             - StripPrefix=2
         - id: ai-service
-          uri: ${AI_SERVICE_URL:http://ai-service:8085}
+          uri: ${AI_SERVICE_URL:http://ai-service:9105}
           predicates:
             - Path=/api/ai/**
           filters:

@@ -1,6 +1,6 @@
 # 开发环境配置 - User Service
 server:
-  port: 8082
+  port: 9102
 
 spring:
   application:
@@ -60,7 +60,7 @@ file:
   upload-path-prefix: /api/files
 
 app:
-  base-url: ${APP_BASE_URL:http://localhost:8082}
+  base-url: ${APP_BASE_URL:http://localhost:9102}
 
 logging:
   level:

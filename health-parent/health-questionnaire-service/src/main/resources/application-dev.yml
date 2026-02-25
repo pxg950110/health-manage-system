@@ -1,6 +1,6 @@
 # 开发环境配置 - Questionnaire Service
 server:
-  port: 8084
+  port: 9104
 
 spring:
   application:
@@ -40,7 +40,7 @@ spring:
 
 ai:
   service:
-    url: ${AI_SERVICE_URL:http://ai-service:8085}
+    url: ${AI_SERVICE_URL:http://ai-service:9105}
 
 mybatis-plus:
   configuration:
