@@ -17,7 +17,7 @@ spring:
     nacos:
       server-addr: localhost:30848
       username: nacos
-      password: fGEhhdnFdh
+      password: nacos
       discovery:
         enabled: true
         namespace: dev
