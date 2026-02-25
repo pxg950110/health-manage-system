@@ -23,7 +23,7 @@ public interface DictStaffRepository extends JpaRepository<DictStaff, Long> {
     @Query("SELECT s FROM DictStaff s WHERE s.departmentId = :deptId AND s.isActive = true")
     List<DictStaff> findActiveByDepartmentId(@Param("deptId") Long deptId);
     
-    @Query("SELECT s FROM DictStaff s WHERE s.staffType = :staffType AND s.isActive = true")
+    @Query("SELECT s FROM DictStaff s WHERE s.employmentType = :staffType AND s.isActive = true")
     List<DictStaff> findActiveByStaffType(@Param("staffType") String staffType);
     
     @Query("SELECT s FROM DictStaff s WHERE s.name LIKE %:keyword% AND s.isActive = true")
