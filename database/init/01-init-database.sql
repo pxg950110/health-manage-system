@@ -13,11 +13,10 @@ SET client_encoding = 'UTF8';
 -- ============================================================================
 
 -- 创建主数据库（如果不存在）
-SELECT 'CREATE DATABASE postgres'
-WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'postgres')\gexec
+-- postgres 数据库默认已存在，无需创建
 
--- 创建 Nacos 数据库
-CREATE DATABASE IF NOT EXISTS nacos;
+-- 创建 Nacos 数据库（如果不存在）
+CREATE DATABASE nacos;
 
 -- 创建健康管理系统数据库（备用）
 -- CREATE DATABASE IF NOT EXISTS health_dev;
