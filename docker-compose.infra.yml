@@ -4,7 +4,7 @@
 # ============================================================================
 # 使用方式:
 #   首次启动: docker-compose -f docker-compose.infra.yml up -d
-#   查看日志: docker-compose -f docker-compose.infra.yml logs -f postgres
+#   查看日志: docker-compose -f docker-compose.infra.yml logs -f
 #   停止服务: docker-compose -f docker-compose.infra.yml down
 #   清理数据: docker-compose -f docker-compose.infra.yml down -v
 # ============================================================================
@@ -19,6 +19,7 @@ services:
     image: postgres:16-alpine
     container_name: health_postgres
     hostname: postgres
+    restart: unless-stopped
     ports:
       - "5432:5432"
     environment:
@@ -26,26 +27,20 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 123456
       POSTGRES_INITDB_ARGS: "-E UTF8 --locale=C"
-      # 最大连接数
       POSTGRES_MAX_CONNECTIONS: 200
     volumes:
-      # 数据持久化
       - postgres_data:/var/lib/postgresql/data
       # 初始化脚本 - 容器首次启动时自动执行
       - ./database/init/01-init-database.sql:/docker-entrypoint-initdb.d/01-init-database.sql:ro
       - ./database/init/02-create-tables.sql:/docker-entrypoint-initdb.d/02-create-tables.sql:ro
-      - ./database/test/test-data-1000-patients.sql:/docker-entrypoint-initdb.d/03-test-data-patients.sql:ro
-      - ./database/test/test-data-cdr.sql:/docker-entrypoint-initdb.d/04-test-data-cdr.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 30s
-    restart: unless-stopped
     networks:
       - health_network
-    # 资源限制
     deploy:
       resources:
         limits:
@@ -60,6 +55,7 @@ services:
     image: redis:7-alpine
     container_name: health_redis
     hostname: redis
+    restart: unless-stopped
     ports:
       - "6379:6379"
     command: >
@@ -74,7 +70,6 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
-    restart: unless-stopped
     networks:
       - health_network
     deploy:
@@ -85,12 +80,13 @@ services:
           memory: 128M
 
   # ==========================================================================
-  # Nacos 2.3 服务注册中心
+  # Nacos 2.3 服务注册中心 (Docker Compose 部署)
   # ==========================================================================
   nacos:
     image: nacos/nacos-server:v2.3.0
     container_name: health_nacos
     hostname: nacos
+    restart: unless-stopped
     ports:
       - "8848:8848"
       - "9848:9848"
@@ -111,8 +107,8 @@ services:
       # 认证配置
       NACOS_AUTH_ENABLE: "true"
       NACOS_AUTH_TOKEN: SecretKey012345678901234567890123456789012345678901234567890123456789
-      NACOS_AUTH_IDENTITY_KEY: fGEhhdnFdh
-      NACOS_AUTH_IDENTITY_VALUE: fGEhhdnFdh
+      NACOS_AUTH_IDENTITY_KEY: nacos
+      NACOS_AUTH_IDENTITY_VALUE: nacos
     volumes:
       - nacos_data:/home/nacos/data
       - nacos_logs:/home/nacos/logs
@@ -125,7 +121,6 @@ services:
       timeout: 10s
       retries: 10
       start_period: 60s
-    restart: unless-stopped
     networks:
       - health_network
     deploy:
@@ -141,6 +136,7 @@ services:
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: health_pgadmin
+    restart: unless-stopped
     ports:
       - "5050:80"
     environment:
@@ -153,7 +149,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    restart: unless-stopped
     networks:
       - health_network
     profiles:
@@ -165,13 +160,13 @@ services:
   redis-commander:
     image: rediscommander/redis-commander:latest
     container_name: health_redis_commander
+    restart: unless-stopped
     ports:
       - "8081:8081"
     environment:
       REDIS_HOSTS: local:redis:6379
     depends_on:
       - redis
-    restart: unless-stopped
     networks:
       - health_network
     profiles:
