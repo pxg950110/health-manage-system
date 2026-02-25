@@ -12,9 +12,9 @@ import java.util.Optional;
 @Repository
 public interface EmpiMergeLogRepository extends JpaRepository<EmpiMergeLog, Long> {
     
-    List<EmpiMergeLog> findByMasterEmpiIdOrderByMergeTimeDesc(Long masterEmpiId);
+    List<EmpiMergeLog> findByMasterEmpiIdOrderByMergedAtDesc(Long masterEmpiId);
     
-    List<EmpiMergeLog> findByMergedEmpiIdOrderByMergeTimeDesc(Long mergedEmpiId);
+    List<EmpiMergeLog> findByMergedEmpiIdOrderByMergedAtDesc(Long mergedEmpiId);
     
     @Query("SELECT e FROM EmpiMergeLog e WHERE e.masterEmpiId = :masterEmpiId AND e.rollbackTime IS NULL")
     List<EmpiMergeLog> findActiveMergesByMasterEmpiId(@Param("masterEmpiId") Long masterEmpiId);

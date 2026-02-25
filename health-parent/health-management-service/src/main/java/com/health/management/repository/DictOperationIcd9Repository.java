@@ -18,12 +18,10 @@ public interface DictOperationIcd9Repository extends JpaRepository<DictOperation
     
     List<DictOperationIcd9> findByChapter(String chapter);
     
-    List<DictOperationIcd9> findByOpLevel(String opLevel);
+    List<DictOperationIcd9> findByCategory(String category);
     
-    List<DictOperationIcd9> findByOpType(String opType);
-    
-    @Query("SELECT o FROM DictOperationIcd9 o WHERE o.isLeaf = true")
-    List<DictOperationIcd9> findAllLeafNodes();
+    @Query("SELECT o FROM DictOperationIcd9 o WHERE o.status = 1")
+    List<DictOperationIcd9> findActive();
     
     @Query("SELECT o FROM DictOperationIcd9 o WHERE o.opCode LIKE :prefix%")
     List<DictOperationIcd9> findByCodePrefix(@Param("prefix") String prefix);
