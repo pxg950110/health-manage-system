@@ -84,4 +84,9 @@ public interface CdrExamOrderRepository extends JpaRepository<CdrExamOrder, Long
      * 检查申请单号是否存在
      */
     boolean existsByOrderNo(String orderNo);
+
+    /**
+     * 根据申请ID查询
+     */
+    Optional<CdrExamOrder> findByOrderId(String orderId);
 }

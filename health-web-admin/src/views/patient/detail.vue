@@ -194,6 +194,147 @@
               </el-timeline-item>
             </el-timeline>
           </el-tab-pane>
+
+          <!-- CDR 诊断历史 -->
+          <el-tab-pane name="cdr-diagnosis" :label="$t('cdr.diagnosisHistory')">
+            <el-table :data="cdrDiagnoses" v-loading="cdrDiagnosisLoading" stripe>
+              <el-table-column prop="diagnosisDate" :label="$t('cdr.diagnosisDate')" width="120">
+                <template #default="{ row }">
+                  {{ formatDate(row.diagnosisDate) }}
+                </template>
+              </el-table-column>
+              <el-table-column prop="diagnosisName" :label="$t('cdr.diagnosisName')" min-width="150" />
+              <el-table-column prop="diagnosisCode" :label="$t('cdr.diagnosisCode')" width="100" />
+              <el-table-column :label="$t('cdr.diagnosisType')" width="100">
+                <template #default="{ row }">
+                  <el-tag :type="row.diagnosisType === 'main' ? 'primary' : 'info'" size="small">
+                    {{ row.diagnosisType === 'main' ? $t('cdr.mainDiagnosis') : $t('cdr.secondaryDiagnosis') }}
+                  </el-tag>
+                </template>
+              </el-table-column>
+              <el-table-column prop="deptName" :label="$t('cdr.department')" width="120" />
+              <el-table-column prop="doctorName" :label="$t('cdr.doctor')" width="100" />
+              <el-table-column :label="$t('cdr.visitType')" width="80">
+                <template #default="{ row }">
+                  {{ row.visitType === 'outpatient' ? $t('cdr.outpatient') : $t('cdr.inpatient') }}
+                </template>
+              </el-table-column>
+            </el-table>
+            <el-empty v-if="!cdrDiagnosisLoading && cdrDiagnoses.length === 0" :description="$t('common.noData')" />
+          </el-tab-pane>
+
+          <!-- CDR 检验报告 -->
+          <el-tab-pane name="cdr-lab" :label="$t('cdr.labReports')">
+            <div class="tab-header">
+              <el-button type="primary" size="small" @click="viewLabTrend">
+                <el-icon><TrendCharts /></el-icon>
+                {{ $t('cdr.viewTrend') }}
+              </el-button>
+            </div>
+            <el-table :data="cdrLabReports" v-loading="cdrLabLoading" stripe>
+              <el-table-column prop="reportNo" :label="$t('cdr.reportNo')" width="160" />
+              <el-table-column prop="examType" :label="$t('cdr.examType')" width="120" />
+              <el-table-column prop="reportDate" :label="$t('cdr.reportDate')" width="160">
+                <template #default="{ row }">
+                  {{ formatDateTime(row.reportDate) }}
+                </template>
+              </el-table-column>
+              <el-table-column :label="$t('cdr.abnormalItems')" min-width="200">
+                <template #default="{ row }">
+                  <template v-if="getAbnormalItems(row.results).length > 0">
+                    <el-tag
+                      v-for="item in getAbnormalItems(row.results).slice(0, 3)"
+                      :key="item.itemCode"
+                      type="warning"
+                      size="small"
+                      class="mr-1"
+                    >
+                      {{ item.itemName }} {{ item.resultIndicator }}
+                    </el-tag>
+                    <el-tag v-if="getAbnormalItems(row.results).length > 3" type="info" size="small">
+                      +{{ getAbnormalItems(row.results).length - 3 }}
+                    </el-tag>
+                  </template>
+                  <span v-else class="normal-text">{{ $t('cdr.allNormal') }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column :label="$t('common.operation')" width="100">
+                <template #default="{ row }">
+                  <el-button type="primary" link size="small" @click="viewLabReportDetail(row)">
+                    {{ $t('common.view') }}
+                  </el-button>
+                </template>
+              </el-table-column>
+            </el-table>
+            <el-empty v-if="!cdrLabLoading && cdrLabReports.length === 0" :description="$t('common.noData')" />
+          </el-tab-pane>
+
+          <!-- CDR 处方用药 -->
+          <el-tab-pane name="cdr-prescription" :label="$t('cdr.prescriptions')">
+            <el-table :data="cdrPrescriptions" v-loading="cdrPrescriptionLoading" stripe>
+              <el-table-column prop="prescriptionNo" :label="$t('cdr.prescriptionNo')" width="160" />
+              <el-table-column prop="prescriptionDate" :label="$t('cdr.prescriptionDate')" width="160">
+                <template #default="{ row }">
+                  {{ formatDateTime(row.prescriptionDate) }}
+                </template>
+              </el-table-column>
+              <el-table-column prop="deptName" :label="$t('cdr.department')" width="120" />
+              <el-table-column prop="doctorName" :label="$t('cdr.doctor')" width="100" />
+              <el-table-column :label="$t('cdr.drugList')" min-width="250">
+                <template #default="{ row }">
+                  <div class="drug-list">
+                    <el-tag
+                      v-for="item in row.items?.slice(0, 2)"
+                      :key="item.drugCode"
+                      size="small"
+                      class="mr-1"
+                    >
+                      {{ item.drugName }}
+                    </el-tag>
+                    <el-tag v-if="row.items?.length > 2" type="info" size="small">
+                      +{{ row.items.length - 2 }}
+                    </el-tag>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column :label="$t('common.operation')" width="100">
+                <template #default="{ row }">
+                  <el-button type="primary" link size="small" @click="viewPrescriptionDetail(row)">
+                    {{ $t('common.view') }}
+                  </el-button>
+                </template>
+              </el-table-column>
+            </el-table>
+            <el-empty v-if="!cdrPrescriptionLoading && cdrPrescriptions.length === 0" :description="$t('common.noData')" />
+          </el-tab-pane>
+
+          <!-- CDR 住院记录 -->
+          <el-tab-pane name="cdr-inpatient" :label="$t('cdr.inpatientRecords')">
+            <el-table :data="cdrInpatientRecords" v-loading="cdrInpatientLoading" stripe>
+              <el-table-column prop="visitId" :label="$t('cdr.visitId')" width="140" />
+              <el-table-column prop="admissionDate" :label="$t('cdr.admissionDate')" width="120">
+                <template #default="{ row }">
+                  {{ formatDate(row.admissionDate) }}
+                </template>
+              </el-table-column>
+              <el-table-column prop="dischargeDate" :label="$t('cdr.dischargeDate')" width="120">
+                <template #default="{ row }">
+                  {{ row.dischargeDate ? formatDate(row.dischargeDate) : '-' }}
+                </template>
+              </el-table-column>
+              <el-table-column prop="deptName" :label="$t('cdr.department')" width="120" />
+              <el-table-column prop="wardName" :label="$t('cdr.ward')" width="100" />
+              <el-table-column prop="dischargeDiagnosis" :label="$t('cdr.dischargeDiagnosis')" min-width="150" />
+              <el-table-column :label="$t('cdr.dischargeType')" width="100">
+                <template #default="{ row }">
+                  <el-tag :type="getDischargeTypeColor(row.dischargeType)" size="small">
+                    {{ getDischargeTypeName(row.dischargeType) }}
+                  </el-tag>
+                </template>
+              </el-table-column>
+            </el-table>
+            <el-empty v-if="!cdrInpatientLoading && cdrInpatientRecords.length === 0" :description="$t('common.noData')" />
+          </el-tab-pane>
         </el-tabs>
       </el-card>
     </template>
@@ -205,11 +346,12 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
-import { ArrowLeft, Edit, User, Calendar, FirstAidKit, Plus } from '@element-plus/icons-vue'
+import { ArrowLeft, Edit, User, Calendar, FirstAidKit, Plus, TrendCharts } from '@element-plus/icons-vue'
 import PageHeader from '@/components/common/PageHeader.vue'
 import { patientApi, type Patient } from '@/api/patient'
 import { chronicApi, type ChronicDisease } from '@/api/chronic'
 import { followUpApi, type FollowUpRecord } from '@/api/followup'
+import { cdrApi, type CdrDiagnosis, type CdrLabReport, type CdrPrescription, type CdrInpatientRecord, type CdrLabResult } from '@/api/cdr'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -226,6 +368,16 @@ const chronicDiseases = ref<ChronicDisease[]>([])
 const followUps = ref<FollowUpRecord[]>([])
 const healthRecords = ref<any[]>([])
 const timeline = ref<any[]>([])
+
+// CDR 数据状态
+const cdrDiagnosisLoading = ref(false)
+const cdrLabLoading = ref(false)
+const cdrPrescriptionLoading = ref(false)
+const cdrInpatientLoading = ref(false)
+const cdrDiagnoses = ref<CdrDiagnosis[]>([])
+const cdrLabReports = ref<CdrLabReport[]>([])
+const cdrPrescriptions = ref<CdrPrescription[]>([])
+const cdrInpatientRecords = ref<CdrInpatientRecord[]>([])
 
 // 获取患者ID
 const patientId = Number(route.params.id)
@@ -425,6 +577,119 @@ function generateTimeline() {
   timeline.value = events
 }
 
+// 加载 CDR 诊断数据
+async function loadCdrDiagnoses() {
+  if (!patient.value?.externalId) return
+  cdrDiagnosisLoading.value = true
+  try {
+    const response = await cdrApi.getDiagnoses({ empi: patient.value.externalId })
+    cdrDiagnoses.value = response.data.list || []
+  } catch (error) {
+    console.error('Failed to load CDR diagnoses:', error)
+  } finally {
+    cdrDiagnosisLoading.value = false
+  }
+}
+
+// 加载 CDR 检验报告
+async function loadCdrLabReports() {
+  if (!patient.value?.externalId) return
+  cdrLabLoading.value = true
+  try {
+    const response = await cdrApi.getLabReports({ empi: patient.value.externalId })
+    cdrLabReports.value = response.data.list || []
+  } catch (error) {
+    console.error('Failed to load CDR lab reports:', error)
+  } finally {
+    cdrLabLoading.value = false
+  }
+}
+
+// 加载 CDR 处方
+async function loadCdrPrescriptions() {
+  if (!patient.value?.externalId) return
+  cdrPrescriptionLoading.value = true
+  try {
+    const response = await cdrApi.getPrescriptions({ empi: patient.value.externalId })
+    cdrPrescriptions.value = response.data.list || []
+  } catch (error) {
+    console.error('Failed to load CDR prescriptions:', error)
+  } finally {
+    cdrPrescriptionLoading.value = false
+  }
+}
+
+// 加载 CDR 住院记录
+async function loadCdrInpatientRecords() {
+  if (!patient.value?.externalId) return
+  cdrInpatientLoading.value = true
+  try {
+    const response = await cdrApi.getInpatientRecords({ empi: patient.value.externalId })
+    cdrInpatientRecords.value = response.data.list || []
+  } catch (error) {
+    console.error('Failed to load CDR inpatient records:', error)
+  } finally {
+    cdrInpatientLoading.value = false
+  }
+}
+
+// CDR 辅助函数
+function getAbnormalItems(results: CdrLabResult[]): CdrLabResult[] {
+  if (!results) return []
+  return results.filter(r => r.abnormalFlag !== 'N')
+}
+
+function getDischargeTypeName(type: string): string {
+  const typeMap: Record<string, string> = {
+    cured: t('cdr.dischargeCured'),
+    improved: t('cdr.dischargeImproved'),
+    unchanged: t('cdr.dischargeUnchanged'),
+    deteriorated: t('cdr.dischargeDeteriorated'),
+    death: t('cdr.dischargeDeath'),
+    transfer: t('cdr.dischargeTransfer'),
+    auto: t('cdr.dischargeAuto')
+  }
+  return typeMap[type] || type
+}
+
+function getDischargeTypeColor(type: string): string {
+  const colorMap: Record<string, string> = {
+    cured: 'success',
+    improved: 'success',
+    unchanged: 'info',
+    deteriorated: 'warning',
+    death: 'danger',
+    transfer: 'primary',
+    auto: 'warning'
+  }
+  return colorMap[type] || 'info'
+}
+
+function formatDate(date: string): string {
+  if (!date) return '-'
+  return new Date(date).toLocaleDateString()
+}
+
+function formatDateTime(time: string): string {
+  if (!time) return '-'
+  return new Date(time).toLocaleString()
+}
+
+function viewLabTrend() {
+  if (patient.value?.externalId) {
+    router.push({ path: '/cdr/lab-trend', query: { empi: patient.value.externalId } })
+  }
+}
+
+function viewLabReportDetail(row: CdrLabReport) {
+  router.push(`/cdr/lab-report/${row.id}`)
+}
+
+function viewPrescriptionDetail(row: CdrPrescription) {
+  // TODO: 打开处方详情弹窗或跳转
+  ElMessage.info(t('common.comingSoon'))
+}
+
 // 操作处理
 function handleBack() {
   router.back()
@@ -468,7 +733,11 @@ onMounted(async () => {
   await Promise.all([
     loadChronicDiseases(),
     loadFollowUps(),
-    loadHealthRecords()
+    loadHealthRecords(),
+    loadCdrDiagnoses(),
+    loadCdrLabReports(),
+    loadCdrPrescriptions(),
+    loadCdrInpatientRecords()
   ])
   generateTimeline()
 })
@@ -559,5 +828,15 @@ onMounted(async () => {
 
 .el-timeline {
   padding: 16px 0;
+}
+
+.drug-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.normal-text {
+  color: #67C23A;
 }
 </style>

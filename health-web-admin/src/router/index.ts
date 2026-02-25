@@ -298,12 +298,7 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/QuestionnaireDetail.vue'),
         meta: { showInMenu: false }
       },
-      {
-        path: 'tag-management-new',
-        name: 'TagManagement',
-        component: () => import('@/views/TagManagement.vue'),
-        meta: { showInMenu: false }
-      },
+
       {
         path: 'disease-center/:disease',
         name: 'DiseaseCenter',
@@ -321,6 +316,90 @@ const routes: MenuRoute[] = [
         name: 'HealthAlerts',
         component: () => import('@/views/HealthAlerts.vue'),
         meta: { showInMenu: false }
+      },
+      // CDR 模块路由
+      {
+        path: 'cdr',
+        name: 'CdrDashboard',
+        component: () => import('@/views/cdr/index.vue'),
+        meta: {
+          title: 'nav.cdrCenter',
+          icon: 'DataAnalysis',
+          showInMenu: true,
+          order: 7
+        }
+      },
+      {
+        path: 'cdr/lab-report',
+        name: 'CdrLabReportList',
+        component: () => import('@/views/cdr/lab-report/index.vue'),
+        meta: {
+          title: 'nav.cdrLabReport',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'cdr/lab-report/:id',
+        name: 'CdrLabReportDetail',
+        component: () => import('@/views/cdr/lab-report/detail.vue'),
+        meta: {
+          title: 'nav.cdrLabReportDetail',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'cdr/lab-trend',
+        name: 'CdrLabTrend',
+        component: () => import('@/views/cdr/lab-trend.vue'),
+        meta: {
+          title: 'nav.cdrLabTrend',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'cdr/diagnosis',
+        name: 'CdrDiagnosis',
+        component: () => import('@/views/cdr/diagnosis.vue'),
+        meta: {
+          title: 'nav.cdrDiagnosis',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'cdr/alerts',
+        name: 'CdrAlerts',
+        component: () => import('@/views/cdr/alerts.vue'),
+        meta: {
+          title: 'nav.cdrAlerts',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'cdr/prescription',
+        name: 'CdrPrescription',
+        component: () => import('@/views/cdr/prescription.vue'),
+        meta: {
+          title: 'nav.cdrPrescription',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'cdr/exam-report',
+        name: 'CdrExamReport',
+        component: () => import('@/views/cdr/exam-report.vue'),
+        meta: {
+          title: 'nav.cdrExamReport',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'cdr/inpatient',
+        name: 'CdrInpatient',
+        component: () => import('@/views/cdr/inpatient.vue'),
+        meta: {
+          title: 'nav.cdrInpatient',
+          showInMenu: false
+        }
       }
     ]
   }

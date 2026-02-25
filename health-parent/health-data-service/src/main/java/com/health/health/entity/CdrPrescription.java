@@ -42,11 +42,17 @@ public class CdrPrescription {
     @Column(name = "dept_code", length = 20)
     private String deptCode;
 
+    @Column(name = "dept_name", length = 100)
+    private String deptName;
+
     @Column(name = "doctor_code", length = 20)
     private String doctorCode;
 
     @Column(name = "doctor_name", length = 100)
     private String doctorName;
+
+    @Column(name = "prescription_type", length = 20)
+    private String prescriptionType;
 
     @Column(name = "drug_count")
     private Integer drugCount;

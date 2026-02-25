@@ -79,4 +79,14 @@ public interface CdrPrescriptionRepository extends JpaRepository<CdrPrescription
      * 检查处方号是否存在
      */
     boolean existsByPrescriptionNo(String prescriptionNo);
+
+    /**
+     * 根据处方ID查询
+     */
+    Optional<CdrPrescription> findByPrescriptionId(String prescriptionId);
+
+    /**
+     * 检查处方ID是否存在
+     */
+    boolean existsByPrescriptionId(String prescriptionId);
 }

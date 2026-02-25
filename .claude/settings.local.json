@@ -56,7 +56,8 @@
       "Bash(grep:*)",
       "Bash(npm view:*)",
       "Bash(1)",
-      "Bash(Select-Object:*)"
+      "Bash(Select-Object:*)",
+      "Bash(git push:*)"
     ]
   }
 }
