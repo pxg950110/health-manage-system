@@ -1,0 +1,204 @@
+# ============================================================================
+# 基础设施 Docker Compose 配置
+# Infrastructure - PostgreSQL + Redis + Nacos
+# ============================================================================
+# 使用方式:
+#   首次启动: docker-compose -f docker-compose.infra.yml up -d
+#   查看日志: docker-compose -f docker-compose.infra.yml logs -f postgres
+#   停止服务: docker-compose -f docker-compose.infra.yml down
+#   清理数据: docker-compose -f docker-compose.infra.yml down -v
+# ============================================================================
+
+version: '3.8'
+
+services:
+  # ==========================================================================
+  # PostgreSQL 16 数据库
+  # ==========================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: health_postgres
+    hostname: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_INITDB_ARGS: "-E UTF8 --locale=C"
+      # 最大连接数
+      POSTGRES_MAX_CONNECTIONS: 200
+    volumes:
+      # 数据持久化
+      - postgres_data:/var/lib/postgresql/data
+      # 初始化脚本 - 容器首次启动时自动执行
+      - ./database/init/01-init-database.sql:/docker-entrypoint-initdb.d/01-init-database.sql:ro
+      - ./database/init/02-create-tables.sql:/docker-entrypoint-initdb.d/02-create-tables.sql:ro
+      - ./database/test/test-data-1000-patients.sql:/docker-entrypoint-initdb.d/03-test-data-patients.sql:ro
+      - ./database/test/test-data-cdr.sql:/docker-entrypoint-initdb.d/04-test-data-cdr.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - health_network
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+
+  # ==========================================================================
+  # Redis 7 缓存
+  # ==========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: health_redis
+    hostname: redis
+    ports:
+      - "6379:6379"
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - health_network
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+
+  # ==========================================================================
+  # Nacos 2.3 服务注册中心
+  # ==========================================================================
+  nacos:
+    image: nacos/nacos-server:v2.3.0
+    container_name: health_nacos
+    hostname: nacos
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+      - "30848:30848"
+    environment:
+      # 单机模式
+      MODE: standalone
+      # 使用 PostgreSQL 作为存储
+      SPRING_DATASOURCE_PLATFORM: postgresql
+      POSTGRES_SERVICE_HOST: postgres
+      POSTGRES_SERVICE_PORT: 5432
+      POSTGRES_SERVICE_DB_NAME: nacos
+      POSTGRES_SERVICE_USER: postgres
+      POSTGRES_SERVICE_PASSWORD: 123456
+      # JVM 配置
+      JVM_XMS: 256m
+      JVM_XMX: 512m
+      # 认证配置
+      NACOS_AUTH_ENABLE: "true"
+      NACOS_AUTH_TOKEN: SecretKey012345678901234567890123456789012345678901234567890123456789
+      NACOS_AUTH_IDENTITY_KEY: fGEhhdnFdh
+      NACOS_AUTH_IDENTITY_VALUE: fGEhhdnFdh
+    volumes:
+      - nacos_data:/home/nacos/data
+      - nacos_logs:/home/nacos/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/v1/console/health/liveness"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - health_network
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+        reservations:
+          memory: 256M
+
+  # ==========================================================================
+  # PgAdmin4 数据库管理工具 (可选)
+  # ==========================================================================
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: health_pgadmin
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@health.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - health_network
+    profiles:
+      - tools
+
+  # ==========================================================================
+  # Redis Commander Redis管理工具 (可选)
+  # ==========================================================================
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: health_redis_commander
+    ports:
+      - "8081:8081"
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - health_network
+    profiles:
+      - tools
+
+# ============================================================================
+# 数据卷
+# ============================================================================
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  nacos_data:
+    driver: local
+  nacos_logs:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+# ============================================================================
+# 网络
+# ============================================================================
+networks:
+  health_network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.28.0.0/16
