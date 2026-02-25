@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Data
 @Entity
-@Table(name = "health_exam_exam_result")
+@Table(name = "health_exam_exam_results")
 public class HealthExamExamResult {
 
     @Id

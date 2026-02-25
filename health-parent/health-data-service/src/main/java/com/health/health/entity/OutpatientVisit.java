@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @Entity
-@Table(name = "outpatient_visit")
+@Table(name = "outpatient_visits")
 public class OutpatientVisit {
 
     @Id
