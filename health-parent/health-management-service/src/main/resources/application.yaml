@@ -2,6 +2,10 @@ server:
   port: 8086
 
 spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
   application:
     name: health-management-service
   profiles:
