@@ -4,7 +4,8 @@ server:
 spring:
   application:
     name: health-questionnaire-service
-
+  config:
+    import: optional:nacos:
   cloud:
     nacos:
       server-addr: localhost:30848
@@ -15,7 +16,9 @@ spring:
         namespace: dev
         group: DEFAULT_GROUP
       config:
-        enabled: true
+        enabled: false
+        import-check:
+          enabled: false
         namespace: dev
         group: DEFAULT_GROUP
         file-extension: yml

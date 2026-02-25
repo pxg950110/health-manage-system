@@ -6,6 +6,8 @@ spring:
     name: health-management-service
   profiles:
     active: dev
+  config:
+    import: optional:nacos:
   cloud:
     nacos:
       discovery:
@@ -15,6 +17,9 @@ spring:
         username: nacos
         password: nacos
       config:
+        enabled: false
+        import-check:
+          enabled: false
         server-addr: localhost:30848
         namespace: dev
         group: DEFAULT_GROUP
