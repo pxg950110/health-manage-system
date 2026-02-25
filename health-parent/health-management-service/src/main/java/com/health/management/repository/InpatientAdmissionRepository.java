@@ -15,9 +15,10 @@ public interface InpatientAdmissionRepository extends JpaRepository<InpatientAdm
     
     Optional<InpatientAdmission> findByAdmissionNo(String admissionNo);
     
-    List<InpatientAdmission> findByEmpiIdOrderByAdmissionDateDesc(Long empiId);
+    @Query("SELECT a FROM InpatientAdmission a WHERE a.patientId = :empiId ORDER BY a.admissionDate DESC")
+    List<InpatientAdmission> findByEmpiIdOrderByAdmissionDateDesc(@Param("empiId") Long empiId);
     
-    @Query("SELECT a FROM InpatientAdmission a WHERE a.empiId = :empiId AND a.status = 'admitted'")
+    @Query("SELECT a FROM InpatientAdmission a WHERE a.patientId = :empiId AND a.status = 'admitted'")
     Optional<InpatientAdmission> findCurrentAdmission(@Param("empiId") Long empiId);
     
     @Query("SELECT a FROM InpatientAdmission a WHERE a.status = :status")
@@ -26,8 +27,8 @@ public interface InpatientAdmissionRepository extends JpaRepository<InpatientAdm
     @Query("SELECT COUNT(a) FROM InpatientAdmission a WHERE a.admissionDate BETWEEN :startDate AND :endDate")
     Long countByDateRange(@Param("startDate") LocalDateTime startDate, @Param("endDate") LocalDateTime endDate);
     
-    @Query("SELECT a FROM InpatientAdmission a WHERE a.deptId = :deptId AND a.status = 'admitted'")
-    List<InpatientAdmission> findCurrentByDeptId(@Param("deptId") Long deptId);
+    @Query("SELECT a FROM InpatientAdmission a WHERE a.deptCode = :deptCode AND a.status = 'admitted'")
+    List<InpatientAdmission> findCurrentByDeptCode(@Param("deptCode") String deptCode);
     
     boolean existsByAdmissionNo(String admissionNo);
 }

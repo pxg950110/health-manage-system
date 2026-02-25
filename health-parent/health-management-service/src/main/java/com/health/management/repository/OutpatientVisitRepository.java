@@ -15,14 +15,14 @@ public interface OutpatientVisitRepository extends JpaRepository<OutpatientVisit
     
     Optional<OutpatientVisit> findByVisitNo(String visitNo);
     
-    List<OutpatientVisit> findByEmpiIdOrderByVisitDateDesc(Long empiId);
+    List<OutpatientVisit> findByPatientIdOrderByVisitDateDesc(Long patientId);
     
     List<OutpatientVisit> findByVisitDateBetween(LocalDate startDate, LocalDate endDate);
     
-    @Query("SELECT v FROM OutpatientVisit v WHERE v.empiId = :empiId ORDER BY v.visitDate DESC")
-    List<OutpatientVisit> findByEmpiIdOrderByDateDesc(@Param("empiId") Long empiId);
+    @Query("SELECT v FROM OutpatientVisit v WHERE v.patientId = :empiId ORDER BY v.visitDate DESC")
+    List<OutpatientVisit> findByEmpiIdOrderByVisitDateDesc(@Param("empiId") Long empiId);
     
-    @Query("SELECT v FROM OutpatientVisit v WHERE v.empiId = :empiId AND v.visitDate BETWEEN :startDate AND :endDate ORDER BY v.visitDate DESC")
+    @Query("SELECT v FROM OutpatientVisit v WHERE v.patientId = :empiId AND v.visitDate BETWEEN :startDate AND :endDate ORDER BY v.visitDate DESC")
     List<OutpatientVisit> findByEmpiIdAndDateRange(@Param("empiId") Long empiId, @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
     
     @Query("SELECT COUNT(v) FROM OutpatientVisit v WHERE v.visitDate BETWEEN :startDate AND :endDate")
@@ -31,8 +31,8 @@ public interface OutpatientVisitRepository extends JpaRepository<OutpatientVisit
     @Query("SELECT v FROM OutpatientVisit v WHERE v.doctorId = :doctorId ORDER BY v.visitDate DESC")
     List<OutpatientVisit> findByDoctorId(@Param("doctorId") Long doctorId);
     
-    @Query("SELECT v FROM OutpatientVisit v WHERE v.deptId = :deptId ORDER BY v.visitDate DESC")
-    List<OutpatientVisit> findByDeptId(@Param("deptId") Long deptId);
+    @Query("SELECT v FROM OutpatientVisit v WHERE v.deptCode = :deptCode ORDER BY v.visitDate DESC")
+    List<OutpatientVisit> findByDeptCode(@Param("deptCode") String deptCode);
     
     boolean existsByVisitNo(String visitNo);
 }
