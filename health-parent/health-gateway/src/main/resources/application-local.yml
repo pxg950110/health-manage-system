@@ -23,10 +23,9 @@ spring:
         namespace: dev
         group: DEFAULT_GROUP
       config:
-        enabled: true
-        namespace: dev
-        group: DEFAULT_GROUP
-        file-extension: yml
+        enabled: false
+        import-check:
+          enabled: false
 
     gateway:
       discovery:

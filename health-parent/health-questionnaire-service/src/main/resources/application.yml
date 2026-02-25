@@ -10,7 +10,7 @@ spring:
     nacos:
       server-addr: localhost:30848
       username: nacos
-      password: fGEhhdnFdh
+      password: nacos
       discovery:
         enabled: true
         namespace: dev
@@ -19,9 +19,6 @@ spring:
         enabled: false
         import-check:
           enabled: false
-        namespace: dev
-        group: DEFAULT_GROUP
-        file-extension: yml
 
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -43,23 +40,20 @@ spring:
     redis:
       host: localhost
       port: 6379
-      password:
 
-# AI服务配置
-ai:
-  service:
-    url: http://health-ai-service:8085
-
-# JPA配置
-spring:
   jpa:
     hibernate:
       ddl-auto: none
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# AI服务配置
+ai:
+  service:
+    url: http://localhost:9105
 
 # 日志配置
 logging:
