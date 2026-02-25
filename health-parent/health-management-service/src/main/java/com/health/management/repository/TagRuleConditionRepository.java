@@ -11,11 +11,10 @@ import java.util.List;
 @Repository
 public interface TagRuleConditionRepository extends JpaRepository<TagRuleCondition, Long> {
     
-    List<TagRuleCondition> findByRuleIdOrderByConditionGroupAscConditionOrderAsc(Long ruleId);
+    List<TagRuleCondition> findByRuleId(Long ruleId);
     
-    @Query("SELECT c FROM TagRuleCondition c WHERE c.ruleId = :ruleId AND c.isActive = true ORDER BY c.conditionGroup, c.conditionOrder")
-    List<TagRuleCondition> findActiveByRuleId(@Param("ruleId") Long ruleId);
+    @Query("SELECT c FROM TagRuleCondition c WHERE c.ruleId = :ruleId ORDER BY c.id ASC")
+    List<TagRuleCondition> findByRuleIdOrderByConditionOrder(@Param("ruleId") Long ruleId);
     
-    @Query("SELECT c FROM TagRuleCondition c WHERE c.ruleId = :ruleId AND c.conditionGroup = :group ORDER BY c.conditionOrder")
-    List<TagRuleCondition> findByRuleIdAndConditionGroup(@Param("ruleId") Long ruleId, @Param("group") Integer group);
+    void deleteByRuleId(Long ruleId);
 }
