@@ -16,6 +16,5 @@ public interface HealthExamLabResultRepository extends JpaRepository<HealthExamL
     @Query("SELECT r FROM HealthExamLabResult r WHERE r.examId = :examId AND r.isAbnormal = true")
     List<HealthExamLabResult> findAbnormalResultsByExamId(@Param("examId") Long examId);
     
-    @Query("SELECT r FROM HealthExamLabResult r WHERE r.examId = :examId AND r.labCategory = :category")
-    List<HealthExamLabResult> findByExamIdAndCategory(@Param("examId") Long examId, @Param("category") String category);
+    List<HealthExamLabResult> findByExamIdAndLabItemNameContaining(Long examId, String itemName);
 }
