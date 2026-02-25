@@ -12,6 +12,7 @@ import com.health.health.service.LabAlertService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,7 +30,6 @@ import java.util.stream.Collectors;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class LabAlertServiceImpl implements LabAlertService {
 
     private final LabAlertRuleRepository labAlertRuleRepository;
@@ -38,6 +38,21 @@ public class LabAlertServiceImpl implements LabAlertService {
     private final CdrPatientMasterRepository cdrPatientMasterRepository;
     private final CdrHealthProfileLinkRepository cdrHealthProfileLinkRepository;
     private final CdrLabSyncService cdrLabSyncService;
+
+    public LabAlertServiceImpl(
+            LabAlertRuleRepository labAlertRuleRepository,
+            AnomalyAlertRepository anomalyAlertRepository,
+            CdrLabResultRepository cdrLabResultRepository,
+            CdrPatientMasterRepository cdrPatientMasterRepository,
+            CdrHealthProfileLinkRepository cdrHealthProfileLinkRepository,
+            @Lazy CdrLabSyncService cdrLabSyncService) {
+        this.labAlertRuleRepository = labAlertRuleRepository;
+        this.anomalyAlertRepository = anomalyAlertRepository;
+        this.cdrLabResultRepository = cdrLabResultRepository;
+        this.cdrPatientMasterRepository = cdrPatientMasterRepository;
+        this.cdrHealthProfileLinkRepository = cdrHealthProfileLinkRepository;
+        this.cdrLabSyncService = cdrLabSyncService;
+    }
 
     private static final DateTimeFormatter ID_DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd");
     private static final int TREND_ANALYSIS_MONTHS = 6;
