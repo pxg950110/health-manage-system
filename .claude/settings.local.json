@@ -57,7 +57,9 @@
       "Bash(npm view:*)",
       "Bash(1)",
       "Bash(Select-Object:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(git pull:*)",
+      "Bash(del:*)"
     ]
   }
 }
