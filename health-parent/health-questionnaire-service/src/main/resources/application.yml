@@ -5,7 +5,7 @@ spring:
   application:
     name: health-questionnaire-service
   config:
-    import: optional:nacos:
+    import: "optional:nacos:"
   cloud:
     nacos:
       server-addr: localhost:30848
