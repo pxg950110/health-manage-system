@@ -28,7 +28,7 @@ public interface DictDepartmentRepository extends JpaRepository<DictDepartment, 
     @Query("SELECT d FROM DictDepartment d WHERE d.isActive = true AND d.isClinical = true ORDER BY d.sortOrder")
     List<DictDepartment> findClinicalDepartments();
     
-    @Query("SELECT d FROM DictDepartment d WHERE d.name LIKE %:keyword% AND d.isActive = true")
+    @Query("SELECT d FROM DictDepartment d WHERE d.deptName LIKE %:keyword% AND d.isActive = true")
     List<DictDepartment> searchByKeyword(@Param("keyword") String keyword);
     
     boolean existsByDeptCode(String deptCode);

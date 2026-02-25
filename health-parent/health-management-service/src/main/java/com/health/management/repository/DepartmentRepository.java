@@ -19,8 +19,7 @@ public interface DepartmentRepository extends JpaRepository<Department, Long> {
     List<Department> findByParentIdOrderBySortOrderAsc(Long parentId);
     
     @Query("SELECT d FROM Department d WHERE " +
-           "(:keyword IS NULL OR LOWER(d.name) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
-           "OR LOWER(d.shortName) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +
+           "(:keyword IS NULL OR LOWER(d.deptName) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +
            "(:isActive IS NULL OR d.isActive = :isActive)")
     List<Department> searchDepartments(
         @Param("keyword") String keyword,
