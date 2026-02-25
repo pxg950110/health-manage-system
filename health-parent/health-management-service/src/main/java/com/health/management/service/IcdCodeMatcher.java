@@ -2,11 +2,11 @@ package com.health.management.service;
 
 import com.health.management.entity.DiseaseType;
 import com.health.management.repository.DiseaseTypeRepository;
+import jakarta.annotation.PostConstruct;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -153,6 +153,14 @@ public class IcdCodeMatcher {
     public IcdCodeMatcher(DiseaseTypeRepository diseaseTypeRepository) {
         this.diseaseTypeRepository = diseaseTypeRepository;
         initializeDefaultRanges();
+        // 延迟加载：使用 @PostConstruct 在 Bean 完全初始化后加载
+    }
+
+    /**
+     * Bean 初始化后从数据库加载ICD编码配置
+     */
+    @PostConstruct
+    public void init() {
         loadFromDatabase();
     }
 

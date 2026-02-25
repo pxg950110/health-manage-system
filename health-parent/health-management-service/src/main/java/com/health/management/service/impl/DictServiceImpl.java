@@ -3,6 +3,7 @@ package com.health.management.service.impl;
 import com.health.management.entity.*;
 import com.health.management.repository.*;
 import com.health.management.service.DictService;
+import com.health.management.service.IcdCodeMatcher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +24,7 @@ public class DictServiceImpl implements DictService {
     private final DictDrugRepository drugRepository;
     private final AiTagModelRepository aiModelRepository;
     private final AiTagTaskRepository aiTaskRepository;
+    private final IcdCodeMatcher icdCodeMatcher;
 
     @Override
     public List<DictDepartment> getAllDepartments() {
@@ -148,7 +150,11 @@ public class DictServiceImpl implements DictService {
 
     @Override
     public List<DictDiagnosisIcd10> getChronicDiseases() {
-        return diagnosisRepository.findByIsChronicTrue();
+        // 使用 IcdCodeMatcher 匹配慢性病编码
+        List<DictDiagnosisIcd10> allDiagnoses = diagnosisRepository.findAll();
+        return allDiagnoses.stream()
+                .filter(d -> icdCodeMatcher.isChronicDisease(d.getIcdCode()))
+                .toList();
     }
 
     @Override

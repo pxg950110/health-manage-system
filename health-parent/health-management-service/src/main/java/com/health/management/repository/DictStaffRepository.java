@@ -16,7 +16,8 @@ public interface DictStaffRepository extends JpaRepository<DictStaff, Long> {
     
     List<DictStaff> findByDepartmentId(Long departmentId);
     
-    List<DictStaff> findByStaffType(String staffType);
+    // 使用 employmentType 替代 staffType
+    List<DictStaff> findByEmploymentType(String employmentType);
     
     List<DictStaff> findByIsActiveTrue();
     
