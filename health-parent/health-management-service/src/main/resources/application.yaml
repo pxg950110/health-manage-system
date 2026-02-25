@@ -1,5 +1,5 @@
 server:
-  port: 9105
+  port: 9106
 
 spring:
   application:
@@ -15,7 +15,7 @@ spring:
         namespace: dev
         group: DEFAULT_GROUP
         username: nacos
-        password: nacos
+        password: fGEhhdnFdh
       config:
         enabled: false
         import-check:
@@ -25,10 +25,10 @@ spring:
         group: DEFAULT_GROUP
         file-extension: yaml
         username: nacos
-        password: nacos
+        password: fGEhhdnFdh
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://host.docker.internal:5432/postgres
+    url: jdbc:postgresql://host.docker.internal:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
     username: postgres
     password: 123456
     hikari:
@@ -38,6 +38,11 @@ spring:
       pool-name: ManagementHikariPool
       max-lifetime: 1800000
       connection-timeout: 30000
+  data:
+    redis:
+      host: host.docker.internal
+      port: 6379
+      database: 0
   jpa:
     hibernate:
       ddl-auto: update
@@ -46,13 +51,30 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
-  data:
-    redis:
-      host: localhost
-      port: 6379
-      database: 0
 
+# JWT配置
+jwt:
+  secret: health-management-system-secret-key-2024-change-in-production-environment
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+# 日志配置
 logging:
   level:
+    root: INFO
     com.health.management: DEBUG
-    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# OpenAPI配置
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    display-request-duration: true
+    try-it-out-enabled: true
