@@ -12,8 +12,6 @@ public interface EmpiMatchRulesRepository extends JpaRepository<EmpiMatchRules, 
     
     List<EmpiMatchRules> findByIsActiveTrueOrderByPriorityAsc();
     
-    List<EmpiMatchRules> findByRuleTypeOrderByPriorityAsc(String ruleType);
-    
     @Query("SELECT e FROM EmpiMatchRules e WHERE e.isActive = true ORDER BY e.priority ASC")
     List<EmpiMatchRules> findAllActiveRules();
 }
