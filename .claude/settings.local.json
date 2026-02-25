@@ -62,7 +62,9 @@
       "Bash(del:*)",
       "Bash(git ls-tree:*)",
       "Bash(git stash:*)",
-      "Bash(git stash pop:*)"
+      "Bash(git stash pop:*)",
+      "Bash(echo \"Testing database connectivity from service configuration perspective...\" echo \"\" echo \"=== Database Connection Info ===\" echo \"Host: localhost \\(resolves to host machine\\)\" echo \"Port: 5432\" echo \"Database: postgres\" echo \"Username: postgres\" echo \"Password: 123456\" echo \"\" echo \"=== Service Configurations ===\" grep -r \"jdbc:postgresql\" ./health-parent --include=\"*.yml\" --include=\"*.yaml\")",
+      "Bash(kubectl get:*)"
     ]
   }
 }

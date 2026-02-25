@@ -2,7 +2,7 @@
 -- 疾病数据中心 - 完整初始化SQL脚本
 -- Disease Data Center - Complete Initialization Script
 -- 执行方式：在PostgreSQL客户端或命令行工具中直接执行此脚本
--- 或者使用：psql -h host.docker.internal -p 5432 -U postgres -d postgres -f disease-data-center-init.sql
+-- 或者使用：psql -h localhost -p 5432 -U postgres -d postgres -f disease-data-center-init.sql
 -- ============================================================================
 
 -- 步骤1: 扩展disease_types表

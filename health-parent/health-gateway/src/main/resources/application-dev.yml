@@ -8,7 +8,7 @@ spring:
 
   cloud:
     nacos:
-      server-addr: ${NACOS_SERVER:host.docker.internal}:30848
+      server-addr: ${NACOS_SERVER:localhost}:30848
       username: ${NACOS_USERNAME:nacos}
       password: ${NACOS_PASSWORD:dev-nacos-password}
       discovery:

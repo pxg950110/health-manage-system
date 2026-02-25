@@ -12,7 +12,7 @@ services:
     environment:
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - "localhost:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
@@ -28,7 +28,7 @@ services:
     environment:
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - "localhost:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
@@ -42,7 +42,7 @@ services:
     ports:
       - "8082:8082"
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - "localhost:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
@@ -58,7 +58,7 @@ services:
     environment:
       AI_SERVICE_URL: http://health-ai-service:8085
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - "localhost:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
@@ -74,7 +74,7 @@ services:
     environment:
       AI_SERVICE_URL: http://health-ai-service:8085
     extra_hosts:
-      - "host.docker.internal:host-gateway"
+      - "localhost:host-gateway"
     networks:
       - health_network
     restart: unless-stopped

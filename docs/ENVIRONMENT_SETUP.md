@@ -19,7 +19,7 @@
 | 环境 | 说明 | Profile | Nacos | Swagger |
 |------|------|----------|---------|
 | **local** | 本地开发环境 | localhost:30848 | 启用 |
-| **dev** | 开发/测试环境 | host.docker.internal:30848 | 启用 |
+| **dev** | 开发/测试环境 | localhost:30848 | 启用 |
 | **prod** | 生产环境 | 环境变量配置 | 禁用 |
 
 ---
