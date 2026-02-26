@@ -14,9 +14,6 @@
             <span v-if="!sidebarCollapsed" class="logo-text">{{ $t('common.appName') }}</span>
           </Transition>
         </div>
-        <button class="collapse-btn" @click="sidebarCollapsed = !sidebarCollapsed">
-          <el-icon><Fold v-if="!sidebarCollapsed" /><Expand v-else /></el-icon>
-        </button>
       </div>
 
       <nav class="sidebar-nav">
@@ -30,46 +27,102 @@
                 :class="{ active: isActiveMenu(item.path) }"
                 @click="handleMenuClick(item)"
               >
-                <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
-                <Transition name="fade">
-                  <span v-if="!sidebarCollapsed" class="nav-text">{{ $t(item.title) }}</span>
-                </Transition>
-                <span v-if="!sidebarCollapsed && item.badge" class="nav-badge">{{ item.badge }}</span>
-              </li>
-              
-              <li v-else class="nav-group" :class="{ expanded: expandedMenus.includes(item.path) }">
-                <div 
-                  class="nav-item nav-parent"
-                  :class="{ active: isGroupActive(item) }"
-                  @click="toggleSubMenu(item)"
+                <el-tooltip 
+                  v-if="sidebarCollapsed" 
+                  :content="$t(item.title)" 
+                  placement="right"
+                  :show-after="300"
                 >
                   <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                </el-tooltip>
+                <template v-else>
+                  <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
                   <Transition name="fade">
-                    <span v-if="!sidebarCollapsed" class="nav-text">{{ $t(item.title) }}</span>
+                    <span class="nav-text">{{ $t(item.title) }}</span>
                   </Transition>
-                  <el-icon v-if="!sidebarCollapsed" class="nav-arrow">
-                    <ArrowRight />
-                  </el-icon>
-                </div>
-                <Transition name="submenu">
-                  <ul v-if="!sidebarCollapsed && expandedMenus.includes(item.path)" class="nav-submenu">
-                    <li
+                  <span v-if="item.badge" class="nav-badge">{{ item.badge }}</span>
+                </template>
+              </li>
+              
+              <!-- 有子菜单的项目 -->
+              <li v-else class="nav-group" :class="{ expanded: expandedMenus.includes(item.path) }">
+                <!-- 折叠状态：使用 el-popover 显示子菜单 -->
+                <el-popover
+                  v-if="sidebarCollapsed"
+                  placement="right-start"
+                  :width="200"
+                  trigger="hover"
+                  :show-after="200"
+                  popper-class="submenu-popover"
+                >
+                  <template #reference>
+                    <div 
+                      class="nav-item nav-parent"
+                      :class="{ active: isGroupActive(item) }"
+                    >
+                      <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                    </div>
+                  </template>
+                  <div class="popover-submenu">
+                    <div class="popover-submenu-title">{{ $t(item.title) }}</div>
+                    <div
                       v-for="child in item.children"
                       :key="child.path"
-                      class="nav-item nav-sub-item"
+                      class="popover-submenu-item"
                       :class="{ active: isActiveMenu(child.path) }"
                       @click="handleMenuClick(child)"
                     >
                       <el-icon class="nav-icon"><component :is="child.icon" /></el-icon>
                       <span class="nav-text">{{ $t(child.title) }}</span>
-                    </li>
-                  </ul>
-                </Transition>
+                    </div>
+                  </div>
+                </el-popover>
+                
+                <!-- 展开状态：正常的子菜单 -->
+                <template v-else>
+                  <div 
+                    class="nav-item nav-parent"
+                    :class="{ active: isGroupActive(item) }"
+                    @click="toggleSubMenu(item)"
+                  >
+                    <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                    <Transition name="fade">
+                      <span class="nav-text">{{ $t(item.title) }}</span>
+                    </Transition>
+                    <el-icon class="nav-arrow">
+                      <ArrowRight />
+                    </el-icon>
+                  </div>
+                  <Transition name="submenu">
+                    <ul v-if="expandedMenus.includes(item.path)" class="nav-submenu">
+                      <li
+                        v-for="child in item.children"
+                        :key="child.path"
+                        class="nav-item nav-sub-item"
+                        :class="{ active: isActiveMenu(child.path) }"
+                        @click="handleMenuClick(child)"
+                      >
+                        <el-icon class="nav-icon"><component :is="child.icon" /></el-icon>
+                        <span class="nav-text">{{ $t(child.title) }}</span>
+                      </li>
+                    </ul>
+                  </Transition>
+                </template>
               </li>
             </template>
           </ul>
         </div>
       </nav>
+
+      <!-- 折叠按钮移到底部 -->
+      <div class="sidebar-footer">
+        <button class="collapse-btn" @click="sidebarCollapsed = !sidebarCollapsed">
+          <el-icon><Fold v-if="!sidebarCollapsed" /><Expand v-else /></el-icon>
+          <Transition name="fade">
+            <span v-if="!sidebarCollapsed" class="collapse-text">{{ $t('common.collapse') }}</span>
+          </Transition>
+        </button>
+      </div>
     </aside>
 
     <div class="main-container">
@@ -430,7 +483,6 @@ onUnmounted(() => {
   padding: 20px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -438,6 +490,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
 }
 
 .logo-icon {
@@ -461,22 +514,28 @@ onUnmounted(() => {
 }
 
 .collapse-btn {
-  width: 28px;
-  height: 28px;
+  width: 100%;
+  height: 44px;
   border: none;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   transition: all 0.2s;
+  border-radius: 0;
 }
 
 .collapse-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
+}
+
+.collapse-text {
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .sidebar-nav {
@@ -527,6 +586,11 @@ onUnmounted(() => {
   margin-bottom: 4px;
   color: rgba(255, 255, 255, 0.65);
   position: relative;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 12px;
 }
 
 .nav-item:hover {
@@ -608,6 +672,21 @@ onUnmounted(() => {
   font-size: 18px;
 }
 
+/* 底部折叠按钮区域 */
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar.collapsed .sidebar-footer {
+  padding: 12px 8px;
+}
+
+.sidebar.collapsed .collapse-btn {
+  justify-content: center;
+}
+
+/* 主内容区域 */
 .main-container {
   flex: 1;
   display: flex;
@@ -877,5 +956,57 @@ onUnmounted(() => {
 
 :deep(.el-dropdown-menu__item .el-icon) {
   font-size: 16px;
+}
+</style>
+
+<!-- 全局样式：折叠后的子菜单弹出层 -->
+<style>
+.submenu-popover {
+  background: #252d4a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+.submenu-popover .popover-submenu {
+  min-width: 160px;
+}
+
+.submenu-popover .popover-submenu-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 8px;
+}
+
+.submenu-popover .popover-submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.75);
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.submenu-popover .popover-submenu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.submenu-popover .popover-submenu-item.active {
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  color: #fff;
+}
+
+.submenu-popover .popover-submenu-item .nav-icon {
+  font-size: 18px;
 }
 </style>

@@ -67,7 +67,9 @@ export default {
     endDate: 'End Date',
     to: 'To',
     print: 'Print',
-    comingSoon: 'Coming Soon'
+    comingSoon: 'Coming Soon',
+    collapse: 'Collapse Menu',
+    expand: 'Expand Menu'
   },
   nav: {
     mainMenu: 'Main Menu',

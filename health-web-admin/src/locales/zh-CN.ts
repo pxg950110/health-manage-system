@@ -66,6 +66,8 @@ export default {
     thisMonth: '本月',
     thisYear: '今年',
     custom: '自定义',
+    collapse: '收起菜单',
+    expand: '展开菜单',
   },
   nav: {
     mainMenu: '主菜单',
