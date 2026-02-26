@@ -479,7 +479,15 @@ export function getRouteMetaMaps() {
 
   function processRoutes(routeList: MenuRoute[], parentPath = '') {
     routeList.forEach(route => {
-      const fullPath = route.path === '' ? '/' : (parentPath ? `${parentPath}/${route.path}` : `/${route.path}`)
+      // 正确拼接完整路径
+      let fullPath: string
+      if (route.path === '') {
+        fullPath = '/'
+      } else if (parentPath) {
+        fullPath = `/${parentPath}/${route.path}`
+      } else {
+        fullPath = `/${route.path}`
+      }
       
       if (route.meta?.title) {
         titleMap[fullPath] = route.meta.title
@@ -489,7 +497,9 @@ export function getRouteMetaMaps() {
       }
 
       if (route.children && route.children.length > 0) {
-        processRoutes(route.children, route.path === '' ? '' : route.path)
+        // 传递正确的父路径
+        const newParentPath = route.path === '' ? '' : route.path
+        processRoutes(route.children, newParentPath)
       }
     })
   }
