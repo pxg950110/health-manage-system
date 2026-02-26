@@ -1,6 +1,8 @@
 package com.health.management.repository;
 
 import com.health.management.entity.HealthExam;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -17,16 +19,30 @@ public interface HealthExamRepository extends JpaRepository<HealthExam, Long> {
     
     List<HealthExam> findByPatientIdOrderByExamDateDesc(Long patientId);
     
-    List<HealthExam> findByExamDateBetween(LocalDate startDate, LocalDate endDate);
+    List<HealthExam> findByEmpiOrderByExamDateDesc(String empi);
     
-    @Query("SELECT h FROM HealthExam h WHERE h.patientId = :empiId ORDER BY h.examDate DESC")
-    List<HealthExam> findByEmpiIdOrderByExamDateDesc(@Param("empiId") Long empiId);
+    Page<HealthExam> findByPatientId(Long patientId, Pageable pageable);
     
-    @Query("SELECT h FROM HealthExam h WHERE h.patientId = :empiId AND h.examDate BETWEEN :startDate AND :endDate ORDER BY h.examDate DESC")
-    List<HealthExam> findByEmpiIdAndDateRange(@Param("empiId") Long empiId, @Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+    Page<HealthExam> findByEmpi(String empi, Pageable pageable);
     
-    @Query("SELECT COUNT(h) FROM HealthExam h WHERE h.examDate BETWEEN :startDate AND :endDate")
-    Long countByDateRange(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+    @Query("SELECT e FROM HealthExam e WHERE " +
+           "(:patientId IS NULL OR e.patientId = :patientId) AND " +
+           "(:empi IS NULL OR e.empi = :empi) AND " +
+           "(:examType IS NULL OR e.examType = :examType) AND " +
+           "(:startDate IS NULL OR e.examDate >= :startDate) AND " +
+           "(:endDate IS NULL OR e.examDate <= :endDate)")
+    Page<HealthExam> findByConditions(
+        @Param("patientId") Long patientId,
+        @Param("empi") String empi,
+        @Param("examType") String examType,
+        @Param("startDate") LocalDate startDate,
+        @Param("endDate") LocalDate endDate,
+        Pageable pageable
+    );
     
-    boolean existsByExamNo(String examNo);
+    @Query("SELECT COUNT(e) FROM HealthExam e WHERE e.patientId = :patientId")
+    Long countByPatientId(@Param("patientId") Long patientId);
+    
+    @Query("SELECT e FROM HealthExam e WHERE e.patientId = :patientId ORDER BY e.examDate DESC LIMIT 1")
+    Optional<HealthExam> findLatestByPatientId(@Param("patientId") Long patientId);
 }

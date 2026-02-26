@@ -11,10 +11,16 @@ import java.util.List;
 @Repository
 public interface HealthExamExamResultRepository extends JpaRepository<HealthExamExamResult, Long> {
     
-    List<HealthExamExamResult> findByExamId(Long examId);
+    List<HealthExamExamResult> findByExamIdOrderBySortOrder(Long examId);
     
-    @Query("SELECT r FROM HealthExamExamResult r WHERE r.examId = :examId AND r.isAbnormal = true")
-    List<HealthExamExamResult> findAbnormalResultsByExamId(@Param("examId") Long examId);
+    List<HealthExamExamResult> findByExamIdAndIsAbnormalTrue(Long examId);
     
-    List<HealthExamExamResult> findByExamIdAndExamItemNameContaining(Long examId, String itemName);
+    @Query("SELECT r FROM HealthExamExamResult r WHERE r.examId = :examId AND r.examCategory = :category ORDER BY r.sortOrder")
+    List<HealthExamExamResult> findByExamIdAndCategory(@Param("examId") Long examId, @Param("category") String category);
+    
+    @Query("SELECT DISTINCT r.examCategory FROM HealthExamExamResult r WHERE r.examId = :examId ORDER BY r.examCategory")
+    List<String> findCategoriesByExamId(@Param("examId") Long examId);
+    
+    @Query("SELECT COUNT(r) FROM HealthExamExamResult r WHERE r.examId = :examId AND r.isAbnormal = true")
+    Long countAbnormalByExamId(@Param("examId") Long examId);
 }

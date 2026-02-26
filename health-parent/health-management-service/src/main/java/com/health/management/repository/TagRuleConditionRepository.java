@@ -16,7 +16,7 @@ public interface TagRuleConditionRepository extends JpaRepository<TagRuleConditi
     @Query("SELECT c FROM TagRuleCondition c WHERE c.ruleId = :ruleId ORDER BY c.id ASC")
     List<TagRuleCondition> findByRuleIdOrderByConditionOrder(@Param("ruleId") Long ruleId);
     
-    @Query("SELECT c FROM TagRuleCondition c WHERE c.ruleId = :ruleId AND c.status = 1 ORDER BY c.id ASC")
+    @Query("SELECT c FROM TagRuleCondition c WHERE c.ruleId = :ruleId AND c.isActive = true ORDER BY c.id ASC")
     List<TagRuleCondition> findActiveByRuleId(@Param("ruleId") Long ruleId);
     
     void deleteByRuleId(Long ruleId);

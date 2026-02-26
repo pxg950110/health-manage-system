@@ -19,7 +19,9 @@ public interface DictOperationIcd9Repository extends JpaRepository<DictOperation
     List<DictOperationIcd9> findByChapter(String chapter);
     
     List<DictOperationIcd9> findByCategory(String category);
-    
+
+    List<DictOperationIcd9> findByOpLevel(String opLevel);
+
     @Query("SELECT o FROM DictOperationIcd9 o WHERE o.status = 1")
     List<DictOperationIcd9> findActive();
     

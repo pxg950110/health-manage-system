@@ -4,9 +4,8 @@ server:
 
 spring:
   application:
-    name: questionnaire-service
-  config:
-    import: optional:nacos:
+    name: health-questionnaire-service
+
   cloud:
     nacos:
       server-addr: localhost:30848
@@ -24,14 +23,12 @@ spring:
 
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:health_dev}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:postgres}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:123456}
-    type: com.alibaba.druid.pool.DruidDataSource
-    druid:
-      initial-size: 2
-      min-idle: 2
-      max-active: 10
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
 
   data:
     redis:
@@ -39,12 +36,6 @@ spring:
       port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD:}
 
-# AI服务配置
-ai:
-  service:
-    url: http://localhost:9105
-
-spring:
   jpa:
     hibernate:
       ddl-auto: none
@@ -53,6 +44,11 @@ spring:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# AI服务配置
+ai:
+  service:
+    url: http://localhost:9105
 
 logging:
   level:

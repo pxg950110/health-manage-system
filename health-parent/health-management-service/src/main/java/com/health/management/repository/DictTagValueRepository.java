@@ -10,12 +10,12 @@ import java.util.List;
 
 @Repository
 public interface DictTagValueRepository extends JpaRepository<DictTagValue, Long> {
-    
-    List<DictTagValue> findByTagIdOrderByValueOrder(Long tagId);
-    
-    @Query("SELECT v FROM DictTagValue v WHERE v.tagId = :tagId AND v.isActive = true ORDER BY v.valueOrder")
+
+    List<DictTagValue> findByTagIdOrderBySortOrder(Long tagId);
+
+    @Query("SELECT v FROM DictTagValue v WHERE v.tagId = :tagId AND v.isActive = true ORDER BY v.sortOrder")
     List<DictTagValue> findActiveByTagId(@Param("tagId") Long tagId);
-    
+
     @Query("SELECT v FROM DictTagValue v WHERE v.tagId = :tagId AND v.isDefault = true")
     DictTagValue findDefaultValueByTagId(@Param("tagId") Long tagId);
 }

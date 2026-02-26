@@ -19,6 +19,13 @@ public class TagRule {
     private String description;
     @Column(name = "is_active")
     private Boolean isActive = true;
+
+    @Column(name = "rule_priority")
+    private Integer rulePriority = 0;
+
+    @Column(name = "auto_execute")
+    private Boolean autoExecute = false;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
     @PrePersist
@@ -35,6 +42,10 @@ public class TagRule {
     public void setDescription(String description) { this.description = description; }
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    public Integer getRulePriority() { return rulePriority; }
+    public void setRulePriority(Integer rulePriority) { this.rulePriority = rulePriority; }
+    public Boolean getAutoExecute() { return autoExecute; }
+    public void setAutoExecute(Boolean autoExecute) { this.autoExecute = autoExecute; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

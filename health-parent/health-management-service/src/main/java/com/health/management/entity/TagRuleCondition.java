@@ -17,6 +17,13 @@ public class TagRuleCondition {
     private String operator;
     @Column(length = 500)
     private String value;
+
+    @Column(name = "is_active")
+    private Boolean isActive = true;
+
+    @Column(name = "sort_order")
+    private Integer sortOrder = 0;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
     @PrePersist
@@ -31,6 +38,10 @@ public class TagRuleCondition {
     public void setOperator(String operator) { this.operator = operator; }
     public String getValue() { return value; }
     public void setValue(String value) { this.value = value; }
+    public Boolean getIsActive() { return isActive; }
+    public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    public Integer getSortOrder() { return sortOrder; }
+    public void setSortOrder(Integer sortOrder) { this.sortOrder = sortOrder; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

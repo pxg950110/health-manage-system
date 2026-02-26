@@ -411,8 +411,9 @@ async function loadData() {
       size: pagination.size
     }
     const response = await chronicApi.getChronicDiseases(params)
-    tableData.value = response.data?.data || []
-    pagination.total = response.data?.total || 0
+    // Page 对象使用 content 和 totalElements
+    tableData.value = response.data?.content || []
+    pagination.total = response.data?.totalElements || 0
   } catch (error) {
     console.error('Failed to load chronic diseases:', error)
     ElMessage.error(t('messages.loadFailed'))

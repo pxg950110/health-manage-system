@@ -402,7 +402,8 @@ async function loadData() {
       size: pagination.size
     }
     const response = await patientApi.getPatients(params)
-    tableData.value = response.data?.data || []
+    // PageResult 直接返回 {page, size, total, records, ...} 结构
+    tableData.value = response.data?.records || []
     pagination.total = response.data?.total || 0
   } catch (error) {
     console.error('Failed to load patients:', error)

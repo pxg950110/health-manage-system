@@ -149,7 +149,7 @@ async function handleLogin() {
       try {
         await authStore.login(form)
         ElMessage.success(t('auth.loginSuccess'))
-        router.push('/')
+        await router.push('/')
       } catch (error: any) {
         ElMessage.error(error.response?.data?.detail || t('auth.loginFailed'))
       } finally {

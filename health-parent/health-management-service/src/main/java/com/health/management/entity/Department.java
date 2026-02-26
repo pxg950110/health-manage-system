@@ -11,6 +11,10 @@ public class Department {
     private Long id;
     @Column(name = "dept_code", unique = true, nullable = false, length = 50)
     private String deptCode;
+
+    @Column(name = "code", insertable = false, updatable = false)
+    private String code;
+
     @Column(name = "dept_name", nullable = false, length = 100)
     private String deptName;
     @Column(name = "parent_id")
@@ -27,6 +31,8 @@ public class Department {
     public void setId(Long id) { this.id = id; }
     public String getDeptCode() { return deptCode; }
     public void setDeptCode(String deptCode) { this.deptCode = deptCode; }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
     public String getDeptName() { return deptName; }
     public void setDeptName(String deptName) { this.deptName = deptName; }
     public Long getParentId() { return parentId; }

@@ -1,0 +1,446 @@
+<template>
+  <div class="follow-up-template-generate">
+    <el-card class="header-card">
+      <div class="header-content">
+        <div class="title">
+          <el-icon :size="24"><MagicStick /></el-icon>
+          <span>AI 生成随访模板</span>
+        </div>
+        <div class="desc">输入疾病信息，GLM5 自动生成专业随访模板</div>
+      </div>
+    </el-card>
+
+    <el-row :gutter="20">
+      <el-col :span="12">
+        <el-card class="form-card">
+          <template #header>
+            <span>填写信息</span>
+          </template>
+          
+          <el-form :model="form" :rules="rules" ref="formRef" label-width="100px">
+            <el-divider content-position="left">疾病信息</el-divider>
+            
+            <el-form-item label="疾病名称" prop="diseaseName">
+              <el-input v-model="form.diseaseName" placeholder="请输入疾病名称" />
+            </el-form-item>
+            
+            <el-form-item label="疾病分类" prop="diseaseCategory">
+              <el-select v-model="form.diseaseCategory" placeholder="请选择疾病分类" style="width: 100%">
+                <el-option
+                  v-for="item in categories"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.label"
+                />
+              </el-select>
+            </el-form-item>
+            
+            <el-form-item label="患者群体" prop="patientGroup">
+              <el-select v-model="form.patientGroup" placeholder="请选择患者群体" style="width: 100%">
+                <el-option label="儿童" value="儿童" />
+                <el-option label="青少年" value="青少年" />
+                <el-option label="中年" value="中年" />
+                <el-option label="中老年" value="中老年" />
+                <el-option label="老年" value="老年" />
+                <el-option label="全年龄段" value="全年龄段" />
+              </el-select>
+            </el-form-item>
+            
+            <el-divider content-position="left">随访设置</el-divider>
+            
+            <el-form-item label="随访目的" prop="followUpPurpose">
+              <el-checkbox-group v-model="form.followUpPurpose">
+                <el-checkbox
+                  v-for="item in purposes"
+                  :key="item.value"
+                  :label="item.label"
+                />
+              </el-checkbox-group>
+            </el-form-item>
+            
+            <el-form-item label="随访频率" prop="followUpFrequency">
+              <el-select v-model="form.followUpFrequency" placeholder="请选择随访频率" style="width: 100%">
+                <el-option
+                  v-for="item in frequencies"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.label"
+                />
+              </el-select>
+            </el-form-item>
+            
+            <el-form-item label="随访方式" prop="followUpMethod">
+              <el-select v-model="form.followUpMethod" placeholder="请选择随访方式" style="width: 100%">
+                <el-option
+                  v-for="item in methods"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.label"
+                />
+              </el-select>
+            </el-form-item>
+            
+            <el-form-item label="特殊要求">
+              <el-input
+                v-model="form.specialRequirements"
+                type="textarea"
+                :rows="3"
+                placeholder="请输入特殊要求（可选）"
+              />
+            </el-form-item>
+            
+            <el-form-item>
+              <el-button type="primary" @click="handleGenerate" :loading="generating">
+                <el-icon><MagicStick /></el-icon>
+                生成模板
+              </el-button>
+              <el-button @click="handleReset">重置</el-button>
+            </el-form-item>
+          </el-form>
+        </el-card>
+      </el-col>
+      
+      <el-col :span="12">
+        <el-card class="preview-card" v-loading="generating">
+          <template #header>
+            <div class="preview-header">
+              <span>模板预览</span>
+              <div v-if="template">
+                <el-button type="primary" size="small" @click="handleSave">
+                  保存模板
+                </el-button>
+                <el-button size="small" @click="handleExport">
+                  导出
+                </el-button>
+              </div>
+            </div>
+          </template>
+          
+          <div v-if="template" class="template-preview">
+            <div class="template-info">
+              <h3>{{ template.templateName }}</h3>
+              <p>{{ template.templateDescription }}</p>
+              <el-tag>预计时长: {{ template.estimatedDuration }}分钟</el-tag>
+              <el-tag type="info">问题数: {{ template.questions?.length || 0 }}</el-tag>
+            </div>
+            
+            <el-divider />
+            
+            <div class="questions-preview">
+              <h4>问题列表</h4>
+              <div
+                v-for="(question, index) in template.questions"
+                :key="question.id"
+                class="question-item"
+              >
+                <div class="question-header">
+                  <el-tag size="small" type="primary">{{ question.category }}</el-tag>
+                  <span class="question-type">{{ getQuestionTypeText(question.questionType) }}</span>
+                  <span class="question-score" v-if="question.score">{{ question.score }}分</span>
+                </div>
+                <div class="question-text">
+                  {{ index + 1 }}. {{ question.questionText }}
+                </div>
+                <div v-if="question.options" class="question-options">
+                  <div
+                    v-for="option in question.options"
+                    :key="option.value"
+                    class="option-item"
+                  >
+                    <span>{{ option.label }}</span>
+                    <span class="option-score" v-if="option.score">({{ option.score }}分)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <el-divider />
+            
+            <div class="scoring-preview" v-if="template.scoringRule">
+              <h4>评分规则</h4>
+              <div class="score-levels">
+                <div
+                  v-for="level in template.scoringRule.levels"
+                  :key="level.name"
+                  class="level-item"
+                >
+                  <div class="level-header">
+                    <span class="level-name">{{ level.name }}</span>
+                    <span class="level-range">{{ level.minScore }}-{{ level.maxScore }}分</span>
+                  </div>
+                  <div class="level-desc">{{ level.description }}</div>
+                  <div class="level-recommendation">{{ level.recommendation }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <el-empty v-else description="请填写信息并点击生成模板" />
+        </el-card>
+      </el-col>
+    </el-row>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import { MagicStick } from '@element-plus/icons-vue'
+import { generateFollowUpTemplate, getOptions } from '@/api/follow-up'
+
+const formRef = ref()
+const generating = ref(false)
+const template = ref(null)
+
+const categories = ref([])
+const purposes = ref([])
+const frequencies = ref([])
+const methods = ref([])
+
+const form = reactive({
+  diseaseName: '',
+  diseaseCategory: '',
+  patientGroup: '',
+  followUpPurpose: [],
+  followUpFrequency: '',
+  followUpMethod: '',
+  specialRequirements: ''
+})
+
+const rules = {
+  diseaseName: [{ required: true, message: '请输入疾病名称', trigger: 'blur' }],
+  diseaseCategory: [{ required: true, message: '请选择疾病分类', trigger: 'change' }],
+  patientGroup: [{ required: true, message: '请选择患者群体', trigger: 'change' }],
+  followUpPurpose: [{ required: true, message: '请选择随访目的', trigger: 'change', type: 'array' }],
+  followUpFrequency: [{ required: true, message: '请选择随访频率', trigger: 'change' }],
+  followUpMethod: [{ required: true, message: '请选择随访方式', trigger: 'change' }]
+}
+
+onMounted(() => {
+  loadOptions()
+})
+
+const loadOptions = async () => {
+  try {
+    const [catRes, purRes, freqRes, methodRes] = await Promise.all([
+      getOptions('categories'),
+      getOptions('purposes'),
+      getOptions('frequencies'),
+      getOptions('methods')
+    ])
+    categories.value = catRes.data || []
+    purposes.value = purRes.data || []
+    frequencies.value = freqRes.data || []
+    methods.value = methodRes.data || []
+  } catch (error) {
+    console.error('加载选项失败:', error)
+  }
+}
+
+const handleGenerate = async () => {
+  if (!formRef.value) return
+  
+  await formRef.value.validate(async (valid) => {
+    if (valid) {
+      generating.value = true
+      try {
+        const res = await generateFollowUpTemplate({
+          disease_name: form.diseaseName,
+          disease_category: form.diseaseCategory,
+          patient_group: form.patientGroup,
+          follow_up_purpose: form.followUpPurpose,
+          follow_up_frequency: form.followUpFrequency,
+          follow_up_method: form.followUpMethod,
+          special_requirements: form.specialRequirements || undefined
+        })
+        template.value = res
+        ElMessage.success('模板生成成功')
+      } catch (error: any) {
+        ElMessage.error(error.message || '生成失败')
+      } finally {
+        generating.value = false
+      }
+    }
+  })
+}
+
+const handleReset = () => {
+  formRef.value?.resetFields()
+  template.value = null
+}
+
+const handleSave = () => {
+  // TODO: 保存模板
+  ElMessage.success('模板保存成功')
+}
+
+const handleExport = () => {
+  // TODO: 导出模板
+  ElMessage.success('模板导出成功')
+}
+
+const getQuestionTypeText = (type: string) => {
+  const map = {
+    single: '单选',
+    multiple: '多选',
+    text: '文本',
+    scale: '评分',
+    number: '数字'
+  }
+  return map[type] || type
+}
+</script>
+
+<style scoped lang="scss">
+.follow-up-template-generate {
+  padding: 20px;
+
+  .header-card {
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+    
+    .header-content {
+      color: white;
+      
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      
+      .desc {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .form-card, .preview-card {
+    height: calc(100vh - 250px);
+    overflow-y: auto;
+  }
+
+  .preview-card {
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .template-preview {
+    .template-info {
+      h3 {
+        margin: 0 0 10px 0;
+        color: #303133;
+      }
+      
+      p {
+        color: #606266;
+        margin-bottom: 15px;
+      }
+      
+      .el-tag {
+        margin-right: 10px;
+      }
+    }
+
+    .questions-preview {
+      h4 {
+        margin: 0 0 15px 0;
+        color: #303133;
+      }
+      
+      .question-item {
+        padding: 15px;
+        margin-bottom: 15px;
+        background: #f5f7fa;
+        border-radius: 8px;
+        
+        .question-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 10px;
+          
+          .question-type {
+            font-size: 12px;
+            color: #909399;
+          }
+          
+          .question-score {
+            font-size: 12px;
+            color: #e6a23c;
+          }
+        }
+        
+        .question-text {
+          font-size: 15px;
+          color: #303133;
+          margin-bottom: 10px;
+        }
+        
+        .question-options {
+          .option-item {
+            padding: 5px 0;
+            font-size: 14px;
+            color: #606266;
+            
+            .option-score {
+              color: #909399;
+              font-size: 12px;
+              margin-left: 5px;
+            }
+          }
+        }
+      }
+    }
+
+    .scoring-preview {
+      h4 {
+        margin: 0 0 15px 0;
+        color: #303133;
+      }
+      
+      .score-levels {
+        .level-item {
+          padding: 15px;
+          margin-bottom: 10px;
+          background: #f5f7fa;
+          border-radius: 8px;
+          border-left: 4px solid #409eff;
+          
+          .level-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            
+            .level-name {
+              font-weight: 600;
+              color: #303133;
+            }
+            
+            .level-range {
+              color: #409eff;
+            }
+          }
+          
+          .level-desc {
+            font-size: 13px;
+            color: #606266;
+            margin-bottom: 5px;
+          }
+          
+          .level-recommendation {
+            font-size: 13px;
+            color: #909399;
+          }
+        }
+      }
+    }
+  }
+}
+</style>

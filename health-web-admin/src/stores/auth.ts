@@ -9,8 +9,10 @@ export const useAuthStore = defineStore('auth', () => {
   const refreshToken = ref<string | null>(localStorage.getItem('refresh_token'))
   const user = ref<UserProfile | null>(null)
 
-  // Getters
-  const isAuthenticated = computed(() => !!accessToken.value)
+  // Getters - check both ref and localStorage for reliability
+  const isAuthenticated = computed(() => {
+    return !!(accessToken.value || localStorage.getItem('access_token'))
+  })
 
   // Actions
   async function login(credentials: LoginRequest) {

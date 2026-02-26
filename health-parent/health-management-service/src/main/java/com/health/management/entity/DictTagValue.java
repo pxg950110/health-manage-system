@@ -25,6 +25,9 @@ public class DictTagValue {
     @Column(name = "is_active")
     private Boolean isActive = true;
 
+    @Column(name = "is_default")
+    private Boolean isDefault = false;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
@@ -46,6 +49,8 @@ public class DictTagValue {
     public void setSortOrder(Integer sortOrder) { this.sortOrder = sortOrder; }
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    public Boolean getIsDefault() { return isDefault; }
+    public void setIsDefault(Boolean isDefault) { this.isDefault = isDefault; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

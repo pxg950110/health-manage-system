@@ -64,7 +64,28 @@
       "Bash(git stash:*)",
       "Bash(git stash pop:*)",
       "Bash(echo \"Testing database connectivity from service configuration perspective...\" echo \"\" echo \"=== Database Connection Info ===\" echo \"Host: localhost \\(resolves to host machine\\)\" echo \"Port: 5432\" echo \"Database: postgres\" echo \"Username: postgres\" echo \"Password: 123456\" echo \"\" echo \"=== Service Configurations ===\" grep -r \"jdbc:postgresql\" ./health-parent --include=\"*.yml\" --include=\"*.yaml\")",
-      "Bash(kubectl get:*)"
+      "Bash(kubectl get:*)",
+      "Bash(kubectl exec:*)",
+      "Bash(kubectl set env:*)",
+      "Bash(kubectl rollout restart:*)",
+      "Bash(kubectl wait:*)",
+      "Bash(kubectl logs:*)",
+      "Bash(kubectl set image:*)",
+      "Bash(kubectl describe:*)",
+      "WebSearch",
+      "Bash(cmd.exe //c \"taskkill /F /PID 7540 && taskkill /F /PID 20132\")",
+      "Bash(kubectl port-forward:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjE2LCJlbWFpbCI6ImFkbWluQGhlYWx0aC5jb20iLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzcyMDM1MDgxLCJleHAiOjE3NzIxMjE0ODF9.zOdDHwW8KUg_C8IxG2aUSjBgW16U1LvnKTlTTBqSIdw\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjE2LCJlbWFpbCI6ImFkbWluQGhlYWx0aC5jb20iLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzcyMDM1MTUxLCJleHAiOjE3NzIxMjE1NTF9.DwBUsSqctzolY9woO1EyvW3IbOYRfBtFVJcDMiCRQok\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjE2LCJlbWFpbCI6ImFkbWluQGhlYWx0aC5jb20iLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzcyMDM1Mzc4LCJleHAiOjE3NzIxMjE3Nzh9.5jttXQZftlGu-f7hqyPKMkHoaiMyXJQWfLnx768nemlF-SBWL-uhQ707iK1ugfWBvvzk1DAI4gLg0LsZ1K9uZw\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjE2LCJlbWFpbCI6ImFkbWluQGhlYWx0aC5jb20iLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzcyMDM1NzQxLCJleHAiOjE3NzIxMjIxNDF9.uJPS3sXUz4WCMVstaZnTDQlDkfUMuFxMCUPCRb37LEnh9OqmwxqXNLo_0zjZLmnQ7hEEH4Cgdv4Gtm5zhIoJFw\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjE2LCJlbWFpbCI6ImFkbWluQGhlYWx0aC5jb20iLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzcyMDM2MDk1LCJleHAiOjE3NzIxMjI0OTV9.LdjSvWWss6a8qA-fdTCuDMwElK-wcNkbPxkBVw4_4P_KjoYNASXysBqHFXtbDp2uVG0kMCL7UV0rlMsy1ck2gQ\":*)",
+      "Bash(__NEW_LINE_dfb14a68080ed084__ echo \"=== 1. 搜索活跃状态患者 ===\")",
+      "Bash(__NEW_LINE_30e07927f131dad7__ echo \"\")",
+      "Bash(__NEW_LINE_4c1f79e018d0a858__ echo \"=== 1. Search Active Patients ===\")",
+      "Bash(__NEW_LINE_4c1f79e018d0a858__ echo \"\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjE2LCJlbWFpbCI6ImFkbWluQGhlYWx0aC5jb20iLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzcyMDM4MDI3LCJleHAiOjE3NzIxMjQ2Nzd9.5kQUCIsPYnEzT3YWDN-4cHTHdzEr-VNMYC_QQ09gQyLhmIvRhcxC28_8iLi4s6qY88Psjzg4g\")",
+      "Bash(__NEW_LINE_225d4b0338e7df8c__ echo \"=== Test diagnosis search via gateway ===\")"
     ]
   }
 }

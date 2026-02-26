@@ -22,6 +22,8 @@ spring:
         enabled: true
         namespace: dev
         group: DEFAULT_GROUP
+        # Nacos 2.x 使用 gRPC 协议
+        naming-load-cache-at-start: true
       config:
         enabled: false
         import-check:
@@ -146,7 +148,7 @@ spring:
 
 # JWT配置
 jwt:
-  secret: local-dev-secret-key-change-in-production
+  secret: health-management-system-secret-key-2024-change-in-production-environment
   expiration: 86400000
   refresh-expiration: 604800000
 

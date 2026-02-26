@@ -13,6 +13,9 @@ public class DictDiagnosisIcd10 {
     @Column(name = "icd_code", nullable = false, length = 20)
     private String icdCode;
 
+    @Column(name = "code", insertable = false, updatable = false)
+    private String code;
+
     @Column(name = "icd_name", nullable = false, length = 500)
     private String icdName;
 
@@ -50,6 +53,8 @@ public class DictDiagnosisIcd10 {
     public void setId(Long id) { this.id = id; }
     public String getIcdCode() { return icdCode; }
     public void setIcdCode(String icdCode) { this.icdCode = icdCode; }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
     public String getIcdName() { return icdName; }
     public void setIcdName(String icdName) { this.icdName = icdName; }
     public String getIcdNameEn() { return icdNameEn; }

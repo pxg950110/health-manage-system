@@ -15,6 +15,8 @@ public class DictTag {
     private String tagName;
     @Column(name = "category_id")
     private Long categoryId;
+    @Column(name = "data_source", length = 50)
+    private String dataSource;
     @Column(length = 20)
     private String color;
     @Column(length = 100)
@@ -39,6 +41,8 @@ public class DictTag {
     public void setTagName(String tagName) { this.tagName = tagName; }
     public Long getCategoryId() { return categoryId; }
     public void setCategoryId(Long categoryId) { this.categoryId = categoryId; }
+    public String getDataSource() { return dataSource; }
+    public void setDataSource(String dataSource) { this.dataSource = dataSource; }
     public String getColor() { return color; }
     public void setColor(String color) { this.color = color; }
     public String getIcon() { return icon; }

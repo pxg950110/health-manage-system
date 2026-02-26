@@ -27,9 +27,9 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     Page<Patient> findByDepartmentId(Long departmentId, Pageable pageable);
     
     @Query("SELECT p FROM Patient p WHERE " +
-           "(:name IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%'))) AND " +
-           "(:patientNo IS NULL OR p.patientNo LIKE CONCAT('%', :patientNo, '%')) AND " +
-           "(:phone IS NULL OR p.phone LIKE CONCAT('%', :phone, '%')) AND " +
+           "(:name IS NULL OR LOWER(p.name) LIKE LOWER('%' || CAST(:name AS text) || '%')) AND " +
+           "(:patientNo IS NULL OR p.patientNo LIKE '%' || CAST(:patientNo AS text) || '%') AND " +
+           "(:phone IS NULL OR p.phone LIKE '%' || CAST(:phone AS text) || '%') AND " +
            "(:status IS NULL OR p.status = :status) AND " +
            "(:riskLevel IS NULL OR p.riskLevel = :riskLevel)")
     Page<Patient> searchPatients(

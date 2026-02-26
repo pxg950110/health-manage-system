@@ -11,10 +11,16 @@ import java.util.List;
 @Repository
 public interface HealthExamLabResultRepository extends JpaRepository<HealthExamLabResult, Long> {
     
-    List<HealthExamLabResult> findByExamId(Long examId);
+    List<HealthExamLabResult> findByExamIdOrderBySortOrder(Long examId);
     
-    @Query("SELECT r FROM HealthExamLabResult r WHERE r.examId = :examId AND r.isAbnormal = true")
-    List<HealthExamLabResult> findAbnormalResultsByExamId(@Param("examId") Long examId);
+    List<HealthExamLabResult> findByExamIdAndIsAbnormalTrue(Long examId);
     
-    List<HealthExamLabResult> findByExamIdAndLabItemNameContaining(Long examId, String itemName);
+    @Query("SELECT r FROM HealthExamLabResult r WHERE r.examId = :examId AND r.labCategory = :category ORDER BY r.sortOrder")
+    List<HealthExamLabResult> findByExamIdAndCategory(@Param("examId") Long examId, @Param("category") String category);
+    
+    @Query("SELECT DISTINCT r.labCategory FROM HealthExamLabResult r WHERE r.examId = :examId ORDER BY r.labCategory")
+    List<String> findCategoriesByExamId(@Param("examId") Long examId);
+    
+    @Query("SELECT COUNT(r) FROM HealthExamLabResult r WHERE r.examId = :examId AND r.isAbnormal = true")
+    Long countAbnormalByExamId(@Param("examId") Long examId);
 }

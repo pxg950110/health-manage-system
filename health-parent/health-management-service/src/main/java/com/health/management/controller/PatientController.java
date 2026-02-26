@@ -70,14 +70,21 @@ public class PatientController {
             @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size,
             @Parameter(description = "排序字段") @RequestParam(defaultValue = "createdAt") String sortBy,
             @Parameter(description = "排序方向") @RequestParam(defaultValue = "desc") String sortDir) {
-        
-        Sort sort = sortDir.equalsIgnoreCase("asc") ? 
+
+        // 将空字符串转换为null，便于查询处理
+        if (name != null && name.trim().isEmpty()) name = null;
+        if (patientNo != null && patientNo.trim().isEmpty()) patientNo = null;
+        if (phone != null && phone.trim().isEmpty()) phone = null;
+        if (status != null && status.trim().isEmpty()) status = null;
+        if (riskLevel != null && riskLevel.trim().isEmpty()) riskLevel = null;
+
+        Sort sort = sortDir.equalsIgnoreCase("asc") ?
             Sort.by(sortBy).ascending() : Sort.by(sortBy).descending();
         Pageable pageable = PageRequest.of(page, size, sort);
-        
+
         Page<PatientDTO> patients = patientService.searchPatients(
             name, patientNo, phone, status, riskLevel, pageable);
-        
+
         return PageResult.success(patients.getContent(), patients.getTotalElements());
     }
 

@@ -16,8 +16,11 @@ public interface TagRuleRepository extends JpaRepository<TagRule, Long> {
     
     List<TagRule> findByTagId(Long tagId);
     
-    @Query("SELECT r FROM TagRule r WHERE r.isActive = true ORDER BY r.id")
-    List<TagRule> findByIsActiveTrue();
-    
+    @Query("SELECT r FROM TagRule r WHERE r.isActive = true ORDER BY r.rulePriority")
+    List<TagRule> findByIsActiveTrueOrderByRulePriority();
+
+    @Query("SELECT r FROM TagRule r WHERE r.isActive = true AND r.autoExecute = true")
+    List<TagRule> findAutoExecuteRules();
+
     boolean existsByRuleCode(String ruleCode);
 }

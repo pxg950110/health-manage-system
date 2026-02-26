@@ -4,20 +4,23 @@ server:
 spring:
   application:
     name: api-gateway
+  main:
+    web-application-type: reactive
+  config:
+    import: "optional:nacos:"
   cloud:
     nacos:
       server-addr: localhost:30848
       username: nacos
-      password: fGEhhdnFdh
+      password: nacos
       discovery:
         enabled: true
         namespace: dev
         group: DEFAULT_GROUP
+        # Nacos 2.x 使用 gRPC 协议，需要配置此参数
+        naming-load-cache-at-start: true
       config:
-        enabled: true
-        namespace: dev
-        group: DEFAULT_GROUP
-        file-extension: yml
+        enabled: false
         import-check:
           enabled: false
 
@@ -61,6 +64,14 @@ spring:
           filters:
             - StripPrefix=1
 
+        # 管理服务路由
+        - id: health-management-service
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/management/**
+          filters:
+            - StripPrefix=1
+
         # AI服务路由
         - id: health-ai-service
           uri: lb://health-ai-service
@@ -85,14 +96,12 @@ spring:
             allowCredentials: true
             maxAge: 3600
 
-  data:
-    redis:
-      host: localhost
-      port: 6379
-      password:
-  config:
-    activate:
-      on-profile: local
+# 数据配置
+data:
+  redis:
+    host: localhost
+    port: 6379
+    password:
 
 # JWT配置
 jwt:
@@ -160,7 +169,4 @@ springdoc:
       name: Health Management System
       email: support@health.com
 
-# 网关配置
-spring.cloud.gateway.httpclient:
-  connect-timeout: 5000
-  response-timeout: 30s
+# 网关HTTP客户端配置已在gateway配置中处理

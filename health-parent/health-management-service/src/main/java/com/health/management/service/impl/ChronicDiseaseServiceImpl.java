@@ -92,9 +92,10 @@ public class ChronicDiseaseServiceImpl implements ChronicDiseaseService {
     }
 
     @Override
-    public Page<ChronicDiseaseRecord> search(int page, int size, Long patientId, String status, 
+    public Page<ChronicDiseaseRecord> search(int page, int size, Long patientId, String status,
                                               String severity, Boolean hasFollowUpDue) {
-        Pageable pageable = PageRequest.of(page - 1, size, Sort.by(Sort.Direction.DESC, "createdAt"));
+        int adjustedPage = Math.max(page - 1, 0);
+        Pageable pageable = PageRequest.of(adjustedPage, size, Sort.by(Sort.Direction.DESC, "createdAt"));
         
         Specification<ChronicDiseaseRecord> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();

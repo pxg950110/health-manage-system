@@ -33,7 +33,7 @@ public interface TagRepository extends JpaRepository<Tag, Long> {
         Pageable pageable
     );
     
-    @Query("SELECT t FROM Tag t WHERE :entityType MEMBER OF t.applicableTo AND t.isActive = true")
+    @Query(value = "SELECT * FROM dict_tag WHERE jsonb_exists(applicable_to::jsonb, :entityType) AND is_active = true", nativeQuery = true)
     List<Tag> findByApplicableTo(@Param("entityType") String entityType);
     
     boolean existsByCode(String code);

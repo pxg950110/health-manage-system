@@ -127,8 +127,7 @@ const routes: MenuRoute[] = [
         meta: {
           title: 'nav.patientRecords',
           icon: 'DocumentChecked',
-          showInMenu: true,
-          order: 4
+          showInMenu: false
         }
       },
       {
@@ -138,8 +137,7 @@ const routes: MenuRoute[] = [
         meta: {
           title: 'nav.healthRecords',
           icon: 'Files',
-          showInMenu: true,
-          order: 5
+          showInMenu: false
         }
       },
       {
@@ -149,8 +147,7 @@ const routes: MenuRoute[] = [
         meta: {
           title: 'nav.aiAnalysis',
           icon: 'MagicStick',
-          showInMenu: true,
-          order: 6
+          showInMenu: false
         }
       },
       {
@@ -160,8 +157,7 @@ const routes: MenuRoute[] = [
         meta: {
           title: 'nav.rbacManagement',
           icon: 'UserFilled',
-          showInMenu: true,
-          order: 7
+          showInMenu: false
         }
       },
       {
@@ -410,12 +406,16 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
 
-  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+  // Check if we have a token in localStorage even if the store hasn't initialized yet
+  const hasToken = localStorage.getItem('access_token')
+  const isAuthenticated = authStore.isAuthenticated || !!hasToken
+
+  if (to.meta.requiresAuth && !isAuthenticated) {
     next('/login')
-  } else if ((to.name === 'Login' || to.name === 'Register') && authStore.isAuthenticated) {
+  } else if ((to.name === 'Login' || to.name === 'Register') && isAuthenticated) {
     next('/')
   } else {
     next()

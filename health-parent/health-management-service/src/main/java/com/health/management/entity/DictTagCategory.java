@@ -16,6 +16,12 @@ public class DictTagCategory {
     @Column(name = "category_name", nullable = false, length = 100)
     private String categoryName;
 
+    @Column(name = "category_type", length = 50)
+    private String categoryType;
+
+    @Column(name = "parent_id")
+    private Long parentId;
+
     @Column(columnDefinition = "TEXT")
     private String description;
 
@@ -40,6 +46,10 @@ public class DictTagCategory {
     public void setCategoryCode(String categoryCode) { this.categoryCode = categoryCode; }
     public String getCategoryName() { return categoryName; }
     public void setCategoryName(String categoryName) { this.categoryName = categoryName; }
+    public String getCategoryType() { return categoryType; }
+    public void setCategoryType(String categoryType) { this.categoryType = categoryType; }
+    public Long getParentId() { return parentId; }
+    public void setParentId(Long parentId) { this.parentId = parentId; }
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
     public Boolean getIsActive() { return isActive; }

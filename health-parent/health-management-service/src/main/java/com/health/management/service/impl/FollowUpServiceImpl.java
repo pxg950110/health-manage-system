@@ -99,7 +99,8 @@ public class FollowUpServiceImpl implements FollowUpService {
     public Page<FollowUpRecord> search(int page, int size, Long patientId, Long chronicRecordId,
                                          String followUpType, String conditionAssessment,
                                          LocalDate startDate, LocalDate endDate) {
-        Pageable pageable = PageRequest.of(page - 1, size, Sort.by(Sort.Direction.DESC, "followUpDate"));
+        int adjustedPage = Math.max(page - 1, 0);
+        Pageable pageable = PageRequest.of(adjustedPage, size, Sort.by(Sort.Direction.DESC, "followUpDate"));
         
         Specification<FollowUpRecord> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
