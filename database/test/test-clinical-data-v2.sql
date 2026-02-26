@@ -764,7 +764,7 @@ SELECT
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
 FROM cdr_prescription rx
-CROSS JOIN generate_series(1, FLOOR(RANDOM() * 3) + 1) AS g
+CROSS JOIN generate_series(1, CAST(FLOOR(RANDOM() * 3) + 1 AS INTEGER)) AS g
 LIMIT 15000;
 
 SELECT 'cdr_prescription_item inserted:', COUNT(*) FROM cdr_prescription_item;
