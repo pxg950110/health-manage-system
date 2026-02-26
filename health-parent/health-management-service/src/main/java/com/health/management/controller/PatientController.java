@@ -67,6 +67,7 @@ public class PatientController {
             @Parameter(description = "姓名") @RequestParam(required = false) String name,
             @Parameter(description = "患者编号") @RequestParam(required = false) String patientNo,
             @Parameter(description = "手机号") @RequestParam(required = false) String phone,
+            @Parameter(description = "性别") @RequestParam(required = false) String gender,
             @Parameter(description = "状态") @RequestParam(required = false) String status,
             @Parameter(description = "风险等级") @RequestParam(required = false) String riskLevel,
             @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
@@ -78,6 +79,7 @@ public class PatientController {
         if (name != null && name.trim().isEmpty()) name = null;
         if (patientNo != null && patientNo.trim().isEmpty()) patientNo = null;
         if (phone != null && phone.trim().isEmpty()) phone = null;
+        if (gender != null && gender.trim().isEmpty()) gender = null;
         if (status != null && status.trim().isEmpty()) status = null;
         if (riskLevel != null && riskLevel.trim().isEmpty()) riskLevel = null;
 
@@ -86,7 +88,7 @@ public class PatientController {
         Pageable pageable = PageRequest.of(page, size, sort);
 
         Page<PatientDTO> patients = patientService.searchPatients(
-            name, patientNo, phone, status, riskLevel, pageable);
+            name, patientNo, phone, gender, status, riskLevel, pageable);
 
         return PageResult.success(patients.getContent(), patients.getTotalElements());
     }
@@ -218,6 +220,14 @@ public class PatientController {
     public Result<ChatSession> confirmAndSearch(
             @Parameter(description = "会话ID") @PathVariable String sessionId) {
         ChatSession session = patientService.confirmAndSearch(sessionId);
+        return Result.success(session);
+    }
+
+    @Operation(summary = "重置对话会话", description = "清空对话历史和搜索条件，重新开始")
+    @PostMapping("/chat/{sessionId}/reset")
+    public Result<ChatSession> resetChatSession(
+            @Parameter(description = "会话ID") @PathVariable String sessionId) {
+        ChatSession session = patientService.resetChatSession(sessionId);
         return Result.success(session);
     }
 }

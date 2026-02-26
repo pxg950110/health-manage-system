@@ -289,6 +289,10 @@ export const patientApi = {
   // 确认并执行搜索
   confirmAndSearch: (sessionId: string) =>
     apiClient.post<ChatSession>(`/management/patients/chat/${sessionId}/confirm`),
+
+  // 重置对话会话
+  resetChatSession: (sessionId: string) =>
+    apiClient.post<ChatSession>(`/management/patients/chat/${sessionId}/reset`),
 }
 
 export default patientApi

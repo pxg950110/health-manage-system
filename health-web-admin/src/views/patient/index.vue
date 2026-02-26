@@ -280,7 +280,13 @@
     </FormDialog>
 
     <!-- 对话式检索抽屉 -->
-    <el-drawer v-model="showChatDrawer" :title="$t('patient.chatSearch')" size="450px" class="chat-drawer">
+    <el-drawer v-model="showChatDrawer" :title="$t('patient.chatSearch')" size="700px" class="chat-drawer">
+      <template #header>
+        <div class="drawer-header">
+          <span>{{ $t('patient.chatSearch') }}</span>
+          <el-button size="small" @click="resetChat" :icon="Refresh" circle />
+        </div>
+      </template>
       <div class="chat-container">
         <div class="chat-messages" ref="chatMessagesRef">
           <div v-for="(msg, index) in chatMessages" :key="index" :class="['chat-message', msg.role]">
@@ -372,8 +378,8 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Plus, Upload, Search, View, Edit, ArrowDown,
   FirstAidKit, Calendar, PriceTag, Download, FolderOpened,
-  User, CircleCheck, Warning, Timer, ChatDotRound
-  ChatDotRound, Service, Promotion
+  User, CircleCheck, Warning, Timer, ChatDotRound,
+  Service, Promotion, Refresh
 } from '@element-plus/icons-vue'
 import PageHeader from '@/components/common/PageHeader.vue'
 import DataTable from '@/components/common/DataTable.vue'
@@ -784,11 +790,25 @@ async function confirmSearch() {
   }
 }
 
-function resetChat() {
-  chatSession.value = null
-  chatMessages.value = []
-  searchResults.value = []
-  chatInput.value = ''
+async function resetChat() {
+  if (chatSession.value) {
+    try {
+      const response = await patientApi.resetChatSession(chatSession.value.sessionId)
+      chatSession.value = response.data
+      chatMessages.value = response.data.messages || []
+      searchResults.value = []
+      chatInput.value = ''
+      await nextTick()
+      scrollToBottom()
+    } catch (error) {
+      console.error('Failed to reset chat session:', error)
+      ElMessage.error(t('messages.requestFailed'))
+    }
+  } else {
+    chatMessages.value = []
+    searchResults.value = []
+    chatInput.value = ''
+  }
 }
 
 function showResultsInTable() {
@@ -935,6 +955,13 @@ onMounted(() => {
   color: #fff;
   padding: 20px;
   margin-bottom: 0;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
 .chat-drawer :deep(.el-drawer__body) {

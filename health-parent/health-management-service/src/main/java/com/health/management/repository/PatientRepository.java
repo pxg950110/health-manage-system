@@ -28,16 +28,27 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
 
     Page<Patient> findByDepartmentId(Long departmentId, Pageable pageable);
 
-    @Query("SELECT p FROM Patient p WHERE " +
-           "(:name IS NULL OR LOWER(p.name) LIKE LOWER('%' || CAST(:name AS text) || '%')) AND " +
-           "(:patientNo IS NULL OR p.patientNo LIKE '%' || CAST(:patientNo AS text) || '%') AND " +
-           "(:phone IS NULL OR p.phone LIKE '%' || CAST(:phone AS text) || '%') AND " +
-           "(:status IS NULL OR p.status = :status) AND " +
-           "(:riskLevel IS NULL OR p.riskLevel = :riskLevel)")
+    @Query(value = "SELECT * FROM patients WHERE " +
+           "(:name IS NULL OR name LIKE CONCAT('%', CAST(:name AS VARCHAR), '%')) AND " +
+           "(:patientNo IS NULL OR patient_no LIKE CONCAT('%', CAST(:patientNo AS VARCHAR), '%')) AND " +
+           "(:phone IS NULL OR phone LIKE CONCAT('%', CAST(:phone AS VARCHAR), '%')) AND " +
+           "(:gender IS NULL OR gender = :gender) AND " +
+           "(:status IS NULL OR status = :status) AND " +
+           "(:riskLevel IS NULL OR risk_level = :riskLevel) " +
+           "ORDER BY created_at DESC",
+           countQuery = "SELECT COUNT(*) FROM patients WHERE " +
+           "(:name IS NULL OR name LIKE CONCAT('%', CAST(:name AS VARCHAR), '%')) AND " +
+           "(:patientNo IS NULL OR patient_no LIKE CONCAT('%', CAST(:patientNo AS VARCHAR), '%')) AND " +
+           "(:phone IS NULL OR phone LIKE CONCAT('%', CAST(:phone AS VARCHAR), '%')) AND " +
+           "(:gender IS NULL OR gender = :gender) AND " +
+           "(:status IS NULL OR status = :status) AND " +
+           "(:riskLevel IS NULL OR risk_level = :riskLevel)",
+           nativeQuery = true)
     Page<Patient> searchPatients(
         @Param("name") String name,
         @Param("patientNo") String patientNo,
         @Param("phone") String phone,
+        @Param("gender") String gender,
         @Param("status") String status,
         @Param("riskLevel") String riskLevel,
         Pageable pageable

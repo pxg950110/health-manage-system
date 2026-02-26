@@ -25,7 +25,7 @@ public interface PatientService {
     
     PatientDTO getPatientByPatientNo(String patientNo);
     
-    Page<PatientDTO> searchPatients(String name, String patientNo, String phone, 
+    Page<PatientDTO> searchPatients(String name, String patientNo, String phone, String gender,
                                      String status, String riskLevel, Pageable pageable);
     
     Page<PatientDTO> getPatientsByStatus(String status, Pageable pageable);
@@ -81,4 +81,9 @@ public interface PatientService {
      * 确认搜索条件并执行搜索
      */
     ChatSession confirmAndSearch(String sessionId);
+
+    /**
+     * 重置对话会话
+     */
+    ChatSession resetChatSession(String sessionId);
 }

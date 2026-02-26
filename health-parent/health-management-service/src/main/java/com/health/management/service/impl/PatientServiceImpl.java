@@ -6,12 +6,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.health.management.dto.*;
 import com.health.management.entity.Patient;
 import com.health.management.entity.Tag;
-import com.health.management.feign.AIClient;
 import com.health.management.repository.HealthExamRepository;
 import com.health.management.repository.InpatientAdmissionRepository;
 import com.health.management.repository.OutpatientVisitRepository;
 import com.health.management.repository.PatientRepository;
 import com.health.management.repository.TagRepository;
+import com.health.management.service.AIService;
 import com.health.management.service.PatientService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -42,7 +42,7 @@ public class PatientServiceImpl implements PatientService {
     private final InpatientAdmissionRepository inpatientAdmissionRepository;
     private final OutpatientVisitRepository outpatientVisitRepository;
     private final HealthExamRepository healthExamRepository;
-    private final AIClient aiClient;
+    private final AIService aiService;
 
     // 存储对话会话（生产环境应使用Redis）
     private final Map<String, ChatSession> chatSessions = new ConcurrentHashMap<>();
@@ -91,9 +91,10 @@ public class PatientServiceImpl implements PatientService {
     }
 
     @Override
-    public Page<PatientDTO> searchPatients(String name, String patientNo, String phone, 
+    public Page<PatientDTO> searchPatients(String name, String patientNo, String phone, String gender,
                                            String status, String riskLevel, Pageable pageable) {
-        Page<Patient> patients = patientRepository.searchPatients(name, patientNo, phone, status, riskLevel, pageable);
+        Page<Patient> patients = patientRepository.searchPatients(name, patientNo, phone, gender,
+                status, riskLevel, pageable);
         return patients.map(this::convertToDTO);
     }
 
@@ -394,10 +395,8 @@ public class PatientServiceImpl implements PatientService {
      * 解析查询意图
      */
     private AISearchResult.QueryIntent parseQueryIntent(String query) {
-        AISearchResult.QueryIntent.QueryIntentBuilder intentBuilder = AISearchResult.QueryIntent.builder()
-                .type("search_by_condition")
-                .entities(new ArrayList<>())
-                .conditions(new ArrayList<>());
+        List<AISearchResult.QueryIntent.Entity> entities = new ArrayList<>();
+        List<AISearchResult.QueryIntent.Condition> conditions = new ArrayList<>();
 
         String lowerQuery = query.toLowerCase();
 
@@ -406,12 +405,12 @@ public class PatientServiceImpl implements PatientService {
         Matcher diseaseMatcher = diseasePattern.matcher(query);
         if (diseaseMatcher.find()) {
             String disease = diseaseMatcher.group(1);
-            intentBuilder.entities(AISearchResult.QueryIntent.Entity.builder()
+            entities.add(AISearchResult.QueryIntent.Entity.builder()
                     .type("disease")
                     .value(disease)
                     .confidence(0.9)
                     .build());
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("medicalHistory")
                     .operator("contains")
                     .value(disease)
@@ -427,21 +426,21 @@ public class PatientServiceImpl implements PatientService {
             String modifier = ageMatcher.group(2);
 
             if ("以上".equals(modifier)) {
-                intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+                conditions.add(AISearchResult.QueryIntent.Condition.builder()
                         .field("age")
                         .operator(">=")
                         .value(String.valueOf(age))
                         .displayText(age + "岁以上")
                         .build());
             } else if ("以下".equals(modifier)) {
-                intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+                conditions.add(AISearchResult.QueryIntent.Condition.builder()
                         .field("age")
                         .operator("<=")
                         .value(String.valueOf(age))
                         .displayText(age + "岁以下")
                         .build());
             } else {
-                intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+                conditions.add(AISearchResult.QueryIntent.Condition.builder()
                         .field("age")
                         .operator("~")
                         .value(String.valueOf(age))
@@ -452,28 +451,28 @@ public class PatientServiceImpl implements PatientService {
 
         // 解析年龄段
         if (query.contains("老年") || query.contains("老人")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("age")
                     .operator(">=")
                     .value("60")
                     .displayText("老年患者(60岁以上)")
                     .build());
         } else if (query.contains("中年") || query.contains("中年人")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("age")
                     .operator("between")
                     .value("40,60")
                     .displayText("中年患者(40-60岁)")
                     .build());
         } else if (query.contains("青年") || query.contains("年轻人")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("age")
                     .operator("between")
                     .value("18,40")
                     .displayText("青年患者(18-40岁)")
                     .build());
         } else if (query.contains("儿童") || query.contains("少儿") || query.contains("小孩")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("age")
                     .operator("<=")
                     .value("18")
@@ -483,14 +482,14 @@ public class PatientServiceImpl implements PatientService {
 
         // 解析性别
         if (lowerQuery.contains("男") && !lowerQuery.contains("女")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("gender")
                     .operator("=")
                     .value("male")
                     .displayText("男性")
                     .build());
         } else if (lowerQuery.contains("女")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("gender")
                     .operator("=")
                     .value("female")
@@ -500,21 +499,21 @@ public class PatientServiceImpl implements PatientService {
 
         // 解析风险等级
         if (lowerQuery.contains("高危") || lowerQuery.contains("高风险") || lowerQuery.contains("critical")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("riskLevel")
                     .operator("=")
                     .value("critical")
                     .displayText("高风险")
                     .build());
         } else if (lowerQuery.contains("中危") || lowerQuery.contains("中风险") || lowerQuery.contains("high")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("riskLevel")
                     .operator("=")
                     .value("high")
                     .displayText("中高风险")
                     .build());
         } else if (lowerQuery.contains("低风险") || lowerQuery.contains("low")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("riskLevel")
                     .operator("=")
                     .value("low")
@@ -524,14 +523,14 @@ public class PatientServiceImpl implements PatientService {
 
         // 解析状态
         if (lowerQuery.contains("住院") || lowerQuery.contains("在院")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("status")
                     .operator("=")
                     .value("hospitalized")
                     .displayText("住院中")
                     .build());
         } else if (lowerQuery.contains("出院")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("status")
                     .operator("=")
                     .value("discharged")
@@ -544,12 +543,12 @@ public class PatientServiceImpl implements PatientService {
         Matcher cityMatcher = cityPattern.matcher(query);
         if (cityMatcher.find()) {
             String city = cityMatcher.group(1);
-            intentBuilder.entities(AISearchResult.QueryIntent.Entity.builder()
+            entities.add(AISearchResult.QueryIntent.Entity.builder()
                     .type("city")
                     .value(city)
                     .confidence(0.85)
                     .build());
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("city")
                     .operator("contains")
                     .value(city)
@@ -559,28 +558,28 @@ public class PatientServiceImpl implements PatientService {
 
         // 解析血型
         if (query.contains("A型") || query.contains("血型A")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("bloodType")
                     .operator("=")
                     .value("A")
                     .displayText("A型血")
                     .build());
         } else if (query.contains("B型") || query.contains("血型B")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("bloodType")
                     .operator("=")
                     .value("B")
                     .displayText("B型血")
                     .build());
         } else if (query.contains("AB型") || query.contains("血型AB")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("bloodType")
                     .operator("=")
                     .value("AB")
                     .displayText("AB型血")
                     .build());
         } else if (query.contains("O型") || query.contains("血型O")) {
-            intentBuilder.conditions(AISearchResult.QueryIntent.Condition.builder()
+            conditions.add(AISearchResult.QueryIntent.Condition.builder()
                     .field("bloodType")
                     .operator("=")
                     .value("O")
@@ -588,7 +587,11 @@ public class PatientServiceImpl implements PatientService {
                     .build());
         }
 
-        return intentBuilder.build();
+        return AISearchResult.QueryIntent.builder()
+                .type("search_by_condition")
+                .entities(entities)
+                .conditions(conditions)
+                .build();
     }
 
     /**
@@ -840,8 +843,8 @@ public class PatientServiceImpl implements PatientService {
                 .build();
         session.getMessages().add(userMsg);
 
-        // 解析用户输入，提取搜索条件
-        ChatMessage.ExtractedConditions conditions = extractConditions(userMessage);
+        // 使用AI服务解析用户输入，提取搜索条件（支持连续对话）
+        ChatMessage.ExtractedConditions conditions = extractConditionsWithAI(userMessage, sessionId);
 
         // 构建助手回复
         String assistantReply = buildAssistantReply(conditions);
@@ -925,8 +928,344 @@ public class PatientServiceImpl implements PatientService {
         return session;
     }
 
+    @Override
+    public ChatSession resetChatSession(String sessionId) {
+        ChatSession session = chatSessions.get(sessionId);
+        if (session == null) {
+            throw new RuntimeException("会话不存在: " + sessionId);
+        }
+
+        long now = System.currentTimeMillis();
+
+        // 清空消息历史，只保留欢迎消息
+        List<ChatMessage> messages = new ArrayList<>();
+
+        // 重新添加欢迎消息
+        ChatMessage welcomeMsg = ChatMessage.builder()
+                .role("assistant")
+                .content("您好！我是您的智能检索助手。请告诉我您要查找什么样的患者，我会帮您提取搜索条件。\n\n" +
+                        "【常用检索】\n" +
+                        "1. 高血压患者\n" +
+                        "2. 糖尿病患者\n" +
+                        "3. 冠心病患者\n" +
+                        "4. 老年患者（60岁以上）\n" +
+                        "5. 住院患者\n" +
+                        "6. 高风险患者\n" +
+                        "7. 男性患者\n" +
+                        "8. 女性患者\n" +
+                        "9. A型血患者\n" +
+                        "10. 本市患者\n\n" +
+                        "您也可以直接输入自然语言描述，例如：\n" +
+                        "• \"查找60岁以上患有高血压的患者\"\n" +
+                        "• \"找出所有住院的糖尿病患者\"\n" +
+                        "• \"女性老年高危患者\"")
+                .timestamp(now)
+                .build();
+        messages.add(welcomeMsg);
+
+        session.setMessages(messages);
+        session.setConditions(null);
+        session.setSearchResults(null);
+        session.setStatus("active");
+        session.setUpdatedAt(now);
+
+        chatSessions.put(sessionId, session);
+
+        log.info("重置对话会话: {}", sessionId);
+        return session;
+    }
+
     /**
-     * 从用户消息中提取搜索条件
+     * 使用AI服务从用户消息中提取搜索条件（支持条件累积）
+     */
+    private ChatMessage.ExtractedConditions extractConditionsWithAI(String message, String sessionId) {
+        try {
+            // 获取会话和已有条件
+            ChatSession session = chatSessions.get(sessionId);
+            ChatMessage.ExtractedConditions existingConditions = null;
+
+            if (session != null && session.getConditions() != null) {
+                existingConditions = session.getConditions();
+            }
+
+            // 调用AI服务解析（会累积条件）
+            ChatMessage.ExtractedConditions newConditions = parseWithAIService(message, sessionId, existingConditions);
+
+            // 返回新条件（包含累积的结果）
+            return newConditions;
+
+        } catch (Exception e) {
+            log.warn("AI解析失败，降级使用本地解析: {}", e.getMessage());
+            // 降级到本地解析，也需要累积条件
+            ChatSession session = chatSessions.get(sessionId);
+            ChatMessage.ExtractedConditions localConditions = extractConditions(message);
+            return mergeConditions(session != null ? session.getConditions() : null, localConditions);
+        }
+    }
+
+    /**
+     * 使用AI服务解析查询（自动累积已有条件）
+     */
+    private ChatMessage.ExtractedConditions parseWithAIService(String message, String sessionId,
+                                                              ChatMessage.ExtractedConditions existingConditions) {
+        ChatSession session = chatSessions.get(sessionId);
+        List<com.health.management.dto.ChatMessage> conversationHistory = null;
+        List<AISearchResult.QueryIntent.Condition> existingApiConditions = null;
+
+        if (session != null) {
+            // 转换对话历史格式
+            if (session.getMessages() != null && !session.getMessages().isEmpty()) {
+                conversationHistory = new ArrayList<>();
+                for (ChatMessage msg : session.getMessages()) {
+                    conversationHistory.add(com.health.management.dto.ChatMessage.builder()
+                            .role(msg.getRole())
+                            .content(msg.getContent())
+                            .timestamp(msg.getTimestamp())
+                            .build());
+                }
+            }
+
+            // 转换已有条件格式
+            if (existingConditions != null) {
+                existingApiConditions = convertToApiConditions(existingConditions);
+            }
+        }
+
+        // 调用AI服务
+        AIParseResponse aiResponse = aiService.parseSearchQuery(
+                message,
+                null, // userId
+                sessionId,
+                conversationHistory,
+                existingApiConditions
+        );
+
+        if (aiResponse != null && aiResponse.getConditions() != null && !aiResponse.getConditions().isEmpty()) {
+            ChatMessage.ExtractedConditions parsed = convertAIResponseToConditions(aiResponse);
+            // 返回合并后的条件
+            return parsed;
+        }
+
+        // AI没有返回新条件，返回已有条件
+        return existingConditions != null ? existingConditions : ChatMessage.ExtractedConditions.builder().build();
+    }
+
+    /**
+     * 合并新旧条件
+     */
+    private ChatMessage.ExtractedConditions mergeConditions(ChatMessage.ExtractedConditions existing,
+                                                            ChatMessage.ExtractedConditions newConditions) {
+        if (existing == null) {
+            return newConditions;
+        }
+        if (newConditions == null) {
+            return existing;
+        }
+
+        ChatMessage.ExtractedConditions.ExtractedConditionsBuilder builder = ChatMessage.ExtractedConditions.builder();
+
+        // 合并所有字段（新条件覆盖旧的同名字段）
+        builder.name(newConditions.getName() != null ? newConditions.getName() : existing.getName());
+        builder.patientNo(newConditions.getPatientNo() != null ? newConditions.getPatientNo() : existing.getPatientNo());
+        builder.phone(newConditions.getPhone() != null ? newConditions.getPhone() : existing.getPhone());
+        builder.gender(newConditions.getGender() != null ? newConditions.getGender() : existing.getGender());
+
+        // 年龄需要特殊处理
+        if (newConditions.getAgeMin() != null || newConditions.getAgeMax() != null) {
+            builder.ageMin(newConditions.getAgeMin() != null ? newConditions.getAgeMin() : existing.getAgeMin());
+            builder.ageMax(newConditions.getAgeMax() != null ? newConditions.getAgeMax() : existing.getAgeMax());
+        } else {
+            builder.ageMin(existing.getAgeMin());
+            builder.ageMax(existing.getAgeMax());
+        }
+
+        builder.status(newConditions.getStatus() != null ? newConditions.getStatus() : existing.getStatus());
+        builder.riskLevel(newConditions.getRiskLevel() != null ? newConditions.getRiskLevel() : existing.getRiskLevel());
+        builder.city(newConditions.getCity() != null ? newConditions.getCity() : existing.getCity());
+        builder.bloodType(newConditions.getBloodType() != null ? newConditions.getBloodType() : existing.getBloodType());
+        builder.diseaseKeyword(newConditions.getDiseaseKeyword() != null ? newConditions.getDiseaseKeyword() : existing.getDiseaseKeyword());
+
+        // 合并描述列表
+        List<String> descriptions = new ArrayList<>();
+        if (existing.getDescriptions() != null) {
+            descriptions.addAll(existing.getDescriptions());
+        }
+        if (newConditions.getDescriptions() != null) {
+            // 只添加新条件中的描述（去重）
+            for (String desc : newConditions.getDescriptions()) {
+                if (!descriptions.contains(desc)) {
+                    descriptions.add(desc);
+                }
+            }
+        }
+        builder.descriptions(descriptions);
+
+        return builder.build();
+    }
+
+    /**
+     * 将ExtractedConditions转换为API条件格式
+     */
+    private List<AISearchResult.QueryIntent.Condition> convertToApiConditions(ChatMessage.ExtractedConditions conditions) {
+        List<AISearchResult.QueryIntent.Condition> apiConditions = new ArrayList<>();
+
+        if (conditions.getName() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("name").operator("=").value(conditions.getName())
+                    .displayText("患者姓名: " + conditions.getName()).build());
+        }
+        if (conditions.getGender() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("gender").operator("=").value(conditions.getGender())
+                    .displayText("性别: " + ("male".equals(conditions.getGender()) ? "男" : "女")).build());
+        }
+        if (conditions.getAgeMin() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("age").operator(">=").value(String.valueOf(conditions.getAgeMin()))
+                    .displayText(conditions.getAgeMin() + "岁以上").build());
+        }
+        if (conditions.getAgeMax() != null) {
+            // 如果已经有最小值，需要更新range
+            // 简化处理：这里假设ageMax单独出现时的情况
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("age").operator("<=").value(String.valueOf(conditions.getAgeMax()))
+                    .displayText(conditions.getAgeMax() + "岁以下").build());
+        }
+        if (conditions.getDiseaseKeyword() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("medicalHistory").operator("contains").value(conditions.getDiseaseKeyword())
+                    .displayText("患有" + conditions.getDiseaseKeyword()).build());
+        }
+        if (conditions.getStatus() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("status").operator("=").value(conditions.getStatus())
+                    .displayText(getStatusDisplayName(conditions.getStatus())).build());
+        }
+        if (conditions.getRiskLevel() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("riskLevel").operator("=").value(conditions.getRiskLevel())
+                    .displayText(getRiskLevelDisplayName(conditions.getRiskLevel())).build());
+        }
+        if (conditions.getCity() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("city").operator("contains").value(conditions.getCity())
+                    .displayText("城市: " + conditions.getCity()).build());
+        }
+        if (conditions.getBloodType() != null) {
+            apiConditions.add(AISearchResult.QueryIntent.Condition.builder()
+                    .field("bloodType").operator("=").value(conditions.getBloodType())
+                    .displayText("血型: " + conditions.getBloodType() + "型").build());
+        }
+
+        return apiConditions;
+    }
+
+    /**
+     * 将AI响应转换为ExtractedConditions
+     */
+    private ChatMessage.ExtractedConditions convertAIResponseToConditions(AIParseResponse aiResponse) {
+        ChatMessage.ExtractedConditions.ExtractedConditionsBuilder builder = ChatMessage.ExtractedConditions.builder();
+        List<String> descriptions = new ArrayList<>();
+
+        for (AIParseResponse.SearchCondition condition : aiResponse.getConditions()) {
+            String field = condition.getField();
+            String operator = condition.getOperator();
+            String value = condition.getValue();
+
+            switch (field) {
+                case "name":
+                    builder.name(value);
+                    descriptions.add("患者姓名: " + value);
+                    break;
+                case "patientNo":
+                    builder.patientNo(value);
+                    descriptions.add("患者编号: " + value);
+                    break;
+                case "phone":
+                    builder.phone(value);
+                    descriptions.add("手机号: " + value);
+                    break;
+                case "gender":
+                    builder.gender(value);
+                    descriptions.add("性别: " + ("male".equals(value) ? "男" : "女"));
+                    break;
+                case "age":
+                    if (">=".equals(operator)) {
+                        builder.ageMin(Integer.parseInt(value));
+                        descriptions.add("年龄: " + value + "岁以上");
+                    } else if ("<=".equals(operator)) {
+                        builder.ageMax(Integer.parseInt(value));
+                        descriptions.add("年龄: " + value + "岁以下");
+                    } else if (operator.contains(",")) {
+                        String[] ages = value.split(",");
+                        builder.ageMin(Integer.parseInt(ages[0]));
+                        builder.ageMax(Integer.parseInt(ages[1]));
+                        descriptions.add("年龄: " + value + "岁");
+                    } else {
+                        // 精确匹配，设置范围
+                        int age = Integer.parseInt(value);
+                        builder.ageMin(Math.max(0, age - 5));
+                        builder.ageMax(age + 5);
+                        descriptions.add("年龄: " + value + "岁左右");
+                    }
+                    break;
+                case "status":
+                    builder.status(value);
+                    String statusText = getStatusDisplayName(value);
+                    descriptions.add("状态: " + statusText);
+                    break;
+                case "riskLevel":
+                    builder.riskLevel(value);
+                    String riskText = getRiskLevelDisplayName(value);
+                    descriptions.add("风险等级: " + riskText);
+                    break;
+                case "city":
+                    builder.city(value);
+                    descriptions.add("城市: " + value);
+                    break;
+                case "bloodType":
+                    builder.bloodType(value);
+                    descriptions.add("血型: " + value + "型");
+                    break;
+                case "medicalHistory":
+                    builder.diseaseKeyword(value);
+                    descriptions.add("疾病: " + value);
+                    break;
+            }
+        }
+
+        builder.descriptions(descriptions);
+        return builder.build();
+    }
+
+    /**
+     * 获取状态显示名称
+     */
+    private String getStatusDisplayName(String status) {
+        switch (status) {
+            case "active": return "在院";
+            case "hospitalized": return "住院中";
+            case "discharged": return "已出院";
+            case "archived": return "已归档";
+            default: return status;
+        }
+    }
+
+    /**
+     * 获取风险等级显示名称
+     */
+    private String getRiskLevelDisplayName(String riskLevel) {
+        switch (riskLevel) {
+            case "critical": return "高危";
+            case "high": return "中高危";
+            case "medium": return "中危";
+            case "low": return "低危";
+            default: return riskLevel;
+        }
+    }
+
+    /**
+     * 从用户消息中提取搜索条件（本地解析降级方案）
      */
     private ChatMessage.ExtractedConditions extractConditions(String message) {
         ChatMessage.ExtractedConditions.ExtractedConditionsBuilder builder = ChatMessage.ExtractedConditions.builder();
@@ -1118,11 +1457,42 @@ public class PatientServiceImpl implements PatientService {
         String name = conditions.getName();
         String patientNo = conditions.getPatientNo();
         String phone = conditions.getPhone();
+        String gender = conditions.getGender();
         String status = conditions.getStatus();
         String riskLevel = conditions.getRiskLevel();
+        Integer ageMin = conditions.getAgeMin();
+        Integer ageMax = conditions.getAgeMax();
 
         // 基础搜索
-        Page<PatientDTO> results = searchPatients(name, patientNo, phone, status, riskLevel, pageable);
+        Page<PatientDTO> results = searchPatients(name, patientNo, phone, gender,
+                status, riskLevel, pageable);
+
+        // 年龄过滤（后处理）
+        if (ageMin != null || ageMax != null) {
+            List<PatientDTO> filtered = results.getContent().stream()
+                    .filter(p -> {
+                        if (p.getAge() == null) return false;
+                        if (ageMin != null && p.getAge() < ageMin) return false;
+                        if (ageMax != null && p.getAge() > ageMax) return false;
+                        return true;
+                    })
+                    .toList();
+
+            // 获取总数
+            long total = filtered.size();
+
+            // 分页处理
+            int pageSize = pageable.getPageSize();
+            int pageNumber = pageable.getPageNumber();
+            int fromIndex = (int) Math.min(pageNumber * pageSize, filtered.size());
+            int toIndex = (int) Math.min((pageNumber + 1) * pageSize, filtered.size());
+
+            List<PatientDTO> pagedResults = fromIndex < filtered.size()
+                    ? filtered.subList(fromIndex, toIndex)
+                    : List.of();
+
+            results = new org.springframework.data.domain.PageImpl<>(pagedResults, pageable, total);
+        }
 
         // 如果有疾病关键词，需要过滤结果（这里简化处理，实际应该在数据库层查询）
         if (conditions.getDiseaseKeyword() != null) {

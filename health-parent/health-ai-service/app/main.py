@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pythonjsonlogger import jsonlogger
 
 from app.config import settings
-from app.api import analysis, conversation, prompt_optimize, rate_limit
+from app.api import analysis, conversation, prompt_optimize, rate_limit, smart_search
 from app.nacos_client import nacos_registry
 
 
@@ -72,6 +72,7 @@ app.include_router(conversation.router)
 app.include_router(prompt_optimize.router)
 app.include_router(rate_limit.router)
 app.include_router(rate_limit.user_router)
+app.include_router(smart_search.router)
 
 
 @app.get("/")

@@ -90,7 +90,17 @@
       "Bash(cmd //c \"for /f \"\"tokens=5\"\" %a in \\(''netstat -ano ^| findstr :9106 ^| findstr LISTENING''\\) do taskkill /F /PID %a\")",
       "Bash(xargs:*)",
       "Bash(cmd:*)",
-      "Bash(git fetch:*)"
+      "Bash(git fetch:*)",
+      "Bash(echo:*)",
+      "Bash(tasklist:*)",
+      "Bash(SESSION=\"7bca00a7-8a35-4341-8b4b-7f85ae1ec1e7\")",
+      "Bash({\"query\": \"女性患者\"})",
+      "Bash(EOF)",
+      "Bash({\"query\": \"还要高血压\", \"existing_conditions\": [{\"field\": \"gender\", \"operator\": \"=\", \"value\": \"female\", \"display_text\": \"女性\"}]})",
+      "Bash(pkill:*)",
+      "Bash({\"query\": \"高血压3天内手术\"})",
+      "Bash({\"query\": \"female patient with hypertension\"})",
+      "Bash({\"query\": \"female patients\"})"
     ]
   }
 }

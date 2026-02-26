@@ -27,3 +27,8 @@ spring:
       exclude: static/**,public/**
     livereload:
       enabled: true
+
+# AI服务配置
+ai:
+  service:
+    url: http://localhost:8085
