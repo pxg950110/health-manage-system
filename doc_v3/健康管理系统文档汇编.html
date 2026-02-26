@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康管理系统 V3.0 - 文档汇编</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        .cover {
+            text-align: center;
+            padding: 100px 0;
+            page-break-after: always;
+        }
+        .cover h1 {
+            font-size: 36px;
+            color: #1a1f36;
+            margin-bottom: 20px;
+        }
+        .cover h2 {
+            font-size: 24px;
+            color: #666;
+            font-weight: normal;
+        }
+        .cover .version {
+            margin-top: 60px;
+            font-size: 18px;
+            color: #888;
+        }
+        .cover .date {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #888;
+        }
+        h1 {
+            font-size: 28px;
+            color: #1a1f36;
+            border-bottom: 3px solid #00d4aa;
+            padding-bottom: 10px;
+            margin: 40px 0 20px;
+            page-break-before: always;
+        }
+        h2 {
+            font-size: 22px;
+            color: #252d4a;
+            margin: 30px 0 15px;
+        }
+        h3 {
+            font-size: 18px;
+            color: #333;
+            margin: 20px 0 10px;
+        }
+        h4 {
+            font-size: 16px;
+            color: #444;
+            margin: 15px 0 8px;
+        }
+        p {
+            margin: 10px 0;
+            text-align: justify;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background: #f5f7fa;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+        code, pre {
+            background: #f5f7fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 13px;
+        }
+        pre {
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        ul, ol {
+            margin: 10px 0 10px 30px;
+        }
+        li {
+            margin: 5px 0;
+        }
+        .toc {
+            page-break-after: always;
+            padding: 20px 0;
+        }
+        .toc h2 {
+            margin-bottom: 20px;
+        }
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        .toc li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .toc a {
+            color: #333;
+            text-decoration: none;
+        }
+        .highlight {
+            background: #e8f5f1;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00d4aa;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #fef0f0;
+            border-left-color: #f56c6c;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+        @media print {
+            body {
+                padding: 0;
+            }
+            .cover {
+                padding: 150px 0;
+            }
+        }
+        @media screen {
+            body {
+                box-shadow: 0 0 20px rgba(0,0,0,0.1);
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+    <h1>健康管理系统</h1>
+    <h2>Health Manager System</h2>
+    <div class="version">版本 V3.0</div>
+    <div class="date">2024年2月</div>
+    <div style="margin-top: 80px; color: #888;">
+        <p>产品需求文档 | 系统架构文档</p>
+        <p>CDR数据模型 | API接口文档 | 操作手册</p>
+    </div>
+</div>
+
+<!-- 目录 -->
+<div class="toc">
+    <h2>目录</h2>
+    <ul>
+        <li><a href="#part1">第一部分：产品需求文档（PRD）</a></li>
+        <li>　　1. 产品概述</li>
+        <li>　　2. 用户角色</li>
+        <li>　　3. 功能模块</li>
+        <li>　　4. 技术架构</li>
+        <li><a href="#part2">第二部分：系统架构文档</a></li>
+        <li>　　1. 架构概述</li>
+        <li>　　2. 微服务设计</li>
+        <li>　　3. 数据架构</li>
+        <li><a href="#part3">第三部分：CDR数据模型</a></li>
+        <li>　　1. CDR概述</li>
+        <li>　　2. 数据域划分</li>
+        <li>　　3. 核心表结构</li>
+        <li><a href="#part4">第四部分：API接口文档</a></li>
+        <li>　　1. 认证接口</li>
+        <li>　　2. 患者管理接口</li>
+        <li>　　3. CDR数据接口</li>
+        <li><a href="#part5">第五部分：操作手册</a></li>
+        <li>　　1. 系统登录</li>
+        <li>　　2. 患者管理</li>
+        <li>　　3. 慢病管理</li>
+        <li>　　4. 随访管理</li>
+    </ul>
+</div>
+
+<!-- 第一部分 -->
+<h1 id="part1">第一部分：产品需求文档（PRD）</h1>
+
+<h2>文档信息</h2>
+<table>
+    <tr><th>项目</th><th>内容</th></tr>
+    <tr><td>产品名称</td><td>健康管理系统（Health Manager System）</td></tr>
+    <tr><td>版本</td><td>V3.0</td></tr>
+    <tr><td>编写日期</td><td>2024年2月</td></tr>
+    <tr><td>文档状态</td><td>正式发布</td></tr>
+</table>
+
+<h2>1. 产品概述</h2>
+
+<h3>1.1 产品背景</h3>
+<p>随着人口老龄化加剧和慢性病患者数量持续增长，传统的医疗健康管理模式已难以满足日益增长的健康管理需求。本系统旨在通过信息化手段，整合医疗机构的患者数据，建立以患者为中心的健康档案管理体系，实现对慢性病患者的全生命周期管理。</p>
+
+<h3>1.2 产品定位</h3>
+<p>本系统定位为<strong>医疗机构级健康管理系统</strong>，主要服务于：</p>
+<ul>
+    <li>医院慢病管理中心</li>
+    <li>社区卫生服务中心</li>
+    <li>健康体检机构</li>
+    <li>养老服务机构</li>
+</ul>
+
+<h3>1.3 核心价值</h3>
+<ol>
+    <li><strong>数据整合</strong>：整合HIS、LIS、PACS等多系统数据，建立统一的患者主索引（EMPI）</li>
+    <li><strong>智能管理</strong>：AI辅助疾病风险评估、随访计划制定、健康干预建议</li>
+    <li><strong>全流程追踪</strong>：实现患者从入院到出院、从门诊到随访的全流程健康管理</li>
+    <li><strong>决策支持</strong>：提供多维度统计分析，辅助管理决策</li>
+</ol>
+
+<h2>2. 用户角色</h2>
+
+<h3>2.1 角色定义</h3>
+<table>
+    <tr><th>角色</th><th>职责</th><th>主要功能</th></tr>
+    <tr><td>系统管理员</td><td>系统配置、用户管理</td><td>用户管理、权限配置、系统设置</td></tr>
+    <tr><td>医生</td><td>诊疗、慢病管理</td><td>患者管理、慢病档案、随访管理</td></tr>
+    <tr><td>护士</td><td>护理、随访执行</td><td>随访执行、健康档案维护</td></tr>
+    <tr><td>健康管理师</td><td>健康评估、干预</td><td>健康评估、干预计划</td></tr>
+    <tr><td>操作员</td><td>数据录入、维护</td><td>数据录入、信息维护</td></tr>
+</table>
+
+<h2>3. 功能模块</h2>
+
+<h3>3.1 模块总览</h3>
+<pre>
+健康管理系统
+├── 患者管理
+│   ├── 患者列表
+│   ├── 患者详情
+│   ├── AI智能检索
+│   └── 患者导入
+├── 慢病管理
+│   ├── 慢病档案
+│   ├── 风险评估
+│   └── 管理计划
+├── 随访管理
+│   ├── 随访计划
+│   ├── 随访执行
+│   └── 随访记录
+├── 问卷管理
+│   ├── 问卷模板
+│   ├── 问卷填写
+│   └── 问卷分析
+├── CDR数据中心
+│   ├── 检验数据
+│   ├── 检查数据
+│   └── 处方数据
+└── 系统管理
+    ├── 用户管理
+    ├── 科室管理
+    └── 标签管理
+</pre>
+
+<h3>3.2 支持的慢病类型</h3>
+<table>
+    <tr><th>疾病类型</th><th>ICD-10编码</th><th>管理特点</th></tr>
+    <tr><td>高血压</td><td>I10</td><td>血压监测、用药管理</td></tr>
+    <tr><td>糖尿病</td><td>E11.9</td><td>血糖监测、并发症筛查</td></tr>
+    <tr><td>冠心病</td><td>I25.1</td><td>心电图监测、随访</td></tr>
+    <tr><td>脑卒中</td><td>I63.9</td><td>康复评估、二级预防</td></tr>
+    <tr><td>慢阻肺</td><td>J44</td><td>肺功能监测、健康教育</td></tr>
+</table>
+
+<h2>4. 技术架构</h2>
+
+<h3>4.1 技术栈</h3>
+<table>
+    <tr><th>层次</th><th>技术选型</th></tr>
+    <tr><td>前端</td><td>Vue 3 + TypeScript + Element Plus</td></tr>
+    <tr><td>后端</td><td>Spring Boot 3 + Spring Cloud</td></tr>
+    <tr><td>数据库</td><td>PostgreSQL 15</td></tr>
+    <tr><td>缓存</td><td>Redis 7</td></tr>
+    <tr><td>AI服务</td><td>Python + FastAPI + GLM</td></tr>
+</table>
+
+<!-- 第二部分 -->
+<h1 id="part2">第二部分：系统架构文档</h1>
+
+<h2>1. 架构概述</h2>
+
+<h3>1.1 设计目标</h3>
+<ul>
+    <li><strong>高可用</strong>：系统可用性 ≥ 99.9%</li>
+    <li><strong>高性能</strong>：页面响应 < 2秒，支持100+并发</li>
+    <li><strong>可扩展</strong>：支持水平扩展，模块化设计</li>
+    <li><strong>安全性</strong>：数据加密传输，权限精细控制</li>
+</ul>
+
+<h3>1.2 系统架构图</h3>
+<pre>
+┌─────────────────────────────────────────────────────────┐
+│                      客户端层                            │
+│              Web Browser / Mobile App                   │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│                      网关层                              │
+│            Nginx / Spring Cloud Gateway                 │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│                    应用服务层                            │
+│  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐          │
+│  │用户服务│ │患者服务│ │慢病服务│ │ AI服务 │          │
+│  └────────┘ └────────┘ └────────┘ └────────┘          │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│                    数据服务层                            │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
+│  │PostgreSQL│ │  Redis   │ │ RabbitMQ │ │  Nacos   │  │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘  │
+└─────────────────────────────────────────────────────────┘
+</pre>
+
+<h2>2. 微服务设计</h2>
+
+<h3>2.1 服务列表</h3>
+<table>
+    <tr><th>服务</th><th>端口</th><th>说明</th></tr>
+    <tr><td>health-gateway</td><td>8080</td><td>API网关</td></tr>
+    <tr><td>health-auth-service</td><td>8081</td><td>认证授权</td></tr>
+    <tr><td>health-user-service</td><td>8082</td><td>用户管理</td></tr>
+    <tr><td>health-management-service</td><td>8083</td><td>核心业务</td></tr>
+    <tr><td>health-questionnaire-service</td><td>8084</td><td>问卷管理</td></tr>
+    <tr><td>health-ai-service</td><td>8086</td><td>AI智能服务</td></tr>
+</table>
+
+<!-- 第三部分 -->
+<h1 id="part3">第三部分：CDR数据模型</h1>
+
+<h2>1. CDR概述</h2>
+<p>CDR（Clinical Data Repository，临床数据仓库）是医疗机构的临床数据集中存储中心，整合来自HIS、LIS、PACS、EMR等多个业务系统的临床数据。</p>
+
+<h2>2. 数据域划分</h2>
+<table>
+    <tr><th>数据域</th><th>主要实体</th></tr>
+    <tr><td>患者域</td><td>Patient, EMPI</td></tr>
+    <tr><td>诊疗域</td><td>Visit, Diagnosis</td></tr>
+    <tr><td>检验域</td><td>LabOrder, LabReport, LabResult</td></tr>
+    <tr><td>检查域</td><td>ExamOrder, ExamReport</td></tr>
+    <tr><td>处方域</td><td>Prescription, PrescriptionItem</td></tr>
+    <tr><td>手术域</td><td>Surgery, Anesthesia</td></tr>
+    <tr><td>病案域</td><td>MedicalRecord</td></tr>
+</table>
+
+<h2>3. 核心表结构</h2>
+
+<h3>3.1 检验报告表 (cdr_lab_report)</h3>
+<table>
+    <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+    <tr><td>id</td><td>BIGSERIAL</td><td>主键</td></tr>
+    <tr><td>empi</td><td>VARCHAR(50)</td><td>EMPI编号</td></tr>
+    <tr><td>report_no</td><td>VARCHAR(50)</td><td>报告编号</td></tr>
+    <tr><td>exam_type</td><td>VARCHAR(50)</td><td>检验类型</td></tr>
+    <tr><td>report_date</td><td>TIMESTAMP</td><td>报告时间</td></tr>
+</table>
+
+<h3>3.2 手术记录表 (cdr_surgery_record)</h3>
+<table>
+    <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+    <tr><td>id</td><td>BIGSERIAL</td><td>主键</td></tr>
+    <tr><td>empi</td><td>VARCHAR(50)</td><td>EMPI编号</td></tr>
+    <tr><td>surgery_name</td><td>VARCHAR(200)</td><td>手术名称</td></tr>
+    <tr><td>surgery_date</td><td>TIMESTAMP</td><td>手术时间</td></tr>
+    <tr><td>surgeon</td><td>VARCHAR(50)</td><td>术者</td></tr>
+</table>
+
+<h3>3.3 病案首页表 (cdr_medical_record)</h3>
+<table>
+    <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+    <tr><td>id</td><td>BIGSERIAL</td><td>主键</td></tr>
+    <tr><td>empi</td><td>VARCHAR(50)</td><td>EMPI编号</td></tr>
+    <tr><td>record_no</td><td>VARCHAR(50)</td><td>病案号</td></tr>
+    <tr><td>admission_date</td><td>TIMESTAMP</td><td>入院时间</td></tr>
+    <tr><td>discharge_date</td><td>TIMESTAMP</td><td>出院时间</td></tr>
+</table>
+
+<!-- 第四部分 -->
+<h1 id="part4">第四部分：API接口文档</h1>
+
+<h2>1. 认证接口</h2>
+
+<h3>1.1 用户登录</h3>
+<p><strong>请求</strong></p>
+<pre>POST /auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}</pre>
+
+<p><strong>响应</strong></p>
+<pre>{
+  "code": 200,
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIs...",
+    "user": {
+      "id": 1,
+      "username": "admin",
+      "role": "admin"
+    }
+  }
+}</pre>
+
+<h2>2. 患者管理接口</h2>
+
+<h3>2.1 获取患者列表</h3>
+<pre>GET /management/patients/search?name=张三&page=0&size=10
+Authorization: Bearer {token}</pre>
+
+<h3>2.2 AI智能搜索</h3>
+<pre>POST /management/patients/ai-search
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "query": "65岁以上有高血压的男性患者",
+  "searchType": "hybrid",
+  "size": 20
+}</pre>
+
+<p><strong>响应</strong></p>
+<pre>{
+  "code": 200,
+  "data": {
+    "originalQuery": "65岁以上有高血压的男性患者",
+    "intent": {
+      "conditions": [
+        { "field": "age", "operator": ">=", "value": "65" },
+        { "field": "medicalHistory", "operator": "contains", "value": "高血压" }
+      ]
+    },
+    "patients": [...],
+    "total": 15
+  }
+}</pre>
+
+<h2>3. CDR数据接口</h2>
+
+<h3>3.1 获取检验报告</h3>
+<pre>GET /cdr/lab/reports?empi=P20240001&page=0&size=10
+Authorization: Bearer {token}</pre>
+
+<h3>3.2 获取检查报告</h3>
+<pre>GET /cdr/exam/reports?empi=P20240001&page=0&size=10
+Authorization: Bearer {token}</pre>
+
+<!-- 第五部分 -->
+<h1 id="part5">第五部分：操作手册</h1>
+
+<h2>1. 系统登录</h2>
+<ol>
+    <li>打开浏览器，访问系统地址</li>
+    <li>输入用户名和密码</li>
+    <li>点击「登录」按钮</li>
+</ol>
+
+<h2>2. 患者管理</h2>
+
+<h3>2.1 搜索患者</h3>
+<ul>
+    <li>在搜索区域输入姓名、病历号或手机号</li>
+    <li>选择状态和风险等级筛选</li>
+    <li>点击「搜索」</li>
+</ul>
+
+<h3>2.2 AI智能检索</h3>
+<ol>
+    <li>点击「对话检索」按钮</li>
+    <li>输入自然语言查询，如："65岁以上有高血压的男性患者"</li>
+    <li>AI解析后返回匹配结果</li>
+</ol>
+
+<h3>2.3 新增患者</h3>
+<ol>
+    <li>点击「新增患者」</li>
+    <li>填写患者基本信息</li>
+    <li>点击「保存」</li>
+</ol>
+
+<h2>3. 慢病管理</h2>
+
+<h3>3.1 新建慢病档案</h3>
+<ol>
+    <li>选择患者</li>
+    <li>选择疾病类型</li>
+    <li>填写诊断信息</li>
+    <li>设置管理计划</li>
+    <li>保存档案</li>
+</ol>
+
+<h2>4. 随访管理</h2>
+
+<h3>4.1 执行随访</h3>
+<ol>
+    <li>在待办列表选择患者</li>
+    <li>点击「开始随访」</li>
+    <li>记录随访内容</li>
+    <li>点击「完成」</li>
+</ol>
+
+<h2>5. 问卷管理</h2>
+
+<h3>5.1 创建问卷模板</h3>
+<ol>
+    <li>点击「新增问卷」</li>
+    <li>填写基本信息</li>
+    <li>添加问题</li>
+    <li>保存模板</li>
+</ol>
+
+<!-- 附录 -->
+<h1>附录</h1>
+
+<h2>术语表</h2>
+<table>
+    <tr><th>术语</th><th>说明</th></tr>
+    <tr><td>EMPI</td><td>企业级主患者索引（Enterprise Master Patient Index）</td></tr>
+    <tr><td>CDR</td><td>临床数据仓库（Clinical Data Repository）</td></tr>
+    <tr><td>HIS</td><td>医院信息系统（Hospital Information System）</td></tr>
+    <tr><td>LIS</td><td>实验室信息系统（Laboratory Information System）</td></tr>
+    <tr><td>PACS</td><td>影像归档和通信系统</td></tr>
+</table>
+
+<div style="text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid #eee; color: #888;">
+    <p>健康管理系统 V3.0</p>
+    <p>© 2024 All Rights Reserved</p>
+</div>
+
+<script>
+    // 打印提示
+    window.onload = function() {
+        console.log('按 Ctrl+P 可将此页面保存为PDF');
+    }
+</script>
+
+</body>
+</html>
