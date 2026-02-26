@@ -1,0 +1,101 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view class="user-info" wx:if="{{patientInfo}}">
+      <image class="avatar" src="{{patientInfo.avatar || '/assets/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="user-content">
+        <view class="user-name">{{patientInfo.name}}</view>
+        <view class="user-meta">
+          <text>{{patientInfo.gender === 'male' ? '男' : '女'}}</text>
+          <text class="divider-text">|</text>
+          <text>{{patientInfo.age}}岁</text>
+        </view>
+      </view>
+      <view class="risk-tag tag-{{patientInfo.riskLevel}}">
+        {{riskLevelText[patientInfo.riskLevel] || '未知'}}风险
+      </view>
+    </view>
+    <view class="user-info" wx:else>
+      <view class="login-tip" bindtap="goLogin">点击登录</view>
+    </view>
+  </view>
+
+  <!-- 健康概览 -->
+  <view class="section">
+    <view class="section-title">健康概览</view>
+    <view class="stat-grid">
+      <view class="stat-item">
+        <view class="stat-value">{{healthStats.bloodPressure || '--'}}</view>
+        <view class="stat-label">血压(mmHg)</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{healthStats.bloodSugar || '--'}}</view>
+        <view class="stat-label">血糖(mmol/L)</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{healthStats.heartRate || '--'}}</view>
+        <view class="stat-label">心率(次/分)</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{healthStats.weight || '--'}}</view>
+        <view class="stat-label">体重(kg)</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待办事项 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">待办事项</view>
+      <view class="section-more" bindtap="goFollowUp">查看全部</view>
+    </view>
+    <view class="todo-list" wx:if="{{todoList.length > 0}}">
+      <view class="todo-item" wx:for="{{todoList}}" wx:key="id" bindtap="goFollowUpDetail" data-id="{{item.id}}">
+        <view class="todo-icon">
+          <image src="/assets/icons/followup-{{item.type}}.png" mode="aspectFit" />
+        </view>
+        <view class="todo-content">
+          <view class="todo-title">{{item.title}}</view>
+          <view class="todo-date">{{item.date}}</view>
+        </view>
+        <view class="todo-status tag-{{item.status}}">{{item.statusText}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <image class="empty-icon" src="/assets/images/empty-todo.png" mode="aspectFit" />
+      <view class="empty-text">暂无待办事项</view>
+    </view>
+  </view>
+
+  <!-- 健康提醒 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">健康提醒</view>
+    </view>
+    <view class="reminder-list" wx:if="{{reminderList.length > 0}}">
+      <view class="reminder-item" wx:for="{{reminderList}}" wx:key="id">
+        <view class="reminder-icon">
+          <image src="/assets/icons/reminder-{{item.level}}.png" mode="aspectFit" />
+        </view>
+        <view class="reminder-content">
+          <view class="reminder-title">{{item.title}}</view>
+          <view class="reminder-desc">{{item.description}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="section">
+    <view class="section-title">快捷功能</view>
+    <view class="quick-grid">
+      <view class="quick-item" wx:for="{{quickActions}}" wx:key="id" bindtap="handleQuickAction" data-action="{{item.action}}">
+        <view class="quick-icon" style="background: {{item.color}}">
+          <image src="{{item.icon}}" mode="aspectFit" />
+        </view>
+        <view class="quick-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+</view>

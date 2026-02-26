@@ -1,0 +1,122 @@
+<!--pages/health/health.wxml-->
+<view class="container">
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === 'record' ? 'active' : ''}}" bindtap="switchTab" data-tab="record">
+      健康记录
+    </view>
+    <view class="tab-item {{activeTab === 'lab' ? 'active' : ''}}" bindtap="switchTab" data-tab="lab">
+      检验报告
+    </view>
+    <view class="tab-item {{activeTab === 'exam' ? 'active' : ''}}" bindtap="switchTab" data-tab="exam">
+      检查报告
+    </view>
+    <view class="tab-item {{activeTab === 'diagnosis' ? 'active' : ''}}" bindtap="switchTab" data-tab="diagnosis">
+      诊断记录
+    </view>
+  </view>
+
+  <!-- 健康记录 -->
+  <view class="content" wx:if="{{activeTab === 'record'}}">
+    <!-- 血压记录 -->
+    <view class="record-section">
+      <view class="section-header">
+        <view class="section-title">血压记录</view>
+        <view class="section-action" bindtap="recordBP">记录</view>
+      </view>
+      <view class="chart-container">
+        <ec-canvas id="bpChart" canvas-id="bpChart" ec="{{bpChartEc}}"></ec-canvas>
+      </view>
+      <view class="record-list">
+        <view class="record-item" wx:for="{{bpRecords}}" wx:key="id">
+          <view class="record-date">{{item.date}}</view>
+          <view class="record-value">{{item.systolic}}/{{item.diastolic}} mmHg</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 血糖记录 -->
+    <view class="record-section">
+      <view class="section-header">
+        <view class="section-title">血糖记录</view>
+        <view class="section-action" bindtap="recordBS">记录</view>
+      </view>
+      <view class="chart-container">
+        <ec-canvas id="bsChart" canvas-id="bsChart" ec="{{bsChartEc}}"></ec-canvas>
+      </view>
+    </view>
+  </view>
+
+  <!-- 检验报告 -->
+  <view class="content" wx:if="{{activeTab === 'lab'}}">
+    <view class="report-list">
+      <view class="report-item" wx:for="{{labReports}}" wx:key="id" bindtap="viewLabReport" data-id="{{item.id}}">
+        <view class="report-icon">
+          <image src="/assets/icons/lab.png" mode="aspectFit" />
+        </view>
+        <view class="report-content">
+          <view class="report-title">{{item.examType}}</view>
+          <view class="report-meta">
+            <text>{{item.reportDate}}</text>
+            <text class="report-status {{item.hasAbnormal ? 'abnormal' : 'normal'}}">
+              {{item.hasAbnormal ? '有异常' : '正常'}}
+            </text>
+          </view>
+        </view>
+        <view class="report-arrow">
+          <image src="/assets/icons/arrow-right.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{labReports.length === 0}}">
+      <image class="empty-icon" src="/assets/images/empty-report.png" mode="aspectFit" />
+      <view class="empty-text">暂无检验报告</view>
+    </view>
+  </view>
+
+  <!-- 检查报告 -->
+  <view class="content" wx:if="{{activeTab === 'exam'}}">
+    <view class="report-list">
+      <view class="report-item" wx:for="{{examReports}}" wx:key="id" bindtap="viewExamReport" data-id="{{item.id}}">
+        <view class="report-icon">
+          <image src="/assets/icons/exam.png" mode="aspectFit" />
+        </view>
+        <view class="report-content">
+          <view class="report-title">{{item.examType}}</view>
+          <view class="report-meta">
+            <text>{{item.examPart}}</text>
+            <text>{{item.reportDate}}</text>
+          </view>
+        </view>
+        <view class="report-arrow">
+          <image src="/assets/icons/arrow-right.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{examReports.length === 0}}">
+      <image class="empty-icon" src="/assets/images/empty-report.png" mode="aspectFit" />
+      <view class="empty-text">暂无检查报告</view>
+    </view>
+  </view>
+
+  <!-- 诊断记录 -->
+  <view class="content" wx:if="{{activeTab === 'diagnosis'}}">
+    <view class="timeline">
+      <view class="timeline-item" wx:for="{{diagnosisList}}" wx:key="id">
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <view class="timeline-date">{{item.visitDate}}</view>
+          <view class="timeline-card">
+            <view class="diagnosis-type">{{item.visitType}}</view>
+            <view class="diagnosis-name">{{item.diagnosisName}}</view>
+            <view class="diagnosis-dept">{{item.deptName}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{diagnosisList.length === 0}}">
+      <image class="empty-icon" src="/assets/images/empty-diagnosis.png" mode="aspectFit" />
+      <view class="empty-text">暂无诊断记录</view>
+    </view>
+  </view>
+</view>
