@@ -12,33 +12,34 @@ import java.time.LocalDateTime;
 public class Patient {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "patient_id")
     private Long id;
 
     @Column(name = "user_id")
     private Long userId;
 
-    @Column(name = "patient_no", unique = true, nullable = false, length = 50)
+    @Column(name = "patient_number", unique = true, nullable = false, length = 50)
     private String patientNo;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "full_name", nullable = false, length = 100)
     private String name;
 
-    @Column(name = "id_card", length = 18)
+    @Column(name = "id_number", length = 50)
     private String idCard;
 
-    @Column(length = 10)
+    @Column(name = "gender_code", length = 2)
     private String gender;
 
-    @Column(name = "birth_date")
+    @Column(name = "date_of_birth")
     private LocalDate birthDate;
 
-    @Column(length = 20)
+    @Column(name = "phone_number", length = 20)
     private String phone;
 
-    @Column(name = "emergency_contact", length = 100)
+    @Column(name = "emergency_contact_name", length = 100)
     private String emergencyContact;
 
-    @Column(name = "emergency_phone", length = 20)
+    @Column(name = "emergency_contact_phone", length = 20)
     private String emergencyPhone;
 
     @Column(length = 50)
