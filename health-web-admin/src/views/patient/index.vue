@@ -2,6 +2,10 @@
   <div class="patient-list-page">
     <PageHeader :title="$t('patient.title')" :subtitle="$t('patient.subtitle')">
       <template #actions>
+        <el-button @click="showChatDrawer = true" class="btn-chat">
+          <el-icon><ChatDotRound /></el-icon>
+          {{ $t('patient.chatSearch') }}
+        </el-button>
         <el-button @click="handleImport">
           <el-icon><Upload /></el-icon>
           {{ $t('common.import') }}
@@ -32,6 +36,81 @@
 
     <!-- 搜索区域 -->
     <el-card shadow="never" class="search-card">
+      <!-- AI智能搜索 -->
+      <div class="ai-search-section">
+        <div class="ai-search-header">
+          <div class="ai-search-title">
+            <el-icon class="ai-icon"><MagicStick /></el-icon>
+            <span>{{ $t('patient.aiSearch') }}</span>
+            <el-tag type="success" size="small" effect="plain">AI</el-tag>
+          </div>
+          <div class="ai-search-tips">
+            {{ $t('patient.aiSearchTips') }}
+          </div>
+        </div>
+        <div class="ai-search-input">
+          <el-input
+            v-model="aiSearchQuery"
+            :placeholder="$t('patient.aiSearchPlaceholder')"
+            size="large"
+            clearable
+            @keyup.enter="handleAISearch"
+          >
+            <template #prefix>
+              <el-icon><MagicStick /></el-icon>
+            </template>
+          </el-input>
+          <el-button type="primary" size="large" @click="handleAISearch" :loading="aiSearchLoading">
+            <el-icon><Search /></el-icon>
+            {{ $t('patient.smartSearch') }}
+          </el-button>
+        </div>
+        <!-- 快捷搜索标签 -->
+        <div class="quick-search-tags">
+          <span class="quick-label">{{ $t('patient.quickSearch') }}:</span>
+          <el-tag
+            v-for="tag in quickSearchTags"
+            :key="tag.query"
+            class="quick-tag"
+            @click="handleQuickSearch(tag.query)"
+          >
+            {{ tag.label }}
+          </el-tag>
+        </div>
+      </div>
+
+      <!-- AI搜索结果解析 -->
+      <el-collapse-transition>
+        <div v-if="aiSearchResult" class="ai-search-result">
+          <div class="result-header">
+            <div class="result-info">
+              <el-icon><CaretRight /></el-icon>
+              <span>{{ $t('patient.searchUnderstanding') }}</span>
+            </div>
+            <div class="result-meta">
+              <span>{{ $t('patient.foundCount', { count: aiSearchResult.total }) }}</span>
+              <span class="duration">{{ aiSearchResult.duration }}ms</span>
+            </div>
+          </div>
+          <div class="result-intent" v-if="aiSearchResult.intent">
+            <div class="intent-conditions" v-if="aiSearchResult.intent.conditions?.length">
+              <el-tag
+                v-for="(cond, idx) in aiSearchResult.intent.conditions"
+                :key="idx"
+                type="info"
+                size="small"
+                class="condition-tag"
+              >
+                {{ cond.displayText }}
+              </el-tag>
+            </div>
+          </div>
+        </div>
+      </el-collapse-transition>
+
+      <el-divider />
+
+      <!-- 常规搜索 -->
       <el-form :model="searchForm" inline>
         <el-form-item :label="$t('patient.patientName')">
           <el-input v-model="searchForm.name" :placeholder="$t('common.pleaseInput')" clearable />
@@ -274,23 +353,107 @@
         </el-form-item>
       </el-form>
     </FormDialog>
+
+    <!-- 对话式检索抽屉 -->
+    <el-drawer v-model="showChatDrawer" :title="$t('patient.chatSearch')" size="450px" class="chat-drawer">
+      <div class="chat-container">
+        <div class="chat-messages" ref="chatMessagesRef">
+          <div v-for="(msg, index) in chatMessages" :key="index" :class="['chat-message', msg.role]">
+            <div class="message-avatar">
+              <el-icon v-if="msg.role === 'user'"><User /></el-icon>
+              <el-icon v-else><Service /></el-icon>
+            </div>
+            <div class="message-content">
+              <div class="message-text" v-html="formatMessage(msg.content)"></div>
+              <div v-if="msg.conditions?.descriptions?.length" class="extracted-conditions">
+                <div class="condition-title">{{ $t('patient.extractedConditions') }}:</div>
+                <el-tag v-for="desc in msg.conditions.descriptions" :key="desc" size="small" type="info">
+                  {{ desc }}
+                </el-tag>
+              </div>
+              <div v-if="msg.conditions && chatSession?.status === 'waiting_confirm'" class="confirm-actions">
+                <el-button type="primary" size="small" @click="confirmSearch" :loading="searching">
+                  {{ $t('patient.confirmSearch') }}
+                </el-button>
+                <el-button size="small" @click="resetChat">
+                  {{ $t('common.reset') }}
+                </el-button>
+              </div>
+              <div class="message-time">{{ formatTime(msg.timestamp) }}</div>
+            </div>
+          </div>
+          <div v-if="chatTyping" class="chat-message assistant typing">
+            <div class="message-avatar">
+              <el-icon><Service /></el-icon>
+            </div>
+            <div class="message-content">
+              <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="search-results" v-if="searchResults.length > 0">
+          <div class="results-header">
+            <span>{{ $t('patient.foundCount', { count: searchResults.length }) }}</span>
+            <el-button size="small" text @click="showResultsInTable">
+              {{ $t('patient.showInTable') }}
+            </el-button>
+          </div>
+          <div class="results-list">
+            <div v-for="patient in searchResults.slice(0, 5)" :key="patient.id" class="result-item" @click="handleView(patient)">
+              <div class="result-name">{{ patient.name }}</div>
+              <div class="result-info">{{ patient.patientNo }} | {{ patient.age }}{{ $t('patient.ageUnit') }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <el-input
+            v-model="chatInput"
+            :placeholder="$t('patient.chatInputPlaceholder')"
+            @keyup.enter="sendChatMessage"
+            :disabled="chatSession?.status === 'executed'"
+            clearable
+          >
+            <template #append>
+              <el-button :icon="Promotion" @click="sendChatMessage" :loading="chatSending" />
+            </template>
+          </el-input>
+        </div>
+        <div class="quick-queries">
+          <span class="quick-label">{{ $t('patient.quickQueries') }}:</span>
+          <el-tag
+            v-for="query in quickQueries"
+            :key="query"
+            size="small"
+            @click="chatInput = query; sendChatMessage()"
+            class="quick-tag"
+          >
+            {{ query }}
+          </el-tag>
+        </div>
+      </div>
+    </el-drawer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { 
-  Plus, Upload, Search, View, Edit, ArrowDown, 
+import {
+  Plus, Upload, Search, View, Edit, ArrowDown,
   FirstAidKit, Calendar, PriceTag, Download, FolderOpened,
-  User, CircleCheck, Warning, Timer
+  User, CircleCheck, Warning, Timer, MagicStick, CaretRight,
+  ChatDotRound, Service, Promotion
 } from '@element-plus/icons-vue'
 import PageHeader from '@/components/common/PageHeader.vue'
 import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
-import { patientApi, type Patient, type PatientFormData, type PatientStatistics } from '@/api/patient'
+import { patientApi, type Patient, type PatientFormData, type PatientStatistics, type ChatSession, type ChatMessage } from '@/api/patient'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -310,6 +473,23 @@ const statistics = ref<PatientStatistics>({
   highRisk: 0,
   criticalRisk: 0
 })
+
+// 对话式检索状态
+const showChatDrawer = ref(false)
+const chatSession = ref<ChatSession | null>(null)
+const chatMessages = ref<ChatMessage[]>([])
+const chatInput = ref('')
+const chatSending = ref(false)
+const chatTyping = ref(false)
+const searching = ref(false)
+const searchResults = ref<Patient[]>([])
+const chatMessagesRef = ref<HTMLElement>()
+const quickQueries = ref([
+  '查找60岁以上患有高血压的患者',
+  '找出所有住院的糖尿病患者',
+  '女性老年高危患者',
+  'A型血的老年患者'
+])
 
 // 搜索表单
 const searchForm = reactive({
@@ -568,6 +748,213 @@ function handleImport() {
   ElMessage.info(t('patient.importComing'))
 }
 
+// ============ AI 搜索相关 ============
+const aiSearchQuery = ref('')
+const aiSearchLoading = ref(false)
+const aiSearchResult = ref<any>(null)
+
+const quickSearchTags = [
+  { label: t('patient.quickSearchElderly'), query: '65岁以上的老年患者' },
+  { label: t('patient.quickSearchHypertension'), query: '有高血压的患者' },
+  { label: t('patient.quickSearchDiabetes'), query: '糖尿病患者' },
+  { label: t('patient.quickSearchHighRisk'), query: '高风险患者' },
+  { label: t('patient.quickSearchHospitalized'), query: '住院患者' }
+]
+
+async function handleAISearch() {
+  if (!aiSearchQuery.value.trim()) {
+    ElMessage.warning(t('patient.pleaseInputSearchQuery'))
+    return
+  }
+
+  aiSearchLoading.value = true
+  aiSearchResult.value = null
+
+  try {
+    const response = await patientApi.aiSearch({
+      query: aiSearchQuery.value,
+      searchType: 'hybrid',
+      size: 20,
+      includeDetails: true
+    })
+
+    aiSearchResult.value = response.data
+
+    // 将AI搜索结果填充到表格
+    if (response.data?.patients?.length > 0) {
+      tableData.value = response.data.patients.map((p: any) => ({
+        id: p.id,
+        patientNo: p.patientNo,
+        name: p.name,
+        gender: p.gender,
+        age: p.age,
+        phone: p.phone,
+        status: p.status,
+        riskLevel: p.riskLevel,
+        tags: [],
+        _aiScore: p.score,
+        _aiReason: p.reason
+      }))
+      pagination.total = response.data.total
+    } else {
+      tableData.value = []
+      pagination.total = 0
+      ElMessage.info(t('patient.noSearchResults'))
+    }
+  } catch (error: any) {
+    console.error('AI search failed:', error)
+    ElMessage.error(error.response?.data?.message || t('patient.aiSearchFailed'))
+  } finally {
+    aiSearchLoading.value = false
+  }
+}
+
+function handleQuickSearch(query: string) {
+  aiSearchQuery.value = query
+  handleAISearch()
+}
+
+function clearAISearch() {
+  aiSearchQuery.value = ''
+  aiSearchResult.value = null
+  handleSearch()
+}
+
+// 对话式检索函数
+async function startChatSearch() {
+  showChatDrawer.value = true
+  if (!chatSession.value) {
+    chatSending.value = true
+    try {
+      const response = await patientApi.createChatSession()
+      chatSession.value = response.data
+      chatMessages.value = response.data.messages || []
+      await nextTick()
+      scrollToBottom()
+    } catch (error) {
+      console.error('Failed to create chat session:', error)
+      ElMessage.error(t('messages.requestFailed'))
+    } finally {
+      chatSending.value = false
+    }
+  }
+}
+
+async function sendChatMessage() {
+  const message = chatInput.value.trim()
+  if (!message) return
+
+  if (!chatSession.value) {
+    await startChatSearch()
+    return
+  }
+
+  // 添加用户消息
+  chatMessages.value.push({
+    role: 'user',
+    content: message,
+    timestamp: Date.now()
+  })
+
+  chatInput.value = ''
+  chatSending.value = true
+  chatTyping.value = true
+
+  await nextTick()
+  scrollToBottom()
+
+  try {
+    // 检查是否是确认消息
+    const lowerMsg = message.toLowerCase()
+    if (lowerMsg.includes('确认') || lowerMsg.includes('搜索') || lowerMsg.includes('confirm') || lowerMsg.includes('search')) {
+      await confirmSearch()
+      return
+    }
+
+    if (lowerMsg.includes('重置') || lowerMsg.includes('reset') || lowerMsg.includes('清除')) {
+      resetChat()
+      return
+    }
+
+    // 发送消息给后端
+    const response = await patientApi.sendChatMessage(chatSession.value.sessionId, message)
+    chatSession.value = response.data
+
+    // 添加助手回复
+    if (response.data.messages && response.data.messages.length > 0) {
+      const lastMsg = response.data.messages[response.data.messages.length - 1]
+      chatMessages.value.push(lastMsg)
+    }
+
+    await nextTick()
+    scrollToBottom()
+  } catch (error) {
+    console.error('Failed to send message:', error)
+    ElMessage.error(t('messages.requestFailed'))
+  } finally {
+    chatSending.value = false
+    chatTyping.value = false
+  }
+}
+
+async function confirmSearch() {
+  if (!chatSession.value) return
+
+  searching.value = true
+  try {
+    const response = await patientApi.confirmAndSearch(chatSession.value.sessionId)
+    chatSession.value = response.data
+
+    // 添加结果消息
+    if (response.data.messages && response.data.messages.length > 0) {
+      const lastMsg = response.data.messages[response.data.messages.length - 1]
+      chatMessages.value.push(lastMsg)
+    }
+
+    // 保存搜索结果
+    if (response.data.searchResults?.patients) {
+      searchResults.value = response.data.searchResults.patients
+    }
+
+    await nextTick()
+    scrollToBottom()
+  } catch (error) {
+    console.error('Failed to confirm search:', error)
+    ElMessage.error(t('messages.requestFailed'))
+  } finally {
+    searching.value = false
+  }
+}
+
+function resetChat() {
+  chatSession.value = null
+  chatMessages.value = []
+  searchResults.value = []
+  chatInput.value = ''
+}
+
+function showResultsInTable() {
+  if (searchResults.value.length > 0) {
+    tableData.value = searchResults.value
+    showChatDrawer.value = false
+  }
+}
+
+function formatMessage(content: string): string {
+  return content.replace(/\n/g, '<br>')
+}
+
+function formatTime(timestamp: number): string {
+  const date = new Date(timestamp)
+  return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
+}
+
+function scrollToBottom() {
+  if (chatMessagesRef.value) {
+    chatMessagesRef.value.scrollTop = chatMessagesRef.value.scrollHeight
+  }
+}
+
 onMounted(() => {
   loadData()
   loadStatistics()
@@ -672,5 +1059,370 @@ onMounted(() => {
 /* 表单中的下拉框宽度 */
 .patient-form :deep(.el-select) {
   width: 100%;
+}
+
+/* AI 搜索区域样式 */
+.ai-search-section {
+  margin-bottom: 20px;
+}
+
+.ai-search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ai-search-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1f36;
+}
+
+.ai-icon {
+  color: #a855f7;
+  font-size: 20px;
+}
+
+.ai-search-tips {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.ai-search-input {
+  display: flex;
+  gap: 12px;
+}
+
+.ai-search-input .el-input {
+  flex: 1;
+}
+
+.quick-search-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.quick-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.quick-tag {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* AI 搜索结果解析 */
+.ai-search-result {
+  margin-top: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-radius: 10px;
+  border: 1px solid #e9d5ff;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.result-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7c3aed;
+}
+
+.result-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.duration {
+  color: #a855f7;
+  font-weight: 500;
+}
+
+.intent-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.condition-tag {
+  background: #fff;
+  border-color: #c4b5fd;
+  color: #7c3aed;
+}
+
+/* 对话式检索样式 */
+.btn-chat {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  border: none;
+  color: #fff;
+}
+
+.btn-chat:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+}
+
+.chat-drawer :deep(.el-drawer__header) {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #fff;
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+.chat-drawer :deep(.el-drawer__body) {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.chat-message {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  animation: messageSlide 0.3s ease;
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-message.user {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-message.assistant .message-avatar {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #fff;
+}
+
+.chat-message.user .message-avatar {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.message-content {
+  max-width: 80%;
+}
+
+.chat-message.assistant .message-content {
+  background: #fff;
+  border-radius: 4px 16px 16px 16px;
+  padding: 12px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chat-message.user .message-content {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #fff;
+  border-radius: 16px 4px 16px 16px;
+  padding: 12px 16px;
+}
+
+.message-text {
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.extracted-conditions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.chat-message.user .extracted-conditions {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.chat-message.assistant .extracted-conditions {
+  border-top-color: #e2e8f0;
+}
+
+.condition-title {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.extracted-conditions .el-tag {
+  margin: 4px 4px 4px 0;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  animation: typing 1.4s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+.search-results {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.result-item:hover {
+  background: #ede9fe;
+}
+
+.result-name {
+  font-weight: 500;
+  color: #1a1f36;
+}
+
+.result-info {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.chat-input-area {
+  margin-bottom: 12px;
+}
+
+.quick-queries {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.quick-tag {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-tag:hover {
+  background: #ede9fe;
+  color: #7c3aed;
 }
 </style>

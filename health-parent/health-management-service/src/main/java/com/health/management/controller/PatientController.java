@@ -4,6 +4,7 @@ import com.health.health.common.dto.PageResult;
 import com.health.health.common.dto.Result;
 import com.health.management.dto.AISearchRequest;
 import com.health.management.dto.AISearchResult;
+import com.health.management.dto.ChatSession;
 import com.health.management.dto.CreatePatientRequest;
 import com.health.management.dto.PatientDTO;
 import com.health.management.service.PatientService;
@@ -194,5 +195,29 @@ public class PatientController {
     public Result<AISearchResult> aiSearch(@RequestBody AISearchRequest request) {
         AISearchResult result = patientService.aiSearchPatients(request);
         return Result.success(result);
+    }
+
+    @Operation(summary = "创建对话会话", description = "创建一个新的对话式检索会话")
+    @PostMapping("/chat/create")
+    public Result<ChatSession> createChatSession() {
+        ChatSession session = patientService.createChatSession();
+        return Result.success(session);
+    }
+
+    @Operation(summary = "发送对话消息", description = "向对话会话发送消息，系统会提取搜索条件")
+    @PostMapping("/chat/{sessionId}/message")
+    public Result<ChatSession> sendMessage(
+            @Parameter(description = "会话ID") @PathVariable String sessionId,
+            @Parameter(description = "用户消息") @RequestParam String message) {
+        ChatSession session = patientService.processChatMessage(sessionId, message);
+        return Result.success(session);
+    }
+
+    @Operation(summary = "确认并执行搜索", description = "确认提取的搜索条件并执行检索")
+    @PostMapping("/chat/{sessionId}/confirm")
+    public Result<ChatSession> confirmAndSearch(
+            @Parameter(description = "会话ID") @PathVariable String sessionId) {
+        ChatSession session = patientService.confirmAndSearch(sessionId);
+        return Result.success(session);
     }
 }

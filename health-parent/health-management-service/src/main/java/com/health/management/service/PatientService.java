@@ -2,6 +2,8 @@ package com.health.management.service;
 
 import com.health.management.dto.AISearchRequest;
 import com.health.management.dto.AISearchResult;
+import com.health.management.dto.ChatMessage;
+import com.health.management.dto.ChatSession;
 import com.health.management.dto.CreatePatientRequest;
 import com.health.management.dto.PatientDTO;
 import com.health.management.dto.PatientImportDTO;
@@ -64,4 +66,19 @@ public interface PatientService {
      * AI语义搜索患者
      */
     AISearchResult aiSearchPatients(AISearchRequest request);
+
+    /**
+     * 创建对话会话
+     */
+    ChatSession createChatSession();
+
+    /**
+     * 处理对话消息
+     */
+    ChatSession processChatMessage(String sessionId, String userMessage);
+
+    /**
+     * 确认搜索条件并执行搜索
+     */
+    ChatSession confirmAndSearch(String sessionId);
 }

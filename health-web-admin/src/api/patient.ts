@@ -95,6 +95,100 @@ export interface PatientStatistics {
   criticalRisk: number
 }
 
+// AI 搜索相关类型
+export interface AISearchRequest {
+  query: string
+  searchType?: 'semantic' | 'keyword' | 'hybrid'
+  size?: number
+  includeDetails?: boolean
+}
+
+export interface PatientMatchHighlight {
+  field: string
+  label: string
+  content: string
+  matchedText: string
+}
+
+export interface PatientMatch {
+  id: number
+  patientNo: string
+  name: string
+  gender?: string
+  age?: number
+  phone?: string
+  status?: string
+  riskLevel?: string
+  score: number
+  reason: string
+  highlights?: PatientMatchHighlight[]
+}
+
+export interface QueryCondition {
+  field: string
+  operator: string
+  value: string
+  displayText: string
+}
+
+export interface QueryEntity {
+  type: string
+  value: string
+  confidence: number
+}
+
+export interface QueryIntent {
+  type: string
+  entities?: QueryEntity[]
+  conditions?: QueryCondition[]
+}
+
+export interface AISearchResult {
+  originalQuery: string
+  intent?: QueryIntent
+  patients: PatientMatch[]
+  total: number
+  duration: number
+  hasMore: boolean
+}
+
+// 对话式搜索类型
+export interface ExtractedConditions {
+  name?: string
+  patientNo?: string
+  phone?: string
+  gender?: string
+  ageMin?: number
+  ageMax?: number
+  status?: string
+  riskLevel?: string
+  city?: string
+  bloodType?: string
+  diseaseKeyword?: string
+  descriptions?: string[]
+  confirmed?: boolean
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant' | 'system'
+  content: string
+  timestamp: number
+  conditions?: ExtractedConditions
+}
+
+export interface ChatSession {
+  sessionId: string
+  status: string
+  messages: ChatMessage[]
+  conditions?: ExtractedConditions
+  searchResults?: {
+    patients: Patient[]
+    total: number
+  }
+  createdAt: number
+  updatedAt: number
+}
+
 // 患者 API
 export const patientApi = {
   // 获取患者列表
@@ -177,6 +271,24 @@ export const patientApi = {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
   },
+
+  // AI 语义搜索患者
+  aiSearch: (request: AISearchRequest) =>
+    apiClient.post<AISearchResult>('/management/patients/ai-search', request),
+
+  // 创建对话会话
+  createChatSession: () =>
+    apiClient.post<ChatSession>('/management/patients/chat/create'),
+
+  // 发送对话消息
+  sendChatMessage: (sessionId: string, message: string) =>
+    apiClient.post<ChatSession>(`/management/patients/chat/${sessionId}/message`, null, {
+      params: { message }
+    }),
+
+  // 确认并执行搜索
+  confirmAndSearch: (sessionId: string) =>
+    apiClient.post<ChatSession>(`/management/patients/chat/${sessionId}/confirm`),
 }
 
 export default patientApi

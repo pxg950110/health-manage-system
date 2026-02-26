@@ -18,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +26,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Period;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -41,6 +43,9 @@ public class PatientServiceImpl implements PatientService {
     private final OutpatientVisitRepository outpatientVisitRepository;
     private final HealthExamRepository healthExamRepository;
     private final AIClient aiClient;
+
+    // 存储对话会话（生产环境应使用Redis）
+    private final Map<String, ChatSession> chatSessions = new ConcurrentHashMap<>();
 
     @Override
     @Transactional
@@ -771,5 +776,390 @@ public class PatientServiceImpl implements PatientService {
             default:
                 return "-";
         }
+    }
+
+    // ==================== 对话式检索功能 ====================
+
+    @Override
+    public ChatSession createChatSession() {
+        String sessionId = UUID.randomUUID().toString();
+        long now = System.currentTimeMillis();
+
+        ChatSession session = ChatSession.builder()
+                .sessionId(sessionId)
+                .status("active")
+                .messages(new ArrayList<>())
+                .conditions(null)
+                .createdAt(now)
+                .updatedAt(now)
+                .build();
+
+        // 添加欢迎消息
+        ChatMessage welcomeMsg = ChatMessage.builder()
+                .role("assistant")
+                .content("您好！我是您的智能检索助手。请告诉我您要查找什么样的患者，我会帮您提取搜索条件。\n\n" +
+                        "您可以说：\n" +
+                        "• \"查找60岁以上患有高血压的患者\"\n" +
+                        "• \"找出所有住院的糖尿病患者\"\n" +
+                        "• \"女性老年高危患者\"")
+                .timestamp(now)
+                .build();
+
+        session.getMessages().add(welcomeMsg);
+        chatSessions.put(sessionId, session);
+
+        log.info("创建对话会话: {}", sessionId);
+        return session;
+    }
+
+    @Override
+    public ChatSession processChatMessage(String sessionId, String userMessage) {
+        ChatSession session = chatSessions.get(sessionId);
+        if (session == null) {
+            throw new RuntimeException("会话不存在: " + sessionId);
+        }
+
+        long now = System.currentTimeMillis();
+
+        // 添加用户消息
+        ChatMessage userMsg = ChatMessage.builder()
+                .role("user")
+                .content(userMessage)
+                .timestamp(now)
+                .build();
+        session.getMessages().add(userMsg);
+
+        // 解析用户输入，提取搜索条件
+        ChatMessage.ExtractedConditions conditions = extractConditions(userMessage);
+
+        // 构建助手回复
+        String assistantReply = buildAssistantReply(conditions);
+
+        ChatMessage assistantMsg = ChatMessage.builder()
+                .role("assistant")
+                .content(assistantReply)
+                .timestamp(now)
+                .conditions(conditions)
+                .build();
+        session.getMessages().add(assistantMsg);
+
+        session.setConditions(conditions);
+        session.setUpdatedAt(now);
+        session.setStatus("waiting_confirm");
+
+        chatSessions.put(sessionId, session);
+
+        log.info("处理对话消息: sessionId={}, 提取条件: {}", sessionId, conditions);
+        return session;
+    }
+
+    @Override
+    public ChatSession confirmAndSearch(String sessionId) {
+        ChatSession session = chatSessions.get(sessionId);
+        if (session == null) {
+            throw new RuntimeException("会话不存在: " + sessionId);
+        }
+
+        ChatMessage.ExtractedConditions conditions = session.getConditions();
+        if (conditions == null) {
+            throw new RuntimeException("没有可执行的搜索条件");
+        }
+
+        long now = System.currentTimeMillis();
+
+        // 执行搜索
+        Page<PatientDTO> searchResults = executeSearch(conditions, PageRequest.of(0, 20));
+
+        // 构建结果消息
+        String resultMsg;
+        if (searchResults.getContent().isEmpty()) {
+            resultMsg = "根据您的条件，没有找到匹配的患者。您可以尝试放宽搜索条件。";
+        } else {
+            resultMsg = String.format("为您找到 %d 位患者：\n\n", searchResults.getTotalElements());
+
+            // 列出前5位患者
+            for (int i = 0; i < Math.min(5, searchResults.getContent().size()); i++) {
+                PatientDTO p = searchResults.getContent().get(i);
+                resultMsg += String.format("%d. %s (%s) - %s岁 - %s\n",
+                        i + 1, p.getName(), p.getPatientNo(),
+                        p.getAge() != null ? p.getAge() : "-",
+                        p.getPhone() != null ? p.getPhone() : "无电话");
+            }
+
+            if (searchResults.getTotalElements() > 5) {
+                resultMsg += String.format("... 还有 %d 位患者\n", searchResults.getTotalElements() - 5);
+            }
+        }
+
+        // 添加结果消息
+        ChatMessage resultMessage = ChatMessage.builder()
+                .role("assistant")
+                .content(resultMsg)
+                .timestamp(now)
+                .build();
+        session.getMessages().add(resultMessage);
+
+        // 保存搜索结果
+        Map<String, Object> results = new HashMap<>();
+        results.put("patients", searchResults.getContent());
+        results.put("total", searchResults.getTotalElements());
+        session.setSearchResults(results);
+
+        session.setStatus("executed");
+        session.setUpdatedAt(now);
+
+        chatSessions.put(sessionId, session);
+
+        log.info("执行搜索: sessionId={}, 结果数: {}", sessionId, searchResults.getTotalElements());
+        return session;
+    }
+
+    /**
+     * 从用户消息中提取搜索条件
+     */
+    private ChatMessage.ExtractedConditions extractConditions(String message) {
+        ChatMessage.ExtractedConditions.ExtractedConditionsBuilder builder = ChatMessage.ExtractedConditions.builder();
+        List<String> descriptions = new ArrayList<>();
+
+        String lowerMsg = message.toLowerCase();
+
+        // 解析姓名（通常是中文姓名）
+        Pattern namePattern = Pattern.compile("[\\u4e00-\\u9fa5]{2,4}(?=患者|的人|的病人|病人)");
+        Matcher nameMatcher = namePattern.matcher(message);
+        if (nameMatcher.find()) {
+            builder.name(nameMatcher.group());
+            descriptions.add("患者姓名: " + nameMatcher.group());
+        }
+
+        // 解析患者编号
+        Pattern patientNoPattern = Pattern.compile("[Pp]\\d{8,12}|[0-9]{8,12}");
+        Matcher patientNoMatcher = patientNoPattern.matcher(message);
+        if (patientNoMatcher.find()) {
+            builder.patientNo(patientNoMatcher.group());
+            descriptions.add("患者编号: " + patientNoMatcher.group());
+        }
+
+        // 解析手机号
+        Pattern phonePattern = Pattern.compile("1[3-9]\\d{9}");
+        Matcher phoneMatcher = phonePattern.matcher(message);
+        if (phoneMatcher.find()) {
+            builder.phone(phoneMatcher.group());
+            descriptions.add("手机号: " + phoneMatcher.group());
+        }
+
+        // 解析性别
+        if (lowerMsg.contains("男") && !lowerMsg.contains("女")) {
+            builder.gender("male");
+            descriptions.add("性别: 男");
+        } else if (lowerMsg.contains("女")) {
+            builder.gender("female");
+            descriptions.add("性别: 女");
+        }
+
+        // 解析年龄范围
+        Pattern ageRangePattern = Pattern.compile("(\\d+)\\s*[至到-]\\s*(\\d+)\\s*[岁岁]");
+        Matcher ageRangeMatcher = ageRangePattern.matcher(message);
+        if (ageRangeMatcher.find()) {
+            builder.ageMin(Integer.parseInt(ageRangeMatcher.group(1)));
+            builder.ageMax(Integer.parseInt(ageRangeMatcher.group(2)));
+            descriptions.add(String.format("年龄: %d-%d岁", ageRangeMatcher.group(1), ageRangeMatcher.group(2)));
+        } else {
+            // 单个年龄
+            Pattern agePattern = Pattern.compile("(\\d+)\\s*[岁岁](以上|以下|左右)?");
+            Matcher ageMatcher = agePattern.matcher(message);
+            if (ageMatcher.find()) {
+                int age = Integer.parseInt(ageMatcher.group(1));
+                String modifier = ageMatcher.group(2);
+                if ("以上".equals(modifier)) {
+                    builder.ageMin(age);
+                    descriptions.add("年龄: " + age + "岁以上");
+                } else if ("以下".equals(modifier)) {
+                    builder.ageMax(age);
+                    descriptions.add("年龄: " + age + "岁以下");
+                } else {
+                    builder.ageMin(Math.max(0, age - 5));
+                    builder.ageMax(age + 5);
+                    descriptions.add("年龄: " + age + "岁左右");
+                }
+            }
+        }
+
+        // 解析年龄段
+        if (message.contains("老年") || message.contains("老人")) {
+            builder.ageMin(60);
+            descriptions.add("年龄: 老年(60岁以上)");
+        } else if (message.contains("中年") || message.contains("中年人")) {
+            builder.ageMin(40);
+            builder.ageMax(60);
+            descriptions.add("年龄: 中年(40-60岁)");
+        } else if (message.contains("青年") || message.contains("年轻人")) {
+            builder.ageMin(18);
+            builder.ageMax(40);
+            descriptions.add("年龄: 青年(18-40岁)");
+        } else if (message.contains("儿童") || message.contains("少儿") || message.contains("小孩")) {
+            builder.ageMax(18);
+            descriptions.add("年龄: 儿童(18岁以下)");
+        }
+
+        // 解析疾病关键词
+        if (message.contains("高血压")) {
+            builder.diseaseKeyword("高血压");
+            descriptions.add("疾病: 高血压");
+        } else if (message.contains("糖尿病")) {
+            builder.diseaseKeyword("糖尿病");
+            descriptions.add("疾病: 糖尿病");
+        } else if (message.contains("冠心病") || message.contains("心脏病")) {
+            builder.diseaseKeyword("冠心病");
+            descriptions.add("疾病: 冠心病");
+        } else if (message.contains("脑卒中") || message.contains("中风")) {
+            builder.diseaseKeyword("脑卒中");
+            descriptions.add("疾病: 脑卒中");
+        } else if (message.contains("慢阻肺") || message.contains("COPD")) {
+            builder.diseaseKeyword("慢阻肺");
+            descriptions.add("疾病: 慢阻肺");
+        } else if (message.contains("哮喘")) {
+            builder.diseaseKeyword("哮喘");
+            descriptions.add("疾病: 哮喘");
+        }
+
+        // 解析状态
+        if (lowerMsg.contains("住院") || lowerMsg.contains("在院")) {
+            builder.status("hospitalized");
+            descriptions.add("状态: 住院中");
+        } else if (lowerMsg.contains("出院")) {
+            builder.status("discharged");
+            descriptions.add("状态: 已出院");
+        } else if (lowerMsg.contains("在院") || lowerMsg.contains("活跃")) {
+            builder.status("active");
+            descriptions.add("状态: 在院");
+        }
+
+        // 解析风险等级
+        if (lowerMsg.contains("高危") || lowerMsg.contains("高风险")) {
+            builder.riskLevel("critical");
+            descriptions.add("风险等级: 高危");
+        } else if (lowerMsg.contains("中危") || lowerMsg.contains("中风险") || lowerMsg.contains("高风险")) {
+            builder.riskLevel("high");
+            descriptions.add("风险等级: 中高危");
+        } else if (lowerMsg.contains("低风险") || lowerMsg.contains("低危")) {
+            builder.riskLevel("low");
+            descriptions.add("风险等级: 低危");
+        }
+
+        // 解析血型
+        if (message.contains("A型") || message.contains("血型A")) {
+            builder.bloodType("A");
+            descriptions.add("血型: A型");
+        } else if (message.contains("B型") || message.contains("血型B")) {
+            builder.bloodType("B");
+            descriptions.add("血型: B型");
+        } else if (message.contains("AB型") || message.contains("血型AB")) {
+            builder.bloodType("AB");
+            descriptions.add("血型: AB型");
+        } else if (message.contains("O型") || message.contains("血型O")) {
+            builder.bloodType("O");
+            descriptions.add("血型: O型");
+        }
+
+        // 解析城市
+        Pattern cityPattern = Pattern.compile("(北京|上海|广州|深圳|杭州|南京|成都|重庆|武汉|西安|天津|青岛|大连|厦门|苏州|无锡)(市|人)?");
+        Matcher cityMatcher = cityPattern.matcher(message);
+        if (cityMatcher.find()) {
+            builder.city(cityMatcher.group(1));
+            descriptions.add("城市: " + cityMatcher.group(1) + "市");
+        }
+
+        builder.descriptions(descriptions);
+        return builder.build();
+    }
+
+    /**
+     * 构建助手回复
+     */
+    private String buildAssistantReply(ChatMessage.ExtractedConditions conditions) {
+        if (conditions.getDescriptions() == null || conditions.getDescriptions().isEmpty()) {
+            return "抱歉，我没有从您的描述中识别出明确的搜索条件。\n\n" +
+                    "请尝试使用以下方式描述：\n" +
+                    "• \"查找60岁以上的高血压患者\"\n" +
+                    "• \"找出所有住院的糖尿病患者\"\n" +
+                    "• \"女性老年高危患者\"";
+        }
+
+        StringBuilder reply = new StringBuilder("我已理解您的需求，准备按以下条件搜索：\n\n");
+
+        for (String desc : conditions.getDescriptions()) {
+            reply.append("✓ ").append(desc).append("\n");
+        }
+
+        reply.append("\n请确认：\n");
+        reply.append("• 回复 \"确认\" 或 \"搜索\" 开始检索\n");
+        reply.append("• 回复 \"修改\" + 新条件来调整搜索\n");
+        reply.append("• 回复 \"重置\" 清空所有条件");
+
+        return reply.toString();
+    }
+
+    /**
+     * 执行搜索
+     */
+    private Page<PatientDTO> executeSearch(ChatMessage.ExtractedConditions conditions, Pageable pageable) {
+        // 根据提取的条件构建查询
+        String name = conditions.getName();
+        String patientNo = conditions.getPatientNo();
+        String phone = conditions.getPhone();
+        String status = conditions.getStatus();
+        String riskLevel = conditions.getRiskLevel();
+
+        // 基础搜索
+        Page<PatientDTO> results = searchPatients(name, patientNo, phone, status, riskLevel, pageable);
+
+        // 如果有疾病关键词，需要过滤结果（这里简化处理，实际应该在数据库层查询）
+        if (conditions.getDiseaseKeyword() != null) {
+            List<PatientDTO> filtered = results.getContent().stream()
+                    .filter(p -> p.getMedicalHistory() != null &&
+                            p.getMedicalHistory().stream()
+                                    .anyMatch(m -> m.contains(conditions.getDiseaseKeyword())))
+                    .collect(Collectors.toList());
+            results = new PageImpl<>(filtered, pageable, filtered.size());
+        }
+
+        // 年龄过滤
+        if (conditions.getAgeMin() != null || conditions.getAgeMax() != null) {
+            List<PatientDTO> filtered = results.getContent().stream()
+                    .filter(p -> {
+                        if (p.getAge() == null) return false;
+                        if (conditions.getAgeMin() != null && p.getAge() < conditions.getAgeMin()) return false;
+                        if (conditions.getAgeMax() != null && p.getAge() > conditions.getAgeMax()) return false;
+                        return true;
+                    })
+                    .collect(Collectors.toList());
+            results = new PageImpl<>(filtered, pageable, filtered.size());
+        }
+
+        // 性别过滤
+        if (conditions.getGender() != null) {
+            List<PatientDTO> filtered = results.getContent().stream()
+                    .filter(p -> conditions.getGender().equals(p.getGender()))
+                    .collect(Collectors.toList());
+            results = new PageImpl<>(filtered, pageable, filtered.size());
+        }
+
+        // 城市过滤
+        if (conditions.getCity() != null) {
+            List<PatientDTO> filtered = results.getContent().stream()
+                    .filter(p -> p.getCity() != null && p.getCity().contains(conditions.getCity()))
+                    .collect(Collectors.toList());
+            results = new PageImpl<>(filtered, pageable, filtered.size());
+        }
+
+        // 血型过滤
+        if (conditions.getBloodType() != null) {
+            List<PatientDTO> filtered = results.getContent().stream()
+                    .filter(p -> conditions.getBloodType().equals(p.getBloodType()))
+                    .collect(Collectors.toList());
+            results = new PageImpl<>(filtered, pageable, filtered.size());
+        }
+
+        return results;
     }
 }
