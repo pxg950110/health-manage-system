@@ -2,6 +2,8 @@ package com.health.management.controller;
 
 import com.health.health.common.dto.PageResult;
 import com.health.health.common.dto.Result;
+import com.health.management.dto.AISearchRequest;
+import com.health.management.dto.AISearchResult;
 import com.health.management.dto.CreatePatientRequest;
 import com.health.management.dto.PatientDTO;
 import com.health.management.service.PatientService;
@@ -185,5 +187,12 @@ public class PatientController {
     public Result<String> generatePatientNo() {
         String patientNo = patientService.generatePatientNo();
         return Result.success(patientNo);
+    }
+
+    @Operation(summary = "AI语义搜索", description = "使用自然语言搜索患者，支持疾病、年龄、性别、风险等级等条件")
+    @PostMapping("/ai-search")
+    public Result<AISearchResult> aiSearch(@RequestBody AISearchRequest request) {
+        AISearchResult result = patientService.aiSearchPatients(request);
+        return Result.success(result);
     }
 }

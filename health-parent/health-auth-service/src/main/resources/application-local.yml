@@ -40,6 +40,14 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
 
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java
+      exclude: static/**,public/**
+    livereload:
+      enabled: true
+
 # JWT配置
 jwt:
   secret: health-management-system-secret-key-2024-change-in-production-environment

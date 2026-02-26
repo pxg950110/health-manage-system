@@ -1,5 +1,7 @@
 package com.health.management.service;
 
+import com.health.management.dto.AISearchRequest;
+import com.health.management.dto.AISearchResult;
 import com.health.management.dto.CreatePatientRequest;
 import com.health.management.dto.PatientDTO;
 import com.health.management.dto.PatientImportDTO;
@@ -57,4 +59,9 @@ public interface PatientService {
      * 从解析的患者数据批量导入
      */
     PatientImportDTO importFromParsedData(List<CreatePatientRequest> patients);
+
+    /**
+     * AI语义搜索患者
+     */
+    AISearchResult aiSearchPatients(AISearchRequest request);
 }

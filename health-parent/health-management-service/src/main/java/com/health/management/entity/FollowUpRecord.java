@@ -49,6 +49,12 @@ public class FollowUpRecord {
     @Column(name = "next_plan", columnDefinition = "TEXT")
     private String nextPlan;
 
+    @Column(name = "next_follow_up_date")
+    private LocalDateTime nextFollowUpDate;
+
+    @Column(name = "status", length = 20)
+    private String status;
+
     @Column(columnDefinition = "jsonb")
     private String attachments;
 
@@ -102,7 +108,13 @@ public class FollowUpRecord {
     
     public String getNextPlan() { return nextPlan; }
     public void setNextPlan(String nextPlan) { this.nextPlan = nextPlan; }
-    
+
+    public LocalDateTime getNextFollowUpDate() { return nextFollowUpDate; }
+    public void setNextFollowUpDate(LocalDateTime nextFollowUpDate) { this.nextFollowUpDate = nextFollowUpDate; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
     public String getAttachments() { return attachments; }
     public void setAttachments(String attachments) { this.attachments = attachments; }
     

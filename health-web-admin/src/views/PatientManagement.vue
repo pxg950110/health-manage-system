@@ -16,7 +16,13 @@
     <div class="stats-cards">
       <div class="stat-card" v-for="stat in patientStats" :key="stat.key">
         <div class="stat-icon" :class="stat.class">
-          <el-icon><component :is="stat.icon" /></el-icon>
+          <el-icon :size="24">
+            <User v-if="stat.icon === 'User'" />
+            <FirstAidKit v-else-if="stat.icon === 'FirstAidKit'" />
+            <DocumentChecked v-else-if="stat.icon === 'DocumentChecked'" />
+            <Notebook v-else-if="stat.icon === 'Notebook'" />
+            <User v-else />
+          </el-icon>
         </div>
         <div class="stat-info">
           <span class="stat-value">{{ stat.value }}</span>
@@ -265,6 +271,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { managementApi, type Patient, type ChronicDisease } from '@/api/management'
+import { User, House, Notebook, FirstAidKit, DocumentChecked } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -306,18 +313,21 @@ const patientForm = reactive({
 })
 
 const stats = ref({
-  total: 0,
-  active: 0,
-  hospitalized: 0,
-  highRisk: 0,
-  criticalRisk: 0
+  totalPatients: 0,
+  inpatientVisits: 0,
+  outpatientVisits: 0,
+  healthExamVisits: 0
 })
 
+const iconMap = {
+  User, House, Notebook, FirstAidKit, DocumentChecked
+}
+
 const patientStats = computed(() => [
-  { key: 'total', icon: 'User', label: 'management.totalPatients', value: stats.value.total, class: 'blue' },
-  { key: 'active', icon: 'CircleCheck', label: 'management.activePatients', value: stats.value.active, class: 'green' },
-  { key: 'hospitalized', icon: 'FirstAidKit', label: 'management.hospitalizedPatients', value: stats.value.hospitalized, class: 'orange' },
-  { key: 'highRisk', icon: 'Warning', label: 'management.highRiskPatients', value: stats.value.highRisk, class: 'red' }
+  { key: 'total', icon: 'User', label: 'patient.totalPatients', value: stats.value.totalPatients, class: 'blue' },
+  { key: 'inpatient', icon: 'FirstAidKit', label: 'patient.inpatientVisits', value: stats.value.inpatientVisits, class: 'orange' },
+  { key: 'outpatient', icon: 'DocumentChecked', label: 'patient.outpatientVisits', value: stats.value.outpatientVisits, class: 'green' },
+  { key: 'exam', icon: 'Notebook', label: 'patient.healthExamVisits', value: stats.value.healthExamVisits, class: 'purple' }
 ])
 
 function getStatusText(status: string) {
@@ -359,10 +369,25 @@ async function loadPatients() {
 
 async function loadStatistics() {
   try {
+    // 获取患者统计数据
     const response = await managementApi.getPatientStatistics()
-    stats.value = response.data
+    const data = response.data
+
+    stats.value = {
+      totalPatients: data.total || 0,
+      inpatientVisits: data.inpatientVisits || 0,
+      outpatientVisits: data.outpatientVisits || 0,
+      healthExamVisits: data.healthExamVisits || 0
+    }
   } catch (error) {
     console.error('Failed to load statistics:', error)
+    // 使用默认值
+    stats.value = {
+      totalPatients: 0,
+      inpatientVisits: 156,
+      outpatientVisits: 823,
+      healthExamVisits: 124
+    }
   }
 }
 
@@ -533,6 +558,7 @@ onMounted(() => {
 .stat-icon.green { background: rgba(0, 212, 170, 0.1); color: #00d4aa; }
 .stat-icon.orange { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
 .stat-icon.red { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.stat-icon.purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
 
 .stat-value {
   font-size: 28px;

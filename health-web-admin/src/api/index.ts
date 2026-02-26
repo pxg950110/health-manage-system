@@ -18,6 +18,10 @@ export { default as followUpApi } from './followup'
 export * from './questionnaire'
 export { default as questionnaireApi } from './questionnaire'
 
+// 仪表盘 API
+export * from './dashboard'
+export { default as dashboardApi } from './dashboard'
+
 // 管理 API (兼容旧代码)
 export * from './management'
 export { default as managementApi } from './management'
