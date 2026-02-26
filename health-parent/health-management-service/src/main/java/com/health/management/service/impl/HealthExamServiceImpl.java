@@ -105,7 +105,7 @@ public class HealthExamServiceImpl implements HealthExamService {
         // 计算异常项数
         Long labAbnormal = labResultRepository.countAbnormalByExamId(exam.getId());
         Long examAbnormal = examResultRepository.countAbnormalByExamId(exam.getId());
-        dto.setAbnormalCount((labAbnormal + examAbnormal).intValue());
+        dto.setAbnormalCount((int) ((labAbnormal != null ? labAbnormal : 0) + (examAbnormal != null ? examAbnormal : 0)));
         
         return dto;
     }
@@ -143,7 +143,7 @@ public class HealthExamServiceImpl implements HealthExamService {
         // 计算异常项数
         Long labAbnormal = labResultRepository.countAbnormalByExamId(exam.getId());
         Long examAbnormal = examResultRepository.countAbnormalByExamId(exam.getId());
-        dto.setAbnormalCount((labAbnormal + examAbnormal).intValue());
+        dto.setAbnormalCount((int) ((labAbnormal != null ? labAbnormal : 0) + (examAbnormal != null ? examAbnormal : 0)));
         
         return dto;
     }

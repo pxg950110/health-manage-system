@@ -2,12 +2,16 @@ package com.health.management.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDateTime;
 
 /**
  * 体检检查结果实体 (超声、影像、心电图等)
  */
 @Data
+@Getter
+@Setter
 @Entity
 @Table(name = "health_exam_exam_results")
 public class HealthExamExamResult {

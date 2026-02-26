@@ -25,7 +25,8 @@ public class HealthDataServiceImpl implements HealthDataService {
 
     @Override
     public List<HealthExam> getExamsByEmpi(Long empiId) {
-        return healthExamRepository.findByEmpiIdOrderByExamDateDesc(empiId);
+        // 将 Long 类型的 empiId 转为 String
+        return healthExamRepository.findByEmpiOrderByExamDateDesc(String.valueOf(empiId));
     }
 
     @Override
@@ -52,13 +53,12 @@ public class HealthDataServiceImpl implements HealthDataService {
     public HealthExam updateExam(Long id, HealthExam exam) {
         HealthExam existing = healthExamRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("体检记录不存在"));
-        
-        existing.setConclusion(exam.getConclusion());
-        existing.setSuggestion(exam.getSuggestion());
-        existing.setReviewer(exam.getReviewer());
-        existing.setReviewerId(exam.getReviewerId());
-        existing.setReviewTime(LocalDateTime.now());
-        
+
+        // 使用实际存在的字段
+        existing.setHealthAssessment(exam.getHealthAssessment());
+        existing.setSuggestions(exam.getSuggestions());
+        existing.setUpdatedAt(LocalDateTime.now());
+
         return healthExamRepository.save(existing);
     }
 

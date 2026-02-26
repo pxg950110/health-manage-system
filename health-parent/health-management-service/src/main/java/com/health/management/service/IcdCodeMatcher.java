@@ -110,6 +110,42 @@ public class IcdCodeMatcher {
             this.icdEnd = icdEnd;
             this.defaultFollowUpDays = defaultFollowUpDays;
         }
+
+        /**
+         * 获取中文名称
+         *
+         * @return 中文名称
+         */
+        public String getChineseName() {
+            return chineseName;
+        }
+
+        /**
+         * 获取ICD编码起始范围
+         *
+         * @return ICD编码起始范围
+         */
+        public String getIcdStart() {
+            return icdStart;
+        }
+
+        /**
+         * 获取ICD编码结束范围
+         *
+         * @return ICD编码结束范围
+         */
+        public String getIcdEnd() {
+            return icdEnd;
+        }
+
+        /**
+         * 获取默认随访频率
+         *
+         * @return 默认随访频率（天）
+         */
+        public Integer getDefaultFollowUpDays() {
+            return defaultFollowUpDays;
+        }
     }
 
     /**

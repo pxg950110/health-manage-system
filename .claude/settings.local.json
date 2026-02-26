@@ -85,7 +85,12 @@
       "Bash(__NEW_LINE_4c1f79e018d0a858__ echo \"=== 1. Search Active Patients ===\")",
       "Bash(__NEW_LINE_4c1f79e018d0a858__ echo \"\")",
       "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjE2LCJlbWFpbCI6ImFkbWluQGhlYWx0aC5jb20iLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzcyMDM4MDI3LCJleHAiOjE3NzIxMjQ2Nzd9.5kQUCIsPYnEzT3YWDN-4cHTHdzEr-VNMYC_QQ09gQyLhmIvRhcxC28_8iLi4s6qY88Psjzg4g\")",
-      "Bash(__NEW_LINE_225d4b0338e7df8c__ echo \"=== Test diagnosis search via gateway ===\")"
+      "Bash(__NEW_LINE_225d4b0338e7df8c__ echo \"=== Test diagnosis search via gateway ===\")",
+      "Bash(cmd //c taskkill //F //PID 75632)",
+      "Bash(cmd //c \"for /f \"\"tokens=5\"\" %a in \\(''netstat -ano ^| findstr :9106 ^| findstr LISTENING''\\) do taskkill /F /PID %a\")",
+      "Bash(xargs:*)",
+      "Bash(cmd:*)",
+      "Bash(git fetch:*)"
     ]
   }
 }

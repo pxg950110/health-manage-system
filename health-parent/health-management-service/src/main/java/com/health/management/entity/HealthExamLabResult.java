@@ -2,6 +2,8 @@ package com.health.management.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -9,6 +11,8 @@ import java.time.LocalDateTime;
  * 体检检验结果实体 (血液、尿液等)
  */
 @Data
+@Getter
+@Setter
 @Entity
 @Table(name = "health_exam_lab_results")
 public class HealthExamLabResult {

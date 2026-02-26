@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
  */
 @Data
 @Entity
-@Table(name = "cdr_cost_summary")
 @Table(name = "cdr_cost_summary", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"empi", "summary_month"})
 })

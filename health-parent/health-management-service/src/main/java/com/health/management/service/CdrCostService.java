@@ -30,24 +30,9 @@ public interface CdrCostService {
     
     /**
      * 费用统计
+     *
+     * @param empi 患者EMPI
+     * @return 费用统计信息
      */
     CostStatisticsDTO getCostStatistics(String empi);
-    
-    /**
-     * 费用统计DTO
-     */
-    record CostStatisticsDTO(
-        Long outpatientCount,
-        BigDecimal outpatientTotal,
-        BigDecimal outpatientInsurance,
-        BigDecimal outpatientSelf,
-        Long inpatientCount,
-        Integer inpatientDays,
-        BigDecimal inpatientTotal,
-        BigDecimal inpatientInsurance,
-        BigDecimal inpatientSelf,
-        BigDecimal totalFee,
-        BigDecimal totalInsurance,
-        BigDecimal totalSelf
-    ) {}
 }

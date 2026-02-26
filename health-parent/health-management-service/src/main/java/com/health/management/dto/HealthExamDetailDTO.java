@@ -1,6 +1,8 @@
 package com.health.management.dto;
 
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -8,6 +10,8 @@ import java.util.List;
  * 体检详情DTO
  */
 @Data
+@Getter
+@Setter
 public class HealthExamDetailDTO {
     private Long id;
     private String examNo;

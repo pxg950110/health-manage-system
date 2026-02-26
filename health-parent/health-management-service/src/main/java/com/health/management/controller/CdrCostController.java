@@ -1,5 +1,6 @@
 package com.health.management.controller;
 
+import com.health.management.dto.CostStatisticsDTO;
 import com.health.management.entity.CdrCostSummary;
 import com.health.management.entity.CdrInpatientCost;
 import com.health.management.entity.CdrOutpatientCost;
@@ -87,8 +88,8 @@ public class CdrCostController {
      * 费用统计
      */
     @GetMapping("/statistics")
-    public ResponseEntity<CdrCostService.CostStatisticsDTO> getCostStatistics(@RequestParam String empi) {
-        CdrCostService.CostStatisticsDTO statistics = cdrCostService.getCostStatistics(empi);
+    public ResponseEntity<CostStatisticsDTO> getCostStatistics(@RequestParam String empi) {
+        CostStatisticsDTO statistics = cdrCostService.getCostStatistics(empi);
         return ResponseEntity.ok(statistics);
     }
 }

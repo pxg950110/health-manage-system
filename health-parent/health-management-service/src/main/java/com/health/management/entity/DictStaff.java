@@ -2,6 +2,8 @@ package com.health.management.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDateTime;
 
 /**
@@ -16,6 +18,8 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "dict_staff")
 @Data
+@Getter
+@Setter
 public class DictStaff {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
