@@ -398,8 +398,8 @@ export default {
     diagnosisHospital: 'Diagnosis Hospital',
     followUpEvent: 'Follow-up',
     addChronic: 'Add Chronic',
-    // Conversational Search
-    chatSearch: 'Conversational Search',
+    // Smart Search
+    chatSearch: 'Smart Search',
     extractedConditions: 'Extracted Conditions',
     confirmSearch: 'Confirm & Search',
     foundCount: 'Found {count} results',
@@ -471,8 +471,8 @@ export default {
     results: 'results',
     searchIntent: 'Search Intent',
     ageUnit: 'years old',
-    // Conversational Search
-    chatSearch: 'Conversational Search',
+    // Smart Search
+    chatSearch: 'Smart Search',
     extractedConditions: 'Extracted Conditions',
     confirmSearch: 'Confirm & Search',
     reset: 'Reset',

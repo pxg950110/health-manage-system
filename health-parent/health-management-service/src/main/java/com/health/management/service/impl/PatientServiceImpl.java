@@ -798,7 +798,18 @@ public class PatientServiceImpl implements PatientService {
         ChatMessage welcomeMsg = ChatMessage.builder()
                 .role("assistant")
                 .content("您好！我是您的智能检索助手。请告诉我您要查找什么样的患者，我会帮您提取搜索条件。\n\n" +
-                        "您可以说：\n" +
+                        "【常用检索】\n" +
+                        "1. 高血压患者\n" +
+                        "2. 糖尿病患者\n" +
+                        "3. 冠心病患者\n" +
+                        "4. 老年患者（60岁以上）\n" +
+                        "5. 住院患者\n" +
+                        "6. 高风险患者\n" +
+                        "7. 男性患者\n" +
+                        "8. 女性患者\n" +
+                        "9. A型血患者\n" +
+                        "10. 本市患者\n\n" +
+                        "您也可以直接输入自然语言描述，例如：\n" +
                         "• \"查找60岁以上患有高血压的患者\"\n" +
                         "• \"找出所有住院的糖尿病患者\"\n" +
                         "• \"女性老年高危患者\"")

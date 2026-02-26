@@ -154,6 +154,17 @@ input, textarea, select {
   transition: all 0.2s;
 }
 
+/* 按钮内图标与文字间距 */
+.el-button .el-icon {
+  margin-right: 6px;
+  margin-left: 0;
+}
+
+.el-button .el-icon:last-child,
+.el-button .el-icon:only-child {
+  margin-right: 0;
+}
+
 .el-table {
   border-radius: 12px;
   overflow: hidden;

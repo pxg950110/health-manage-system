@@ -504,10 +504,15 @@ const searching = ref(false)
 const searchResults = ref<Patient[]>([])
 const chatMessagesRef = ref<HTMLElement>()
 const quickQueries = ref([
-  '查找60岁以上患有高血压的患者',
-  '找出所有住院的糖尿病患者',
-  '女性老年高危患者',
-  'A型血的老年患者'
+  '高血压患者',
+  '糖尿病患者',
+  '冠心病患者',
+  '60岁以上老年患者',
+  '住院患者',
+  '高风险患者',
+  '男性患者',
+  '女性患者',
+  'A型血患者'
 ])
 
 const patientStats = computed(() => [

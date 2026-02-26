@@ -933,8 +933,8 @@ export default {
     diagnosisHospital: '诊断医院',
     followUpEvent: '随访',
     addChronic: '新增慢病',
-    // 对话式检索
-    chatSearch: '对话式检索',
+    // 智能检索
+    chatSearch: '智能检索',
     extractedConditions: '提取的搜索条件',
     confirmSearch: '确认搜索',
     foundCount: '找到 {count} 条结果',
@@ -1011,8 +1011,8 @@ export default {
     aiSearchFailed: 'AI 搜索失败，请稍后重试',
     matchScore: '匹配度',
     matchReason: '匹配原因',
-    // 对话式检索
-    chatSearch: '对话式检索',
+    // 智能检索
+    chatSearch: '智能检索',
     extractedConditions: '提取的搜索条件',
     confirmSearch: '确认搜索',
     reset: '重置',

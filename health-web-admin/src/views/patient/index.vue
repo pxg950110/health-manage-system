@@ -36,81 +36,6 @@
 
     <!-- 搜索区域 -->
     <el-card shadow="never" class="search-card">
-      <!-- AI智能搜索 -->
-      <div class="ai-search-section">
-        <div class="ai-search-header">
-          <div class="ai-search-title">
-            <el-icon class="ai-icon"><MagicStick /></el-icon>
-            <span>{{ $t('patient.aiSearch') }}</span>
-            <el-tag type="success" size="small" effect="plain">AI</el-tag>
-          </div>
-          <div class="ai-search-tips">
-            {{ $t('patient.aiSearchTips') }}
-          </div>
-        </div>
-        <div class="ai-search-input">
-          <el-input
-            v-model="aiSearchQuery"
-            :placeholder="$t('patient.aiSearchPlaceholder')"
-            size="large"
-            clearable
-            @keyup.enter="handleAISearch"
-          >
-            <template #prefix>
-              <el-icon><MagicStick /></el-icon>
-            </template>
-          </el-input>
-          <el-button type="primary" size="large" @click="handleAISearch" :loading="aiSearchLoading">
-            <el-icon><Search /></el-icon>
-            {{ $t('patient.smartSearch') }}
-          </el-button>
-        </div>
-        <!-- 快捷搜索标签 -->
-        <div class="quick-search-tags">
-          <span class="quick-label">{{ $t('patient.quickSearch') }}:</span>
-          <el-tag
-            v-for="tag in quickSearchTags"
-            :key="tag.query"
-            class="quick-tag"
-            @click="handleQuickSearch(tag.query)"
-          >
-            {{ tag.label }}
-          </el-tag>
-        </div>
-      </div>
-
-      <!-- AI搜索结果解析 -->
-      <el-collapse-transition>
-        <div v-if="aiSearchResult" class="ai-search-result">
-          <div class="result-header">
-            <div class="result-info">
-              <el-icon><CaretRight /></el-icon>
-              <span>{{ $t('patient.searchUnderstanding') }}</span>
-            </div>
-            <div class="result-meta">
-              <span>{{ $t('patient.foundCount', { count: aiSearchResult.total }) }}</span>
-              <span class="duration">{{ aiSearchResult.duration }}ms</span>
-            </div>
-          </div>
-          <div class="result-intent" v-if="aiSearchResult.intent">
-            <div class="intent-conditions" v-if="aiSearchResult.intent.conditions?.length">
-              <el-tag
-                v-for="(cond, idx) in aiSearchResult.intent.conditions"
-                :key="idx"
-                type="info"
-                size="small"
-                class="condition-tag"
-              >
-                {{ cond.displayText }}
-              </el-tag>
-            </div>
-          </div>
-        </div>
-      </el-collapse-transition>
-
-      <el-divider />
-
-      <!-- 常规搜索 -->
       <el-form :model="searchForm" inline>
         <el-form-item :label="$t('patient.patientName')">
           <el-input v-model="searchForm.name" :placeholder="$t('common.pleaseInput')" clearable />
@@ -447,7 +372,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Plus, Upload, Search, View, Edit, ArrowDown,
   FirstAidKit, Calendar, PriceTag, Download, FolderOpened,
-  User, CircleCheck, Warning, Timer, MagicStick, CaretRight,
+  User, CircleCheck, Warning, Timer, ChatDotRound
   ChatDotRound, Service, Promotion
 } from '@element-plus/icons-vue'
 import PageHeader from '@/components/common/PageHeader.vue'
@@ -485,10 +410,15 @@ const searching = ref(false)
 const searchResults = ref<Patient[]>([])
 const chatMessagesRef = ref<HTMLElement>()
 const quickQueries = ref([
-  '查找60岁以上患有高血压的患者',
-  '找出所有住院的糖尿病患者',
-  '女性老年高危患者',
-  'A型血的老年患者'
+  '高血压患者',
+  '糖尿病患者',
+  '冠心病患者',
+  '60岁以上老年患者',
+  '住院患者',
+  '高风险患者',
+  '男性患者',
+  '女性患者',
+  'A型血患者'
 ])
 
 // 搜索表单
@@ -748,78 +678,6 @@ function handleImport() {
   ElMessage.info(t('patient.importComing'))
 }
 
-// ============ AI 搜索相关 ============
-const aiSearchQuery = ref('')
-const aiSearchLoading = ref(false)
-const aiSearchResult = ref<any>(null)
-
-const quickSearchTags = [
-  { label: t('patient.quickSearchElderly'), query: '65岁以上的老年患者' },
-  { label: t('patient.quickSearchHypertension'), query: '有高血压的患者' },
-  { label: t('patient.quickSearchDiabetes'), query: '糖尿病患者' },
-  { label: t('patient.quickSearchHighRisk'), query: '高风险患者' },
-  { label: t('patient.quickSearchHospitalized'), query: '住院患者' }
-]
-
-async function handleAISearch() {
-  if (!aiSearchQuery.value.trim()) {
-    ElMessage.warning(t('patient.pleaseInputSearchQuery'))
-    return
-  }
-
-  aiSearchLoading.value = true
-  aiSearchResult.value = null
-
-  try {
-    const response = await patientApi.aiSearch({
-      query: aiSearchQuery.value,
-      searchType: 'hybrid',
-      size: 20,
-      includeDetails: true
-    })
-
-    aiSearchResult.value = response.data
-
-    // 将AI搜索结果填充到表格
-    if (response.data?.patients?.length > 0) {
-      tableData.value = response.data.patients.map((p: any) => ({
-        id: p.id,
-        patientNo: p.patientNo,
-        name: p.name,
-        gender: p.gender,
-        age: p.age,
-        phone: p.phone,
-        status: p.status,
-        riskLevel: p.riskLevel,
-        tags: [],
-        _aiScore: p.score,
-        _aiReason: p.reason
-      }))
-      pagination.total = response.data.total
-    } else {
-      tableData.value = []
-      pagination.total = 0
-      ElMessage.info(t('patient.noSearchResults'))
-    }
-  } catch (error: any) {
-    console.error('AI search failed:', error)
-    ElMessage.error(error.response?.data?.message || t('patient.aiSearchFailed'))
-  } finally {
-    aiSearchLoading.value = false
-  }
-}
-
-function handleQuickSearch(query: string) {
-  aiSearchQuery.value = query
-  handleAISearch()
-}
-
-function clearAISearch() {
-  aiSearchQuery.value = ''
-  aiSearchResult.value = null
-  handleSearch()
-}
-
 // 对话式检索函数
 async function startChatSearch() {
   showChatDrawer.value = true
@@ -1059,119 +917,6 @@ onMounted(() => {
 /* 表单中的下拉框宽度 */
 .patient-form :deep(.el-select) {
   width: 100%;
-}
-
-/* AI 搜索区域样式 */
-.ai-search-section {
-  margin-bottom: 20px;
-}
-
-.ai-search-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.ai-search-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a1f36;
-}
-
-.ai-icon {
-  color: #a855f7;
-  font-size: 20px;
-}
-
-.ai-search-tips {
-  font-size: 13px;
-  color: #6b7280;
-}
-
-.ai-search-input {
-  display: flex;
-  gap: 12px;
-}
-
-.ai-search-input .el-input {
-  flex: 1;
-}
-
-.quick-search-tags {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  flex-wrap: wrap;
-}
-
-.quick-label {
-  font-size: 13px;
-  color: #6b7280;
-}
-
-.quick-tag {
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.quick-tag:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* AI 搜索结果解析 */
-.ai-search-result {
-  margin-top: 16px;
-  padding: 16px;
-  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-  border-radius: 10px;
-  border: 1px solid #e9d5ff;
-}
-
-.result-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.result-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #7c3aed;
-}
-
-.result-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  color: #6b7280;
-}
-
-.duration {
-  color: #a855f7;
-  font-weight: 500;
-}
-
-.intent-conditions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.condition-tag {
-  background: #fff;
-  border-color: #c4b5fd;
-  color: #7c3aed;
 }
 
 /* 对话式检索样式 */
