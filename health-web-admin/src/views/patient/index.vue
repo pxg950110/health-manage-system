@@ -644,6 +644,19 @@ onMounted(() => {
   border-radius: 12px;
 }
 
+/* 搜索表单中的输入框和下拉框宽度 */
+.search-card :deep(.el-form-item) {
+  margin-bottom: 0;
+}
+
+.search-card :deep(.el-input) {
+  width: 160px;
+}
+
+.search-card :deep(.el-select) {
+  width: 140px;
+}
+
 .table-card {
   border-radius: 12px;
 }
@@ -654,5 +667,10 @@ onMounted(() => {
 
 .patient-form :deep(.el-form-item) {
   margin-bottom: 18px;
+}
+
+/* 表单中的下拉框宽度 */
+.patient-form :deep(.el-select) {
+  width: 100%;
 }
 </style>

@@ -2,9 +2,11 @@ package com.health.management.service;
 
 import com.health.management.dto.CreatePatientRequest;
 import com.health.management.dto.PatientDTO;
+import com.health.management.dto.PatientImportDTO;
 import com.health.management.entity.Patient;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Map;
@@ -45,4 +47,14 @@ public interface PatientService {
     Map<String, Long> getPatientStatistics();
     
     String generatePatientNo();
+
+    /**
+     * 从Excel文件导入患者
+     */
+    PatientImportDTO importFromExcel(MultipartFile file);
+
+    /**
+     * 从解析的患者数据批量导入
+     */
+    PatientImportDTO importFromParsedData(List<CreatePatientRequest> patients);
 }
