@@ -112,6 +112,24 @@ const routes: MenuRoute[] = [
         }
       },
       {
+        path: 'questionnaire/create',
+        name: 'QuestionnaireCreate',
+        component: () => import('@/views/questionnaire/create.vue'),
+        meta: {
+          title: 'questionnaire.createQuestionnaire',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'questionnaire/edit/:id',
+        name: 'QuestionnaireEdit',
+        component: () => import('@/views/questionnaire/create.vue'),
+        meta: {
+          title: 'questionnaire.editQuestionnaire',
+          showInMenu: false
+        }
+      },
+      {
         path: 'questionnaire/fill/:id',
         name: 'QuestionnaireFill',
         component: () => import('@/views/questionnaire/fill.vue'),

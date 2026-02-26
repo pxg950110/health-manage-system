@@ -479,7 +479,7 @@ function handleFillReset() {
 
 // 操作
 function handleCreate() {
-  ElMessage.info(t('common.comingSoon'))
+  router.push('/questionnaire/create')
 }
 
 function handlePreview(row: Questionnaire) {
@@ -494,7 +494,7 @@ function handleFill(row: Questionnaire) {
 async function handleCommand(command: string, row: Questionnaire) {
   switch (command) {
     case 'edit':
-      ElMessage.info(t('common.comingSoon'))
+      router.push(`/questionnaire/edit/${row.id}`)
       break
     case 'copy':
       try {

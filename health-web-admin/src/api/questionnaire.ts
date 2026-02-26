@@ -1,5 +1,26 @@
 import apiClient from './client'
 
+// 问卷模板创建请求
+export interface CreateTemplateRequest {
+  title: string
+  description?: string
+  diseaseType?: string
+  category?: string
+  version?: string
+  questions?: string
+  questionList?: CreateQuestionRequest[]
+}
+
+// 问题创建请求
+export interface CreateQuestionRequest {
+  templateId?: number
+  questionText: string
+  questionType: string
+  options?: string
+  required?: boolean
+  orderNum?: number
+}
+
 // 问卷相关类型定义
 export interface Questionnaire {
   id: number
@@ -139,47 +160,135 @@ export interface QuestionnaireStatistics {
 
 // 问卷 API
 export const questionnaireApi = {
-  // ========== 问卷模板管理 ==========
+  // ========== 问卷模板管理（后端接口） ==========
+  
+  // 获取激活的问卷模板列表
+  getActiveTemplates: () => 
+    apiClient.get('/questionnaire/templates'),
+
+  // 按疾病类型获取模板
+  getTemplatesByDiseaseType: (diseaseType: string) => 
+    apiClient.get(`/questionnaire/templates/disease/${diseaseType}`),
+
+  // 获取模板详情
+  getTemplate: (id: number) => 
+    apiClient.get(`/questionnaire/templates/${id}`),
+
+  // 创建问卷模板
+  createTemplate: (data: CreateTemplateRequest) => 
+    apiClient.post('/questionnaire/templates', data),
+
+  // 更新问卷模板
+  updateTemplate: (id: number, data: CreateTemplateRequest) => 
+    apiClient.put(`/questionnaire/templates/${id}`, data),
+
+  // 删除问卷模板
+  deleteTemplate: (id: number) => 
+    apiClient.delete(`/questionnaire/templates/${id}`),
+
+  // 创建新版本
+  createNewVersion: (id: number) => 
+    apiClient.post(`/questionnaire/templates/${id}/versions`),
+
+  // 获取版本列表
+  getTemplateVersions: (id: number) => 
+    apiClient.get(`/questionnaire/templates/${id}/versions`),
+
+  // 获取模板问题列表
+  getTemplateQuestions: (templateId: number) => 
+    apiClient.get(`/questionnaire/templates/${templateId}/questions`),
+
+  // 添加问题
+  addQuestion: (data: CreateQuestionRequest) => 
+    apiClient.post('/questionnaire/questions', data),
+
+  // 更新问题
+  updateQuestion: (id: number, data: CreateQuestionRequest) => 
+    apiClient.put(`/questionnaire/questions/${id}`, data),
+
+  // 删除问题
+  deleteQuestion: (id: number) => 
+    apiClient.delete(`/questionnaire/questions/${id}`),
+
+  // 重排问题顺序
+  reorderQuestions: (templateId: number, questionIds: number[]) => 
+    apiClient.put(`/questionnaire/templates/${templateId}/questions/reorder`, questionIds),
+
+  // 获取问卷统计
+  getTemplateStatistics: (templateId: number) => 
+    apiClient.get(`/questionnaire/templates/${templateId}/statistics`),
+
+  // 获取所有问卷统计
+  getAllStatistics: () => 
+    apiClient.get('/questionnaire/statistics'),
+
+  // ========== 用户问卷 ==========
+  
+  // 提交问卷
+  submitQuestionnaire: (data: { templateId: number; answers: string; status: string }) => 
+    apiClient.post('/questionnaire/submit', data),
+
+  // 获取用户问卷列表
+  getUserQuestionnaires: (params?: { current?: number; size?: number; status?: string }) => 
+    apiClient.get('/questionnaire/user', { params }),
+
+  // 获取用户问卷详情
+  getUserQuestionnaire: (id: number) => 
+    apiClient.get(`/questionnaire/user/${id}`),
+
+  // AI分析问卷
+  analyzeQuestionnaire: (id: number) => 
+    apiClient.post(`/questionnaire/analyze/${id}`),
+
+  // ========== 旧接口兼容（待迁移）==========
   
   // 获取问卷列表
   getQuestionnaires: (params?: QuestionnaireSearchParams) => 
-    apiClient.get('/questionnaires', { params }),
+    apiClient.get('/questionnaire/templates', { params }),
 
   // 获取问卷详情
   getQuestionnaire: (id: number) => 
-    apiClient.get<Questionnaire>(`/questionnaires/${id}`),
+    apiClient.get(`/questionnaire/templates/${id}`),
 
   // 创建问卷
-  createQuestionnaire: (data: Partial<Questionnaire>) => 
-    apiClient.post('/questionnaires', data),
+  createQuestionnaire: (data: CreateTemplateRequest) => 
+    apiClient.post('/questionnaire/templates', data),
 
   // 更新问卷
-  updateQuestionnaire: (id: number, data: Partial<Questionnaire>) => 
-    apiClient.put(`/questionnaires/${id}`, data),
+  updateQuestionnaire: (id: number, data: CreateTemplateRequest) => 
+    apiClient.put(`/questionnaire/templates/${id}`, data),
 
   // 删除问卷
   deleteQuestionnaire: (id: number) => 
-    apiClient.delete(`/questionnaires/${id}`),
+    apiClient.delete(`/questionnaire/templates/${id}`),
 
   // 复制问卷
   copyQuestionnaire: (id: number) => 
-    apiClient.post(`/questionnaires/${id}/copy`),
+    apiClient.post(`/questionnaire/templates/${id}/versions`),
 
   // 启用/禁用问卷
   toggleQuestionnaire: (id: number, isActive: boolean) => 
-    apiClient.patch(`/questionnaires/${id}/toggle`, null, { params: { isActive } }),
+    apiClient.delete(`/questionnaire/templates/${id}`),
 
   // 获取问卷统计
   getStatistics: () => 
-    apiClient.get<QuestionnaireStatistics>('/questionnaires/statistics'),
+    apiClient.get('/questionnaire/statistics'),
 
   // 获取疾病类型列表
   getDiseaseTypes: () => 
-    apiClient.get<string[]>('/questionnaires/disease-types'),
+    apiClient.get<string[]>('/questionnaire/templates').then((res: any) => {
+      const types = new Set<string>()
+      res.data?.data?.forEach((t: any) => t.diseaseType && types.add(t.diseaseType))
+      return { data: Array.from(types) }
+    }),
 
   // 获取分类列表
   getCategories: () => 
-    apiClient.get<string[]>('/questionnaires/categories'),
+    apiClient.get('/questionnaire/templates').then((res: any) => {
+      const cats = new Set<string>()
+      res.data?.data?.forEach((t: any) => t.category && cats.add(t.category))
+      return { data: Array.from(cats) }
+    }),
 
   // ========== 问卷填写 ==========
   
