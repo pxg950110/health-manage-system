@@ -43,9 +43,6 @@
              :style="{ top: (100 + i * 100) + 'px', width: (100 + Math.random() * 200) + 'px', animationDelay: (i * 0.5) + 's' }">
         </div>
       </div>
-
-      <!-- 扫描线效果 -->
-      <div class="scan-line"></div>
     </div>
 
     <!-- 左上角标题 -->
@@ -61,8 +58,8 @@
           <div class="language-switcher-wrapper">
             <LanguageSwitcher />
           </div>
-          <h2 class="title">{{ $t('auth.register') || '用户注册' }}</h2>
-          <p class="subtitle">{{ $t('auth.createAccount') || '创建您的健康管理账户' }}</p>
+          <h2 class="title">用户注册</h2>
+          <p class="subtitle">创建您的健康管理账户</p>
         </div>
       </template>
 
@@ -73,192 +70,65 @@
         label-width="0"
         @submit.prevent="handleRegister"
       >
-        <!-- 步骤指示器 -->
-        <div class="step-indicator">
-          <div class="step" :class="{ active: currentStep >= 1, completed: currentStep > 1 }">
-            <div class="step-number">1</div>
-            <div class="step-label">基本信息</div>
-          </div>
-          <div class="step-line" :class="{ active: currentStep > 1 }"></div>
-          <div class="step" :class="{ active: currentStep >= 2, completed: currentStep > 2 }">
-            <div class="step-number">2</div>
-            <div class="step-label">安全设置</div>
-          </div>
-          <div class="step-line" :class="{ active: currentStep > 2 }"></div>
-          <div class="step" :class="{ active: currentStep >= 3 }">
-            <div class="step-number">3</div>
-            <div class="step-label">完成注册</div>
-          </div>
-        </div>
-
-        <!-- 步骤1：基本信息 -->
-        <div v-show="currentStep === 1" class="form-step">
-          <el-form-item prop="realName">
-            <el-input
-              v-model="form.realName"
-              placeholder="真实姓名"
-              prefix-icon="User"
-              size="large"
-              class="tech-input"
-            />
-          </el-form-item>
-
-          <el-form-item prop="phone">
-            <el-input
-              v-model="form.phone"
-              placeholder="手机号码"
-              prefix-icon="Phone"
-              size="large"
-              class="tech-input"
-            />
-          </el-form-item>
-
-          <el-form-item prop="verificationCode">
-            <div class="code-input-group">
-              <el-input
-                v-model="form.verificationCode"
-                placeholder="验证码"
-                prefix-icon="Key"
-                size="large"
-                class="tech-input"
-                maxlength="6"
-              />
-              <el-button 
-                type="primary" 
-                class="code-btn"
-                :disabled="countdown > 0"
-                @click="sendCode"
-              >
-                {{ countdown > 0 ? `${countdown}s` : '获取验证码' }}
-              </el-button>
-            </div>
-          </el-form-item>
-
-          <el-form-item prop="idCard">
-            <el-input
-              v-model="form.idCard"
-              placeholder="身份证号（选填）"
-              prefix-icon="Postcard"
-              size="large"
-              class="tech-input"
-            />
-          </el-form-item>
-        </div>
-
-        <!-- 步骤2：安全设置 -->
-        <div v-show="currentStep === 2" class="form-step">
-          <el-form-item prop="username">
-            <el-input
-              v-model="form.username"
-              placeholder="登录用户名"
-              prefix-icon="User"
-              size="large"
-              class="tech-input"
-            />
-          </el-form-item>
-
-          <el-form-item prop="password">
-            <el-input
-              v-model="form.password"
-              type="password"
-              placeholder="设置密码"
-              prefix-icon="Lock"
-              size="large"
-              show-password
-              class="tech-input"
-            />
-          </el-form-item>
-
-          <!-- 密码强度指示器 -->
-          <div class="password-strength">
-            <div class="strength-bar">
-              <div 
-                class="strength-fill" 
-                :style="{ width: passwordStrength.percent + '%' }"
-                :class="passwordStrength.level"
-              ></div>
-            </div>
-            <div class="strength-text" :class="passwordStrength.level">
-              {{ passwordStrength.text }}
-            </div>
-          </div>
-
-          <el-form-item prop="confirmPassword">
-            <el-input
-              v-model="form.confirmPassword"
-              type="password"
-              placeholder="确认密码"
-              prefix-icon="Lock"
-              size="large"
-              show-password
-              class="tech-input"
-            />
-          </el-form-item>
-        </div>
-
-        <!-- 步骤3：完成注册 -->
-        <div v-show="currentStep === 3" class="form-step">
-          <div class="success-preview">
-            <div class="success-icon">
-              <el-icon :size="60" color="#00ffff"><CircleCheck /></el-icon>
-            </div>
-            <h3>注册信息确认</h3>
-            <div class="info-list">
-              <div class="info-item">
-                <span class="label">姓名：</span>
-                <span class="value">{{ form.realName }}</span>
-              </div>
-              <div class="info-item">
-                <span class="label">手机：</span>
-                <span class="value">{{ maskPhone(form.phone) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="label">用户名：</span>
-                <span class="value">{{ form.username }}</span>
-              </div>
-            </div>
-            <el-checkbox v-model="agreement" class="agreement-checkbox">
-              我已阅读并同意
-              <a href="javascript:;" @click.stop="showAgreement('user')">《用户协议》</a>
-              和
-              <a href="javascript:;" @click.stop="showAgreement('privacy')">《隐私政策》</a>
-            </el-checkbox>
-          </div>
-        </div>
-
-        <!-- 操作按钮 -->
-        <div class="action-buttons">
-          <el-button
-            v-if="currentStep > 1"
+        <el-form-item prop="username">
+          <el-input
+            v-model="form.username"
+            placeholder="请输入账号"
+            prefix-icon="User"
             size="large"
-            class="prev-btn"
-            @click="prevStep"
-          >
-            上一步
-          </el-button>
-          
-          <el-button
-            v-if="currentStep < 3"
-            type="primary"
-            size="large"
-            class="next-btn"
-            @click="nextStep"
-          >
-            下一步
-          </el-button>
+            class="tech-input"
+          />
+        </el-form-item>
 
+        <el-form-item prop="password">
+          <el-input
+            v-model="form.password"
+            type="password"
+            placeholder="请输入密码"
+            prefix-icon="Lock"
+            size="large"
+            show-password
+            class="tech-input"
+          />
+        </el-form-item>
+
+        <!-- 密码强度指示器 -->
+        <div class="password-strength" v-if="form.password">
+          <div class="strength-bar">
+            <div 
+              class="strength-fill" 
+              :style="{ width: passwordStrength.percent + '%' }"
+              :class="passwordStrength.level"
+            ></div>
+          </div>
+          <div class="strength-text" :class="passwordStrength.level">
+            {{ passwordStrength.text }}
+          </div>
+        </div>
+
+        <el-form-item prop="confirmPassword">
+          <el-input
+            v-model="form.confirmPassword"
+            type="password"
+            placeholder="请确认密码"
+            prefix-icon="Lock"
+            size="large"
+            show-password
+            class="tech-input"
+          />
+        </el-form-item>
+
+        <el-form-item>
           <el-button
-            v-if="currentStep === 3"
             type="primary"
             size="large"
             :loading="loading"
-            :disabled="!agreement"
             class="register-btn"
             @click="handleRegister"
           >
             立即注册
           </el-button>
-        </div>
+        </el-form-item>
       </el-form>
 
       <div class="footer-links">
@@ -266,44 +136,24 @@
         <router-link to="/login">立即登录</router-link>
       </div>
     </el-card>
-
-    <!-- 协议对话框 -->
-    <el-dialog
-      v-model="agreementVisible"
-      :title="agreementType === 'user' ? '用户协议' : '隐私政策'"
-      width="600px"
-      class="agreement-dialog"
-    >
-      <div class="agreement-content" v-html="agreementContent"></div>
-    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { reactive, ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { CircleCheck } from '@element-plus/icons-vue'
+import { useAuthStore } from '@/stores/auth'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const router = useRouter()
-const { t } = useI18n()
+const authStore = useAuthStore()
 const formRef = ref<FormInstance>()
 const loading = ref(false)
 const particlesRef = ref<HTMLElement>()
 const dnaRef = ref<HTMLElement>()
-const currentStep = ref(1)
-const countdown = ref(0)
-const agreement = ref(false)
-const agreementVisible = ref(false)
-const agreementType = ref('user')
 
 const form = reactive({
-  realName: '',
-  phone: '',
-  verificationCode: '',
-  idCard: '',
   username: '',
   password: '',
   confirmPassword: ''
@@ -331,8 +181,8 @@ const passwordStrength = computed(() => {
 const validatePass = (rule: any, value: any, callback: any) => {
   if (value === '') {
     callback(new Error('请输入密码'))
-  } else if (value.length < 8) {
-    callback(new Error('密码长度不能少于8位'))
+  } else if (value.length < 6) {
+    callback(new Error('密码长度不能少于6位'))
   } else {
     if (form.confirmPassword !== '') {
       formRef.value?.validateField('confirmPassword')
@@ -352,22 +202,9 @@ const validatePass2 = (rule: any, value: any, callback: any) => {
 }
 
 const rules: FormRules = {
-  realName: [
-    { required: true, message: '请输入真实姓名', trigger: 'blur' },
-    { min: 2, max: 20, message: '姓名长度在2-20个字符', trigger: 'blur' }
-  ],
-  phone: [
-    { required: true, message: '请输入手机号码', trigger: 'blur' },
-    { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号', trigger: 'blur' }
-  ],
-  verificationCode: [
-    { required: true, message: '请输入验证码', trigger: 'blur' },
-    { len: 6, message: '验证码为6位数字', trigger: 'blur' }
-  ],
   username: [
-    { required: true, message: '请输入用户名', trigger: 'blur' },
-    { min: 4, max: 20, message: '用户名长度在4-20个字符', trigger: 'blur' },
-    { pattern: /^[a-zA-Z][a-zA-Z0-9_]*$/, message: '用户名必须以字母开头，只能包含字母、数字、下划线', trigger: 'blur' }
+    { required: true, message: '请输入账号', trigger: 'blur' },
+    { min: 4, max: 20, message: '账号长度在4-20个字符', trigger: 'blur' }
   ],
   password: [
     { required: true, validator: validatePass, trigger: 'blur' }
@@ -377,102 +214,8 @@ const rules: FormRules = {
   ]
 }
 
-const agreementContent = computed(() => {
-  if (agreementType.value === 'user') {
-    return `
-      <h4>用户协议</h4>
-      <p>欢迎使用智慧健康管理平台！</p>
-      <p>在使用本平台前，请您仔细阅读以下条款：</p>
-      <ol>
-        <li>您应当对通过本平台提交的所有信息的真实性、准确性负责。</li>
-        <li>您应当妥善保管账号和密码，因账号密码泄露造成的损失由您自行承担。</li>
-        <li>本平台提供的健康建议仅供参考，不作为医疗诊断依据。</li>
-        <li>如有身体不适，请及时就医。</li>
-      </ol>
-    `
-  } else {
-    return `
-      <h4>隐私政策</h4>
-      <p>我们重视您的隐私保护，本政策说明我们如何收集、使用和保护您的个人信息：</p>
-      <ol>
-        <li>我们收集您的个人信息用于提供健康管理服务。</li>
-        <li>未经您的同意，我们不会向第三方披露您的个人信息。</li>
-        <li>我们采用业界标准的安全措施保护您的个人信息。</li>
-        <li>您有权查询、更正、删除您的个人信息。</li>
-      </ol>
-    `
-  }
-})
-
-// 发送验证码
-async function sendCode() {
-  if (!form.phone) {
-    ElMessage.warning('请先输入手机号')
-    return
-  }
-  if (!/^1[3-9]\d{9}$/.test(form.phone)) {
-    ElMessage.warning('请输入正确的手机号')
-    return
-  }
-  
-  try {
-    // TODO: 调用发送验证码API
-    ElMessage.success('验证码已发送')
-    countdown.value = 60
-    const timer = setInterval(() => {
-      countdown.value--
-      if (countdown.value <= 0) {
-        clearInterval(timer)
-      }
-    }, 1000)
-  } catch (error) {
-    ElMessage.error('验证码发送失败')
-  }
-}
-
-// 下一步
-async function nextStep() {
-  if (!formRef.value) return
-  
-  const fieldsToValidate: string[][] = {
-    1: ['realName', 'phone', 'verificationCode'],
-    2: ['username', 'password', 'confirmPassword']
-  }
-  
-  try {
-    await formRef.value.validateField(fieldsToValidate[currentStep.value])
-    currentStep.value++
-  } catch (error) {
-    // 验证失败
-  }
-}
-
-// 上一步
-function prevStep() {
-  if (currentStep.value > 1) {
-    currentStep.value--
-  }
-}
-
-// 手机号脱敏
-function maskPhone(phone: string) {
-  if (!phone || phone.length !== 11) return phone
-  return phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')
-}
-
-// 显示协议
-function showAgreement(type: string) {
-  agreementType.value = type
-  agreementVisible.value = true
-}
-
 // 注册
 async function handleRegister() {
-  if (!agreement.value) {
-    ElMessage.warning('请先同意用户协议和隐私政策')
-    return
-  }
-
   if (!formRef.value) return
 
   await formRef.value.validate(async (valid) => {
@@ -516,7 +259,6 @@ onMounted(() => {
   min-height: 100vh;
   background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0d1b3a 100%);
   overflow: hidden;
-  padding: 20px 0;
 }
 
 /* ========== 背景特效 ========== */
@@ -734,24 +476,6 @@ onMounted(() => {
   100% { transform: translateX(100vw); }
 }
 
-/* 扫描线效果 */
-.scan-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #00ffff, transparent);
-  animation: scanMove 4s linear infinite;
-}
-
-@keyframes scanMove {
-  0% { top: 0; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
 /* ========== 左上角标题 ========== */
 .corner-title {
   position: absolute;
@@ -776,9 +500,7 @@ onMounted(() => {
 /* ========== 注册卡片 ========== */
 .register-card {
   position: relative;
-  width: 480px;
-  max-height: 90vh;
-  overflow-y: auto;
+  width: 420px;
   border-radius: 20px;
   background: rgba(10, 20, 50, 0.85);
   border: 1px solid rgba(0, 255, 255, 0.3);
@@ -814,7 +536,7 @@ onMounted(() => {
 :deep(.el-card__header) {
   background: transparent;
   border-bottom: 1px solid rgba(0, 255, 255, 0.2);
-  padding: 25px 30px 10px;
+  padding: 30px 30px 10px;
 }
 
 .card-header {
@@ -840,83 +562,7 @@ onMounted(() => {
   color: #888;
 }
 
-/* ========== 步骤指示器 ========== */
-.step-indicator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 30px;
-  padding: 0 20px;
-}
-
-.step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.step-number {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(0, 255, 255, 0.1);
-  border: 2px solid rgba(0, 255, 255, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(0, 255, 255, 0.5);
-  font-size: 16px;
-  font-weight: bold;
-  transition: all 0.3s;
-}
-
-.step.active .step-number {
-  background: rgba(0, 255, 255, 0.2);
-  border-color: #00ffff;
-  color: #00ffff;
-  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
-}
-
-.step.completed .step-number {
-  background: linear-gradient(135deg, #00ffff, #0080ff);
-  border-color: #00ffff;
-  color: #000;
-}
-
-.step-label {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.step.active .step-label {
-  color: #00ffff;
-}
-
-.step-line {
-  width: 60px;
-  height: 2px;
-  background: rgba(0, 255, 255, 0.2);
-  margin: 0 10px;
-  margin-bottom: 24px;
-  transition: all 0.3s;
-}
-
-.step-line.active {
-  background: linear-gradient(90deg, #00ffff, #0080ff);
-  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-}
-
 /* ========== 表单样式 ========== */
-.form-step {
-  animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 :deep(.tech-input .el-input__wrapper) {
   background: rgba(0, 20, 40, 0.8);
   border: 1px solid rgba(0, 255, 255, 0.3);
@@ -941,33 +587,6 @@ onMounted(() => {
 
 :deep(.tech-input .el-input__prefix-inner) {
   color: #00ffff;
-}
-
-/* 验证码输入组 */
-.code-input-group {
-  display: flex;
-  gap: 12px;
-}
-
-.code-input-group .tech-input {
-  flex: 1;
-}
-
-.code-btn {
-  width: 120px;
-  background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 128, 255, 0.2));
-  border: 1px solid rgba(0, 255, 255, 0.5);
-  color: #00ffff;
-  border-radius: 10px;
-}
-
-.code-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, rgba(0, 255, 255, 0.3), rgba(0, 128, 255, 0.3));
-}
-
-.code-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 /* 密码强度指示器 */
@@ -1014,131 +633,24 @@ onMounted(() => {
 .strength-text.medium { color: #ffaa00; }
 .strength-text.strong { color: #00ff88; }
 
-/* ========== 成功预览 ========== */
-.success-preview {
-  text-align: center;
-  padding: 20px 0;
-}
-
-.success-icon {
-  margin-bottom: 20px;
-  animation: successPulse 2s ease-in-out infinite;
-}
-
-@keyframes successPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-.success-preview h3 {
-  color: #00ffff;
-  margin: 0 0 20px;
-  font-size: 20px;
-}
-
-.info-list {
-  background: rgba(0, 255, 255, 0.05);
-  border-radius: 10px;
-  padding: 15px;
-  margin-bottom: 20px;
-}
-
-.info-item {
-  display: flex;
-  justify-content: center;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(0, 255, 255, 0.1);
-}
-
-.info-item:last-child {
-  border-bottom: none;
-}
-
-.info-item .label {
-  color: #888;
-  margin-right: 10px;
-}
-
-.info-item .value {
-  color: #fff;
-}
-
-/* 协议复选框 */
-.agreement-checkbox {
-  color: #888;
-}
-
-:deep(.agreement-checkbox .el-checkbox__label) {
-  color: #888;
-  font-size: 13px;
-}
-
-:deep(.agreement-checkbox .el-checkbox__inner) {
-  background: rgba(0, 20, 40, 0.8);
-  border-color: rgba(0, 255, 255, 0.3);
-}
-
-:deep(.agreement-checkbox .el-checkbox__input.is-checked .el-checkbox__inner) {
-  background: #00ffff;
-  border-color: #00ffff;
-}
-
-.agreement-checkbox a {
-  color: #00ffff;
-  text-decoration: none;
-}
-
-.agreement-checkbox a:hover {
-  text-decoration: underline;
-}
-
-/* ========== 操作按钮 ========== */
-.action-buttons {
-  display: flex;
-  gap: 12px;
-  margin-top: 10px;
-}
-
-.prev-btn {
-  flex: 1;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(0, 255, 255, 0.3);
-  border-radius: 10px;
-  color: #00ffff;
-  font-size: 16px;
-  transition: all 0.3s;
-}
-
-.prev-btn:hover {
-  background: rgba(0, 255, 255, 0.1);
-  border-color: #00ffff;
-}
-
-.next-btn,
+/* ========== 注册按钮 ========== */
 .register-btn {
-  flex: 2;
-  height: 48px;
+  width: 100%;
+  height: 50px;
   background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
   border: none;
   border-radius: 10px;
   color: #000;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: bold;
-  letter-spacing: 1px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
   transition: all 0.3s;
 }
 
-.next-btn:hover,
 .register-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
-}
-
-.register-btn:disabled {
-  opacity: 0.5;
-  transform: none;
-  box-shadow: none;
 }
 
 /* ========== 底部链接 ========== */
@@ -1159,63 +671,5 @@ onMounted(() => {
 
 .footer-links a:hover {
   color: #ff00ff;
-}
-
-/* ========== 协议对话框 ========== */
-.agreement-dialog :deep(.el-dialog) {
-  background: rgba(10, 20, 50, 0.95);
-  border: 1px solid rgba(0, 255, 255, 0.3);
-  border-radius: 15px;
-}
-
-.agreement-dialog :deep(.el-dialog__header) {
-  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
-}
-
-.agreement-dialog :deep(.el-dialog__title) {
-  color: #00ffff;
-}
-
-.agreement-content {
-  color: #ccc;
-  line-height: 1.8;
-  max-height: 400px;
-  overflow-y: auto;
-}
-
-.agreement-content h4 {
-  color: #00ffff;
-  margin-bottom: 15px;
-}
-
-.agreement-content ol {
-  padding-left: 20px;
-}
-
-.agreement-content li {
-  margin-bottom: 10px;
-}
-
-/* ========== 滚动条美化 ========== */
-.register-card::-webkit-scrollbar,
-.agreement-content::-webkit-scrollbar {
-  width: 6px;
-}
-
-.register-card::-webkit-scrollbar-track,
-.agreement-content::-webkit-scrollbar-track {
-  background: rgba(0, 255, 255, 0.1);
-  border-radius: 3px;
-}
-
-.register-card::-webkit-scrollbar-thumb,
-.agreement-content::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 255, 0.3);
-  border-radius: 3px;
-}
-
-.register-card::-webkit-scrollbar-thumb:hover,
-.agreement-content::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 255, 0.5);
 }
 </style>
