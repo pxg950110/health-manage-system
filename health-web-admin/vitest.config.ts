@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [vue()],
   test: {
     // 测试环境
-    environment: 'jsdom',
+    environment: 'happy-dom',
     
     // 全局变量
     globals: true,
@@ -34,7 +34,7 @@ export default defineConfig({
       lines: 70
     },
     
-    // 设置文件
+    // 设置文件（如果存在）
     setupFiles: ['./tests/setup.ts'],
     
     // 超时设置
@@ -52,10 +52,7 @@ export default defineConfig({
     },
     
     // 报告器
-    reporters: ['default', 'html'],
-    outputFile: {
-      html: './tests/report/test-report.html'
-    },
+    reporters: ['default'],
     
     // 监听模式
     watch: false,
