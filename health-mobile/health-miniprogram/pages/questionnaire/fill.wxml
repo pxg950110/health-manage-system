@@ -1,0 +1,104 @@
+<!--pages/questionnaire/fill.wxml-->
+<view class="questionnaire-fill-container">
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view class="progress" style="width: {{progress}}%"></view>
+    <text class="progress-text">{{progress}}%</text>
+  </view>
+
+  <!-- 问卷标题 -->
+  <view class="questionnaire-title" wx:if="{{questionnaire}}">
+    {{questionnaire.name}}
+  </view>
+
+  <!-- 题目列表 -->
+  <view class="questions-container" wx:if="{{questions.length > 0}}">
+    <view 
+      class="question-item {{currentIndex === index ? 'active' : ''}}"
+      wx:for="{{questions}}"
+      wx:key="id"
+      wx:if="{{currentIndex === index}}"
+    >
+      <view class="question-header">
+        <text class="question-number">{{index + 1}}/{{questions.length}}</text>
+        <text class="question-required" wx:if="{{item.required}}">*</text>
+      </view>
+
+      <view class="question-title">{{item.questionText}}</view>
+
+      <!-- 单选题 -->
+      <radio-group 
+        class="options-group"
+        bindchange="handleRadioChange"
+        data-question-id="{{item.id}}"
+        wx:if="{{item.type === 'single'}}"
+      >
+        <label class="option-item" wx:for="{{item.options}}" wx:for-item="opt" wx:key="value">
+          <radio 
+            value="{{opt.value}}" 
+            checked="{{answers[item.id] === opt.value}}"
+            color="#00d4aa"
+          />
+          <text>{{opt.label}}</text>
+        </label>
+      </radio-group>
+
+      <!-- 多选题 -->
+      <checkbox-group 
+        class="options-group"
+        bindchange="handleCheckboxChange"
+        data-question-id="{{item.id}}"
+        wx:if="{{item.type === 'multiple'}}"
+      >
+        <label class="option-item" wx:for="{{item.options}}" wx:for-item="opt" wx:key="value">
+          <checkbox 
+            value="{{opt.value}}" 
+            checked="{{answers[item.id].indexOf(opt.value) > -1}}"
+            color="#00d4aa"
+          />
+          <text>{{opt.label}}</text>
+        </label>
+      </checkbox-group>
+
+      <!-- 文本题 -->
+      <textarea 
+        class="text-input"
+        placeholder="请输入您的回答"
+        value="{{answers[item.id]}}"
+        bindinput="handleTextInput"
+        data-question-id="{{item.id}}"
+        maxlength="500"
+        wx:if="{{item.type === 'text'}}"
+      />
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <button 
+      class="action-btn prev-btn"
+      bindtap="prevQuestion"
+      disabled="{{currentIndex === 0}}"
+    >
+      上一题
+    </button>
+
+    <button 
+      class="action-btn next-btn"
+      bindtap="nextQuestion"
+      wx:if="{{currentIndex < questions.length - 1}}"
+    >
+      下一题
+    </button>
+
+    <button 
+      class="action-btn submit-btn"
+      bindtap="handleSubmit"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      wx:if="{{currentIndex === questions.length - 1}}"
+    >
+      提交问卷
+    </button>
+  </view>
+</view>

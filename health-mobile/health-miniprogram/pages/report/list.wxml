@@ -1,0 +1,61 @@
+<!--pages/report/list.wxml-->
+<view class="report-list-container">
+  <!-- Tab切换 -->
+  <view class="tabs">
+    <view 
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-tab="{{item.key}}"
+      bindtap="handleTabChange"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 报告列表 -->
+  <view class="report-list" wx:if="{{!loading && reports.length > 0}}">
+    <view 
+      class="report-card"
+      wx:for="{{reports}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-type="{{activeTab}}"
+      bindtap="goReportDetail"
+    >
+      <view class="card-header">
+        <view class="report-name">{{item.reportName}}</view>
+        <view class="report-status status-{{item.status}}">
+          {{item.status === 'normal' ? '正常' : '异常'}}
+        </view>
+      </view>
+      
+      <view class="card-body">
+        <view class="info-row">
+          <image class="icon" src="/assets/icons/hospital.png"></image>
+          <text>{{item.hospitalName}}</text>
+        </view>
+        <view class="info-row">
+          <image class="icon" src="/assets/icons/clock.png"></image>
+          <text>{{item.reportTimeText}}</text>
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <text class="view-detail">查看详情</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && reports.length === 0}}">
+    <image class="empty-icon" src="/assets/images/empty.png"></image>
+    <text class="empty-text">暂无报告</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

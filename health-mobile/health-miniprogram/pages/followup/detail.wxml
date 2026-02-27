@@ -1,0 +1,132 @@
+<!--pages/followup/detail.wxml-->
+<view class="followup-detail-container">
+  <!-- 随访信息 -->
+  <view class="info-section" wx:if="{{followup}}">
+    <view class="info-header">
+      <image class="icon" src="/assets/icons/followup-active.png"></image>
+      <text class="title">{{followup.planName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">随访类型：</text>
+      <text class="value">{{followup.type}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">计划时间：</text>
+      <text class="value">{{followup.planTime}}</text>
+    </view>
+  </view>
+
+  <!-- 生命体征 -->
+  <view class="form-section">
+    <view class="section-title">生命体征</view>
+    
+    <view class="input-group">
+      <view class="input-row">
+        <text class="label">血压 *</text>
+        <view class="bp-inputs">
+          <input 
+            class="input small"
+            type="number"
+            placeholder="收缩压"
+            value="{{formData.systolic}}"
+            bindinput="handleSystolicInput"
+          />
+          <text class="separator">/</text>
+          <input 
+            class="input small"
+            type="number"
+            placeholder="舒张压"
+            value="{{formData.diastolic}}"
+            bindinput="handleDiastolicInput"
+          />
+          <text class="unit">mmHg</text>
+        </view>
+      </view>
+
+      <view class="input-row">
+        <text class="label">心率</text>
+        <view class="input-wrapper">
+          <input 
+            class="input"
+            type="number"
+            placeholder="请输入心率"
+            value="{{formData.heartRate}}"
+            bindinput="handleHeartRateInput"
+          />
+          <text class="unit">次/分</text>
+        </view>
+      </view>
+
+      <view class="input-row">
+        <text class="label">血糖</text>
+        <view class="input-wrapper">
+          <input 
+            class="input"
+            type="digit"
+            placeholder="请输入血糖"
+            value="{{formData.bloodSugar}}"
+            bindinput="handleBloodSugarInput"
+          />
+          <text class="unit">mmol/L</text>
+        </view>
+      </view>
+
+      <view class="input-row">
+        <text class="label">体重</text>
+        <view class="input-wrapper">
+          <input 
+            class="input"
+            type="digit"
+            placeholder="请输入体重"
+            value="{{formData.weight}}"
+            bindinput="handleWeightInput"
+          />
+          <text class="unit">kg</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 症状 -->
+  <view class="form-section">
+    <view class="section-title">症状（可多选）</view>
+    <checkbox-group class="checkbox-group" bindchange="handleSymptomChange">
+      <label class="checkbox-item" wx:for="{{symptomOptions}}" wx:key="value">
+        <checkbox value="{{item.value}}" checked="{{formData.symptoms.indexOf(item.value) > -1}}" color="#00d4aa" />
+        <text>{{item.label}}</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <!-- 服药依从性 -->
+  <view class="form-section">
+    <view class="section-title">服药依从性</view>
+    <radio-group class="radio-group" bindchange="handleComplianceChange">
+      <label class="radio-item" wx:for="{{complianceOptions}}" wx:key="value">
+        <radio value="{{item.value}}" checked="{{formData.medicationCompliance === item.value}}" color="#00d4aa" />
+        <text>{{item.label}}</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- 备注 -->
+  <view class="form-section">
+    <view class="section-title">备注</view>
+    <textarea 
+      class="textarea"
+      placeholder="请输入其他需要说明的情况"
+      value="{{formData.notes}}"
+      bindinput="handleNotesInput"
+      maxlength="500"
+    />
+  </view>
+
+  <button 
+    class="submit-btn"
+    bindtap="handleSubmit"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+  >
+    提交随访
+  </button>
+</view>
