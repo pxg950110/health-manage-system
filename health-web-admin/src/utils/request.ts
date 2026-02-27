@@ -21,9 +21,41 @@ export const aiService: AxiosInstance = axios.create({
   }
 })
 
+/**
+ * 生成请求追踪ID
+ */
+function generateTraceId(): string {
+  const timestamp = Date.now().toString(36)
+  const random = Math.random().toString(36).substring(2, 15)
+  return `${timestamp}-${random}`
+}
+
+/**
+ * 生成请求ID
+ */
+function generateRequestId(): string {
+  return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+}
+
+/**
+ * 获取客户端信息
+ */
+function getClientInfo() {
+  return {
+    userAgent: navigator.userAgent,
+    language: navigator.language,
+    platform: navigator.platform,
+    timestamp: Date.now()
+  }
+}
+
 // 请求拦截器
 const requestInterceptor = (config: any) => {
   const authStore = useAuthStore()
+  
+  // 生成TraceId
+  const traceId = generateTraceId()
+  config.headers['X-Trace-Id'] = traceId
   
   // 添加Token
   if (authStore.token) {
@@ -33,16 +65,52 @@ const requestInterceptor = (config: any) => {
   // 添加请求ID
   config.headers['X-Request-Id'] = generateRequestId()
   
+  // 添加客户端信息
+  config.headers['X-Client-Info'] = btoa(JSON.stringify(getClientInfo()))
+  
+  // 记录请求开始时间
+  config.metadata = { 
+    startTime: Date.now(),
+    traceId 
+  }
+  
+  // 开发环境打印请求日志
+  if (import.meta.env.DEV) {
+    console.log(`[TRACE ${traceId}] Request: ${config.method?.toUpperCase()} ${config.url}`, {
+      params: config.params,
+      data: config.data
+    })
+  }
+  
   return config
 }
 
 // 响应拦截器
 const responseInterceptor = (response: AxiosResponse) => {
-  const { data } = response
+  const { data, config } = response
+  const traceId = config.headers['X-Trace-Id']
+  const duration = Date.now() - (config.metadata?.startTime || 0)
   
   // 如果是文件下载，直接返回
   if (response.config.responseType === 'blob') {
     return response
+  }
+  
+  // 记录响应日志
+  if (import.meta.env.DEV) {
+    console.log(`[TRACE ${traceId}] Response: ${config.method?.toUpperCase()} ${config.url}`, {
+      duration: `${duration}ms`,
+      status: response.status,
+      data
+    })
+  }
+  
+  // 记录慢请求（超过1秒）
+  if (duration > 1000) {
+    console.warn(`[TRACE ${traceId}] Slow request: ${duration}ms`, {
+      url: config.url,
+      method: config.method
+    })
   }
   
   // 业务状态码判断
@@ -57,7 +125,16 @@ const responseInterceptor = (response: AxiosResponse) => {
 
 // 错误拦截器
 const errorInterceptor = (error: AxiosError<any>) => {
-  const { response } = error
+  const { response, config } = error
+  const traceId = config?.headers?.['X-Trace-Id'] || 'NO_TRACE'
+  const duration = Date.now() - ((config as any)?.metadata?.startTime || 0)
+  
+  // 记录错误日志
+  console.error(`[TRACE ${traceId}] Error: ${config?.method?.toUpperCase()} ${config?.url}`, {
+    duration: `${duration}ms`,
+    error: error.message,
+    response: response?.data
+  })
   
   if (response) {
     const { status, data } = response
@@ -67,7 +144,6 @@ const errorInterceptor = (error: AxiosError<any>) => {
         ElMessage.error(data.message || '请求参数错误')
         break
       case 401:
-        // Token过期或无效
         ElMessage.error('登录已过期，请重新登录')
         const authStore = useAuthStore()
         authStore.logout()
@@ -80,15 +156,15 @@ const errorInterceptor = (error: AxiosError<any>) => {
         ElMessage.error('请求的资源不存在')
         break
       case 500:
-        ElMessage.error('服务器错误，请稍后重试')
+        ElMessage.error(`服务器错误 (TraceId: ${traceId})`)
         break
       default:
         ElMessage.error(data.message || `请求失败 (${status})`)
     }
   } else if (error.code === 'ECONNABORTED') {
-    ElMessage.error('请求超时，请检查网络')
+    ElMessage.error(`请求超时 (TraceId: ${traceId})`)
   } else {
-    ElMessage.error('网络错误，请检查网络连接')
+    ElMessage.error(`网络错误 (TraceId: ${traceId})`)
   }
   
   return Promise.reject(error)
@@ -100,11 +176,6 @@ service.interceptors.response.use(responseInterceptor, errorInterceptor)
 
 aiService.interceptors.request.use(requestInterceptor, (error) => Promise.reject(error))
 aiService.interceptors.response.use(responseInterceptor, errorInterceptor)
-
-// 生成请求ID
-function generateRequestId(): string {
-  return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
-}
 
 // 重试机制
 export async function requestWithRetry<T>(
@@ -122,6 +193,45 @@ export async function requestWithRetry<T>(
     
     await new Promise(resolve => setTimeout(resolve, delay))
     return requestWithRetry(config, retries - 1, delay * 2)
+  }
+}
+
+/**
+ * 日志工具类
+ */
+export const logger = {
+  info(message: string, data?: any) {
+    const traceId = generateTraceId()
+    console.log(`[TRACE ${traceId}] ${message}`, data)
+  },
+  
+  warn(message: string, data?: any) {
+    const traceId = generateTraceId()
+    console.warn(`[TRACE ${traceId}] ${message}`, data)
+  },
+  
+  error(message: string, error?: any) {
+    const traceId = generateTraceId()
+    console.error(`[TRACE ${traceId}] ${message}`, error)
+  },
+  
+  trace(operation: string, fn: () => Promise<any>) {
+    const traceId = generateTraceId()
+    const startTime = Date.now()
+    
+    console.log(`[TRACE ${traceId}] Start: ${operation}`)
+    
+    return fn()
+      .then(result => {
+        const duration = Date.now() - startTime
+        console.log(`[TRACE ${traceId}] End: ${operation} (${duration}ms)`)
+        return result
+      })
+      .catch(error => {
+        const duration = Date.now() - startTime
+        console.error(`[TRACE ${traceId}] Error: ${operation} (${duration}ms)`, error)
+        throw error
+      })
   }
 }
 

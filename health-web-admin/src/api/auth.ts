@@ -1,45 +1,64 @@
-import apiClient from './client'
+import request from '@/utils/request'
+import type { LoginCredentials, LoginResponse, User } from '@/types/auth'
 
-export interface User {
-  id: number
-  username: string
-  email: string
-  is_active: boolean
-  avatar_url?: string
-  created_at: string
-}
-
-export interface LoginRequest {
-  username: string
-  password: string
-}
-
-export interface RegisterRequest {
-  username: string
-  email: string
-  password: string
-}
-
-export interface AuthResponse {
-  accessToken: string
-  refreshToken: string
-  tokenType: string
-  expiresIn: number
-  userId: number
-  username: string
-  email: string
-}
-
+/**
+ * 认证相关 API
+ */
 export const authApi = {
-  login: (data: LoginRequest) => apiClient.post<AuthResponse>('/auth/login', data),
-  register: (data: RegisterRequest) => apiClient.post<User>('/auth/register', data),
-  refresh: (refreshToken: string) => apiClient.post<AuthResponse>('/auth/refresh', { refresh_token: refreshToken }),
-  logout: (refreshToken: string) => apiClient.post('/auth/logout', { refresh_token: refreshToken }),
-  changePassword: (data: ChangePasswordRequest) => apiClient.post('/auth/change-password', data)
-}
+  /**
+   * 登录
+   */
+  login: async (credentials: LoginCredentials): Promise<LoginResponse> => {
+    return request.post('/auth/login', credentials)
+  },
 
-export interface ChangePasswordRequest {
-  oldPassword: string
-  newPassword: string
-  confirmPassword: string
+  /**
+   * 登出
+   */
+  logout: async (): Promise<void> => {
+    return request.post('/auth/logout')
+  },
+
+  /**
+   * 获取用户信息
+   */
+  getUserInfo: async (): Promise<{ data: User }> => {
+    return request.get('/auth/user-info')
+  },
+
+  /**
+   * 刷新Token
+   */
+  refreshToken: async (): Promise<{ data: { token: string; expiresIn: number } }> => {
+    return request.post('/auth/refresh-token')
+  },
+
+  /**
+   * 更新密码
+   */
+  updatePassword: async (data: {
+    oldPassword: string
+    newPassword: string
+    confirmPassword: string
+  }): Promise<{ data: { success: boolean } }> => {
+    return request.put('/auth/password', data)
+  },
+
+  /**
+   * 注册
+   */
+  register: async (data: {
+    username: string
+    password: string
+    confirmPassword: string
+  }): Promise<{ data: User }> => {
+    return request.post('/auth/register', data)
+  },
+
+  /**
+   * 重置密码
+   */
+  resetPassword: async (email: string): Promise<{ data: { success: boolean } }> => {
+    return request.post('/auth/reset-password', { email })
+  }
 }

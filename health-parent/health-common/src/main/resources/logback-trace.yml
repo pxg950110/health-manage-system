@@ -1,0 +1,63 @@
+# TraceId 日志配置
+
+## 日志格式（包含TraceId）
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId:-NO_TRACE}] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId:-NO_TRACE}] [%X{userId:-}] [%X{clientIp:-}] %-5level %logger{36} - %msg%n"
+
+## 开发环境日志配置
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+logging:
+  level:
+    root: INFO
+    com.health: DEBUG
+    org.springframework.web: DEBUG
+  file:
+    name: logs/health-dev.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+
+## 测试环境日志配置
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+
+logging:
+  level:
+    root: INFO
+    com.health: INFO
+  file:
+    name: logs/health-test.log
+  logback:
+    rollingpolicy:
+      max-file-size: 20MB
+      max-history: 15
+
+## 生产环境日志配置
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    root: WARN
+    com.health: INFO
+  file:
+    name: /var/log/health/app.log
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 30
+      total-size-cap: 1GB
