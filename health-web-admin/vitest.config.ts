@@ -43,14 +43,25 @@ export default defineConfig({
     testTimeout: 10000,
     hookTimeout: 10000,
     
-    // 并行执行
+    // 并行执行优化
     pool: 'threads',
     poolOptions: {
       threads: {
         singleThread: false,
-        minThreads: 1,
-        maxThreads: 4
+        minThreads: 2,
+        maxThreads: 8,
+        useAtomics: true
       }
+    },
+    
+    // 性能优化
+    maxConcurrency: 10,
+    minWorkers: 2,
+    maxWorkers: 8,
+    
+    // 缓存优化
+    cache: {
+      dir: 'node_modules/.vitest'
     },
     
     // 报告器
