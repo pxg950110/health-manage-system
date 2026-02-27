@@ -4,7 +4,12 @@ import { patientApi } from '@/api/patient'
 
 // Mock request
 vi.mock('@/utils/request', () => ({
-  default: vi.fn()
+  default: {
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn()
+  }
 }))
 
 describe('Patient API', () => {
@@ -15,138 +20,116 @@ describe('Patient API', () => {
   describe('getList', () => {
     it('应该调用正确的接口', async () => {
       const mockData = {
-        records: [
-          { id: '1', name: '张三' },
-          { id: '2', name: '李四' }
-        ],
-        total: 2
+        data: [],
+        total: 0,
+        page: 1,
+        size: 10,
+        totalPages: 0
       }
 
-      vi.mocked(request).mockResolvedValueOnce({
-        data: mockData
-      })
+      vi.mocked(request.get).mockResolvedValueOnce(mockData)
 
       const result = await patientApi.getList({ page: 1, size: 10 })
 
-      expect(request).toHaveBeenCalledWith({
-        url: '/api/patients',
-        method: 'get',
+      expect(request.get).toHaveBeenCalledWith('/patients', {
         params: { page: 1, size: 10 }
       })
-      expect(result.data).toEqual(mockData)
+      expect(result).toEqual(mockData)
+    })
+
+    it('应该支持查询参数', async () => {
+      const mockData = {
+        data: [{ id: '1', name: '张三' }],
+        total: 1,
+        page: 1,
+        size: 10,
+        totalPages: 1
+      }
+
+      vi.mocked(request.get).mockResolvedValueOnce(mockData)
+
+      const result = await patientApi.getList({ 
+        page: 1, 
+        size: 10, 
+        name: '张三' 
+      })
+
+      expect(request.get).toHaveBeenCalledWith('/patients', {
+        params: { page: 1, size: 10, name: '张三' }
+      })
+      expect(result.data).toHaveLength(1)
     })
   })
 
-  describe('getDetail', () => {
-    it('应该获取患者详情', async () => {
+  describe('getById', () => {
+    it('应该调用正确的接口', async () => {
       const mockPatient = {
         id: '1',
         name: '张三',
         gender: '男',
-        age: 65
+        phone: '13800138000'
       }
 
-      vi.mocked(request).mockResolvedValueOnce({
-        data: mockPatient
-      })
+      vi.mocked(request.get).mockResolvedValueOnce(mockPatient)
 
-      const result = await patientApi.getDetail('1')
+      const result = await patientApi.getById('1')
 
-      expect(request).toHaveBeenCalledWith({
-        url: '/api/patients/1',
-        method: 'get'
-      })
-      expect(result.data).toEqual(mockPatient)
+      expect(request.get).toHaveBeenCalledWith('/patients/1')
+      expect(result).toEqual(mockPatient)
     })
   })
 
   describe('create', () => {
-    it('应该创建新患者', async () => {
+    it('应该调用正确的接口', async () => {
       const newPatient = {
-        name: '王五',
-        gender: '男',
-        phone: '13800138000'
+        name: '李四',
+        gender: '女',
+        phone: '13900139000'
       }
 
-      const createdPatient = {
-        id: '3',
+      const mockResult = {
+        id: '2',
         ...newPatient
       }
 
-      vi.mocked(request).mockResolvedValueOnce({
-        data: createdPatient
-      })
+      vi.mocked(request.post).mockResolvedValueOnce(mockResult)
 
       const result = await patientApi.create(newPatient)
 
-      expect(request).toHaveBeenCalledWith({
-        url: '/api/patients',
-        method: 'post',
-        data: newPatient
-      })
-      expect(result.data).toEqual(createdPatient)
+      expect(request.post).toHaveBeenCalledWith('/patients', newPatient)
+      expect(result).toEqual(mockResult)
     })
   })
 
   describe('update', () => {
-    it('应该更新患者信息', async () => {
+    it('应该调用正确的接口', async () => {
       const updateData = {
-        name: '张三（已更新）'
+        name: '张三三'
       }
 
-      const updatedPatient = {
+      const mockResult = {
         id: '1',
-        name: '张三（已更新）'
+        name: '张三三',
+        gender: '男',
+        phone: '13800138000'
       }
 
-      vi.mocked(request).mockResolvedValueOnce({
-        data: updatedPatient
-      })
+      vi.mocked(request.put).mockResolvedValueOnce(mockResult)
 
       const result = await patientApi.update('1', updateData)
 
-      expect(request).toHaveBeenCalledWith({
-        url: '/api/patients/1',
-        method: 'put',
-        data: updateData
-      })
-      expect(result.data).toEqual(updatedPatient)
+      expect(request.put).toHaveBeenCalledWith('/patients/1', updateData)
+      expect(result).toEqual(mockResult)
     })
   })
 
   describe('delete', () => {
-    it('应该删除患者', async () => {
-      vi.mocked(request).mockResolvedValueOnce({
-        data: null
-      })
+    it('应该调用正确的接口', async () => {
+      vi.mocked(request.delete).mockResolvedValueOnce(undefined)
 
       await patientApi.delete('1')
 
-      expect(request).toHaveBeenCalledWith({
-        url: '/api/patients/1',
-        method: 'delete'
-      })
-    })
-  })
-
-  describe('search', () => {
-    it('应该搜索患者', async () => {
-      const mockResults = [
-        { id: '1', name: '张三' }
-      ]
-
-      vi.mocked(request).mockResolvedValueOnce({
-        data: mockResults
-      })
-
-      const result = await patientApi.search('张三')
-
-      expect(request).toHaveBeenCalledWith({
-        url: '/api/patients/search',
-        method: 'get',
-        params: { keyword: '张三' }
-      })
-      expect(result.data).toEqual(mockResults)
+      expect(request.delete).toHaveBeenCalledWith('/patients/1')
     })
   })
 })
