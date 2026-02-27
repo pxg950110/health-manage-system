@@ -1,5 +1,7 @@
 package com.health.management.service;
 
+import com.health.management.controller.HealthExamDataController.ExamStatistics;
+import com.health.management.controller.HealthExamDataController.HistoricalGenerationResult;
 import com.health.management.entity.*;
 import com.health.management.repository.*;
 import lombok.RequiredArgsConstructor;
@@ -57,7 +59,7 @@ public class HealthExamDataGenerator {
         HealthExam exam = new HealthExam();
         exam.setExamNo(generateExamNo());
         exam.setPatientId(patient.getId());
-        // exam.setEmpi(patient.getPatientNo()); // EMPI not available in Patient entity
+        exam.setEmpiId(patient.getId()); // Using patient ID as empiId for now
         exam.setExamType("常规体检");
         exam.setExamDate(examDate);
         exam.setExamOrg("健康管理中心");
@@ -67,8 +69,10 @@ public class HealthExamDataGenerator {
 
         // 计算总分和健康评估
         int age = calculateAge(patient.getBirthDate(), examDate);
-        exam.setTotalScore(BigDecimal.valueOf(calculateHealthScore(age)));
+        int healthScore = calculateHealthScore(age);
+        exam.setTotalScore(BigDecimal.valueOf(healthScore));
         exam.setHealthAssessment(generateHealthAssessment(age));
+        exam.setSuggestions("建议定期复查，保持健康生活方式。");
 
         return exam;
     }
@@ -110,22 +114,26 @@ public class HealthExamDataGenerator {
     private List<HealthExamLabResult> createBloodRoutineResults(HealthExam exam) {
         List<HealthExamLabResult> results = new ArrayList<>();
         int sortOrder = 1;
+        int age = calculateAgeFromExam(exam);
 
-        // 白细胞 WBC
+        // 白细胞 WBC - 老年人可能略高
+        double wbcMax = age > 60 ? 11.0 : 10.0;
         results.add(createLabResult(exam, "血常规", "白细胞计数", "WBC",
-            getRandomValue(4.0, 10.0), "10^9/L", 4.0, 10.0, sortOrder++));
+            getRandomValue(4.0, wbcMax), "10^9/L", 4.0, 10.0, sortOrder++));
 
         // 红细胞 RBC
         results.add(createLabResult(exam, "血常规", "红细胞计数", "RBC",
             getRandomValue(4.0, 5.5), "10^12/L", 4.0, 5.5, sortOrder++));
 
-        // 血红蛋白 HGB
+        // 血红蛋白 HGB - 女性可能偏低，老年人可能偏低
+        double hgbMin = 110; // 略低于正常值以产生可能的异常
+        double hgbMax = 165;
         results.add(createLabResult(exam, "血常规", "血红蛋白", "HGB",
-            getRandomValue(120, 160), "g/L", 120, 160, sortOrder++));
+            getRandomValue(hgbMin, hgbMax), "g/L", 120, 160, sortOrder++));
 
         // 血小板 PLT
         results.add(createLabResult(exam, "血常规", "血小板计数", "PLT",
-            getRandomValue(100, 300), "10^9/L", 100, 300, sortOrder++));
+            getRandomValue(100, 320), "10^9/L", 100, 300, sortOrder++));
 
         // 中性粒细胞百分比
         results.add(createLabResult(exam, "血常规", "中性粒细胞百分比", "N%",
@@ -479,5 +487,141 @@ public class HealthExamDataGenerator {
         assessments.add("如有异常，请及时就医");
 
         return String.join("；", assessments);
+    }
+
+    /**
+     * 获取体检数据统计信息
+     */
+    public ExamStatistics getStatistics() {
+        ExamStatistics stats = new ExamStatistics();
+
+        // 总体检数
+        stats.setTotalExams(Math.toIntExact(healthExamRepository.count()));
+
+        // 总检验结果数
+        stats.setTotalLabResults(Math.toIntExact(labResultRepository.count()));
+
+        // 总检查结果数
+        stats.setTotalExamResults(Math.toIntExact(examResultRepository.count()));
+
+        // 近30天体检数
+        LocalDate thirtyDaysAgo = LocalDate.now().minusDays(30);
+        stats.setRecentExams(Math.toIntExact(healthExamRepository.countByExamDateAfter(thirtyDaysAgo)));
+
+        return stats;
+    }
+
+    /**
+     * 生成历史体检数据
+     *
+     * @param patientId 患者ID
+     * @param startDate 开始日期
+     * @param endDate 结束日期
+     * @param intervalMonths 间隔月数
+     * @return 生成结果
+     */
+    @Transactional
+    public HistoricalGenerationResult generateHistoricalData(Long patientId, LocalDate startDate, LocalDate endDate, int intervalMonths) {
+        Patient patient = patientRepository.findById(patientId)
+                .orElseThrow(() -> new IllegalArgumentException("患者不存在"));
+
+        List<String> examNos = new ArrayList<>();
+        LocalDate currentDate = startDate;
+
+        while (!currentDate.isAfter(endDate)) {
+            try {
+                HealthExam exam = createHealthExam(patient, currentDate);
+                exam = healthExamRepository.save(exam);
+
+                // 生成检验结果
+                generateLabResults(exam, patient);
+
+                // 生成检查结果
+                generateExamResults(exam, patient);
+
+                examNos.add(exam.getExamNo());
+                log.info("为患者 {} 生成历史体检数据，日期: {}", patient.getName(), currentDate);
+            } catch (Exception e) {
+                log.error("生成历史数据失败，日期: {}", currentDate, e);
+            }
+
+            currentDate = currentDate.plusMonths(intervalMonths);
+            // 防止无限循环，最多生成10条历史数据
+            if (examNos.size() >= 10) {
+                break;
+            }
+        }
+
+        return HistoricalGenerationResult.builder()
+                .patientId(patientId)
+                .startDate(startDate)
+                .endDate(endDate)
+                .generatedCount(examNos.size())
+                .examNos(examNos)
+                .message(String.format("成功生成 %d 条历史体检记录", examNos.size()))
+                .build();
+    }
+
+    /**
+     * 从体检记录计算年龄
+     */
+    private int calculateAgeFromExam(HealthExam exam) {
+        Patient patient = patientRepository.findById(exam.getPatientId()).orElse(null);
+        if (patient != null && patient.getBirthDate() != null) {
+            return calculateAge(patient.getBirthDate(), exam.getExamDate());
+        }
+        return 50; // 默认年龄
+    }
+
+    /**
+     * 生成指定疾病类型的异常检验结果
+     */
+    @Transactional
+    public void generateAbnormalResultsForCondition(Long examId, String condition) {
+        HealthExam exam = healthExamRepository.findById(examId)
+                .orElseThrow(() -> new IllegalArgumentException("体检记录不存在"));
+
+        List<HealthExamLabResult> results = new ArrayList<>();
+
+        switch (condition.toLowerCase()) {
+            case "高血压":
+                results.add(createLabResult(exam, "血压", "收缩压", "SBP",
+                    getRandomValue(140, 180), "mmHg", 90, 140, 1));
+                results.add(createLabResult(exam, "血压", "舒张压", "DBP",
+                    getRandomValue(90, 110), "mmHg", 60, 90, 2));
+                break;
+            case "糖尿病":
+                results.add(createLabResult(exam, "血糖", "空腹血糖", "GLU",
+                    getRandomValue(7.0, 12.0), "mmol/L", 3.9, 6.1, 1));
+                results.add(createLabResult(exam, "血糖", "糖化血红蛋白", "HbA1c",
+                    getRandomValue(6.5, 9.0), "%", 4.0, 6.0, 2));
+                break;
+            case "高血脂":
+                results.add(createLabResult(exam, "血脂", "总胆固醇", "TC",
+                    getRandomValue(6.0, 8.0), "mmol/L", 2.8, 5.17, 1));
+                results.add(createLabResult(exam, "血脂", "甘油三酯", "TG",
+                    getRandomValue(2.0, 4.0), "mmol/L", 0.56, 1.7, 2));
+                results.add(createLabResult(exam, "血脂", "低密度脂蛋白", "LDL-C",
+                    getRandomValue(4.0, 5.0), "mmol/L", 0, 3.37, 3));
+                break;
+            case "肝功能异常":
+                results.add(createLabResult(exam, "肝功能", "丙氨酸转氨酶", "ALT",
+                    getRandomValue(80, 200), "U/L", 0, 40, 1));
+                results.add(createLabResult(exam, "肝功能", "天门冬氨酸转氨酶", "AST",
+                    getRandomValue(60, 150), "U/L", 0, 37, 2));
+                break;
+            case "肾功能异常":
+                results.add(createLabResult(exam, "肾功能", "肌酐", "Cr",
+                    getRandomValue(130, 200), "μmol/L", 57, 111, 1));
+                results.add(createLabResult(exam, "肾功能", "尿素氮", "BUN",
+                    getRandomValue(9.0, 15.0), "mmol/L", 2.9, 8.2, 2));
+                break;
+            default:
+                log.warn("未知的疾病类型: {}", condition);
+                return;
+        }
+
+        labResultRepository.saveAll(results);
+        log.info("为体检 {} 生成 {} 相关的异常检验结果: {} 条", exam.getExamNo(), condition, results.size());
     }
 }

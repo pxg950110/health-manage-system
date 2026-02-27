@@ -1,109 +1,131 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { authApi, type LoginRequest, type RegisterRequest } from '@/api/auth'
-import { userApi, type UserProfile } from '@/api/user'
+import { authApi } from '@/api/auth'
+import router from '@/router'
+import { ElMessage } from 'element-plus'
 
 export const useAuthStore = defineStore('auth', () => {
-  // State
-  const accessToken = ref<string | null>(localStorage.getItem('access_token'))
-  const refreshToken = ref<string | null>(localStorage.getItem('refresh_token'))
-  const user = ref<UserProfile | null>(null)
+  // 状态
+  const token = ref<string>(localStorage.getItem('token') || '')
+  const user = ref<any>(null)
+  const roles = ref<string[]>([])
+  const permissions = ref<string[]>([])
 
-  // Getters - check both ref and localStorage for reliability
-  const isAuthenticated = computed(() => {
-    return !!(accessToken.value || localStorage.getItem('access_token'))
-  })
+  // 计算属性
+  const isAuthenticated = computed(() => !!token.value)
+  const username = computed(() => user.value?.name || user.value?.username || '')
 
-  // Actions
-  async function login(credentials: LoginRequest) {
-    const response = await authApi.login(credentials)
-    accessToken.value = response.data.accessToken
-    refreshToken.value = response.data.refreshToken
-    user.value = {
-      id: response.data.userId,
-      username: response.data.username,
-      email: response.data.email,
-      is_active: true,
-      created_at: new Date().toISOString()
-    }
-
-    localStorage.setItem('access_token', response.data.accessToken)
-    localStorage.setItem('refresh_token', response.data.refreshToken)
-    localStorage.setItem('user', JSON.stringify(user.value))
-  }
-
-  async function register(data: RegisterRequest) {
-    await authApi.register(data)
-  }
-
-  async function refreshTokens() {
-    if (!refreshToken.value) {
-      throw new Error('No refresh token available')
-    }
-
-    const response = await authApi.refresh(refreshToken.value)
-    accessToken.value = response.data.accessToken
-    refreshToken.value = response.data.refreshToken
-    user.value = {
-      id: response.data.userId,
-      username: response.data.username,
-      email: response.data.email,
-      is_active: true,
-      created_at: new Date().toISOString()
-    }
-
-    localStorage.setItem('access_token', response.data.accessToken)
-    localStorage.setItem('refresh_token', response.data.refreshToken)
-    localStorage.setItem('user', JSON.stringify(user.value))
-  }
-
-  async function fetchUser() {
-    const response = await userApi.getProfile()
-    user.value = response.data
-    localStorage.setItem('user', JSON.stringify(response.data))
-  }
-
-  async function logout() {
+  // 登录
+  async function login(credentials: { username: string; password: string }) {
     try {
-      if (refreshToken.value) {
-        await authApi.logout(refreshToken.value)
-      }
+      const response = await authApi.login(credentials)
+      
+      token.value = response.data.token
+      user.value = response.data.user
+      roles.value = response.data.roles || []
+      permissions.value = response.data.permissions || []
+      
+      // 持久化
+      localStorage.setItem('token', token.value)
+      localStorage.setItem('user', JSON.stringify(user.value))
+      
+      ElMessage.success('登录成功')
+      return true
+    } catch (error: any) {
+      ElMessage.error(error.response?.data?.message || '登录失败')
+      return false
+    }
+  }
+
+  // 登出
+  function logout() {
+    token.value = ''
+    user.value = null
+    roles.value = []
+    permissions.value = []
+    
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    
+    router.push('/login')
+  }
+
+  // 获取用户信息
+  async function getUserInfo() {
+    try {
+      const response = await authApi.getUserInfo()
+      user.value = response.data
+      roles.value = response.data.roles || []
+      permissions.value = response.data.permissions || []
+      return true
     } catch (error) {
-      console.error('Logout error:', error)
-    } finally {
-      accessToken.value = null
-      refreshToken.value = null
-      user.value = null
-
-      localStorage.removeItem('access_token')
-      localStorage.removeItem('refresh_token')
-      localStorage.removeItem('user')
+      logout()
+      return false
     }
   }
 
-  // Initialize user from localStorage
-  function initialize() {
-    const storedUser = localStorage.getItem('user')
-    if (storedUser) {
+  // 刷新Token
+  async function refreshToken() {
+    try {
+      const response = await authApi.refreshToken()
+      token.value = response.data.token
+      localStorage.setItem('token', token.value)
+      return true
+    } catch (error) {
+      logout()
+      return false
+    }
+  }
+
+  // 检查权限
+  function hasPermission(permission: string): boolean {
+    return permissions.value.includes(permission) || roles.value.includes('admin')
+  }
+
+  // 检查角色
+  function hasRole(role: string): boolean {
+    return roles.value.includes(role)
+  }
+
+  // 初始化
+  function init() {
+    const savedUser = localStorage.getItem('user')
+    if (savedUser) {
       try {
-        user.value = JSON.parse(storedUser)
-      } catch (error) {
-        console.error('Error parsing stored user:', error)
+        user.value = JSON.parse(savedUser)
+      } catch (e) {
+        console.error('解析用户信息失败', e)
       }
     }
   }
 
-  initialize()
+  // 自动初始化
+  init()
 
   return {
-    accessToken,
-    refreshToken,
+    // 状态
+    token,
     user,
+    roles,
+    permissions,
+    
+    // 计算属性
     isAuthenticated,
+    username,
+    
+    // 方法
     login,
-    register,
-    refreshTokens,
-    fetchUser,
-    logout
+    logout,
+    getUserInfo,
+    refreshToken,
+    hasPermission,
+    hasRole
+  }
+}, {
+  // 持久化配置
+  persist: {
+    key: 'health-auth',
+    storage: localStorage,
+    paths: ['token', 'user']
   }
 })

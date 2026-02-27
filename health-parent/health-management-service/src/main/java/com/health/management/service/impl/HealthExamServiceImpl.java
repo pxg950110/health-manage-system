@@ -127,14 +127,14 @@ public class HealthExamServiceImpl implements HealthExamService {
         dto.setSuggestions(exam.getSuggestions());
         
         // 获取检验结果
-        List<HealthExamLabResult> labResults = labResultRepository.findByExamIdOrderBySortOrder(exam.getId());
+        List<HealthExamLabResult> labResults = labResultRepository.findByExamId(exam.getId());
         List<HealthExamDetailDTO.LabResultDTO> labDTOs = labResults.stream()
             .map(this::convertToLabResultDTO)
             .collect(Collectors.toList());
         dto.setLabResults(labDTOs);
-        
+
         // 获取检查结果
-        List<HealthExamExamResult> examResults = examResultRepository.findByExamIdOrderBySortOrder(exam.getId());
+        List<HealthExamExamResult> examResults = examResultRepository.findByExamId(exam.getId());
         List<HealthExamDetailDTO.ExamResultDTO> examDTOs = examResults.stream()
             .map(this::convertToExamResultDTO)
             .collect(Collectors.toList());

@@ -79,16 +79,35 @@ public class HealthExamDataController {
         return Result.success(result);
     }
 
+    @Operation(summary = "生成历史体检数据", description = "为指定患者生成历史范围内的多次体检数据")
+    @PostMapping("/generate-historical")
+    public Result<HistoricalGenerationResult> generateHistorical(
+            @Parameter(description = "历史数据生成请求") @RequestBody HistoricalGenerateRequest request) {
+
+        HistoricalGenerationResult result = dataGenerator.generateHistoricalData(
+            request.getPatientId(),
+            request.getStartDate(),
+            request.getEndDate(),
+            request.getIntervalMonths() != null ? request.getIntervalMonths() : 6
+        );
+
+        return Result.success(result);
+    }
+
+    @Operation(summary = "生成异常结果", description = "为指定体检记录生成特定疾病的异常检验结果")
+    @PostMapping("/generate-abnormal/{examId}")
+    public Result<String> generateAbnormalResults(
+            @PathVariable Long examId,
+            @Parameter(description = "疾病类型: 高血压,糖尿病,高血脂,肝功能异常,肾功能异常") @RequestParam String condition) {
+
+        dataGenerator.generateAbnormalResultsForCondition(examId, condition);
+        return Result.success("成功生成" + condition + "相关的异常检验结果");
+    }
+
     @Operation(summary = "获取体检数据统计", description = "获取系统中体检数据统计信息")
     @GetMapping("/statistics")
     public Result<ExamStatistics> getStatistics() {
-        // 这里可以添加统计逻辑
-        ExamStatistics stats = new ExamStatistics();
-        stats.setTotalExams(0); // TODO: 从数据库获取
-        stats.setTotalLabResults(0);
-        stats.setTotalExamResults(0);
-        stats.setRecentExams(0);
-
+        ExamStatistics stats = dataGenerator.getStatistics();
         return Result.success(stats);
     }
 
@@ -154,5 +173,32 @@ public class HealthExamDataController {
         private Integer totalLabResults;
         private Integer totalExamResults;
         private Integer recentExams; // 近30天
+    }
+
+    /**
+     * 历史数据生成请求
+     */
+    @lombok.Data
+    public static class HistoricalGenerateRequest {
+        private Long patientId;
+        @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE)
+        private java.time.LocalDate startDate;
+        @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE)
+        private java.time.LocalDate endDate;
+        private Integer intervalMonths; // 间隔月数，默认6个月
+    }
+
+    /**
+     * 历史数据生成结果
+     */
+    @lombok.Data
+    @lombok.Builder
+    public static class HistoricalGenerationResult {
+        private Long patientId;
+        private java.time.LocalDate startDate;
+        private java.time.LocalDate endDate;
+        private Integer generatedCount;
+        private java.util.List<String> examNos;
+        private String message;
     }
 }
