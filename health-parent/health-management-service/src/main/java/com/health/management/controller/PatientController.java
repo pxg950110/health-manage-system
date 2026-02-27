@@ -71,9 +71,7 @@ public class PatientController {
             @Parameter(description = "状态") @RequestParam(required = false) String status,
             @Parameter(description = "风险等级") @RequestParam(required = false) String riskLevel,
             @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size,
-            @Parameter(description = "排序字段") @RequestParam(defaultValue = "createdAt") String sortBy,
-            @Parameter(description = "排序方向") @RequestParam(defaultValue = "desc") String sortDir) {
+            @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size) {
 
         // 将空字符串转换为null，便于查询处理
         if (name != null && name.trim().isEmpty()) name = null;
@@ -83,9 +81,8 @@ public class PatientController {
         if (status != null && status.trim().isEmpty()) status = null;
         if (riskLevel != null && riskLevel.trim().isEmpty()) riskLevel = null;
 
-        Sort sort = sortDir.equalsIgnoreCase("asc") ?
-            Sort.by(sortBy).ascending() : Sort.by(sortBy).descending();
-        Pageable pageable = PageRequest.of(page, size, sort);
+        // Use unsorted pageable since the native query already has ORDER BY created_at DESC
+        Pageable pageable = PageRequest.of(page, size);
 
         Page<PatientDTO> patients = patientService.searchPatients(
             name, patientNo, phone, gender, status, riskLevel, pageable);

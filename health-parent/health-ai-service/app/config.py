@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     # 服务器配置
     HOST: str = "0.0.0.0"
-    PORT: int = 8085
+    PORT: int = 9105
 
     # 智谱AI API配置
     ZHIPUAI_API_KEY: str = ""

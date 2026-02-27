@@ -154,32 +154,32 @@ public class HealthExamServiceImpl implements HealthExamService {
         dto.setLabCategory(result.getLabCategory());
         dto.setLabItemName(result.getLabItemName());
         dto.setLabItemCode(result.getLabItemCode());
-        dto.setResultValue(result.getResultValue());
+        dto.setResultValue(result.getResult());
         dto.setResultUnit(result.getResultUnit());
-        dto.setReferenceMin(result.getReferenceMin());
-        dto.setReferenceMax(result.getReferenceMax());
-        
+        dto.setReferenceMin(result.getRefRangeLow());
+        dto.setReferenceMax(result.getRefRangeHigh());
+
         // 构建参考范围字符串
-        if (result.getReferenceMin() != null && result.getReferenceMax() != null) {
-            dto.setReferenceRange(result.getReferenceMin() + "-" + result.getReferenceMax());
+        if (result.getRefRangeLow() != null && result.getRefRangeHigh() != null) {
+            dto.setReferenceRange(result.getRefRangeLow() + "-" + result.getRefRangeHigh());
         }
-        
+
         dto.setIsAbnormal(result.getIsAbnormal());
         dto.setAbnormalFlag(result.getAbnormalFlag());
-        
+
         return dto;
     }
-    
+
     private HealthExamDetailDTO.ExamResultDTO convertToExamResultDTO(HealthExamExamResult result) {
         HealthExamDetailDTO.ExamResultDTO dto = new HealthExamDetailDTO.ExamResultDTO();
         dto.setId(result.getId());
         dto.setExamCategory(result.getExamCategory());
         dto.setExamItemName(result.getExamItemName());
         dto.setExamItemCode(result.getExamItemCode());
-        dto.setResultValue(result.getResultValue());
+        dto.setResultValue(result.getResult());
         dto.setIsAbnormal(result.getIsAbnormal());
-        dto.setExaminerComment(result.getExaminerComment());
-        
+        dto.setExaminerComment(result.getDescription());
+
         return dto;
     }
 }

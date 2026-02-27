@@ -82,3 +82,10 @@ springdoc:
     operations-sorter: alpha
     display-request-duration: true
     try-it-out-enabled: true
+
+# AI服务配置
+ai:
+  service:
+    url: http://localhost:9105
+    model: glm-4-flash
+    timeout: 60000
