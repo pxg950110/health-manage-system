@@ -1,0 +1,61 @@
+<!--pages/record/bs.wxml-->
+<view class="bs-record-container">
+  <view class="form-section">
+    <view class="section-title">血糖值 *</view>
+    <view class="input-row">
+      <input 
+        class="bs-input"
+        type="digit"
+        placeholder="请输入血糖值"
+        value="{{bloodSugar}}"
+        bindinput="handleBloodSugarInput"
+      />
+      <text class="unit">mmol/L</text>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">测量类型</view>
+    <radio-group class="radio-group" bindchange="handleTypeChange">
+      <label class="radio-item" wx:for="{{measureTypes}}" wx:key="value">
+        <radio value="{{item.value}}" checked="{{measureType === item.value}}" color="#00d4aa" />
+        <text>{{item.label}}</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">测量时间</view>
+    <picker 
+      mode="multiSelector" 
+      range="{{[['今天', '昨天'], ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23'], ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']]}}"
+      value="{{[0, 0, 0]}}"
+      bindchange="handleTimeChange"
+    >
+      <view class="picker-input">
+        <text>{{measureTime}}</text>
+        <text class="picker-icon">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">备注</view>
+    <textarea 
+      class="textarea"
+      placeholder="如有不适或其他情况，请在此说明"
+      value="{{note}}"
+      bindinput="handleNoteInput"
+      maxlength="200"
+    />
+  </view>
+
+  <button 
+    class="submit-btn"
+    bindtap="handleSubmit"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+  >
+    保存记录
+  </button>
+</view>

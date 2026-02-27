@@ -147,5 +147,15 @@ Page({
         wx.navigateTo({ url: '/pages/consult/index' })
         break
     }
+  },
+
+  // 查看报告
+  goReportList() {
+    wx.navigateTo({ url: '/pages/report/list' })
+  },
+
+  // 查看健康档案
+  goHealthRecords() {
+    wx.switchTab({ url: '/pages/health/health' })
   }
 })

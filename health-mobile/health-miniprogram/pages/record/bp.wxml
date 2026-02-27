@@ -1,0 +1,115 @@
+<!--pages/record/bp.wxml-->
+<view class="bp-record-container">
+  <view class="form-section">
+    <view class="section-title">血压值 *</view>
+    <view class="bp-input-group">
+      <view class="input-item">
+        <text class="label">收缩压</text>
+        <input 
+          class="bp-input"
+          type="number"
+          placeholder="120"
+          value="{{systolic}}"
+          bindinput="handleSystolicInput"
+          maxlength="3"
+        />
+        <text class="unit">mmHg</text>
+      </view>
+      <view class="separator">/</view>
+      <view class="input-item">
+        <text class="label">舒张压</text>
+        <input 
+          class="bp-input"
+          type="number"
+          placeholder="80"
+          value="{{diastolic}}"
+          bindinput="handleDiastolicInput"
+          maxlength="3"
+        />
+        <text class="unit">mmHg</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">脉搏</view>
+    <view class="input-row">
+      <input 
+        class="input"
+        type="number"
+        placeholder="请输入脉搏"
+        value="{{pulse}}"
+        bindinput="handlePulseInput"
+        maxlength="3"
+      />
+      <text class="unit">次/分</text>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">测量时间</view>
+    <picker 
+      mode="multiSelector" 
+      range="{{[['今天', '昨天'], ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23'], ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']]}}"
+      value="{{[0, 0, 0]}}"
+      bindchange="handleTimeChange"
+    >
+      <view class="picker-input">
+        <text>{{measureTime}}</text>
+        <text class="picker-icon">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">测量体位</view>
+    <radio-group class="radio-group" bindchange="handlePositionChange">
+      <label class="radio-item">
+        <radio value="sitting" checked="{{position === 'sitting'}}" color="#00d4aa" />
+        <text>坐位</text>
+      </label>
+      <label class="radio-item">
+        <radio value="standing" checked="{{position === 'standing'}}" color="#00d4aa" />
+        <text>立位</text>
+      </label>
+      <label class="radio-item">
+        <radio value="lying" checked="{{position === 'lying'}}" color="#00d4aa" />
+        <text>卧位</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">测量手臂</view>
+    <radio-group class="radio-group" bindchange="handleArmChange">
+      <label class="radio-item">
+        <radio value="left" checked="{{arm === 'left'}}" color="#00d4aa" />
+        <text>左臂</text>
+      </label>
+      <label class="radio-item">
+        <radio value="right" checked="{{arm === 'right'}}" color="#00d4aa" />
+        <text>右臂</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">备注</view>
+    <textarea 
+      class="textarea"
+      placeholder="如有不适或其他情况，请在此说明"
+      value="{{note}}"
+      bindinput="handleNoteInput"
+      maxlength="200"
+    />
+  </view>
+
+  <button 
+    class="submit-btn"
+    bindtap="handleSubmit"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+  >
+    保存记录
+  </button>
+</view>

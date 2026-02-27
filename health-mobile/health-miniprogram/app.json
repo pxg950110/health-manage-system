@@ -1,9 +1,17 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/login/login",
     "pages/health/health",
     "pages/followup/followup",
-    "pages/profile/profile"
+    "pages/followup/detail",
+    "pages/profile/profile",
+    "pages/record/bp",
+    "pages/record/bs",
+    "pages/questionnaire/list",
+    "pages/questionnaire/fill",
+    "pages/consult/index",
+    "pages/report/list"
   ],
   "window": {
     "backgroundTextStyle": "light",

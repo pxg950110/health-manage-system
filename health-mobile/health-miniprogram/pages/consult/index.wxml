@@ -1,0 +1,90 @@
+<!--pages/consult/index.wxml-->
+<view class="consult-container">
+  <!-- 消息列表 -->
+  <scroll-view 
+    class="message-list"
+    scroll-y
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation
+  >
+    <view 
+      class="message-item {{item.role}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="msg-{{index}}"
+    >
+      <view class="avatar">
+        <image wx:if="{{item.role === 'assistant'}}" src="/assets/icons/assistant.png"></image>
+        <image wx:else src="/assets/icons/user.png"></image>
+      </view>
+      
+      <view class="message-content">
+        <view class="bubble">{{item.content}}</view>
+        <view class="time">{{item.time}}</view>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-message" wx:if="{{loading}}">
+      <view class="avatar">
+        <image src="/assets/icons/assistant.png"></image>
+      </view>
+      <view class="message-content">
+        <view class="bubble loading">
+          <view class="loading-dots">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷问题 -->
+  <view class="quick-questions">
+    <view class="quick-title">常见问题</view>
+    <view class="question-list">
+      <view 
+        class="question-item"
+        data-question="高血压患者饮食应该注意什么？"
+        bindtap="handleQuickQuestion"
+      >
+        高血压饮食
+      </view>
+      <view 
+        class="question-item"
+        data-question="糖尿病患者可以吃水果吗？"
+        bindtap="handleQuickQuestion"
+      >
+        糖尿病水果
+      </view>
+      <view 
+        class="question-item"
+        data-question="如何预防心血管疾病？"
+        bindtap="handleQuickQuestion"
+      >
+        心血管预防
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入框 -->
+  <view class="input-area">
+    <input 
+      class="input"
+      placeholder="请输入您的健康问题"
+      value="{{inputText}}"
+      bindinput="handleInput"
+      confirm-type="send"
+      bindconfirm="handleSend"
+    />
+    <button 
+      class="send-btn"
+      bindtap="handleSend"
+      disabled="{{!inputText.trim() || loading}}"
+    >
+      发送
+    </button>
+  </view>
+</view>
