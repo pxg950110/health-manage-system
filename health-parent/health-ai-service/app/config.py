@@ -21,9 +21,9 @@ class Settings(BaseSettings):
     ZHIPUAI_API_KEY: str = ""
 
     # 模型配置
-    DEFAULT_MODEL: str = "glm-4.7"
-    MAX_TOKENS: int = 4096
-    TEMPERATURE: float = 0.7
+    DEFAULT_MODEL: str = "glm-4-flash"
+    MAX_TOKENS: int = 8192
+    TEMPERATURE: float = 0.3
 
     # 超时配置
     REQUEST_TIMEOUT: int = 60

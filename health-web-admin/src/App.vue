@@ -129,10 +129,40 @@ input, textarea, select {
   box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.2) !important;
 }
 
+/* 搜索表单中的下拉框和输入框宽度统一 */
+.el-form--inline .el-form-item .el-input {
+  width: 180px;
+}
+
+.el-form--inline .el-form-item .el-select {
+  width: 160px;
+}
+
+/* 日期范围选择器宽度 */
+.el-form--inline .el-form-item .el-date-editor--daterange {
+  width: 260px;
+}
+
+/* 日期选择器宽度 */
+.el-form--inline .el-form-item .el-date-editor--date {
+  width: 180px;
+}
+
 .el-button {
   border-radius: 8px;
   font-weight: 500;
   transition: all 0.2s;
+}
+
+/* 按钮内图标与文字间距 */
+.el-button .el-icon {
+  margin-right: 6px;
+  margin-left: 0;
+}
+
+.el-button .el-icon:last-child,
+.el-button .el-icon:only-child {
+  margin-right: 0;
 }
 
 .el-table {

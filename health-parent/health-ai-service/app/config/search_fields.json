@@ -1,0 +1,665 @@
+{
+  "version": "1.0.0",
+  "description": "智能检索字段映射配置",
+  "last_updated": "2026-02-26",
+  "tables": {
+    "patients": {
+      "table_name": "patients",
+      "table_alias": "患者基础信息",
+      "fields": [
+        {
+          "field": "name",
+          "display_name": "患者姓名",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["张三", "李四", "王建国"],
+          "description": "患者姓名，支持精确和模糊匹配"
+        },
+        {
+          "field": "patientNo",
+          "display_name": "患者编号",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["P001", "P000123"],
+          "description": "患者唯一编号"
+        },
+        {
+          "field": "phone",
+          "display_name": "手机号",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["138", "139"],
+          "description": "联系电话，支持模糊匹配"
+        },
+        {
+          "field": "idCard",
+          "display_name": "身份证号",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["310", "110"],
+          "description": "身份证号码"
+        },
+        {
+          "field": "gender",
+          "display_name": "性别",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "male": "男性",
+            "female": "女性"
+          },
+          "examples": ["男性", "女性", "男", "女"],
+          "synonyms": {
+            "男性": ["男", "先生", "男人"],
+            "女性": ["女", "女士", "女人"]
+          },
+          "description": "患者性别"
+        },
+        {
+          "field": "age",
+          "display_name": "年龄",
+          "field_type": "integer",
+          "operators": [">=", "<=", "between"],
+          "examples": ["30岁以上", "60岁以下", "25-40岁", "30到50岁"],
+          "description": "患者年龄，支持范围查询"
+        },
+        {
+          "field": "birthDate",
+          "display_name": "出生日期",
+          "field_type": "date",
+          "operators": [">=", "<=", "between"],
+          "examples": ["1950年出生", "70后"],
+          "description": "出生日期"
+        },
+        {
+          "field": "bloodType",
+          "display_name": "血型",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "A": "A型血",
+            "B": "B型血",
+            "AB": "AB型血",
+            "O": "O型血"
+          },
+          "examples": ["A型血", "B型", "O型血", "AB型"],
+          "description": "血型"
+        },
+        {
+          "field": "province",
+          "display_name": "省份",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["北京", "上海", "广东"],
+          "description": "所在省份"
+        },
+        {
+          "field": "city",
+          "display_name": "城市",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["北京", "上海", "深圳", "杭州"],
+          "description": "所在城市"
+        },
+        {
+          "field": "district",
+          "display_name": "区县",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["浦东新区", "朝阳区"],
+          "description": "所在区县"
+        },
+        {
+          "field": "status",
+          "display_name": "患者状态",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "active": "在院",
+            "hospitalized": "住院中",
+            "discharged": "已出院",
+            "archived": "已归档"
+          },
+          "examples": ["在院患者", "住院中", "已出院", "已归档"],
+          "synonyms": {
+            "在院": ["住院", "入院"],
+            "住院中": ["正在住院"],
+            "已出院": ["出院"]
+          },
+          "description": "患者当前状态"
+        },
+        {
+          "field": "riskLevel",
+          "display_name": "风险等级",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "critical": "高风险",
+            "high": "中高风险",
+            "medium": "中风险",
+            "low": "低风险"
+          },
+          "examples": ["高风险", "中危", "低风险", "危重"],
+          "synonyms": {
+            "高风险": ["高危", "危重", "critical"],
+            "中高风险": ["中高危"],
+            "中风险": ["中危"],
+            "低风险": ["低危"]
+          },
+          "description": "患者风险等级"
+        },
+        {
+          "field": "medicalHistory",
+          "display_name": "既往病史",
+          "field_type": "jsonb",
+          "operators": ["contains", "like"],
+          "examples": ["高血压", "糖尿病", "心脏病", "高血压史"],
+          "synonyms": {
+            "高血压": ["高血压病", "HBP", "血压高"],
+            "糖尿病": ["糖尿病史", "DM", "血糖高"],
+            "心脏病": ["冠心病", "心血管疾病", "心脏病史"],
+            "脑卒中": ["中风", "脑梗"],
+            "慢性肾病": ["肾衰竭", "CKD"]
+          },
+          "description": "既往病史，支持关键词搜索"
+        },
+        {
+          "field": "allergies",
+          "display_name": "过敏史",
+          "field_type": "jsonb",
+          "operators": ["contains", "like"],
+          "examples": ["青霉素过敏", "花粉过敏", "药物过敏"],
+          "description": "过敏史记录"
+        },
+        {
+          "field": "familyHistory",
+          "display_name": "家族史",
+          "field_type": "jsonb",
+          "operators": ["contains", "like"],
+          "examples": ["家族高血压", "遗传病"],
+          "description": "家族病史"
+        },
+        {
+          "field": "departmentId",
+          "display_name": "科室ID",
+          "field_type": "long",
+          "operators": ["="],
+          "examples": [],
+          "description": "所属科室ID"
+        }
+      ]
+    },
+    "inpatient_admissions": {
+      "table_name": "inpatient_admissions",
+      "table_alias": "住院记录",
+      "join_field": "patient_id",
+      "fields": [
+        {
+          "field": "admissionDate",
+          "display_name": "入院日期",
+          "field_type": "datetime",
+          "operators": [">=", "<=", "between"],
+          "examples": ["3天内入院", "本周住院", "最近入院"],
+          "relative_dates": {
+            "今天": 0,
+            "昨天": 1,
+            "最近3天": 3,
+            "最近一周": 7,
+            "最近一月": 30,
+            "最近三月": 90
+          },
+          "description": "入院时间"
+        },
+        {
+          "field": "dischargeDate",
+          "display_name": "出院日期",
+          "field_type": "datetime",
+          "operators": [">=", "<=", "between"],
+          "examples": ["3天内出院", "本周出院"],
+          "description": "出院时间"
+        },
+        {
+          "field": "deptName",
+          "display_name": "住院科室",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["心内科", "外科", "ICU"],
+          "description": "住院科室名称"
+        },
+        {
+          "field": "deptCode",
+          "display_name": "科室代码",
+          "field_type": "string",
+          "operators": ["="],
+          "examples": [],
+          "description": "科室代码"
+        },
+        {
+          "field": "wardCode",
+          "display_name": "病区",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["内科病区", "外科病区"],
+          "description": "病区代码"
+        },
+        {
+          "field": "bedNo",
+          "display_name": "床位号",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["302床", "05床"],
+          "description": "床位号"
+        },
+        {
+          "field": "admissionDiagnosis",
+          "display_name": "入院诊断",
+          "field_type": "text",
+          "operators": ["contains", "like"],
+          "examples": ["入院诊断为肺炎", "入院诊断高血压"],
+          "description": "入院时的诊断"
+        },
+        {
+          "field": "dischargeDiagnosis",
+          "display_name": "出院诊断",
+          "field_type": "text",
+          "operators": ["contains", "like"],
+          "examples": ["出院诊断为肺炎"],
+          "description": "出院时的诊断"
+        },
+        {
+          "field": "status",
+          "display_name": "住院状态",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "admitted": "在院",
+            "discharged": "已出院"
+          },
+          "examples": ["在院", "已出院"],
+          "description": "住院状态"
+        }
+      ]
+    },
+    "outpatient_visits": {
+      "table_name": "outpatient_visits",
+      "table_alias": "门诊记录",
+      "join_field": "patient_id",
+      "fields": [
+        {
+          "field": "visitDate",
+          "display_name": "就诊日期",
+          "field_type": "date",
+          "operators": [">=", "<=", "between"],
+          "examples": ["最近门诊", "本月就诊", "上周就诊"],
+          "relative_dates": {
+            "今天": 0,
+            "昨天": 1,
+            "最近3天": 3,
+            "最近一周": 7,
+            "最近一月": 30
+          },
+          "description": "门诊就诊时间"
+        },
+        {
+          "field": "deptName",
+          "display_name": "就诊科室",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["心内科", "外科", "儿科"],
+          "description": "门诊就诊科室"
+        },
+        {
+          "field": "doctorName",
+          "display_name": "医生姓名",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["张医生", "李主任"],
+          "description": "接诊医生"
+        },
+        {
+          "field": "visitType",
+          "display_name": "就诊类型",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "initial": "初诊",
+            "followup": "复诊",
+            "emergency": "急诊"
+          },
+          "examples": ["初诊", "复诊", "急诊"],
+          "description": "门诊类型"
+        },
+        {
+          "field": "diagnosisText",
+          "display_name": "诊断",
+          "field_type": "text",
+          "operators": ["contains", "like"],
+          "examples": ["诊断为鼻炎", "诊断高血压"],
+          "description": "门诊诊断"
+        }
+      ]
+    },
+    "outpatient_diagnoses": {
+      "table_name": "outpatient_diagnoses",
+      "table_alias": "门诊诊断",
+      "join_field": "patient_id",
+      "fields": [
+        {
+          "field": "diagnosisName",
+          "display_name": "诊断名称",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["鼻窦炎", "高血压", "糖尿病"],
+          "common_values": [
+            "高血压", "糖尿病", "冠心病", "脑梗死", "鼻窦炎",
+            "肺炎", "支气管炎", "胃炎", "阑尾炎", "胆结石"
+          ],
+          "description": "诊断名称"
+        },
+        {
+          "field": "diagnosisCode",
+          "display_name": "ICD编码",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["I10", "E11"],
+          "description": "ICD诊断编码"
+        },
+        {
+          "field": "diagnosisType",
+          "display_name": "诊断类型",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "primary": "主要诊断",
+            "secondary": "次要诊断",
+            "admission": "入院诊断",
+            "discharge": "出院诊断"
+          },
+          "examples": ["主要诊断", "次要诊断"],
+          "description": "诊断类型"
+        },
+        {
+          "field": "diagnosisDate",
+          "display_name": "诊断日期",
+          "field_type": "date",
+          "operators": [">=", "<=", "between"],
+          "examples": ["最近诊断", "本月诊断"],
+          "description": "诊断时间"
+        }
+      ]
+    },
+    "chronic_disease_records": {
+      "table_name": "chronic_disease_records",
+      "table_alias": "慢性病记录",
+      "join_field": "patient_id",
+      "fields": [
+        {
+          "field": "diseaseName",
+          "display_name": "疾病名称",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["高血压", "糖尿病", "慢性肾病"],
+          "common_values": [
+            "高血压", "2型糖尿病", "1型糖尿病", "慢性肾病",
+            "冠心病", "慢性心力衰竭", "慢性阻塞性肺病", "哮喘"
+          ],
+          "description": "慢性病名称"
+        },
+        {
+          "field": "diseaseCategory",
+          "display_name": "疾病类别",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["心血管疾病", "内分泌疾病", "呼吸系统疾病"],
+          "description": "疾病分类"
+        },
+        {
+          "field": "severity",
+          "display_name": "严重程度",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "mild": "轻度",
+            "moderate": "中度",
+            "severe": "重度",
+            "critical": "危重"
+          },
+          "examples": ["轻度", "中度", "重度", "危重"],
+          "description": "病情严重程度"
+        },
+        {
+          "field": "stage",
+          "display_name": "分期",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": ["糖尿病并发症", "早期"],
+          "description": "疾病分期"
+        },
+        {
+          "field": "diagnosisDate",
+          "display_name": "确诊日期",
+          "field_type": "date",
+          "operators": [">=", "<=", "between"],
+          "examples": ["最近确诊", "今年确诊"],
+          "description": "确诊时间"
+        },
+        {
+          "field": "followUpCount",
+          "display_name": "随访次数",
+          "field_type": "integer",
+          "operators": [">=", "<=", "between"],
+          "examples": ["随访超过3次", "已随访5次以上"],
+          "description": "随访次数"
+        },
+        {
+          "field": "nextFollowUp",
+          "display_name": "下次随访日期",
+          "field_type": "date",
+          "operators": [">=", "<=", "between"],
+          "examples": ["待随访", "本周待随访"],
+          "description": "下次随访时间"
+        },
+        {
+          "field": "riskScore",
+          "display_name": "风险评分",
+          "field_type": "integer",
+          "operators": [">=", "<=", "between"],
+          "examples": ["高风险评分", "评分80分以上"],
+          "description": "风险评估分数"
+        },
+        {
+          "field": "status",
+          "display_name": "管理状态",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "active": "管理中",
+            "paused": "暂停管理",
+            "discharged": "已结束",
+            "lost": "失访"
+          },
+          "examples": ["管理中", "已结束", "失访"],
+          "description": "慢性病管理状态"
+        }
+      ]
+    },
+    "follow_up_records": {
+      "table_name": "follow_up_records",
+      "table_alias": "随访记录",
+      "join_field": "patient_id",
+      "fields": [
+        {
+          "field": "followUpDate",
+          "display_name": "随访日期",
+          "field_type": "datetime",
+          "operators": [">=", "<=", "between"],
+          "examples": ["最近随访", "本周随访", "上月随访"],
+          "description": "随访时间"
+        },
+        {
+          "field": "followUpType",
+          "display_name": "随访方式",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "phone": "电话随访",
+            "visit": "上门随访",
+            "clinic": "门诊随访",
+            "online": "在线随访"
+          },
+          "examples": ["电话随访", "上门随访", "门诊随访"],
+          "description": "随访类型"
+        },
+        {
+          "field": "conditionAssessment",
+          "display_name": "病情评估",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "stable": "稳定",
+            "improved": "好转",
+            "worsened": "加重",
+            "unchanged": "无变化"
+          },
+          "examples": ["病情稳定", "好转", "加重"],
+          "description": "随访时病情评估"
+        },
+        {
+          "field": "medicationCompliance",
+          "display_name": "用药依从性",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "good": "良好",
+            "moderate": "一般",
+            "poor": "差"
+          },
+          "examples": ["用药依从性良好", "用药一般"],
+          "description": "患者用药依从性"
+        },
+        {
+          "field": "nextFollowUpDate",
+          "display_name": "下次随访日期",
+          "field_type": "datetime",
+          "operators": [">=", "<=", "between"],
+          "examples": ["待随访", "逾期未随访"],
+          "description": "计划下次随访时间"
+        }
+      ]
+    },
+    "health_exams": {
+      "table_name": "health_exams",
+      "table_alias": "体检记录",
+      "join_field": "patient_id",
+      "fields": [
+        {
+          "field": "examDate",
+          "display_name": "体检日期",
+          "field_type": "date",
+          "operators": [">=", "<=", "between"],
+          "examples": ["今年体检", "最近体检", "去年体检"],
+          "description": "体检时间"
+        },
+        {
+          "field": "examType",
+          "display_name": "体检类型",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "routine": "常规体检",
+            "employment": "入职体检",
+            "elderly": "老年体检",
+            "special": "专项体检"
+          },
+          "examples": ["入职体检", "老年体检", "常规体检"],
+          "description": "体检类型"
+        },
+        {
+          "field": "examOrg",
+          "display_name": "体检机构",
+          "field_type": "string",
+          "operators": ["=", "like"],
+          "examples": [],
+          "description": "体检机构名称"
+        },
+        {
+          "field": "totalScore",
+          "display_name": "体检评分",
+          "field_type": "decimal",
+          "operators": [">=", "<=", "between"],
+          "examples": ["体检90分以上", "评分80分以上"],
+          "description": "体检总分"
+        },
+        {
+          "field": "status",
+          "display_name": "体检状态",
+          "field_type": "enum",
+          "operators": ["="],
+          "values": {
+            "pending": "待体检",
+            "in_progress": "体检中",
+            "completed": "已完成",
+            "cancelled": "已取消"
+          },
+          "examples": ["已完成体检", "待体检"],
+          "description": "体检状态"
+        }
+      ]
+    }
+  },
+  "complex_patterns": [
+    {
+      "pattern": "disease_with_surgery",
+      "description": "疾病+手术时间",
+      "examples": [
+        "高血压3天内手术",
+        "糖尿病最近做手术",
+        "心脏病本周手术"
+      ],
+      "template": "{disease} + {time_range} + 手术",
+      "mapping": {
+        "disease": "medicalHistory/diagnosisName",
+        "time_range": "admissionDate",
+        "surgery": "inpatient_admissions"
+      }
+    },
+    {
+      "pattern": "gender_with_age_and_disease",
+      "description": "性别+年龄+疾病",
+      "examples": [
+        "女性60岁以上高血压",
+        "男性50岁以下糖尿病",
+        "女性30-40岁心脏病"
+      ],
+      "template": "{gender} + {age_range} + {disease}",
+      "mapping": {
+        "gender": "gender",
+        "age_range": "age",
+        "disease": "medicalHistory"
+      }
+    },
+    {
+      "pattern": "location_with_department",
+      "description": "地区+科室",
+      "examples": [
+        "北京心内科患者",
+        "上海外科住院"
+      ],
+      "template": "{location} + {department}",
+      "mapping": {
+        "location": "city/province",
+        "department": "deptName"
+      }
+    }
+  ],
+  "synonym_mappings": {
+    "高血压": ["血压高", "HBP", "高血压病"],
+    "糖尿病": ["血糖高", "DM", "糖尿病史"],
+    "心脏病": ["冠心病", "心血管疾病", "心脏疾病"],
+    "脑卒中": ["中风", "脑梗", "脑血管意外"],
+    "慢性肾病": ["肾衰竭", "CKD", "肾功能不全"],
+    "慢性阻塞性肺病": ["慢阻肺", "COPD"],
+    "支气管炎": ["支气管炎", "气管炎"],
+    "鼻窦炎": ["鼻窦炎", "鼻炎"]
+  }
+}

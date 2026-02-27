@@ -1,0 +1,119 @@
+<!--pages/followup/followup.wxml-->
+<view class="container">
+  <!-- 待办随访 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">待办随访</view>
+      <view class="section-count" wx:if="{{todoCount > 0}}">{{todoCount}}</view>
+    </view>
+    <view class="todo-list" wx:if="{{todoList.length > 0}}">
+      <view class="todo-card" wx:for="{{todoList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="todo-header">
+          <view class="todo-type">
+            <image src="/assets/icons/followup-{{item.followUpType}}.png" mode="aspectFit" />
+            <text>{{followUpTypeText[item.followUpType]}}</text>
+          </view>
+          <view class="todo-date">{{item.followUpDate}}</view>
+        </view>
+        <view class="todo-body">
+          <view class="todo-disease" wx:if="{{item.diseaseName}}">
+            <text class="label">相关疾病:</text>
+            <text>{{item.diseaseName}}</text>
+          </view>
+          <view class="todo-content">{{item.content}}</view>
+        </view>
+        <view class="todo-footer">
+          <view class="todo-status status-{{item.status}}">{{statusText[item.status]}}</view>
+          <button class="btn-start" catchtap="startFollowUp" data-id="{{item.id}}" wx:if="{{item.status === 'pending'}}">
+            开始随访
+          </button>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>
+      <image class="empty-icon" src="/assets/images/empty-followup.png" mode="aspectFit" />
+      <view class="empty-text">暂无待办随访</view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">历史记录</view>
+    </view>
+    <view class="history-list" wx:if="{{historyList.length > 0}}">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="history-left">
+          <view class="history-date">{{item.followUpDate}}</view>
+          <view class="history-type">{{followUpTypeText[item.followUpType]}}</view>
+        </view>
+        <view class="history-right">
+          <view class="history-status status-{{item.status}}">{{statusText[item.status]}}</view>
+          <image class="history-arrow" src="/assets/icons/arrow-right.png" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+    <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">
+      加载更多
+    </view>
+  </view>
+</view>
+
+<!-- 随访弹窗 -->
+<view class="followup-modal" wx:if="{{showModal}}">
+  <view class="modal-mask" bindtap="closeModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <view class="modal-title">填写随访记录</view>
+      <view class="modal-close" bindtap="closeModal">×</view>
+    </view>
+    <view class="modal-body">
+      <!-- 生命体征 -->
+      <view class="form-section">
+        <view class="form-title">生命体征</view>
+        <view class="form-row">
+          <view class="form-item">
+            <view class="form-label">收缩压</view>
+            <input class="form-input" type="number" placeholder="mmHg" v-model="formData.systolic" />
+          </view>
+          <view class="form-item">
+            <view class="form-label">舒张压</view>
+            <input class="form-input" type="number" placeholder="mmHg" v-model="formData.diastolic" />
+          </view>
+        </view>
+        <view class="form-row">
+          <view class="form-item">
+            <view class="form-label">心率</view>
+            <input class="form-input" type="number" placeholder="次/分" v-model="formData.heartRate" />
+          </view>
+          <view class="form-item">
+            <view class="form-label">血糖</view>
+            <input class="form-input" type="digit" placeholder="mmol/L" v-model="formData.bloodSugar" />
+          </view>
+        </view>
+      </view>
+      
+      <!-- 症状 -->
+      <view class="form-section">
+        <view class="form-title">症状描述</view>
+        <textarea class="form-textarea" placeholder="请描述当前症状..." v-model="formData.symptoms"></textarea>
+      </view>
+      
+      <!-- 用药情况 -->
+      <view class="form-section">
+        <view class="form-title">用药情况</view>
+        <view class="form-options">
+          <view class="option-item {{formData.medicationCompliance === item.value ? 'active' : ''}}" 
+                wx:for="{{complianceOptions}}" wx:key="value" 
+                bindtap="selectCompliance" data-value="{{item.value}}">
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="closeModal">取消</button>
+      <button class="btn-submit" bindtap="submitFollowUp">提交</button>
+    </view>
+  </view>
+</view>

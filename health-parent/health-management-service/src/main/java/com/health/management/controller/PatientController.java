@@ -2,6 +2,9 @@ package com.health.management.controller;
 
 import com.health.health.common.dto.PageResult;
 import com.health.health.common.dto.Result;
+import com.health.management.dto.AISearchRequest;
+import com.health.management.dto.AISearchResult;
+import com.health.management.dto.ChatSession;
 import com.health.management.dto.CreatePatientRequest;
 import com.health.management.dto.PatientDTO;
 import com.health.management.service.PatientService;
@@ -64,6 +67,7 @@ public class PatientController {
             @Parameter(description = "姓名") @RequestParam(required = false) String name,
             @Parameter(description = "患者编号") @RequestParam(required = false) String patientNo,
             @Parameter(description = "手机号") @RequestParam(required = false) String phone,
+            @Parameter(description = "性别") @RequestParam(required = false) String gender,
             @Parameter(description = "状态") @RequestParam(required = false) String status,
             @Parameter(description = "风险等级") @RequestParam(required = false) String riskLevel,
             @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
@@ -75,6 +79,7 @@ public class PatientController {
         if (name != null && name.trim().isEmpty()) name = null;
         if (patientNo != null && patientNo.trim().isEmpty()) patientNo = null;
         if (phone != null && phone.trim().isEmpty()) phone = null;
+        if (gender != null && gender.trim().isEmpty()) gender = null;
         if (status != null && status.trim().isEmpty()) status = null;
         if (riskLevel != null && riskLevel.trim().isEmpty()) riskLevel = null;
 
@@ -83,7 +88,7 @@ public class PatientController {
         Pageable pageable = PageRequest.of(page, size, sort);
 
         Page<PatientDTO> patients = patientService.searchPatients(
-            name, patientNo, phone, status, riskLevel, pageable);
+            name, patientNo, phone, gender, status, riskLevel, pageable);
 
         return PageResult.success(patients.getContent(), patients.getTotalElements());
     }
@@ -185,5 +190,44 @@ public class PatientController {
     public Result<String> generatePatientNo() {
         String patientNo = patientService.generatePatientNo();
         return Result.success(patientNo);
+    }
+
+    @Operation(summary = "AI语义搜索", description = "使用自然语言搜索患者，支持疾病、年龄、性别、风险等级等条件")
+    @PostMapping("/ai-search")
+    public Result<AISearchResult> aiSearch(@RequestBody AISearchRequest request) {
+        AISearchResult result = patientService.aiSearchPatients(request);
+        return Result.success(result);
+    }
+
+    @Operation(summary = "创建对话会话", description = "创建一个新的对话式检索会话")
+    @PostMapping("/chat/create")
+    public Result<ChatSession> createChatSession() {
+        ChatSession session = patientService.createChatSession();
+        return Result.success(session);
+    }
+
+    @Operation(summary = "发送对话消息", description = "向对话会话发送消息，系统会提取搜索条件")
+    @PostMapping("/chat/{sessionId}/message")
+    public Result<ChatSession> sendMessage(
+            @Parameter(description = "会话ID") @PathVariable String sessionId,
+            @Parameter(description = "用户消息") @RequestParam String message) {
+        ChatSession session = patientService.processChatMessage(sessionId, message);
+        return Result.success(session);
+    }
+
+    @Operation(summary = "确认并执行搜索", description = "确认提取的搜索条件并执行检索")
+    @PostMapping("/chat/{sessionId}/confirm")
+    public Result<ChatSession> confirmAndSearch(
+            @Parameter(description = "会话ID") @PathVariable String sessionId) {
+        ChatSession session = patientService.confirmAndSearch(sessionId);
+        return Result.success(session);
+    }
+
+    @Operation(summary = "重置对话会话", description = "清空对话历史和搜索条件，重新开始")
+    @PostMapping("/chat/{sessionId}/reset")
+    public Result<ChatSession> resetChatSession(
+            @Parameter(description = "会话ID") @PathVariable String sessionId) {
+        ChatSession session = patientService.resetChatSession(sessionId);
+        return Result.success(session);
     }
 }

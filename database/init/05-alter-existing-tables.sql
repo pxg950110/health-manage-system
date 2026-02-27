@@ -292,12 +292,16 @@ ALTER TABLE follow_up_records ALTER COLUMN follow_up_date TYPE TIMESTAMP USING f
 ALTER TABLE follow_up_records ADD COLUMN IF NOT EXISTS follower_id BIGINT;
 ALTER TABLE follow_up_records ADD COLUMN IF NOT EXISTS lab_results JSONB;
 ALTER TABLE follow_up_records ADD COLUMN IF NOT EXISTS attachments JSONB;
+ALTER TABLE follow_up_records ADD COLUMN IF NOT EXISTS next_follow_up_date TIMESTAMP;
+ALTER TABLE follow_up_records ADD COLUMN IF NOT EXISTS status VARCHAR(20) DEFAULT 'pending';
 
 -- 修改 chronic_record_id 为非空
 -- ALTER TABLE follow_up_records ALTER COLUMN chronic_record_id SET NOT NULL;
 
 -- 添加索引
 CREATE INDEX IF NOT EXISTS idx_followup_follower ON follow_up_records(follower_id);
+CREATE INDEX IF NOT EXISTS idx_followup_next_date ON follow_up_records(next_follow_up_date);
+CREATE INDEX IF NOT EXISTS idx_followup_status ON follow_up_records(status);
 
 -- ============================================================================
 -- 15. 修改 ai_analyses 表

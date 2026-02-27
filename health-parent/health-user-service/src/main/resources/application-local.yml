@@ -45,6 +45,14 @@ spring:
       max-file-size: 10MB
       max-request-size: 20MB
 
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java
+      exclude: static/**,public/**
+    livereload:
+      enabled: true
+
 file:
   upload-dir: uploads
   upload-path-prefix: /api/files

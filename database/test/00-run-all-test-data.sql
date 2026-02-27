@@ -1,6 +1,6 @@
 -- =============================================
 -- 测试数据主执行脚本
--- 执行顺序: 1. 基础数据 -> 2. CDR数据
+-- 执行顺序: 1. 基础数据 -> 2. CDR数据 -> 3. 扩展数据
 -- =============================================
 
 -- 执行基础测试数据
@@ -9,10 +9,13 @@
 -- 执行CDR测试数据
 \i test-data-cdr.sql
 
+-- 执行扩展测试数据（标签、问卷、健康记录、就诊记录）
+\i test-data-extended.sql
+
 -- 显示最终统计
 SELECT '===== 测试数据生成完成 =====' AS summary;
 
-SELECT 
+SELECT
     '基础数据' AS category,
     '' AS table_name,
     '' AS count
@@ -42,6 +45,24 @@ UNION ALL
 SELECT '', '用户问卷', COUNT(*) FROM user_questionnaires
 UNION ALL
 SELECT '', 'AI分析', COUNT(*) FROM ai_analyses
+UNION ALL
+SELECT '扩展数据', '', ''
+UNION ALL
+SELECT '', '标签分类', COUNT(*) FROM dict_tag_category
+UNION ALL
+SELECT '', '标签', COUNT(*) FROM dict_tag
+UNION ALL
+SELECT '', '问卷模板', COUNT(*) FROM questionnaire_templates
+UNION ALL
+SELECT '', '用户问卷记录', COUNT(*) FROM user_questionnaires
+UNION ALL
+SELECT '', '患者疾病记录', COUNT(*) FROM patient_diseases
+UNION ALL
+SELECT '', '健康记录', COUNT(*) FROM health_records
+UNION ALL
+SELECT '', '门诊就诊记录', COUNT(*) FROM outpatient_visits
+UNION ALL
+SELECT '', '住院记录', COUNT(*) FROM inpatient_admission
 UNION ALL
 SELECT 'CDR数据', '', ''
 UNION ALL

@@ -1,7 +1,7 @@
 """
 GLM AI服务
 """
-import zhipuai
+from zhipuai import ZhipuAI
 import asyncio
 from typing import Dict, Any, List, Optional
 from datetime import datetime
@@ -22,8 +22,7 @@ class GLMService:
             logger.warning("ZHIPUAI_API_KEY not set, using mock mode")
             self.client = None
         else:
-            zhipuai.api_key = settings.ZHIPUAI_API_KEY
-            self.client = zhipuai
+            self.client = ZhipuAI(api_key=settings.ZHIPUAI_API_KEY)
 
     async def analyze_risk(self, user_id: int, data: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -117,6 +116,45 @@ class GLMService:
         else:
             logger.warning("使用模拟问卷分析")
             return self._get_mock_questionnaire_analysis(disease_type, answers)
+
+    async def generate(self, prompt: str, system_prompt: Optional[str] = None,
+                       temperature: float = 0.7, max_tokens: int = 2000) -> str:
+        """
+        通用文本生成方法
+
+        Args:
+            prompt: 用户提示词
+            system_prompt: 系统提示词（可选）
+            temperature: 温度参数
+            max_tokens: 最大token数
+
+        Returns:
+            生成的文本
+        """
+        if self.client:
+            try:
+                messages = []
+                if system_prompt:
+                    messages.append({"role": "system", "content": system_prompt})
+                messages.append({"role": "user", "content": prompt})
+
+                def call_api():
+                    response = self.client.chat.completions.create(
+                        model=settings.DEFAULT_MODEL,
+                        messages=messages,
+                        max_tokens=max_tokens,
+                        temperature=temperature
+                    )
+                    return response.choices[0].message.content
+
+                result = await asyncio.to_thread(call_api)
+                return result
+            except Exception as e:
+                logger.error(f"GLM API调用失败: {e}")
+                return self._get_mock_generate_response(prompt)
+        else:
+            logger.warning("使用模拟生成结果")
+            return self._get_mock_generate_response(prompt)
 
     async def generate_health_advice(self, user_id: int, condition: str,
                                      context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
@@ -275,7 +313,7 @@ class GLMService:
 
     def _call_glm(self, prompt: str, response_format: str) -> str:
         """调用GLM API"""
-        response = self.client.model_api.invoke(
+        response = self.client.chat.completions.create(
             model=settings.DEFAULT_MODEL,
             messages=[
                 {
@@ -286,7 +324,7 @@ class GLMService:
             max_tokens=settings.MAX_TOKENS,
             temperature=settings.TEMPERATURE
         )
-        return response['choices'][0]['message']['content']
+        return response.choices[0].message.content
 
     # ==================== 响应解析方法 ====================
 
@@ -505,6 +543,86 @@ class GLMService:
             "modelUsed": "mock-model",
             "recommendations": ["保持良好的作息习惯", "均衡饮食", "适量运动"]
         }
+
+    def _get_mock_generate_response(self, prompt: str) -> str:
+        """获取模拟生成响应"""
+        # 简单的关键词匹配来生成响应
+        import re
+
+        # 尝试从提示词中提取查询意图
+        conditions = []
+        entities = []
+
+        # 检测年龄
+        age_match = re.search(r'(\d+)岁', prompt)
+        if age_match:
+            age = age_match.group(1)
+            if "以上" in prompt:
+                conditions.append({"field": "age", "operator": ">=", "value": age, "display_text": f"{age}岁以上"})
+            elif "以下" in prompt:
+                conditions.append({"field": "age", "operator": "<=", "value": age, "display_text": f"{age}岁以下"})
+            else:
+                conditions.append({"field": "age", "operator": "~", "value": age, "display_text": f"{age}岁左右"})
+
+        # 检测天数（手术时间等）
+        days_match = re.search(r'(\d+)\s*天', prompt)
+        if days_match:
+            days = days_match.group(1)
+            if "内" in prompt or "以内" in prompt:
+                conditions.append({"field": "surgeryDays", "operator": "<=", "value": days, "display_text": f"{days}天内手术"})
+            elif "前" in prompt:
+                conditions.append({"field": "surgeryDays", "operator": ">=", "value": days, "display_text": f"{days}天前手术"})
+
+        # 检测手术相关
+        if "手术" in prompt:
+            if "surgeryDays" not in [c.get("field") for c in conditions]:
+                conditions.append({"field": "hasSurgery", "operator": "=", "value": "true", "display_text": "有手术记录"})
+
+        # 检测性别
+        if "男" in prompt and "女" not in prompt:
+            conditions.append({"field": "gender", "operator": "=", "value": "male", "display_text": "男性"})
+        elif "女" in prompt:
+            conditions.append({"field": "gender", "operator": "=", "value": "female", "display_text": "女性"})
+
+        # 扩展疾病列表
+        diseases = [
+            "高血压", "糖尿病", "冠心病", "脑卒中", "中风", "慢性肾病", "慢阻肺", "哮喘",
+            "鼻窦炎", "肺炎", "支气管炎", "胃炎", "肝炎", "肾炎", "心脏病",
+            "骨折", "白内障", "青光眼", "关节炎", "颈椎病", "腰椎间盘突出"
+        ]
+        for disease in diseases:
+            if disease in prompt:
+                conditions.append({"field": "medicalHistory", "operator": "contains", "value": disease, "display_text": f"患有{disease}"})
+                entities.append({"type": "disease", "value": disease})
+                break
+
+        # 检测风险等级
+        if "高危" in prompt or "高风险" in prompt:
+            conditions.append({"field": "riskLevel", "operator": "=", "value": "critical", "display_text": "高风险"})
+        elif "中危" in prompt or "中风险" in prompt:
+            conditions.append({"field": "riskLevel", "operator": "=", "value": "high", "display_text": "中高风险"})
+
+        # 检测状态
+        if "住院" in prompt or "在院" in prompt:
+            conditions.append({"field": "status", "operator": "=", "value": "hospitalized", "display_text": "住院中"})
+
+        # 如果没有识别到任何条件，尝试作为疾病关键词处理
+        if not conditions:
+            # 提取可能的关键词作为疾病搜索
+            keywords = re.findall(r'([\u4e00-\u9fa5]{2,4})患者', prompt)
+            if keywords:
+                keyword = keywords[0]
+                conditions.append({"field": "medicalHistory", "operator": "contains", "value": keyword, "display_text": f"患有{keyword}"})
+                entities.append({"type": "disease", "value": keyword})
+
+        import json
+        result = {
+            "intent": "search",
+            "conditions": conditions,
+            "entities": entities,
+            "confidence": 0.8
+        }
+        return json.dumps(result, ensure_ascii=False)
 
 
 # 全局实例

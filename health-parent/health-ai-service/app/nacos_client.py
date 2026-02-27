@@ -25,6 +25,8 @@ class NacosServiceRegistry:
         self.password = settings.NACOS_PASSWORD
         self.session: Optional[aiohttp.ClientSession] = None
         self.access_token: Optional[str] = None
+        self._heartbeat_task: Optional[asyncio.Task] = None
+        self._running = False
 
     async def _get_session(self):
         """获取HTTP会话"""
@@ -85,6 +87,8 @@ class NacosServiceRegistry:
                         f"at {self.service_ip}:{self.service_port} "
                         f"[namespace={self.namespace_id}, group={self.group_name}]"
                     )
+                    # 启动心跳
+                    await self._start_heartbeat()
                     return True
                 else:
                     error_text = await response.text()
@@ -94,8 +98,72 @@ class NacosServiceRegistry:
             logger.error(f"Failed to register service to Nacos: {e}")
             return False
 
+    async def _heartbeat(self):
+        """发送心跳保持实例健康"""
+        while self._running:
+            try:
+                await asyncio.sleep(5)  # 每5秒发送一次心跳
+
+                if not self.access_token:
+                    # token失效，重新登录
+                    if not await self._login():
+                        logger.warning("Failed to re-login to Nacos, stopping heartbeat")
+                        break
+
+                session = await self._get_session()
+                url = f"{self.nacos_url}/v1/ns/instance/beat"
+                params = {
+                    "serviceName": self.service_name,
+                    "ip": self.service_ip,
+                    "port": self.service_port,
+                    "namespaceId": self.namespace_id,
+                    "groupName": self.group_name,
+                    "ephemeral": "true",
+                    "beat": '{"cluster":"DEFAULT","ip":"' + self.service_ip + '","port":' + str(self.service_port) + '","weight":1.0,"healthy":true,"instanceId":"' + self.service_ip + '#' + self.service_name + ':' + str(self.service_port) + '"}',
+                    "accessToken": self.access_token
+                }
+
+                async with session.put(url, params=params) as response:
+                    if response.status == 200:
+                        result = await response.json()
+                        logger.debug(f"Heartbeat sent to Nacos: {result}")
+                    else:
+                        logger.warning(f"Heartbeat failed: {response.status}")
+
+            except asyncio.CancelledError:
+                logger.info("Heartbeat task cancelled")
+                break
+            except Exception as e:
+                logger.error(f"Heartbeat error: {e}")
+                # 如果心跳失败，尝试重新注册
+                try:
+                    await self.register()
+                except Exception:
+                    pass
+
+    async def _start_heartbeat(self):
+        """启动心跳任务"""
+        if self._heartbeat_task is None or self._heartbeat_task.done():
+            self._running = True
+            self._heartbeat_task = asyncio.create_task(self._heartbeat())
+            logger.info("Heartbeat task started")
+
+    async def _stop_heartbeat(self):
+        """停止心跳任务"""
+        self._running = False
+        if self._heartbeat_task and not self._heartbeat_task.done():
+            self._heartbeat_task.cancel()
+            try:
+                await self._heartbeat_task
+            except asyncio.CancelledError:
+                pass
+            logger.info("Heartbeat task stopped")
+
     async def deregister(self):
         """从Nacos注销服务"""
+        # 先停止心跳
+        await self._stop_heartbeat()
+
         try:
             session = await self._get_session()
             url = f"{self.nacos_url}/v1/ns/instance"
