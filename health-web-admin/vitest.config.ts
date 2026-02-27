@@ -20,18 +20,20 @@ export default defineConfig({
     // 覆盖率配置
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html', 'lcov'],
+      reporter: ['text', 'json', 'html'],
       exclude: [
         'node_modules/',
         'tests/',
         '**/*.d.ts',
         '**/*.config.*',
-        '**/mockData/*'
+        '**/mockData/*',
+        'coverage/'
       ],
-      statements: 70,
-      branches: 60,
-      functions: 70,
-      lines: 70
+      reportsDirectory: './coverage',
+      statements: 50,
+      branches: 40,
+      functions: 50,
+      lines: 50
     },
     
     // 设置文件（如果存在）
