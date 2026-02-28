@@ -1,7 +1,7 @@
 package com.health.management.controller;
 
-import com.health.health.common.dto.PageResult;
-import com.health.health.common.dto.Result;
+import com.health.common.dto.PageResult;
+import com.health.common.dto.Result;
 import com.health.management.dto.AISearchRequest;
 import com.health.management.dto.AISearchResult;
 import com.health.management.dto.ChatSession;
@@ -71,7 +71,9 @@ public class PatientController {
             @Parameter(description = "状态") @RequestParam(required = false) String status,
             @Parameter(description = "风险等级") @RequestParam(required = false) String riskLevel,
             @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size) {
+            @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size,
+            @Parameter(description = "排序字段") @RequestParam(defaultValue = "created_at") String sortBy,
+            @Parameter(description = "排序方向") @RequestParam(defaultValue = "desc") String sortDir) {
 
         // 将空字符串转换为null，便于查询处理
         if (name != null && name.trim().isEmpty()) name = null;
@@ -81,8 +83,20 @@ public class PatientController {
         if (status != null && status.trim().isEmpty()) status = null;
         if (riskLevel != null && riskLevel.trim().isEmpty()) riskLevel = null;
 
-        // Use unsorted pageable since the native query already has ORDER BY created_at DESC
-        Pageable pageable = PageRequest.of(page, size);
+        // Map camelCase field names to snake_case database column names
+        String dbSortColumn = switch (sortBy) {
+            case "createdAt" -> "created_at";
+            case "updatedAt" -> "updated_at";
+            case "patientNo" -> "patient_no";
+            case "fullName" -> "full_name";
+            case "phoneNumber" -> "phone_number";
+            case "riskLevel" -> "risk_level";
+            default -> sortBy;
+        };
+
+        Sort sort = sortDir.equalsIgnoreCase("asc") ?
+            Sort.by(dbSortColumn).ascending() : Sort.by(dbSortColumn).descending();
+        Pageable pageable = PageRequest.of(page, size, sort);
 
         Page<PatientDTO> patients = patientService.searchPatients(
             name, patientNo, phone, gender, status, riskLevel, pageable);

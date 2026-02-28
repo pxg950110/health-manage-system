@@ -1,0 +1,133 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "健康管家",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/health/health",
+      "style": {
+        "navigationBarTitleText": "健康档案",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/followup/followup",
+      "style": {
+        "navigationBarTitleText": "随访管理",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/followup/detail",
+      "style": {
+        "navigationBarTitleText": "随访详情"
+      }
+    },
+    {
+      "path": "pages/questionnaire/list",
+      "style": {
+        "navigationBarTitleText": "问卷列表",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/questionnaire/fill",
+      "style": {
+        "navigationBarTitleText": "填写问卷"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/record/bp",
+      "style": {
+        "navigationBarTitleText": "记录血压"
+      }
+    },
+    {
+      "path": "pages/record/bs",
+      "style": {
+        "navigationBarTitleText": "记录血糖"
+      }
+    },
+    {
+      "path": "pages/record/weight",
+      "style": {
+        "navigationBarTitleText": "记录体重"
+      }
+    },
+    {
+      "path": "pages/consult/consult",
+      "style": {
+        "navigationBarTitleText": "AI健康咨询"
+      }
+    },
+    {
+      "path": "pages/report/list",
+      "style": {
+        "navigationBarTitleText": "检查报告",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/report/detail",
+      "style": {
+        "navigationBarTitleText": "报告详情"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "健康管家",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F8F9FA"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4F95FF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/health/health",
+        "text": "健康",
+        "iconPath": "static/icons/health.png",
+        "selectedIconPath": "static/icons/health-active.png"
+      },
+      {
+        "pagePath": "pages/followup/followup",
+        "text": "随访",
+        "iconPath": "static/icons/followup.png",
+        "selectedIconPath": "static/icons/followup-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "static/icons/profile.png",
+        "selectedIconPath": "static/icons/profile-active.png"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 package com.health.management.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.management.entity.AIUsageLog;
 import com.health.management.service.AIUsageLogService;
 import io.swagger.v3.oas.annotations.Operation;

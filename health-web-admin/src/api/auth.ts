@@ -29,8 +29,8 @@ export const authApi = {
   /**
    * 刷新Token
    */
-  refreshToken: async (): Promise<{ data: { token: string; expiresIn: number } }> => {
-    return request.post('/auth/refresh-token')
+  refreshToken: async (refreshToken: string): Promise<{ data: { accessToken: string; refreshToken: string; tokenType: string; expiresIn: number } }> => {
+    return request.post('/auth/refresh', { refreshToken })
   },
 
   /**
@@ -49,10 +49,18 @@ export const authApi = {
    */
   register: async (data: {
     username: string
+    email: string
     password: string
     confirmPassword: string
   }): Promise<{ data: User }> => {
     return request.post('/auth/register', data)
+  },
+
+  /**
+   * 检查用户名是否存在
+   */
+  checkUsername: async (username: string): Promise<void> => {
+    return request.get('/auth/check-username', { params: { username } })
   },
 
   /**

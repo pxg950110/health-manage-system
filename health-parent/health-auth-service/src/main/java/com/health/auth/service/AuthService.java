@@ -5,8 +5,8 @@ import com.health.auth.entity.RefreshToken;
 import com.health.auth.entity.User;
 import com.health.auth.repository.RefreshTokenRepository;
 import com.health.auth.repository.UserRepository;
-import com.health.health.common.exception.BusinessException;
-import com.health.health.common.util.JwtUtil;
+import com.health.common.exception.BusinessException;
+import com.health.common.util.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -78,6 +78,13 @@ public class AuthService {
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
                 .build();
+    }
+
+    /**
+     * 检查用户名是否存在
+     */
+    public boolean checkUsernameExists(String username) {
+        return userRepository.existsByUsername(username);
     }
 
     /**

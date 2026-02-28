@@ -2,8 +2,8 @@ package com.health.health.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.health.health.common.context.UserContext;
-import com.health.health.common.exception.BusinessException;
+import com.health.common.context.UserContext;
+import com.health.common.exception.BusinessException;
 import com.health.health.dto.AlertPreferenceDTO;
 import com.health.health.dto.AlertRuleDTO;
 import com.health.health.dto.AnomalyAlertDTO;

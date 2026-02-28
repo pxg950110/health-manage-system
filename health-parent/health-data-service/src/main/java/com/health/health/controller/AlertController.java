@@ -1,6 +1,6 @@
 package com.health.health.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

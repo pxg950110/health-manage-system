@@ -25,8 +25,8 @@ const generateRequestKey = (config: any): string => {
 apiClient.interceptors.request.use(
   (config) => {
     const authStore = useAuthStore()
-    if (authStore.accessToken) {
-      config.headers.Authorization = `Bearer ${authStore.accessToken}`
+    if (authStore.token) {
+      config.headers.Authorization = `Bearer ${authStore.token}`
     }
 
     // 检查是否有重复的请求，如果有则取消之前的请求
@@ -71,6 +71,11 @@ apiClient.interceptors.response.use(
       return Promise.reject({ canceled: true, message: 'Request canceled' })
     }
 
+    // 如果是 dashboard API 的 404 错误，静默处理（使用模拟数据）
+    if (error.config?.url?.includes('/dashboard') && error.response?.status === 404) {
+      return Promise.reject({ silent: true })
+    }
+
     const originalRequest = error.config
 
     // 请求失败也要移除pending request
@@ -85,9 +90,9 @@ apiClient.interceptors.response.use(
 
       const authStore = useAuthStore()
       try {
-        await authStore.refreshTokens()
+        await authStore.refreshAccessToken()
         // Retry original request with new token
-        originalRequest.headers.Authorization = `Bearer ${authStore.accessToken}`
+        originalRequest.headers.Authorization = `Bearer ${authStore.token}`
         return apiClient(originalRequest)
       } catch (refreshError) {
         // Refresh failed, logout user

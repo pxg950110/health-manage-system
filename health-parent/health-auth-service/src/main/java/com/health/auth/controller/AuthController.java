@@ -2,8 +2,8 @@ package com.health.auth.controller;
 
 import com.health.auth.dto.*;
 import com.health.auth.service.AuthService;
-import com.health.health.common.context.UserContext;
-import com.health.health.common.dto.Result;
+import com.health.common.context.UserContext;
+import com.health.common.dto.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -31,6 +31,19 @@ public class AuthController {
     public Result<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         AuthResponse response = authService.register(request);
         return Result.success("注册成功", response);
+    }
+
+    /**
+     * 检查用户名是否存在
+     */
+    @GetMapping("/check-username")
+    @Operation(summary = "检查用户名", description = "检查用户名是否已被注册")
+    public Result<Boolean> checkUsername(@RequestParam String username) {
+        boolean exists = authService.checkUsernameExists(username);
+        if (exists) {
+            return Result.error(409, "用户名已存在");
+        }
+        return Result.success(true);
     }
 
     /**

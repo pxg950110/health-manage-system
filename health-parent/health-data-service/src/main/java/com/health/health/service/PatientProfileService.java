@@ -1,7 +1,7 @@
 package com.health.health.service;
 
-import com.health.health.common.context.UserContext;
-import com.health.health.common.exception.BusinessException;
+import com.health.common.context.UserContext;
+import com.health.common.exception.BusinessException;
 import com.health.health.dto.CreatePatientProfileRequest;
 import com.health.health.dto.PatientProfileDTO;
 import com.health.health.dto.UpdatePatientProfileRequest;

@@ -1,0 +1,868 @@
+<template>
+  <view class="index-page">
+    <!-- 自定义导航栏 -->
+    <view class="custom-navbar" :style="{ paddingTop: statusBarHeight + 'px' }">
+      <view class="navbar-content">
+        <view class="user-info" @click="goToProfile">
+          <image class="avatar" :src="userStore.avatar" mode="aspectFill"></image>
+          <view class="info">
+            <text class="greeting">{{ greeting }}</text>
+            <text class="name">{{ userStore.userName }}</text>
+          </view>
+        </view>
+        <view class="navbar-actions">
+          <view class="icon-btn" @click="goToNotifications">
+            <text class="icon-bell"></text>
+            <view class="badge" v-if="unreadCount > 0">{{ unreadCount }}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 滚动内容 -->
+    <scroll-view class="scroll-content" scroll-y @scrolltolower="loadMore">
+      <!-- 健康概览卡片 -->
+      <view class="health-overview-card">
+        <view class="card-header">
+          <text class="title">健康概览</text>
+          <text class="more" @click="goToHealth">查看详情 ></text>
+        </view>
+        <view class="health-metrics">
+          <view class="metric-item" @click="goToRecord('bp')">
+            <view class="metric-icon" style="background: rgba(255, 77, 79, 0.1)">
+              <text class="icon icon-bp"></text>
+            </view>
+            <view class="metric-content">
+              <text class="metric-value">{{ latestBP || '--/--' }}</text>
+              <text class="metric-label">血压(mmHg)</text>
+            </view>
+            <view class="metric-status" :class="bpStatus.class">
+              {{ bpStatus.text }}
+            </view>
+          </view>
+
+          <view class="metric-item" @click="goToRecord('bs')">
+            <view class="metric-icon" style="background: rgba(82, 196, 26, 0.1)">
+              <text class="icon icon-bs"></text>
+            </view>
+            <view class="metric-content">
+              <text class="metric-value">{{ latestBS || '--' }}</text>
+              <text class="metric-label">血糖(mmol/L)</text>
+            </view>
+            <view class="metric-status" :class="bsStatus.class">
+              {{ bsStatus.text }}
+            </view>
+          </view>
+
+          <view class="metric-item" @click="goToRecord('weight')">
+            <view class="metric-icon" style="background: rgba(79, 149, 255, 0.1)">
+              <text class="icon icon-weight"></text>
+            </view>
+            <view class="metric-content">
+              <text class="metric-value">{{ latestWeight || '--' }}</text>
+              <text class="metric-label">体重(kg)</text>
+            </view>
+            <view class="metric-status normal">
+              正常
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 快捷功能 -->
+      <view class="quick-actions">
+        <view class="action-item" @click="goToRecord('bp')">
+          <view class="action-icon">
+            <text class="icon icon-bp"></text>
+          </view>
+          <text>记录血压</text>
+        </view>
+        <view class="action-item" @click="goToRecord('bs')">
+          <view class="action-icon">
+            <text class="icon icon-bs"></text>
+          </view>
+          <text>记录血糖</text>
+        </view>
+        <view class="action-item" @click="goToRecord('weight')">
+          <view class="action-icon">
+            <text class="icon icon-weight"></text>
+          </view>
+          <text>记录体重</text>
+        </view>
+        <view class="action-item" @click="goToConsult">
+          <view class="action-icon">
+            <text class="icon icon-ai"></text>
+          </view>
+          <text>AI咨询</text>
+        </view>
+      </view>
+
+      <!-- 待办随访 -->
+      <view class="todo-section" v-if="todoFollowups.length > 0">
+        <view class="section-header">
+          <text class="title">待办随访</text>
+          <text class="more" @click="goToFollowup">全部 {{ todoCount }} ></text>
+        </view>
+        <view class="todo-list">
+          <view
+            class="todo-item"
+            v-for="item in todoFollowups"
+            :key="item.id"
+            @click="goToFollowupDetail(item.id)"
+          >
+            <view class="todo-icon">
+              <text class="icon icon-followup"></text>
+            </view>
+            <view class="todo-content">
+              <text class="todo-title">{{ item.title }}</text>
+              <text class="todo-date">截止: {{ formatDate(item.dueDate) }}</text>
+            </view>
+            <view class="todo-status pending">
+              待完成
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 健康提醒 -->
+      <view class="reminder-section" v-if="reminders.length > 0">
+        <view class="section-header">
+          <text class="title">健康提醒</text>
+        </view>
+        <view class="reminder-list">
+          <view
+            class="reminder-item"
+            v-for="item in reminders"
+            :key="item.id"
+            :class="item.type"
+          >
+            <text class="reminder-icon"></text>
+            <text class="reminder-text">{{ item.content }}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 待填写问卷 -->
+      <view class="questionnaire-section" v-if="pendingQuestionnaires.length > 0">
+        <view class="section-header">
+          <text class="title">待填写问卷</text>
+          <text class="more" @click="goToQuestionnaire">全部 ></text>
+        </view>
+        <scroll-view class="questionnaire-scroll" scroll-x>
+          <view
+            class="questionnaire-item"
+            v-for="item in pendingQuestionnaires"
+            :key="item.id"
+            @click="goToFillQuestionnaire(item.id)"
+          >
+            <view class="questionnaire-icon">
+              <text class="icon icon-qn"></text>
+            </view>
+            <text class="questionnaire-title">{{ item.title }}</text>
+            <text class="questionnaire-desc">{{ item.description }}</text>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- 健康资讯 -->
+      <view class="news-section">
+        <view class="section-header">
+          <text class="title">健康资讯</text>
+        </view>
+        <view class="news-list">
+          <view
+            class="news-item"
+            v-for="item in newsList"
+            :key="item.id"
+            @click="goToNewsDetail(item.id)"
+          >
+            <image class="news-image" :src="item.image" mode="aspectFill"></image>
+            <view class="news-content">
+              <text class="news-title">{{ item.title }}</text>
+              <text class="news-desc">{{ item.description }}</text>
+              <text class="news-time">{{ item.publishTime }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</template>
+
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { useUserStore } from '@/store/user'
+import { useHealthStore } from '@/store/health'
+import api from '@/services'
+
+const userStore = useUserStore()
+const healthStore = useHealthStore()
+
+// 状态栏高度
+const statusBarHeight = ref(0)
+const unreadCount = ref(0)
+
+// 健康数据
+const latestBP = ref('')
+const latestBS = ref('')
+const latestWeight = ref('')
+
+// 待办随访
+const todoFollowups = ref([])
+const todoCount = ref(0)
+
+// 健康提醒
+const reminders = ref([])
+
+// 待填写问卷
+const pendingQuestionnaires = ref([])
+
+// 健康资讯
+const newsList = ref([])
+
+// 问候语
+const greeting = computed(() => {
+  const hour = new Date().getHours()
+  if (hour < 6) return '凌晨好'
+  if (hour < 9) return '早上好'
+  if (hour < 12) return '上午好'
+  if (hour < 14) return '中午好'
+  if (hour < 18) return '下午好'
+  if (hour < 22) return '晚上好'
+  return '夜深了'
+})
+
+// 血压状态
+const bpStatus = computed(() => {
+  if (!latestBP.value) return { text: '暂无数据', class: '' }
+  const [sys, dia] = latestBP.value.split('/').map(Number)
+  if (sys >= 140 || dia >= 90) return { text: '偏高', class: 'warning' }
+  if (sys < 90 || dia < 60) return { text: '偏低', class: 'danger' }
+  return { text: '正常', class: 'normal' }
+})
+
+// 血糖状态
+const bsStatus = computed(() => {
+  if (!latestBS.value) return { text: '暂无数据', class: '' }
+  const value = Number(latestBS.value)
+  if (value >= 7.0) return { text: '偏高', class: 'warning' }
+  if (value < 3.9) return { text: '偏低', class: 'danger' }
+  return { text: '正常', class: 'normal' }
+})
+
+// 加载数据
+const loadData = async () => {
+  try {
+    // 获取健康统计
+    await healthStore.fetchHealthStats()
+
+    // 获取最新记录
+    const [bpRecords, bsRecords, weightRecords] = await Promise.all([
+      api.patient.getBloodPressureRecords({ limit: 1 }),
+      api.patient.getBloodSugarRecords({ limit: 1 }),
+      api.patient.getWeightRecords({ limit: 1 })
+    ])
+
+    if (bpRecords?.[0]) {
+      latestBP.value = `${bpRecords[0].systolic}/${bpRecords[0].diastolic}`
+    }
+    if (bsRecords?.[0]) {
+      latestBS.value = bsRecords[0].value
+    }
+    if (weightRecords?.[0]) {
+      latestWeight.value = weightRecords[0].value
+    }
+
+    // 获取待办随访
+    const todoData = await api.followup.getTodoList({ limit: 3 })
+    todoFollowups.value = todoData.list || []
+    todoCount.value = todoData.total || 0
+
+    // 获取待填写问卷
+    const qnData = await api.questionnaire.getUserQuestionnaires({
+      status: 'pending',
+      limit: 5
+    })
+    pendingQuestionnaires.value = qnData.list || []
+
+    // 获取健康提醒
+    reminders.value = [
+      { id: 1, type: 'warning', content: '您已超过7天未测量血压' },
+      { id: 2, type: 'info', content: '明天上午10点有随访任务' }
+    ]
+
+    // 获取健康资讯
+    newsList.value = [
+      {
+        id: 1,
+        title: '春季养生指南',
+        description: '春季是万物复苏的季节，也是养生的好时机...',
+        image: '/static/images/news1.png',
+        publishTime: '2024-03-15'
+      },
+      {
+        id: 2,
+        title: '高血压患者饮食注意事项',
+        description: '高血压患者在饮食上需要注意以下几点...',
+        image: '/static/images/news2.png',
+        publishTime: '2024-03-14'
+      }
+    ]
+  } catch (error) {
+    console.error('Load data error:', error)
+  }
+}
+
+// 格式化日期
+const formatDate = (dateStr) => {
+  if (!dateStr) return ''
+  const date = new Date(dateStr)
+  return `${date.getMonth() + 1}月${date.getDate()}日`
+}
+
+// 跳转方法
+const goToProfile = () => {
+  uni.switchTab({
+    url: '/pages/profile/profile'
+  })
+}
+
+const goToNotifications = () => {
+  uni.navigateTo({
+    url: '/pages/notification/list'
+  })
+}
+
+const goToHealth = () => {
+  uni.switchTab({
+    url: '/pages/health/health'
+  })
+}
+
+const goToRecord = (type) => {
+  uni.navigateTo({
+    url: `/pages/record/${type}`
+  })
+}
+
+const goToConsult = () => {
+  uni.navigateTo({
+    url: '/pages/consult/consult'
+  })
+}
+
+const goToFollowup = () => {
+  uni.switchTab({
+    url: '/pages/followup/followup'
+  })
+}
+
+const goToFollowupDetail = (id) => {
+  uni.navigateTo({
+    url: `/pages/followup/detail?id=${id}`
+  })
+}
+
+const goToQuestionnaire = () => {
+  uni.navigateTo({
+    url: '/pages/questionnaire/list'
+  })
+}
+
+const goToFillQuestionnaire = (id) => {
+  uni.navigateTo({
+    url: `/pages/questionnaire/fill?id=${id}`
+  })
+}
+
+const goToNewsDetail = (id) => {
+  uni.navigateTo({
+    url: `/pages/news/detail?id=${id}`
+  })
+}
+
+const loadMore = () => {
+  // 加载更多数据
+}
+
+onMounted(() => {
+  // 获取状态栏高度
+  uni.getSystemInfo({
+    success: (res) => {
+      statusBarHeight.value = res.statusBarHeight
+    }
+  })
+
+  // 检查登录状态并加载数据
+  if (userStore.hasLogin) {
+    loadData()
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+.index-page {
+  min-height: 100vh;
+  background: #F8F9FA;
+}
+
+.custom-navbar {
+  background: linear-gradient(135deg, #4F95FF 0%, #6BA8FF 100%);
+  padding-bottom: 20rpx;
+
+  .navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30rpx;
+
+    .user-info {
+      display: flex;
+      align-items: center;
+
+      .avatar {
+        width: 80rpx;
+        height: 80rpx;
+        border-radius: 50%;
+        margin-right: 20rpx;
+        border: 4rpx solid rgba(255, 255, 255, 0.3);
+      }
+
+      .info {
+        display: flex;
+        flex-direction: column;
+
+        .greeting {
+          font-size: 24rpx;
+          color: rgba(255, 255, 255, 0.8);
+          margin-bottom: 4rpx;
+        }
+
+        .name {
+          font-size: 32rpx;
+          font-weight: bold;
+          color: #FFFFFF;
+        }
+      }
+    }
+
+    .navbar-actions {
+      .icon-btn {
+        position: relative;
+        width: 64rpx;
+        height: 64rpx;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .icon-bell {
+          width: 36rpx;
+          height: 36rpx;
+          background: url('/static/icons/bell.png') center/cover no-repeat;
+        }
+
+        .badge {
+          position: absolute;
+          top: 0;
+          right: 0;
+          min-width: 32rpx;
+          height: 32rpx;
+          background: #FF4D4F;
+          color: #FFFFFF;
+          font-size: 20rpx;
+          border-radius: 16rpx;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 8rpx;
+        }
+      }
+    }
+  }
+}
+
+.scroll-content {
+  height: calc(100vh - var(--status-bar-height) - 100rpx);
+  padding: 30rpx;
+}
+
+.health-overview-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30rpx;
+
+    .title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .more {
+      font-size: 26rpx;
+      color: #999;
+    }
+  }
+
+  .health-metrics {
+    .metric-item {
+      display: flex;
+      align-items: center;
+      padding: 24rpx 0;
+      border-bottom: 1rpx solid #F0F0F0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .metric-icon {
+        width: 80rpx;
+        height: 80rpx;
+        border-radius: 16rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20rpx;
+
+        .icon {
+          width: 40rpx;
+          height: 40rpx;
+        }
+      }
+
+      .metric-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        .metric-value {
+          font-size: 36rpx;
+          font-weight: bold;
+          color: #333;
+          margin-bottom: 8rpx;
+        }
+
+        .metric-label {
+          font-size: 24rpx;
+          color: #999;
+        }
+      }
+
+      .metric-status {
+        padding: 8rpx 16rpx;
+        border-radius: 8rpx;
+        font-size: 24rpx;
+
+        &.normal {
+          background: rgba(82, 196, 26, 0.1);
+          color: #52C41A;
+        }
+
+        &.warning {
+          background: rgba(250, 173, 20, 0.1);
+          color: #FAAD14;
+        }
+
+        &.danger {
+          background: rgba(255, 77, 79, 0.1);
+          color: #FF4D4F;
+        }
+      }
+    }
+  }
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+
+  .action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .action-icon {
+      width: 96rpx;
+      height: 96rpx;
+      background: linear-gradient(135deg, #4F95FF 0%, #6BA8FF 100%);
+      border-radius: 24rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16rpx;
+
+      .icon {
+        width: 48rpx;
+        height: 48rpx;
+      }
+    }
+
+    text {
+      font-size: 26rpx;
+      color: #333;
+    }
+  }
+}
+
+.todo-section,
+.reminder-section,
+.questionnaire-section,
+.news-section {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24rpx;
+
+    .title {
+      font-size: 32rpx;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .more {
+      font-size: 26rpx;
+      color: #999;
+    }
+  }
+}
+
+.todo-list {
+  .todo-item {
+    display: flex;
+    align-items: center;
+    padding: 24rpx;
+    background: #F8F9FA;
+    border-radius: 16rpx;
+    margin-bottom: 16rpx;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .todo-icon {
+      width: 64rpx;
+      height: 64rpx;
+      background: #4F95FF;
+      border-radius: 12rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20rpx;
+
+      .icon {
+        width: 32rpx;
+        height: 32rpx;
+      }
+    }
+
+    .todo-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      .todo-title {
+        font-size: 28rpx;
+        color: #333;
+        margin-bottom: 8rpx;
+      }
+
+      .todo-date {
+        font-size: 24rpx;
+        color: #999;
+      }
+    }
+
+    .todo-status {
+      padding: 8rpx 16rpx;
+      border-radius: 8rpx;
+      font-size: 24rpx;
+
+      &.pending {
+        background: rgba(250, 173, 20, 0.1);
+        color: #FAAD14;
+      }
+    }
+  }
+}
+
+.reminder-list {
+  .reminder-item {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 24rpx;
+    background: #FFF8F0;
+    border-radius: 12rpx;
+    margin-bottom: 12rpx;
+    border-left: 6rpx solid #FAAD14;
+
+    &.info {
+      background: #F0F8FF;
+      border-left-color: #4F95FF;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .reminder-icon {
+      width: 32rpx;
+      height: 32rpx;
+      margin-right: 16rpx;
+      background: url('/static/icons/warning.png') center/cover no-repeat;
+    }
+
+    .reminder-text {
+      font-size: 26rpx;
+      color: #666;
+    }
+  }
+}
+
+.questionnaire-scroll {
+  white-space: nowrap;
+
+  .questionnaire-item {
+    display: inline-block;
+    width: 240rpx;
+    padding: 24rpx;
+    background: #F8F9FA;
+    border-radius: 16rpx;
+    margin-right: 20rpx;
+    vertical-align: top;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    .questionnaire-icon {
+      width: 64rpx;
+      height: 64rpx;
+      background: #52C41A;
+      border-radius: 12rpx;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16rpx;
+
+      .icon {
+        width: 32rpx;
+        height: 32rpx;
+      }
+    }
+
+    .questionnaire-title {
+      display: block;
+      font-size: 28rpx;
+      color: #333;
+      margin-bottom: 8rpx;
+      white-space: normal;
+    }
+
+    .questionnaire-desc {
+      display: block;
+      font-size: 24rpx;
+      color: #999;
+      white-space: normal;
+    }
+  }
+}
+
+.news-list {
+  .news-item {
+    display: flex;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #F0F0F0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .news-image {
+      width: 200rpx;
+      height: 140rpx;
+      border-radius: 12rpx;
+      margin-right: 20rpx;
+      flex-shrink: 0;
+    }
+
+    .news-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+
+      .news-title {
+        font-size: 28rpx;
+        color: #333;
+        margin-bottom: 8rpx;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .news-desc {
+        font-size: 24rpx;
+        color: #999;
+        margin-bottom: auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .news-time {
+        font-size: 22rpx;
+        color: #CCC;
+      }
+    }
+  }
+}
+
+// 图标占位样式
+.icon {
+  &.icon-bp {
+    background: url('/static/icons/bp.png') center/cover no-repeat;
+  }
+
+  &.icon-bs {
+    background: url('/static/icons/bs.png') center/cover no-repeat;
+  }
+
+  &.icon-weight {
+    background: url('/static/icons/weight.png') center/cover no-repeat;
+  }
+
+  &.icon-ai {
+    background: url('/static/icons/ai.png') center/cover no-repeat;
+  }
+
+  &.icon-followup {
+    background: url('/static/icons/followup.png') center/cover no-repeat;
+  }
+
+  &.icon-qn {
+    background: url('/static/icons/questionnaire.png') center/cover no-repeat;
+  }
+}
+</style>

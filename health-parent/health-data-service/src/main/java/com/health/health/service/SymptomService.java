@@ -1,6 +1,6 @@
 package com.health.health.service;
 
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import com.health.health.dto.SymptomDTO;
 import com.health.health.dto.SymptomSearchRequest;
 import com.health.health.entity.Symptom;

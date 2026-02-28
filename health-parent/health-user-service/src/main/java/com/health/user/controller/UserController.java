@@ -4,7 +4,7 @@ import com.health.user.dto.UpdatePreferencesRequest;
 import com.health.user.dto.UpdateProfileRequest;
 import com.health.user.dto.UserProfileDTO;
 import com.health.user.service.UserService;
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

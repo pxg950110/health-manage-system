@@ -100,7 +100,14 @@
       "Bash(pkill:*)",
       "Bash({\"query\": \"高血压3天内手术\"})",
       "Bash({\"query\": \"female patient with hypertension\"})",
-      "Bash({\"query\": \"female patients\"})"
+      "Bash({\"query\": \"female patients\"})",
+      "Bash(npm run dev:h5:*)",
+      "Bash(wmic:*)",
+      "Bash(start /B cmd /c \"mvn spring-boot:run -Dspring-boot.run.profiles=local > ..\\\\..\\\\auth-service.log 2>&1\")",
+      "Bash(start /B cmd /c \"mvn spring-boot:run -Dspring-boot.run.profiles=local > ..\\\\logs\\\\management-service.log 2>&1\")",
+      "Bash(start /B cmd /c \"mvn spring-boot:run -Dspring-boot.run.profiles=local 2>&1\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjE4NSwiZW1haWwiOiJhZG1pbkBoZWFsdGguY29tIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjE4NDE0MCwiZXhwIjoxNzcyMjcwNTQwfQ.RRrkSHi52eCewgy5pl3bcYJ2eJ-RSTVTIKH7TT0_rw2O_sGxN5EKTKIywvYfQqM7JPQybZRoVu3Ro7BkINdGFA\")",
+      "Bash(git rm:*)"
     ]
   }
 }

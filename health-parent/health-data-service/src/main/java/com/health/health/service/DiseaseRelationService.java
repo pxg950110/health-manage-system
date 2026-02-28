@@ -1,6 +1,6 @@
 package com.health.health.service;
 
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import com.health.health.dto.MedicationDTO;
 import com.health.health.dto.LabTestDTO;
 import com.health.health.dto.DiseaseDetailDTO;

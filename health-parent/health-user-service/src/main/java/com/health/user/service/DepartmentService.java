@@ -1,6 +1,6 @@
 package com.health.user.service;
 
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import com.health.user.dto.CreateDepartmentRequest;
 import com.health.user.dto.DepartmentDTO;
 import com.health.user.dto.UpdateDepartmentRequest;

@@ -1,6 +1,6 @@
 package com.health.health.service.impl;
 
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import com.health.health.dto.EmpiMergeRequestDTO;
 import com.health.health.entity.CdrPatientMaster;
 import com.health.health.repository.CdrPatientMasterRepository;

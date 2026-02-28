@@ -92,16 +92,25 @@ public class ChronicDiseaseServiceImpl implements ChronicDiseaseService {
     }
 
     @Override
-    public Page<ChronicDiseaseRecord> search(int page, int size, Long patientId, String status,
+    public Page<ChronicDiseaseRecord> search(int page, int size, Long patientId, String patientName,
+                                              String diseaseName, String diseaseCategory, String status,
                                               String severity, Boolean hasFollowUpDue) {
-        int adjustedPage = Math.max(page - 1, 0);
-        Pageable pageable = PageRequest.of(adjustedPage, size, Sort.by(Sort.Direction.DESC, "createdAt"));
-        
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
+
         Specification<ChronicDiseaseRecord> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
-            
+
             if (patientId != null) {
                 predicates.add(cb.equal(root.get("patientId"), patientId));
+            }
+            if (patientName != null && !patientName.trim().isEmpty()) {
+                predicates.add(cb.like(root.get("patientName"), "%" + patientName.trim() + "%"));
+            }
+            if (diseaseName != null && !diseaseName.trim().isEmpty()) {
+                predicates.add(cb.like(root.get("diseaseName"), "%" + diseaseName.trim() + "%"));
+            }
+            if (diseaseCategory != null && !diseaseCategory.trim().isEmpty()) {
+                predicates.add(cb.equal(root.get("diseaseCategory"), diseaseCategory));
             }
             if (status != null && !status.isEmpty()) {
                 predicates.add(cb.equal(root.get("status"), status));
@@ -115,10 +124,10 @@ public class ChronicDiseaseServiceImpl implements ChronicDiseaseService {
                 predicates.add(cb.isNotNull(root.get("nextFollowUp")));
                 predicates.add(cb.lessThanOrEqualTo(root.get("nextFollowUp"), dueDate));
             }
-            
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
-        
+
         return chronicRecordRepository.findAll(spec, pageable);
     }
 

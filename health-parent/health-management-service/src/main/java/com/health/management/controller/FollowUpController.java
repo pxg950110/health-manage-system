@@ -1,6 +1,6 @@
 package com.health.management.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.management.entity.ChronicDiseaseRecord;
 import com.health.management.entity.FollowUpRecord;
 import com.health.management.service.FollowUpService;

@@ -3,7 +3,7 @@ package com.health.health.service;
 import com.health.health.dto.DiseaseTypeDTO;
 import com.health.health.entity.DiseaseType;
 import com.health.health.repository.DiseaseTypeRepository;
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;

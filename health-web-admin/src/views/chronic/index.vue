@@ -91,16 +91,18 @@
         <el-table-column prop="diseaseCategory" :label="$t('chronic.diseaseCategory')" width="100" />
         <el-table-column :label="$t('chronic.severity')" width="80">
           <template #default="{ row }">
-            <el-tag :type="getSeverityType(row.severity)" size="small" effect="dark">
+            <el-tag v-if="getSeverityLabel(row.severity)" :type="getSeverityType(row.severity)" size="small" effect="dark">
               {{ getSeverityLabel(row.severity) }}
             </el-tag>
+            <span v-else>-</span>
           </template>
         </el-table-column>
         <el-table-column :label="$t('chronic.status')" width="100">
           <template #default="{ row }">
-            <el-tag :type="getChronicStatusType(row.status)" size="small">
+            <el-tag v-if="getChronicStatusLabel(row.status)" :type="getChronicStatusType(row.status)" size="small">
               {{ getChronicStatusLabel(row.status) }}
             </el-tag>
+            <span v-else>-</span>
           </template>
         </el-table-column>
         <el-table-column prop="diagnosisDate" :label="$t('chronic.diagnosisDate')" width="120" />
@@ -366,12 +368,13 @@ function getSeverityType(severity: string) {
 }
 
 function getSeverityLabel(severity: string) {
+  if (!severity || severity.trim() === '') return ''
   const map: Record<string, string> = {
     mild: t('chronic.severityMild'),
     moderate: t('chronic.severityModerate'),
     severe: t('chronic.severitySevere')
   }
-  return map[severity] || severity
+  return map[severity] || ''
 }
 
 function getChronicStatusType(status: string) {
@@ -386,6 +389,7 @@ function getChronicStatusType(status: string) {
 }
 
 function getChronicStatusLabel(status: string) {
+  if (!status || status.trim() === '') return ''
   const map: Record<string, string> = {
     active: t('chronic.statusActive'),
     stable: t('chronic.statusStable'),
@@ -393,7 +397,7 @@ function getChronicStatusLabel(status: string) {
     worsening: t('chronic.statusWorsening'),
     resolved: t('chronic.statusResolved')
   }
-  return map[status] || status
+  return map[status] || ''
 }
 
 function isOverdue(date: string) {

@@ -44,14 +44,14 @@ public class DashboardServiceImpl implements DashboardService {
     public OverviewStats getOverviewStats() {
         long totalPatients = patientRepository.count();
 
-        // 今日新增患者 - 使用查询
+        // 今日新增患者
         LocalDate today = LocalDate.now();
         List<Patient> todayPatients = patientRepository.findByCreatedAtAfter(today.atStartOfDay());
         long todayNew = todayPatients.size();
 
-        // 待随访患者
-        long pendingFollowUp = followUpRecordRepository.countByStatusAndNextFollowUpDateBefore(
-                "pending", LocalDate.now().plusDays(7));
+        // 待随访患者 - 暂时使用慢性病记录的下次随访日期统计
+        long pendingFollowUp = chronicDiseaseRecordRepository
+                .countByStatusAndNextFollowUpBefore("active", LocalDate.now().plusDays(7));
 
         // 高风险患者
         long highRisk = patientRepository.countByRiskLevel("high") +
@@ -150,9 +150,9 @@ public class DashboardServiceImpl implements DashboardService {
     public List<TodoItem> getTodoList() {
         List<TodoItem> todoList = new ArrayList<>();
 
-        // 待完成随访
-        long pendingFollowUp = followUpRecordRepository.countByStatusAndNextFollowUpDateBefore(
-                "pending", LocalDate.now().plusDays(1));
+        // 待完成随访 - 使用慢性病记录统计
+        long pendingFollowUp = chronicDiseaseRecordRepository
+                .countByStatusAndNextFollowUpBefore("active", LocalDate.now().plusDays(1));
         if (pendingFollowUp > 0) {
             todoList.add(TodoItem.builder()
                     .id(1L)

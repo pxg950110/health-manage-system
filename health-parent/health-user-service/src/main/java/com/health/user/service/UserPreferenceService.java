@@ -4,7 +4,7 @@ import com.health.user.dto.ThemeDTO;
 import com.health.user.dto.UserPreferenceDTO;
 import com.health.user.entity.UserPreference;
 import com.health.user.repository.UserPreferenceRepository;
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;

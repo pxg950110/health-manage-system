@@ -1,6 +1,6 @@
 package com.health.management.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.management.entity.HealthExam;
 import com.health.management.service.HealthExamDataGenerator;
 import io.swagger.v3.oas.annotations.Operation;

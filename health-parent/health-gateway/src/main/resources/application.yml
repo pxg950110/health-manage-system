@@ -72,6 +72,14 @@ spring:
           filters:
             - StripPrefix=1
 
+        # Dashboard路由 - 直接映射到管理服务的dashboard
+        - id: dashboard-route
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/dashboard/**
+          filters:
+            - StripPrefix=1
+
         # AI服务路由
         - id: health-ai-service
           uri: lb://health-ai-service

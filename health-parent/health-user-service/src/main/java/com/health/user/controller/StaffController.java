@@ -1,6 +1,6 @@
 package com.health.user.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.user.dto.CreateStaffRequest;
 import com.health.user.dto.StaffDTO;
 import com.health.user.dto.UpdateStaffRequest;

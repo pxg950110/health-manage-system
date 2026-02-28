@@ -1,7 +1,7 @@
 package com.health.management.controller;
 
-import com.health.health.common.dto.PageResult;
-import com.health.health.common.dto.Result;
+import com.health.common.dto.PageResult;
+import com.health.common.dto.Result;
 import com.health.management.dto.AIParseResponse;
 import com.health.management.dto.DynamicSearchRequest;
 import com.health.management.dto.PatientDTO;

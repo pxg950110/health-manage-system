@@ -1,6 +1,6 @@
 package com.health.management.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.management.entity.ChronicDiseaseRecord;
 import com.health.management.entity.DiseaseType;
 import com.health.management.entity.FollowUpRecord;
@@ -82,15 +82,18 @@ public class ChronicDiseaseController {
     @Operation(summary = "分页查询慢病列表", description = "支持多条件分页查询")
     @GetMapping("/search")
     public Result<Page<ChronicDiseaseRecord>> search(
-            @Parameter(description = "当前页") @RequestParam(defaultValue = "1") int page,
+            @Parameter(description = "当前页") @RequestParam(defaultValue = "0") int page,
             @Parameter(description = "每页大小") @RequestParam(defaultValue = "10") int size,
             @Parameter(description = "患者ID") @RequestParam(required = false) Long patientId,
+            @Parameter(description = "患者姓名") @RequestParam(required = false) String patientName,
+            @Parameter(description = "疾病名称") @RequestParam(required = false) String diseaseName,
+            @Parameter(description = "疾病分类") @RequestParam(required = false) String diseaseCategory,
             @Parameter(description = "状态") @RequestParam(required = false) String status,
             @Parameter(description = "严重程度") @RequestParam(required = false) String severity,
             @Parameter(description = "是否有待随访") @RequestParam(required = false) Boolean hasFollowUpDue) {
-        
+
         Page<ChronicDiseaseRecord> result = chronicDiseaseService.search(
-            page, size, patientId, status, severity, hasFollowUpDue);
+            page, size, patientId, patientName, diseaseName, diseaseCategory, status, severity, hasFollowUpDue);
         return Result.success(result);
     }
 

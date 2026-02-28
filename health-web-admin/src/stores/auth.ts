@@ -7,6 +7,7 @@ import { ElMessage } from 'element-plus'
 export const useAuthStore = defineStore('auth', () => {
   // 状态
   const token = ref<string>(localStorage.getItem('token') || '')
+  const refreshToken = ref<string>(localStorage.getItem('refreshToken') || '')
   const user = ref<any>(null)
   const roles = ref<string[]>([])
   const permissions = ref<string[]>([])
@@ -19,17 +20,22 @@ export const useAuthStore = defineStore('auth', () => {
   async function login(credentials: { username: string; password: string }) {
     try {
       const response = await authApi.login(credentials)
-      
-      token.value = response.data.token
-      user.value = response.data.user
+
+      token.value = response.data.accessToken
+      refreshToken.value = response.data.refreshToken
+      user.value = {
+        id: response.data.userId,
+        username: response.data.username,
+        email: response.data.email
+      }
       roles.value = response.data.roles || []
       permissions.value = response.data.permissions || []
-      
+
       // 持久化
       localStorage.setItem('token', token.value)
+      localStorage.setItem('refreshToken', refreshToken.value)
       localStorage.setItem('user', JSON.stringify(user.value))
-      
-      ElMessage.success('登录成功')
+
       return true
     } catch (error: any) {
       ElMessage.error(error.response?.data?.message || '登录失败')
@@ -38,16 +44,35 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   // 登出
-  function logout() {
+  async function logout() {
+    // 立即清除 token，防止后续请求触发 401 循环
+    const oldToken = token.value
     token.value = ''
-    user.value = null
-    roles.value = []
-    permissions.value = []
-    
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    
-    router.push('/login')
+
+    try {
+      // 调用后端登出接口
+      await authApi.logout()
+    } catch (error) {
+      // 后端接口失败也继续清除本地状态
+      console.error('Logout API error:', error)
+    } finally {
+      // 无论后端调用是否成功，都清除本地状态
+      refreshToken.value = ''
+      user.value = null
+      roles.value = []
+      permissions.value = []
+
+      // 清除 localStorage
+      localStorage.removeItem('token')
+      localStorage.removeItem('refreshToken')
+      localStorage.removeItem('user')
+      localStorage.removeItem('health-auth')
+
+      // 清除所有 Pinia 持久化数据
+      localStorage.clear()
+
+      router.push('/login')
+    }
   }
 
   // 获取用户信息
@@ -65,11 +90,13 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   // 刷新Token
-  async function refreshToken() {
+  async function refreshAccessToken() {
     try {
-      const response = await authApi.refreshToken()
-      token.value = response.data.token
+      const response = await authApi.refreshToken(refreshToken.value)
+      token.value = response.data.accessToken
+      refreshToken.value = response.data.refreshToken
       localStorage.setItem('token', token.value)
+      localStorage.setItem('refreshToken', refreshToken.value)
       return true
     } catch (error) {
       logout()
@@ -105,19 +132,20 @@ export const useAuthStore = defineStore('auth', () => {
   return {
     // 状态
     token,
+    refreshToken,
     user,
     roles,
     permissions,
-    
+
     // 计算属性
     isAuthenticated,
     username,
-    
+
     // 方法
     login,
     logout,
     getUserInfo,
-    refreshToken,
+    refreshAccessToken,
     hasPermission,
     hasRole
   }
@@ -126,6 +154,6 @@ export const useAuthStore = defineStore('auth', () => {
   persist: {
     key: 'health-auth',
     storage: localStorage,
-    paths: ['token', 'user']
+    paths: ['token', 'refreshToken', 'user']
   }
 })

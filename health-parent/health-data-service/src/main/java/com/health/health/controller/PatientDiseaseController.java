@@ -1,7 +1,7 @@
 package com.health.health.controller;
 
-import com.health.health.common.context.UserContext;
-import com.health.health.common.dto.Result;
+import com.health.common.context.UserContext;
+import com.health.common.dto.Result;
 import com.health.health.dto.CreatePatientDiseaseRequest;
 import com.health.health.dto.PatientDiseaseDTO;
 import com.health.health.service.DiseaseRelationService;

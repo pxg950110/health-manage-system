@@ -1,6 +1,6 @@
 package com.health.health.service.impl;
 
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import com.health.health.dto.CdrLabReportSyncDTO;
 import com.health.health.dto.LabAlertDTO;
 import com.health.health.dto.LabAlertRuleDTO;

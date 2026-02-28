@@ -1,6 +1,6 @@
 package com.health.user.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.user.dto.CreateRoleRequest;
 import com.health.user.dto.RoleDTO;
 import com.health.user.dto.UpdateRoleRequest;

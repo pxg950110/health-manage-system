@@ -1,6 +1,6 @@
 package com.health.health.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.health.dto.MedicationDTO;
 import com.health.health.dto.MedicationSearchRequest;
 import com.health.health.service.MedicationService;

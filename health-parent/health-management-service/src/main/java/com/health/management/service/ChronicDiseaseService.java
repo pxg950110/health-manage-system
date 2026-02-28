@@ -22,7 +22,8 @@ public interface ChronicDiseaseService {
     List<ChronicDiseaseRecord> getByPatientId(Long patientId);
     
     // 分页查询
-    Page<ChronicDiseaseRecord> search(int page, int size, Long patientId, String status, 
+    Page<ChronicDiseaseRecord> search(int page, int size, Long patientId, String patientName,
+                                       String diseaseName, String diseaseCategory, String status,
                                        String severity, Boolean hasFollowUpDue);
     
     // 状态管理

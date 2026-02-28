@@ -428,7 +428,7 @@ router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
 
   // Check if we have a token in localStorage even if the store hasn't initialized yet
-  const hasToken = localStorage.getItem('access_token')
+  const hasToken = localStorage.getItem('token') || localStorage.getItem('health-auth')
   const isAuthenticated = authStore.isAuthenticated || !!hasToken
 
   if (to.meta.requiresAuth && !isAuthenticated) {

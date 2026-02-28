@@ -909,19 +909,6 @@ onMounted(() => {
   border-radius: 12px;
 }
 
-/* 搜索表单中的输入框和下拉框宽度 */
-.search-card :deep(.el-form-item) {
-  margin-bottom: 0;
-}
-
-.search-card :deep(.el-input) {
-  width: 160px;
-}
-
-.search-card :deep(.el-select) {
-  width: 140px;
-}
-
 .table-card {
   border-radius: 12px;
 }

@@ -117,7 +117,18 @@ const responseInterceptor = (response: AxiosResponse) => {
   if (data.code === 200 || data.code === 0) {
     return data
   }
-  
+
+  // 处理未包装在 Result 中的响应（如 PageResult 直接返回的情况）
+  // 如果有 records 字段或特定的分页结构，视为成功响应
+  if (response.config.responseType === 'blob') {
+    return response
+  }
+
+  // 检查是否是直接返回的 PageResult (有 records 和 total 字段)
+  if (data.records !== undefined || data.total !== undefined) {
+    return data
+  }
+
   // 业务错误
   ElMessage.error(data.message || '请求失败')
   return Promise.reject(new Error(data.message || '请求失败'))
@@ -128,14 +139,20 @@ const errorInterceptor = (error: AxiosError<any>) => {
   const { response, config } = error
   const traceId = config?.headers?.['X-Trace-Id'] || 'NO_TRACE'
   const duration = Date.now() - ((config as any)?.metadata?.startTime || 0)
-  
+
   // 记录错误日志
   console.error(`[TRACE ${traceId}] Error: ${config?.method?.toUpperCase()} ${config?.url}`, {
     duration: `${duration}ms`,
     error: error.message,
     response: response?.data
   })
-  
+
+  // 如果是 logout 请求的 401 错误，静默处理（因为已经在 logout 流程中）
+  if (response?.status === 401 && config?.url?.includes('/logout')) {
+    console.log('[Auth] Logout request returned 401, already in logout process')
+    return Promise.reject(error)
+  }
+
   if (response) {
     const { status, data } = response
     

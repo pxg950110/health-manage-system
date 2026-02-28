@@ -38,5 +38,5 @@ public interface FollowUpRecordRepository extends JpaRepository<FollowUpRecord, 
     long countByPatientId(Long patientId);
 
     @Query("SELECT COUNT(f) FROM FollowUpRecord f WHERE f.status = :status AND f.nextFollowUpDate <= :date")
-    long countByStatusAndNextFollowUpDateBefore(@Param("status") String status, @Param("date") LocalDate date);
+    long countByStatusAndNextFollowUpDateBefore(@Param("status") String status, @Param("date") LocalDateTime date);
 }

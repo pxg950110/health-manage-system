@@ -410,13 +410,19 @@ async function handleUserCommand(command: string) {
     case 'logout':
       try {
         await ElMessageBox.confirm(t('messages.confirmLogout'), t('common.confirm'), {
-          type: 'warning'
+          type: 'warning',
+          confirmButtonText: t('common.confirm'),
+          cancelButtonText: t('common.cancel')
         })
+        // 用户确认退出
         await authStore.logout()
         ElMessage.success(t('auth.logoutSuccess'))
         router.push('/login')
-      } catch {
-        // User canceled
+      } catch (error: any) {
+        // 用户取消操作 (action === 'cancel')
+        if (error !== 'cancel' && error?.action !== 'cancel') {
+          console.error('Logout error:', error)
+        }
       }
       break
   }

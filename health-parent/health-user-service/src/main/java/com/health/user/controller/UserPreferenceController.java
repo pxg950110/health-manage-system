@@ -1,8 +1,8 @@
 package com.health.user.controller;
 
-import com.health.health.common.context.UserContext;
-import com.health.health.common.dto.Result;
-import com.health.health.common.exception.BusinessException;
+import com.health.common.context.UserContext;
+import com.health.common.dto.Result;
+import com.health.common.exception.BusinessException;
 import com.health.user.dto.ThemeDTO;
 import com.health.user.dto.UserPreferenceDTO;
 import com.health.user.service.UserPreferenceService;

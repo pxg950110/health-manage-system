@@ -18,8 +18,12 @@ export interface LoginCredentials {
 
 export interface LoginResponse {
   data: {
-    token: string
-    user: User
-    expiresIn?: number
+    accessToken: string
+    refreshToken: string
+    tokenType: string
+    expiresIn: number
+    userId: number
+    username: string
+    email: string
   }
 }

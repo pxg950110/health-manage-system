@@ -2,8 +2,8 @@ package com.health.questionnaire.controller;
 
 import com.health.questionnaire.dto.*;
 import com.health.questionnaire.service.QuestionnaireService;
-import com.health.health.common.dto.PageResult;
-import com.health.health.common.dto.Result;
+import com.health.common.dto.PageResult;
+import com.health.common.dto.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;

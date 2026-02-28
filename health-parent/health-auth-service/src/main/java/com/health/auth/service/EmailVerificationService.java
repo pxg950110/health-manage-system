@@ -2,7 +2,7 @@ package com.health.auth.service;
 
 import com.health.auth.entity.EmailVerificationCode;
 import com.health.auth.repository.EmailVerificationCodeRepository;
-import com.health.health.common.exception.BusinessException;
+import com.health.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

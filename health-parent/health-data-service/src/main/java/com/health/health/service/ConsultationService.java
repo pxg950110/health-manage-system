@@ -2,9 +2,9 @@ package com.health.health.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.health.health.common.context.UserContext;
-import com.health.health.common.dto.PageResult;
-import com.health.health.common.exception.BusinessException;
+import com.health.common.context.UserContext;
+import com.health.common.dto.PageResult;
+import com.health.common.exception.BusinessException;
 import com.health.health.dto.*;
 import com.health.health.entity.ConsultationConversation;
 import com.health.health.entity.ConsultationMessage;

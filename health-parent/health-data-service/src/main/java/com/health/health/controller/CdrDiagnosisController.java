@@ -1,6 +1,6 @@
 package com.health.health.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.health.dto.*;
 import com.health.health.service.CdrDiagnosisSyncService;
 import io.swagger.v3.oas.annotations.Operation;

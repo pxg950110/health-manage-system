@@ -535,8 +535,10 @@ async function loadDashboardData() {
     await nextTick()
     initPieChart()
     initBarChart(data.chronic_disease_stats)
-  } catch (error) {
-    console.error('加载仪表盘数据失败:', error)
+  } catch (error: any) {
+    // API 失败时使用模拟数据，静默处理
+    console.warn('Dashboard API 不可用，使用模拟数据')
+
     // 使用模拟数据
     stats.value = {
       totalPatients: 313,

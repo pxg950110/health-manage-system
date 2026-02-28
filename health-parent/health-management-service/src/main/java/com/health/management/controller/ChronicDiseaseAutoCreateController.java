@@ -1,6 +1,6 @@
 package com.health.management.controller;
 
-import com.health.health.common.dto.Result;
+import com.health.common.dto.Result;
 import com.health.management.dto.AutoCreateLogDTO;
 import com.health.management.dto.AutoCreateRequestDTO;
 import com.health.management.dto.AutoCreateResultDTO;

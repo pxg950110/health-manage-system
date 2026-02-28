@@ -77,6 +77,24 @@
             prefix-icon="User"
             size="large"
             class="tech-input"
+            @blur="checkUsername"
+          >
+            <template #suffix>
+              <el-icon v-if="usernameStatus.checking" class="is-loading"><Loading /></el-icon>
+              <el-icon v-else-if="usernameStatus.exists" class="status-error"><CircleClose /></el-icon>
+              <el-icon v-else-if="usernameStatus.available" class="status-success"><CircleCheck /></el-icon>
+            </template>
+          </el-input>
+          <div v-if="usernameStatus.exists" class="field-error">该用户名已被注册</div>
+        </el-form-item>
+
+        <el-form-item prop="email">
+          <el-input
+            v-model="form.email"
+            placeholder="请输入邮箱"
+            prefix-icon="Message"
+            size="large"
+            class="tech-input"
           />
         </el-form-item>
 
@@ -144,6 +162,7 @@ import { reactive, ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { authApi } from '@/api/auth'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const router = useRouter()
@@ -155,9 +174,59 @@ const dnaRef = ref<HTMLElement>()
 
 const form = reactive({
   username: '',
+  email: '',
   password: '',
   confirmPassword: ''
 })
+
+// 用户名检查状态
+const usernameStatus = reactive({
+  checking: false,
+  exists: false,
+  available: false
+})
+
+// 防抖定时器
+let checkTimer: NodeJS.Timeout | null = null
+
+// 检查用户名是否存在
+async function checkUsername() {
+  // 清除之前的定时器
+  if (checkTimer) {
+    clearTimeout(checkTimer)
+  }
+
+  const username = form.username.trim()
+  if (!username || username.length < 3) {
+    usernameStatus.checking = false
+    usernameStatus.exists = false
+    usernameStatus.available = false
+    return
+  }
+
+  usernameStatus.checking = true
+  usernameStatus.exists = false
+  usernameStatus.available = false
+
+  // 防抖：500ms 后执行检查
+  checkTimer = setTimeout(async () => {
+    try {
+      // 调用后端 API 检查用户名
+      // 注意：这里假设后端有一个检查用户名的接口，如果没有则使用注册接口尝试
+      await authApi.checkUsername(username)
+      usernameStatus.available = true
+      usernameStatus.exists = false
+    } catch (error: any) {
+      // 如果返回 409 或 400 且提示用户名存在，则标记为已存在
+      if (error.response?.status === 409 || error.response?.data?.message?.includes('已存在')) {
+        usernameStatus.exists = true
+        usernameStatus.available = false
+      }
+    } finally {
+      usernameStatus.checking = false
+    }
+  }, 500)
+}
 
 // 密码强度计算
 const passwordStrength = computed(() => {
@@ -201,10 +270,33 @@ const validatePass2 = (rule: any, value: any, callback: any) => {
   }
 }
 
+const validateEmail = (rule: any, value: any, callback: any) => {
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+  if (!value) {
+    callback(new Error('请输入邮箱'))
+  } else if (!emailRegex.test(value)) {
+    callback(new Error('邮箱格式不正确'))
+  } else {
+    callback()
+  }
+}
+
+const validateUsername = (rule: any, value: any, callback: any) => {
+  if (usernameStatus.exists) {
+    callback(new Error('该用户名已被注册'))
+  } else {
+    callback()
+  }
+}
+
 const rules: FormRules = {
   username: [
     { required: true, message: '请输入账号', trigger: 'blur' },
-    { min: 4, max: 20, message: '账号长度在4-20个字符', trigger: 'blur' }
+    { min: 3, max: 50, message: '账号长度在3-50个字符', trigger: 'blur' },
+    { validator: validateUsername, trigger: 'blur' }
+  ],
+  email: [
+    { required: true, validator: validateEmail, trigger: 'blur' }
   ],
   password: [
     { required: true, validator: validatePass, trigger: 'blur' }
@@ -222,12 +314,24 @@ async function handleRegister() {
     if (valid) {
       loading.value = true
       try {
-        // TODO: 调用注册API
-        await new Promise(resolve => setTimeout(resolve, 1500))
-        ElMessage.success('注册成功！')
+        await authApi.register({
+          username: form.username,
+          email: form.email,
+          password: form.password,
+          confirmPassword: form.confirmPassword
+        })
+        ElMessage.success('注册成功！请登录')
         router.push('/login')
       } catch (error: any) {
-        ElMessage.error(error.response?.data?.detail || '注册失败')
+        const msg = error.response?.data?.message || error.response?.data?.detail || '注册失败'
+        ElMessage.error(msg)
+
+        // 如果提示用户名已存在，更新状态
+        if (msg.includes('用户名') && msg.includes('已存在')) {
+          usernameStatus.exists = true
+          usernameStatus.available = false
+          formRef.value?.validateField('username')
+        }
       } finally {
         loading.value = false
       }
@@ -671,5 +775,37 @@ onMounted(() => {
 
 .footer-links a:hover {
   color: #ff00ff;
+}
+
+/* ========== 用户名检查状态 ========== */
+.field-error {
+  color: #ff4444;
+  font-size: 12px;
+  margin-top: 4px;
+  padding-left: 5px;
+}
+
+:deep(.el-input__suffix) {
+  display: flex;
+  align-items: center;
+}
+
+.status-success {
+  color: #00ff88;
+  font-size: 16px;
+}
+
+.status-error {
+  color: #ff4444;
+  font-size: 16px;
+}
+
+:deep(.is-loading) {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 </style>
