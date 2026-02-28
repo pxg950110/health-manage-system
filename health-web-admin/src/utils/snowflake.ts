@@ -1,6 +1,6 @@
 /**
  * 雪花算法ID生成器 (TypeScript实现)
- * 生成64位唯一ID，结构如下：
+ * 生成64位唯一ID,结构如下:
  * 0 - 41位时间戳 - 10位机器ID - 12位序列号
  */
 
@@ -55,9 +55,9 @@ export class SnowflakeIdGenerator {
   }
 
   /**
-   * 生成下一个ID
+   * 生成下一个ID (返回字符串以避免Number精度丢失)
    */
-  nextId(): number {
+  nextId(): string {
     let timestamp = Date.now()
 
     // 时钟回拨检测
@@ -76,27 +76,27 @@ export class SnowflakeIdGenerator {
         timestamp = this.tilNextMillis(this.lastTimestamp)
       }
     } else {
-      // 不同毫秒，序列号重置为0
+      // 不同毫秒,序列号重置为0
       this.sequence = 0
     }
 
     this.lastTimestamp = timestamp
 
-    // 组装ID（使用BigInt处理大数）
+    // 组装ID(使用BigInt处理大数)
     const id = 
       (BigInt(timestamp - START_TIMESTAMP) << BigInt(TIMESTAMP_SHIFT)) |
       (BigInt(this.datacenterId) << BigInt(DATACENTER_ID_SHIFT)) |
       (BigInt(this.workerId) << BigInt(WORKER_ID_SHIFT)) |
       BigInt(this.sequence)
 
-    return Number(id)
+    return id.toString()
   }
 
   /**
    * 生成16进制字符串格式的ID
    */
   nextIdHex(): string {
-    return this.nextId().toString(16)
+    return this.nextId()
   }
 
   /**
@@ -107,10 +107,10 @@ export class SnowflakeIdGenerator {
   }
 
   /**
-   * 生成标准格式TraceId（32位）
+   * 生成标准格式TraceId(32位)
    */
   nextTraceId32(): string {
-    const id = this.nextId()
+    const id = BigInt(this.nextId())
     return id.toString(16).padStart(16, '0')
   }
 
@@ -128,35 +128,40 @@ export class SnowflakeIdGenerator {
   /**
    * 从ID中解析时间戳
    */
-  static parseTimestamp(id: number): number {
-    return (id >> TIMESTAMP_SHIFT) + START_TIMESTAMP
+  static parseTimestamp(id: string | number): number {
+    const bigId = typeof id === 'string' ? BigInt(id) : BigInt(id)
+    const timestamp = Number((bigId >> BigInt(TIMESTAMP_SHIFT)) + BigInt(START_TIMESTAMP))
+    return timestamp
   }
 
   /**
    * 从ID中解析数据中心ID
    */
-  static parseDatacenterId(id: number): number {
-    return (id >> DATACENTER_ID_SHIFT) & MAX_DATACENTER_ID
+  static parseDatacenterId(id: string | number): number {
+    const bigId = typeof id === 'string' ? BigInt(id) : BigInt(id)
+    return Number((bigId >> BigInt(DATACENTER_ID_SHIFT)) & BigInt(MAX_DATACENTER_ID))
   }
 
   /**
    * 从ID中解析机器ID
    */
-  static parseWorkerId(id: number): number {
-    return (id >> WORKER_ID_SHIFT) & MAX_WORKER_ID
+  static parseWorkerId(id: string | number): number {
+    const bigId = typeof id === 'string' ? BigInt(id) : BigInt(id)
+    return Number((bigId >> BigInt(WORKER_ID_SHIFT)) & BigInt(MAX_WORKER_ID))
   }
 
   /**
    * 从ID中解析序列号
    */
-  static parseSequence(id: number): number {
-    return id & MAX_SEQUENCE
+  static parseSequence(id: string | number): number {
+    const bigId = typeof id === 'string' ? BigInt(id) : BigInt(id)
+    return Number(bigId & BigInt(MAX_SEQUENCE))
   }
 
   /**
    * 解析ID信息
    */
-  static parseId(id: number): string {
+  static parseId(id: string | number): string {
     const timestamp = this.parseTimestamp(id)
     const datacenterId = this.parseDatacenterId(id)
     const workerId = this.parseWorkerId(id)
@@ -171,7 +176,7 @@ export class SnowflakeIdGenerator {
 }
 
 /**
- * 生成唯一的TraceId（使用雪花算法）
+ * 生成唯一的TraceId(使用雪花算法)
  */
 export function generateSnowflakeTraceId(): string {
   return SnowflakeIdGenerator.getInstance().nextTraceId32()
