@@ -44,9 +44,9 @@ public class TraceIdInterceptor implements HandlerInterceptor {
     }
 
     /**
-     * 生成唯一的TraceId
+     * 生成唯一的TraceId（使用雪花算法）
      */
     private String generateTraceId() {
-        return UUID.randomUUID().toString().replace("-", "");
+        return SnowflakeIdGenerator.getInstance().nextTraceId32();
     }
 }

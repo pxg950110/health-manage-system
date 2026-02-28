@@ -2,6 +2,7 @@ import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } f
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import router from '@/router'
+import { generateSnowflakeTraceId } from './snowflake'
 
 // 创建axios实例
 const service: AxiosInstance = axios.create({
@@ -22,12 +23,10 @@ export const aiService: AxiosInstance = axios.create({
 })
 
 /**
- * 生成请求追踪ID
+ * 生成请求追踪ID（使用雪花算法）
  */
 function generateTraceId(): string {
-  const timestamp = Date.now().toString(36)
-  const random = Math.random().toString(36).substring(2, 15)
-  return `${timestamp}-${random}`
+  return generateSnowflakeTraceId()
 }
 
 /**

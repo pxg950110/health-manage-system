@@ -14,15 +14,24 @@ vi.mock('@/api/auth', () => ({
   authApi: {
     login: vi.fn().mockResolvedValue({
       data: {
-        token: 'test-token',
-        user: { id: '1', username: 'admin', name: '管理员' }
+        accessToken: 'test-token',
+        refreshToken: 'test-refresh-token',
+        userId: '1',
+        username: 'admin',
+        email: 'admin@example.com',
+        roles: ['admin'],
+        permissions: ['*']
       }
     }),
+    logout: vi.fn().mockResolvedValue(undefined),
     getUserInfo: vi.fn().mockResolvedValue({
       data: { id: '1', username: 'admin', name: '管理员' }
     }),
     refreshToken: vi.fn().mockResolvedValue({
-      data: { token: 'new-token' }
+      data: {
+        accessToken: 'new-token',
+        refreshToken: 'new-refresh-token'
+      }
     })
   }
 }))
@@ -92,7 +101,7 @@ describe('Auth Store - 完整测试', () => {
       expect(store.isAuthenticated).toBe(true)
       
       // 登出
-      store.logout()
+      await store.logout()
       
       expect(store.token).toBe('')
       expect(store.user).toBeNull()
@@ -105,7 +114,7 @@ describe('Auth Store - 完整测试', () => {
       const store = useAuthStore()
       await store.login({ username: 'admin', password: 'admin123' })
       
-      const result = await store.refreshToken()
+      const result = await store.refreshAccessToken()
       
       expect(result).toBe(true)
       expect(store.token).toBe('new-token')
