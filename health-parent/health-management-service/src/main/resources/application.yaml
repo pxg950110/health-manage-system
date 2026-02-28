@@ -28,7 +28,7 @@ spring:
         password: fGEhhdnFdh
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    url: jdbc:postgresql://localhost:5432/health_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
     username: postgres
     password: 123456
     hikari:
@@ -82,3 +82,10 @@ springdoc:
     operations-sorter: alpha
     display-request-duration: true
     try-it-out-enabled: true
+
+# AI服务配置
+ai:
+  service:
+    url: http://localhost:9105
+    model: glm-4-flash
+    timeout: 60000

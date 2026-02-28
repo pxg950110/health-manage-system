@@ -81,4 +81,12 @@ public interface HealthExamRepository extends JpaRepository<HealthExam, Long> {
      */
     @Query("SELECT COUNT(e) FROM HealthExam e WHERE e.examDate BETWEEN :startDate AND :endDate")
     Long countByDateRange(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
+
+    /**
+     * 统计指定日期之后的体检记录数量
+     *
+     * @param date 日期
+     * @return 数量
+     */
+    Long countByExamDateAfter(LocalDate date);
 }

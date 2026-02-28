@@ -19,11 +19,9 @@ public interface HealthExamExamResultRepository extends JpaRepository<HealthExam
      */
     List<HealthExamExamResult> findByExamId(Long examId);
 
-    List<HealthExamExamResult> findByExamIdOrderBySortOrder(Long examId);
-
     List<HealthExamExamResult> findByExamIdAndIsAbnormalTrue(Long examId);
 
-    @Query("SELECT r FROM HealthExamExamResult r WHERE r.examId = :examId AND r.examCategory = :category ORDER BY r.sortOrder")
+    @Query("SELECT r FROM HealthExamExamResult r WHERE r.examId = :examId AND r.examCategory = :category ORDER BY r.id")
     List<HealthExamExamResult> findByExamIdAndCategory(@Param("examId") Long examId, @Param("category") String category);
 
     @Query("SELECT DISTINCT r.examCategory FROM HealthExamExamResult r WHERE r.examId = :examId ORDER BY r.examCategory")

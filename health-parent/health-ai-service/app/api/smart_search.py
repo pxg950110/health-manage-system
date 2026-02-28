@@ -5,9 +5,11 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from app.services.glm_service import glm_service
+from app.services.intelligent_assistant import intelligent_assistant
 import json
 import os
 import logging
+import time
 
 logger = logging.getLogger(__name__)
 
@@ -441,3 +443,192 @@ async def smart_search(request: ParseRequest):
         except httpx.RequestError as e:
             logger.error(f"调用后端搜索失败: {str(e)}")
             raise HTTPException(status_code=503, detail="后端服务不可用")
+
+
+@router.post("/chat")
+async def conversational_search(request: ParseRequest):
+    """
+    对话式智能搜索 - 返回更自然的对话式响应
+    适合前端直接展示给用户
+    """
+    query = request.query.strip()
+
+    # 空查询返回欢迎消息
+    if not query:
+        return {
+            "message": intelligent_assistant.get_greeting(),
+            "query": "",
+            "conditions": [],
+            "results": [],
+            "total": 0,
+            "suggestions": [
+                "60岁以上高血压患者",
+                "女性糖尿病患者",
+                "住院的高风险患者",
+                "A型血患者"
+            ],
+            "is_greeting": True
+        }
+
+    start_time = time.time()
+
+    try:
+        # 解析查询
+        parsed = await parse_search_query(request)
+        conditions = parsed.conditions
+
+        # 没有提取到条件时的友好提示
+        if not conditions:
+            return {
+                "message": intelligent_assistant.get_no_condition_response(),
+                "query": query,
+                "conditions": [],
+                "results": [],
+                "total": 0,
+                "suggestions": _get_common_search_examples(),
+                "confidence": parsed.confidence
+            }
+
+        # 执行搜索
+        import httpx
+        search_params = _build_search_params(conditions)
+
+        async with httpx.AsyncClient() as client:
+            try:
+                # 调用后端患者搜索接口
+                backend_url = os.getenv("BACKEND_URL", "http://localhost:9106")
+                response = await client.get(
+                    f"{backend_url}/management/patients/search",
+                    params=search_params,
+                    timeout=30.0
+                )
+                response.raise_for_status()
+                result = response.json()
+                patients = result.get("content", [])
+                total = result.get("totalElements", 0)
+
+                execution_time_ms = int((time.time() - start_time) * 1000)
+
+                # 根据结果生成对话式响应
+                if total == 0:
+                    return {
+                        "message": intelligent_assistant.get_no_result_response(
+                            [c.dict() for c in conditions]
+                        ),
+                        "query": query,
+                        "conditions": [c.dict() for c in conditions],
+                        "results": [],
+                        "total": 0,
+                        "suggestions": [
+                            "放宽一些搜索条件",
+                            "查看全部患者",
+                            "尝试其他关键词"
+                        ],
+                        "confidence": parsed.confidence,
+                        "executionTime": execution_time_ms
+                    }
+                else:
+                    return {
+                        "message": intelligent_assistant.get_has_result_response(
+                            total,
+                            [c.dict() for c in conditions]
+                        ),
+                        "query": query,
+                        "conditions": [c.dict() for c in conditions],
+                        "results": patients[:10],  # 只返回前10条用于预览
+                        "total": total,
+                        "suggestions": intelligent_assistant._get_contextual_suggestions(
+                            [c.dict() for c in conditions],
+                            total
+                        ),
+                        "confidence": parsed.confidence,
+                        "executionTime": execution_time_ms,
+                        "summary": {
+                            "patientCount": total,
+                            "conditions": [c.dict() for c in conditions],
+                            "executionTime": f"{execution_time_ms/1000:.2f}秒"
+                        }
+                    }
+
+            except httpx.RequestError as e:
+                logger.error(f"调用后端搜索失败: {str(e)}")
+                # 即使后端调用失败，也返回已提取的条件
+                return {
+                    "message": f"{intelligent_assistant.get_confirmation_response([c.dict() for c in conditions])}\n\n"
+                             f"⚠️ 后端服务暂时不可用，您可以使用以下条件进行手动搜索：\n"
+                             f"{_format_conditions_for_display([c.dict() for c in conditions])}",
+                    "query": query,
+                    "conditions": [c.dict() for c in conditions],
+                    "results": [],
+                    "total": 0,
+                    "suggestions": ["稍后重试", "联系管理员"],
+                    "confidence": parsed.confidence,
+                    "has_error": True
+                }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"对话式搜索失败: {str(e)}")
+        return {
+            "message": intelligent_assistant.get_error_response(str(e)),
+            "query": query,
+            "conditions": [],
+            "results": [],
+            "total": 0,
+            "suggestions": ["重试", "使用高级筛选"],
+            "has_error": True
+        }
+
+
+def _build_search_params(conditions: List[SearchCondition]) -> Dict[str, Any]:
+    """将搜索条件转换为后端API参数"""
+    params = {}
+    for cond in conditions:
+        field = cond.field
+        operator = cond.operator
+        value = cond.value
+
+        if operator == "=" or operator == "==":
+            params[field] = value
+        elif operator == "contains" or operator == "like":
+            params[f"{field}__contains"] = value
+        elif operator == ">=" or operator == ">":
+            params[f"{field}__gte"] = value
+        elif operator == "<=" or operator == "<":
+            params[f"{field}__lte"] = value
+        elif operator == "between":
+            # 处理范围查询，如 "23-35"
+            if "-" in str(value):
+                parts = str(value).split("-")
+                if len(parts) == 2:
+                    params[f"{field}__gte"] = parts[0]
+                    params[f"{field}__lte"] = parts[1]
+            else:
+                params[field] = value
+        else:
+            params[field] = value
+
+    return params
+
+
+def _format_conditions_for_display(conditions: List[Dict]) -> str:
+    """格式化条件用于显示"""
+    lines = []
+    for cond in conditions:
+        display = cond.get("displayText") or get_display_text(
+            cond["field"], cond["operator"], cond["value"]
+        )
+        lines.append(f"• {display}")
+    return "\n".join(lines)
+
+
+def _get_common_search_examples() -> List[str]:
+    """获取常用搜索示例"""
+    return [
+        "60岁以上高血压患者",
+        "女性糖尿病患者",
+        "住院的高风险患者",
+        "A型血患者",
+        "本市患者"
+    ]

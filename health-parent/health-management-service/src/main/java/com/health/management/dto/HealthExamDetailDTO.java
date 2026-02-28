@@ -36,7 +36,7 @@ public class HealthExamDetailDTO {
         private String labCategory;
         private String labItemName;
         private String labItemCode;
-        private BigDecimal resultValue;
+        private String resultValue;
         private String resultUnit;
         private BigDecimal referenceMin;
         private BigDecimal referenceMax;
