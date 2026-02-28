@@ -1,5 +1,5 @@
 server:
-  port: 9104
+  port: 8084
 
 spring:
   application:
@@ -53,7 +53,7 @@ spring:
 # AI服务配置
 ai:
   service:
-    url: http://localhost:9105
+    url: http://localhost:8085
 
 # 日志配置
 logging:

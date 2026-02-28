@@ -1,5 +1,5 @@
 server:
-  port: 9106
+  port: 8086
 
 spring:
   application:
@@ -86,6 +86,6 @@ springdoc:
 # AI服务配置
 ai:
   service:
-    url: http://localhost:9105
+    url: http://localhost:8085
     model: glm-4-flash
     timeout: 60000
