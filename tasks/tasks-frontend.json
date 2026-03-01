@@ -1,0 +1,365 @@
+{
+  "taskId": "FE-001",
+  "taskName": "前端工程师任务清单",
+  "role": "前端工程师",
+  "assignee": "前端团队",
+  "teamSize": 4,
+  "totalTasks": 48,
+  "tasks": [
+    {
+      "id": "FE-001-01",
+      "name": "项目初始化",
+      "phase": 1,
+      "sprint": 1,
+      "status": "pending",
+      "priority": "P0",
+      "estimatedMinutes": 120,
+      "assignee": "前端工程师A",
+      "tags": ["前端", "初始化"],
+      "description": "初始化Vue 3项目，配置开发环境",
+      "subtasks": [
+        {
+          "id": "FE-001-01-01",
+          "name": "创建Vue 3项目",
+          "estimatedMinutes": 20,
+          "command": "npm create vite@latest health-web -- --template vue-ts"
+        },
+        {
+          "id": "FE-001-01-02",
+          "name": "安装依赖",
+          "estimatedMinutes": 15,
+          "command": "npm install element-plus pinia vue-router axios echarts"
+        },
+        {
+          "id": "FE-001-01-03",
+          "name": "配置TypeScript",
+          "estimatedMinutes": 15,
+          "details": "配置tsconfig.json和类型定义"
+        },
+        {
+          "id": "FE-001-01-04",
+          "name": "配置ESLint和Prettier",
+          "estimatedMinutes": 15,
+          "details": "配置代码规范和格式化"
+        },
+        {
+          "id": "FE-001-01-05",
+          "name": "配置路径别名",
+          "estimatedMinutes": 15,
+          "details": "配置vite.config.ts的resolve.alias"
+        },
+        {
+          "id": "FE-001-01-06",
+          "name": "配置环境变量",
+          "estimatedMinutes": 15,
+          "details": "创建.env.development和.env.production"
+        },
+        {
+          "id": "FE-001-01-07",
+          "name": "配置代理",
+          "estimatedMinutes": 15,
+          "details": "配置vite.config.ts的server.proxy"
+        },
+        {
+          "id": "FE-001-01-08",
+          "name": "验证项目启动",
+          "estimatedMinutes": 10,
+          "command": "npm run dev"
+        }
+      ]
+    },
+    {
+      "id": "FE-001-02",
+      "name": "组件库搭建",
+      "phase": 1,
+      "sprint": 1,
+      "status": "pending",
+      "priority": "P0",
+      "estimatedMinutes": 480,
+      "assignee": "前端工程师A",
+      "tags": ["前端", "组件"],
+      "description": "搭建基础组件库",
+      "subtasks": [
+        {
+          "id": "FE-001-02-01",
+          "name": "创建Layout组件",
+          "estimatedMinutes": 60,
+          "files": ["src/components/layout/MainLayout.vue", "src/components/layout/Header.vue", "src/components/layout/Sidebar.vue"]
+        },
+        {
+          "id": "FE-001-02-02",
+          "name": "创建Button组件",
+          "estimatedMinutes": 30,
+          "files": ["src/components/common/HButton.vue"]
+        },
+        {
+          "id": "FE-001-02-03",
+          "name": "创建Input组件",
+          "estimatedMinutes": 30,
+          "files": ["src/components/common/HInput.vue"]
+        },
+        {
+          "id": "FE-001-02-04",
+          "name": "创建Table组件",
+          "estimatedMinutes": 60,
+          "files": ["src/components/common/HTable.vue"]
+        },
+        {
+          "id": "FE-001-02-05",
+          "name": "创建Dialog组件",
+          "estimatedMinutes": 45,
+          "files": ["src/components/common/HDialog.vue"]
+        },
+        {
+          "id": "FE-001-02-06",
+          "name": "创建Form组件",
+          "estimatedMinutes": 60,
+          "files": ["src/components/common/HForm.vue"]
+        },
+        {
+          "id": "FE-001-02-07",
+          "name": "创建Card组件",
+          "estimatedMinutes": 30,
+          "files": ["src/components/common/HCard.vue"]
+        },
+        {
+          "id": "FE-001-02-08",
+          "name": "创建Loading组件",
+          "estimatedMinutes": 30,
+          "files": ["src/components/common/HLoading.vue"]
+        },
+        {
+          "id": "FE-001-02-09",
+          "name": "创建Message组件",
+          "estimatedMinutes": 30,
+          "files": ["src/components/common/HMessage.vue"]
+        },
+        {
+          "id": "FE-001-02-10",
+          "name": "组件单元测试",
+          "estimatedMinutes": 105,
+          "files": ["src/components/__tests__/"]
+        }
+      ]
+    },
+    {
+      "id": "FE-001-03",
+      "name": "预警中心页面开发",
+      "phase": 2,
+      "sprint": 4,
+      "status": "pending",
+      "priority": "P0",
+      "estimatedMinutes": 720,
+      "assignee": "前端工程师B",
+      "tags": ["前端", "预警", "页面"],
+      "description": "开发预警中心的前端页面",
+      "subtasks": [
+        {
+          "id": "FE-001-03-01",
+          "name": "创建预警列表页面",
+          "estimatedMinutes": 120,
+          "files": ["src/views/alert/AlertList.vue"],
+          "details": "实现预警列表展示、筛选、排序"
+        },
+        {
+          "id": "FE-001-03-02",
+          "name": "创建预警卡片组件",
+          "estimatedMinutes": 90,
+          "files": ["src/components/alert/AlertCard.vue"],
+          "details": "实现预警卡片UI，包含级别、状态、操作"
+        },
+        {
+          "id": "FE-001-03-03",
+          "name": "创建预警详情页面",
+          "estimatedMinutes": 120,
+          "files": ["src/views/alert/AlertDetail.vue"],
+          "details": "显示患者信息、预警详情、历史趋势"
+        },
+        {
+          "id": "FE-001-03-04",
+          "name": "创建风险评分组件",
+          "estimatedMinutes": 90,
+          "files": ["src/components/alert/RiskScore.vue"],
+          "details": "使用ECharts实现雷达图"
+        },
+        {
+          "id": "FE-001-03-05",
+          "name": "创建预警处理表单",
+          "estimatedMinutes": 90,
+          "files": ["src/components/alert/AlertHandleForm.vue"],
+          "details": "实现处理记录表单"
+        },
+        {
+          "id": "FE-001-03-06",
+          "name": "实现WebSocket连接",
+          "estimatedMinutes": 90,
+          "files": ["src/utils/websocket.ts"],
+          "details": "实现实时预警推送"
+        },
+        {
+          "id": "FE-001-03-07",
+          "name": "创建预警统计Dashboard",
+          "estimatedMinutes": 120,
+          "files": ["src/views/alert/AlertDashboard.vue"],
+          "details": "实现预警概览和趋势图表"
+        }
+      ]
+    },
+    {
+      "id": "FE-001-04",
+      "name": "健康仪表板开发",
+      "phase": 2,
+      "sprint": 6,
+      "status": "pending",
+      "priority": "P0",
+      "estimatedMinutes": 900,
+      "assignee": "前端工程师C",
+      "tags": ["前端", "仪表板", "可视化"],
+      "description": "开发健康数据可视化仪表板",
+      "subtasks": [
+        {
+          "id": "FE-001-04-01",
+          "name": "创建血压趋势图组件",
+          "estimatedMinutes": 150,
+          "files": ["src/components/charts/BPTrendChart.vue"],
+          "details": "使用ECharts实现折线图"
+        },
+        {
+          "id": "FE-001-04-02",
+          "name": "创建血糖分布图组件",
+          "estimatedMinutes": 120,
+          "files": ["src/components/charts/GlucoseChart.vue"],
+          "details": "实现饼图和统计"
+        },
+        {
+          "id": "FE-001-04-03",
+          "name": "创建健康指标卡片",
+          "estimatedMinutes": 120,
+          "files": ["src/components/dashboard/HealthMetricCard.vue"],
+          "details": "实现4个指标卡片"
+        },
+        {
+          "id": "FE-001-04-04",
+          "name": "创建用药依从性组件",
+          "estimatedMinutes": 120,
+          "files": ["src/components/dashboard/MedicationCompliance.vue"],
+          "details": "实现进度环"
+        },
+        {
+          "id": "FE-001-04-05",
+          "name": "创建健康目标组件",
+          "estimatedMinutes": 120,
+          "files": ["src/components/dashboard/HealthGoal.vue"],
+          "details": "实现目标进度条"
+        },
+        {
+          "id": "FE-001-04-06",
+          "name": "创建仪表板布局",
+          "estimatedMinutes": 150,
+          "files": ["src/views/dashboard/HealthDashboard.vue"],
+          "details": "整合所有组件"
+        },
+        {
+          "id": "FE-001-04-07",
+          "name": "实现导出功能",
+          "estimatedMinutes": 120,
+          "files": ["src/utils/export.ts"],
+          "details": "实现图表导出为PNG"
+        }
+      ]
+    },
+    {
+      "id": "FE-001-05",
+      "name": "智能问答界面开发",
+      "phase": 3,
+      "sprint": 8,
+      "status": "pending",
+      "priority": "P1",
+      "estimatedMinutes": 600,
+      "assignee": "前端工程师D",
+      "tags": ["前端", "AI", "问答"],
+      "description": "开发智能健康问答界面",
+      "subtasks": [
+        {
+          "id": "FE-001-05-01",
+          "name": "创建聊天界面",
+          "estimatedMinutes": 120,
+          "files": ["src/components/ai/AIChat.vue"],
+          "details": "实现聊天式对话界面"
+        },
+        {
+          "id": "FE-001-05-02",
+          "name": "创建消息组件",
+          "estimatedMinutes": 90,
+          "files": ["src/components/ai/MessageItem.vue"],
+          "details": "实现用户和AI消息展示"
+        },
+        {
+          "id": "FE-001-05-03",
+          "name": "实现语音输入",
+          "estimatedMinutes": 120,
+          "files": ["src/components/ai/VoiceInput.vue"],
+          "details": "集成Web Speech API"
+        },
+        {
+          "id": "FE-001-05-04",
+          "name": "创建知识库浏览页面",
+          "estimatedMinutes": 120,
+          "files": ["src/views/knowledge/KnowledgeBase.vue"],
+          "details": "实现分类导航和搜索"
+        },
+        {
+          "id": "FE-001-05-05",
+          "name": "创建知识图谱可视化",
+          "estimatedMinutes": 150,
+          "files": ["src/components/knowledge/KnowledgeGraph.vue"],
+          "details": "使用D3.js实现关系图"
+        }
+      ]
+    },
+    {
+      "id": "FE-001-06",
+      "name": "激励系统界面开发",
+      "phase": 3,
+      "sprint": 10,
+      "status": "pending",
+      "priority": "P1",
+      "estimatedMinutes": 480,
+      "assignee": "前端工程师A",
+      "tags": ["前端", "激励", "游戏化"],
+      "description": "开发健康行为激励系统界面",
+      "subtasks": [
+        {
+          "id": "FE-001-06-01",
+          "name": "创建成就中心页面",
+          "estimatedMinutes": 120,
+          "files": ["src/views/gamification/AchievementCenter.vue"]
+        },
+        {
+          "id": "FE-001-06-02",
+          "name": "创建任务卡片组件",
+          "estimatedMinutes": 90,
+          "files": ["src/components/gamification/TaskCard.vue"]
+        },
+        {
+          "id": "FE-001-06-03",
+          "name": "创建勋章网格组件",
+          "estimatedMinutes": 90,
+          "files": ["src/components/gamification/BadgeGrid.vue"]
+        },
+        {
+          "id": "FE-001-06-04",
+          "name": "创建排行榜页面",
+          "estimatedMinutes": 90,
+          "files": ["src/views/gamification/Leaderboard.vue"]
+        },
+        {
+          "id": "FE-001-06-05",
+          "name": "创建积分商城页面",
+          "estimatedMinutes": 90,
+          "files": ["src/views/gamification/PointsMall.vue"]
+        }
+      ]
+    }
+  ]
+}

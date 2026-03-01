@@ -1,0 +1,208 @@
+package com.health.alert.service.impl;
+
+import com.health.alert.dto.AlertRuleCreateRequest;
+import com.health.alert.entity.Alert;
+import com.health.alert.entity.AlertRule;
+import com.health.alert.repository.AlertRuleRepository;
+import com.health.alert.service.AlertRuleService;
+import com.health.alert.vo.AlertRuleVO;
+import jakarta.persistence.criteria.Predicate;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * 预警规则服务实现类
+ */
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class AlertRuleServiceImpl implements AlertRuleService {
+
+    private final AlertRuleRepository ruleRepository;
+    private final RedisTemplate<String, Object> redisTemplate;
+
+    private static final String RULE_CACHE_PREFIX = "alert:rule:";
+
+    @Override
+    @Transactional
+    public AlertRule createRule(AlertRuleCreateRequest request) {
+        // 检查规则代码是否存在
+        if (ruleRepository.existsByRuleCode(request.getRuleCode())) {
+            throw new RuntimeException("规则代码已存在: " + request.getRuleCode());
+        }
+
+        AlertRule rule = new AlertRule();
+        rule.setName(request.getName());
+        rule.setRuleCode(request.getRuleCode());
+        rule.setRuleType(request.getRuleType());
+        rule.setDescription(request.getDescription());
+        rule.setConditions(request.getConditions());
+        rule.setSeverity(request.getSeverity());
+        rule.setIsActive(request.getIsActive());
+        rule.setPriority(request.getPriority());
+        rule.setCooldownSeconds(request.getCooldownSeconds());
+        rule.setNotificationChannels(request.getNotificationChannels());
+        rule.setCreatedBy(0L); // TODO: 从上下文获取当前用户ID
+
+        AlertRule saved = ruleRepository.save(rule);
+        // 清除缓存
+        clearRuleCache();
+
+        log.info("创建预警规则成功: id={}, code={}, type={}",
+                saved.getId(), saved.getRuleCode(), saved.getRuleType());
+
+        return saved;
+    }
+
+    @Override
+    @Transactional
+    public AlertRule updateRule(Long id, AlertRuleCreateRequest request) {
+        AlertRule rule = ruleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("规则不存在: " + id));
+
+        // 检查规则代码是否被其他规则使用
+        if (!rule.getRuleCode().equals(request.getRuleCode())
+                && ruleRepository.existsByRuleCodeAndIdNot(request.getRuleCode(), id)) {
+            throw new RuntimeException("规则代码已被使用: " + request.getRuleCode());
+        }
+
+        rule.setName(request.getName());
+        rule.setRuleCode(request.getRuleCode());
+        rule.setRuleType(request.getRuleType());
+        rule.setDescription(request.getDescription());
+        rule.setConditions(request.getConditions());
+        rule.setSeverity(request.getSeverity());
+        rule.setIsActive(request.getIsActive());
+        rule.setPriority(request.getPriority());
+        rule.setCooldownSeconds(request.getCooldownSeconds());
+        rule.setNotificationChannels(request.getNotificationChannels());
+        rule.setUpdatedBy(0L); // TODO: 从上下文获取当前用户ID
+
+        AlertRule saved = ruleRepository.save(rule);
+        clearRuleCache();
+        redisTemplate.delete(RULE_CACHE_PREFIX + id);
+
+        log.info("更新预警规则成功: id={}, code={}", saved.getId(), saved.getRuleCode());
+        return saved;
+    }
+
+    @Override
+    public AlertRuleVO getRuleById(Long id) {
+        String cacheKey = RULE_CACHE_PREFIX + id;
+        AlertRuleVO cached = (AlertRuleVO) redisTemplate.opsForValue().get(cacheKey);
+        if (cached != null) {
+            return cached;
+        }
+
+        AlertRule rule = ruleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("规则不存在: " + id));
+
+        AlertRuleVO vo = toVO(rule);
+        redisTemplate.opsForValue().set(cacheKey, vo, 30, TimeUnit.MINUTES);
+        return vo;
+    }
+
+    @Override
+    public AlertRule getRuleByCode(String ruleCode) {
+        return ruleRepository.findByRuleCode(ruleCode)
+                .orElse(null);
+    }
+
+    @Override
+    public List<AlertRule> getActiveRules() {
+        return ruleRepository.findByIsActiveTrueOrderByPriorityDesc();
+    }
+
+    @Override
+    public List<AlertRule> getActiveRulesByType(Alert.AlertType alertType) {
+        return ruleRepository.findByRuleTypeAndIsActiveTrue(alertType);
+    }
+
+    @Override
+    @Transactional
+    public void deleteRule(Long id) {
+        if (!ruleRepository.existsById(id)) {
+            throw new RuntimeException("规则不存在: " + id);
+        }
+
+        ruleRepository.deleteById(id);
+        redisTemplate.delete(RULE_CACHE_PREFIX + id);
+        clearRuleCache();
+
+        log.info("删除预警规则成功: id={}", id);
+    }
+
+    @Override
+    @Transactional
+    public void toggleRuleStatus(Long id, Boolean isActive) {
+        AlertRule rule = ruleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("规则不存在: " + id));
+
+        rule.setIsActive(isActive);
+        ruleRepository.save(rule);
+
+        redisTemplate.delete(RULE_CACHE_PREFIX + id);
+        clearRuleCache();
+
+        log.info("切换规则状态: id={}, isActive={}", id, isActive);
+    }
+
+    @Override
+    public Page<AlertRuleVO> queryRules(String keyword, Pageable pageable) {
+        Specification<AlertRule> spec = (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+
+            if (StringUtils.hasText(keyword)) {
+                String likeKeyword = "%" + keyword + "%";
+                predicates.add(cb.or(
+                        cb.like(root.get("name"), likeKeyword),
+                        cb.like(root.get("ruleCode"), likeKeyword),
+                        cb.like(root.get("description"), likeKeyword)
+                ));
+            }
+
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+
+        Page<AlertRule> page = ruleRepository.findAll(spec, pageable);
+        return page.map(this::toVO);
+    }
+
+    @Override
+    public AlertRuleVO toVO(AlertRule rule) {
+        AlertRuleVO vo = new AlertRuleVO();
+        vo.setId(rule.getId());
+        vo.setName(rule.getName());
+        vo.setRuleCode(rule.getRuleCode());
+        vo.setRuleType(rule.getRuleType());
+        vo.setRuleTypeName(rule.getRuleType() != null ? rule.getRuleType().name() : null);
+        vo.setDescription(rule.getDescription());
+        vo.setConditions(rule.getConditions());
+        vo.setSeverity(rule.getSeverity());
+        vo.setSeverityName(rule.getSeverity() != null ? rule.getSeverity().name() : null);
+        vo.setIsActive(rule.getIsActive());
+        vo.setPriority(rule.getPriority());
+        vo.setCooldownSeconds(rule.getCooldownSeconds());
+        vo.setNotificationChannels(rule.getNotificationChannels());
+        vo.setCreatedBy(rule.getCreatedBy());
+        vo.setUpdatedBy(rule.getUpdatedBy());
+        vo.setCreatedAt(rule.getCreatedAt());
+        vo.setUpdatedAt(rule.getUpdatedAt());
+        return vo;
+    }
+
+    private void clearRuleCache() {
+        redisTemplate.delete(redisTemplate.keys("alert:rules:*"));
+    }
+}

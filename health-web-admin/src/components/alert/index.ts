@@ -1,2 +1,5 @@
 export { default as AlertNotification } from './AlertNotification.vue'
 export { default as AlertNotificationCenter } from './AlertNotificationCenter.vue'
+export { default as AlertCard } from './AlertCard.vue'
+export { default as AlertList } from './AlertList.vue'
+export { default as AlertStatistics } from './AlertStatistics.vue'

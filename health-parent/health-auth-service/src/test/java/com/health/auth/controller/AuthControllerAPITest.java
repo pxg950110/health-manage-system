@@ -2,7 +2,7 @@ package com.health.auth.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.health.auth.dto.*;
-import com.health.auth.service.AuthService;
+import com.health.auth.service.IAuthService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,11 +24,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * 认证控制器API测试
  * 使用@WebMvcTest仅测试Web层，不加载完整应用上下文
  */
-@WebMvcTest(AuthController.class)
+@WebMvcTest(controllers = AuthController.class,
+    excludeAutoConfiguration = {
+        org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration.class,
+        org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration.class
+    })
 @TestPropertySource(properties = {
     "spring.cloud.nacos.config.import-check.enabled=false",
     "spring.cloud.nacos.discovery.enabled=false",
-    "spring.cloud.nacos.config.enabled=false"
+    "spring.cloud.nacos.config.enabled=false",
+    "spring.cloud.openfeign.enabled=false"
 })
 @DisplayName("认证控制器API测试")
 class AuthControllerAPITest {
@@ -40,7 +45,7 @@ class AuthControllerAPITest {
     private ObjectMapper objectMapper;
 
     @MockBean
-    private AuthService authService;
+    private IAuthService authService;
 
     private AuthResponse mockAuthResponse;
 

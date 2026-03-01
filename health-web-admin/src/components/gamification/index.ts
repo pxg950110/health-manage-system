@@ -1,0 +1,5 @@
+export { default as AchievementCenter } from './AchievementCenter.vue'
+export { default as BadgeGrid } from './BadgeGrid.vue'
+export { default as TaskCard } from './TaskCard.vue'
+export { default as Leaderboard } from './Leaderboard.vue'
+export { default as PointsMall } from './PointsMall.vue'

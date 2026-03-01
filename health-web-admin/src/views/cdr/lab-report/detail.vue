@@ -158,8 +158,36 @@ function printReport() {
 }
 
 function exportReport() {
-  ElMessage.info(t('cdr.exporting'))
-  // TODO: 实现导出功能
+  import('@/utils/export').then(({ exportToExcel, exportTableToExcel }) => {
+    const headers = [
+      { key: 'itemCode', label: t('cdr.itemCode') },
+      { key: 'itemName', label: t('cdr.itemName') },
+      { key: 'resultValue', label: t('cdr.resultValue') },
+      { key: 'resultUnit', label: t('cdr.resultUnit') },
+      { key: 'resultIndicator', label: t('cdr.indicator') },
+      { key: 'referenceRange', label: t('cdr.referenceRange') },
+      { key: 'abnormalFlag', label: t('cdr.abnormalFlag') }
+    ]
+
+    const data = report.value.results.map(item => ({
+      itemCode: item.itemCode,
+      itemName: item.itemName,
+      resultValue: item.resultValue,
+      resultUnit: item.resultUnit,
+      resultIndicator: item.resultIndicator || '-',
+      referenceRange: item.referenceRange || '-',
+      abnormalFlag: item.abnormalFlag === 'N' ? t('cdr.normal') : item.abnormalFlag
+    }))
+
+    exportTableToExcel(
+      headers,
+      data,
+      `${report.value.examType}_${report.value.reportNo}`
+    )
+    ElMessage.success(t('messages.exportSuccess'))
+  }).catch(() => {
+    ElMessage.error(t('messages.exportFailed'))
+  })
 }
 
 function formatTime(time: string): string {

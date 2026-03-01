@@ -21,6 +21,7 @@
         <module>health-data-service</module>
         <module>health-questionnaire-service</module>
         <module>health-management-service</module>
+        <module>health-alert-service</module>
     </modules>
 
     <properties>

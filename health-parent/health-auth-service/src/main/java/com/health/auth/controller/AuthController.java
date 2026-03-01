@@ -1,7 +1,7 @@
 package com.health.auth.controller;
 
 import com.health.auth.dto.*;
-import com.health.auth.service.AuthService;
+import com.health.auth.service.IAuthService;
 import com.health.common.context.UserContext;
 import com.health.common.dto.Result;
 import io.swagger.v3.oas.annotations.Operation;
@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "认证接口", description = "用户注册、登录、Token刷新等认证相关接口")
 public class AuthController {
 
-    private final AuthService authService;
+    private final IAuthService authService;
 
     /**
      * 用户注册

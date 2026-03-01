@@ -1,0 +1,397 @@
+{
+  "taskId": "TASK-MGMT-001",
+  "taskName": "任务管理系统",
+  "priority": "P0",
+  "status": "active",
+  "createdAt": "2026-03-01T01:45:00Z",
+  "updatedAt": "2026-03-01T01:45:00Z",
+  "config": {
+    "checkInterval": "1 hour",
+    "lastCheckTime": null,
+    "nextCheckTime": "2026-03-01T02:45:00Z"
+  },
+  "tasks": [
+    {
+      "id": "PHASE1-001",
+      "name": "Kafka集群部署",
+      "phase": 1,
+      "sprint": 1,
+      "status": "pending",
+      "priority": "P0",
+      "assignee": "DevOps工程师",
+      "estimatedHours": 5,
+      "actualHours": 0,
+      "progress": 0,
+      "startDate": "2026-03-11",
+      "dueDate": "2026-03-15",
+      "dependencies": [],
+      "subtasks": [
+        {
+          "id": "PHASE1-001-01",
+          "name": "准备3台服务器",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-001-02",
+          "name": "安装ZooKeeper集群",
+          "status": "pending",
+          "estimatedHours": 1.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-001-03",
+          "name": "安装Kafka集群",
+          "status": "pending",
+          "estimatedHours": 1.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-001-04",
+          "name": "创建Topic",
+          "status": "pending",
+          "estimatedHours": 0.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-001-05",
+          "name": "配置监控",
+          "status": "pending",
+          "estimatedHours": 0.5,
+          "completedAt": null
+        }
+      ],
+      "checklist": [
+        "3节点ZooKeeper正常运行",
+        "3节点Kafka正常运行",
+        "Topic创建成功",
+        "生产者消费者测试通过",
+        "监控指标采集正常"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "PHASE1-002",
+      "name": "Redis集群升级",
+      "phase": 1,
+      "sprint": 1,
+      "status": "pending",
+      "priority": "P0",
+      "assignee": "后端工程师",
+      "estimatedHours": 3,
+      "actualHours": 0,
+      "progress": 0,
+      "startDate": "2026-03-11",
+      "dueDate": "2026-03-13",
+      "dependencies": [],
+      "subtasks": [
+        {
+          "id": "PHASE1-002-01",
+          "name": "部署6节点Redis Cluster",
+          "status": "pending",
+          "estimatedHours": 1.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-002-02",
+          "name": "配置持久化",
+          "status": "pending",
+          "estimatedHours": 0.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-002-03",
+          "name": "实现分布式锁",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        }
+      ],
+      "checklist": [
+        "6节点Redis Cluster正常运行",
+        "故障转移测试通过",
+        "性能测试达标",
+        "分布式锁实现完成"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "PHASE1-003",
+      "name": "监控告警系统部署",
+      "phase": 1,
+      "sprint": 2,
+      "status": "pending",
+      "priority": "P1",
+      "assignee": "DevOps工程师",
+      "estimatedHours": 4,
+      "actualHours": 0,
+      "progress": 0,
+      "startDate": "2026-03-18",
+      "dueDate": "2026-03-21",
+      "dependencies": ["PHASE1-001", "PHASE1-002"],
+      "subtasks": [
+        {
+          "id": "PHASE1-003-01",
+          "name": "部署Prometheus",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-003-02",
+          "name": "部署Grafana",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-003-03",
+          "name": "配置告警规则",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-003-04",
+          "name": "配置通知渠道",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        }
+      ],
+      "checklist": [
+        "Prometheus正常运行",
+        "Grafana Dashboard创建完成",
+        "告警规则测试通过",
+        "通知渠道测试通过"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "PHASE1-004",
+      "name": "TensorFlow Serving部署",
+      "phase": 1,
+      "sprint": 2,
+      "status": "pending",
+      "priority": "P0",
+      "assignee": "AI工程师",
+      "estimatedHours": 5,
+      "actualHours": 0,
+      "progress": 0,
+      "startDate": "2026-03-18",
+      "dueDate": "2026-03-22",
+      "dependencies": [],
+      "subtasks": [
+        {
+          "id": "PHASE1-004-01",
+          "name": "GPU服务器准备",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-004-02",
+          "name": "安装CUDA和驱动",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-004-03",
+          "name": "部署TF Serving",
+          "status": "pending",
+          "estimatedHours": 2,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-004-04",
+          "name": "配置模型仓库",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        }
+      ],
+      "checklist": [
+        "GPU环境准备完成",
+        "TF Serving正常运行",
+        "模型推理API测试通过",
+        "性能测试达标"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "PHASE1-005",
+      "name": "MLflow平台部署",
+      "phase": 1,
+      "sprint": 2,
+      "status": "pending",
+      "priority": "P1",
+      "assignee": "AI工程师",
+      "estimatedHours": 4,
+      "actualHours": 0,
+      "progress": 0,
+      "startDate": "2026-03-18",
+      "dueDate": "2026-03-22",
+      "dependencies": ["PHASE1-004"],
+      "subtasks": [
+        {
+          "id": "PHASE1-005-01",
+          "name": "部署MLflow Server",
+          "status": "pending",
+          "estimatedHours": 1.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-005-02",
+          "name": "配置PostgreSQL",
+          "status": "pending",
+          "estimatedHours": 0.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-005-03",
+          "name": "配置对象存储",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-005-04",
+          "name": "集成CI/CD",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        }
+      ],
+      "checklist": [
+        "MLflow服务正常运行",
+        "实验记录功能正常",
+        "模型注册功能正常",
+        "CI/CD集成完成"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "PHASE1-006",
+      "name": "链路追踪系统部署",
+      "phase": 1,
+      "sprint": 2,
+      "status": "pending",
+      "priority": "P1",
+      "assignee": "DevOps工程师",
+      "estimatedHours": 3,
+      "actualHours": 0,
+      "progress": 0,
+      "startDate": "2026-03-18",
+      "dueDate": "2026-03-20",
+      "dependencies": [],
+      "subtasks": [
+        {
+          "id": "PHASE1-006-01",
+          "name": "部署SkyWalking OAP",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-006-02",
+          "name": "部署SkyWalking UI",
+          "status": "pending",
+          "estimatedHours": 0.5,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-006-03",
+          "name": "部署Elasticsearch",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-006-04",
+          "name": "配置Agent",
+          "status": "pending",
+          "estimatedHours": 0.5,
+          "completedAt": null
+        }
+      ],
+      "checklist": [
+        "SkyWalking服务正常运行",
+        "链路追踪功能正常",
+        "性能指标采集正常",
+        "Dashboard展示正常"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "PHASE1-007",
+      "name": "模型训练数据准备",
+      "phase": 1,
+      "sprint": 3,
+      "status": "pending",
+      "priority": "P0",
+      "assignee": "数据工程师",
+      "estimatedHours": 8,
+      "actualHours": 0,
+      "progress": 0,
+      "startDate": "2026-03-25",
+      "dueDate": "2026-04-05",
+      "dependencies": [],
+      "subtasks": [
+        {
+          "id": "PHASE1-007-01",
+          "name": "数据采集",
+          "status": "pending",
+          "estimatedHours": 2,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-007-02",
+          "name": "数据清洗",
+          "status": "pending",
+          "estimatedHours": 2,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-007-03",
+          "name": "特征工程",
+          "status": "pending",
+          "estimatedHours": 3,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-007-04",
+          "name": "数据标注",
+          "status": "pending",
+          "estimatedHours": 1,
+          "completedAt": null
+        }
+      ],
+      "checklist": [
+        "数据清洗完成，质量≥95%",
+        "特征工程完成，特征数≥50",
+        "数据集划分完成",
+        "数据质量报告完整"
+      ],
+      "blockers": [],
+      "notes": []
+    }
+  ],
+  "statistics": {
+    "total": 7,
+    "pending": 7,
+    "inProgress": 0,
+    "completed": 0,
+    "blocked": 0,
+    "totalEstimatedHours": 32,
+    "totalActualHours": 0,
+    "overallProgress": 0
+  }
+}
