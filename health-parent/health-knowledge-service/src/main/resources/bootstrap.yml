@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: health-knowledge-service
+
+  profiles:
+    active: dev
+
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      config:
+        namespace: health-system
+        group: DEFAULT_GROUP
+        file-extension: yml
+      discovery:
+        namespace: health-system
+        group: DEFAULT_GROUP

@@ -22,6 +22,8 @@
         <module>health-questionnaire-service</module>
         <module>health-management-service</module>
         <module>health-alert-service</module>
+        <module>health-knowledge-service</module>
+        <module>health-gamification-service</module>
     </modules>
 
     <properties>
