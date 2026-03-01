@@ -10,11 +10,13 @@ import com.health.alert.vo.AlertVO;
 import com.health.alert.vo.PageResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -29,17 +31,17 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * 预警控制器测试
  */
-@WebMvcTest(AlertController.class)
+@ExtendWith(MockitoExtension.class)
 class AlertControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
-
-    @MockBean
+    @Mock
     private AlertService alertService;
+
+    @InjectMocks
+    private AlertController alertController;
+
+    private MockMvc mockMvc;
+    private ObjectMapper objectMapper;
 
     private Alert testAlert;
     private AlertVO testAlertVO;
@@ -48,6 +50,9 @@ class AlertControllerTest {
 
     @BeforeEach
     void setUp() {
+        mockMvc = MockMvcBuilders.standaloneSetup(alertController).build();
+        objectMapper = new ObjectMapper();
+
         testAlert = new Alert();
         testAlert.setId(1L);
         testAlert.setPatientId(100L);

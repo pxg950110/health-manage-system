@@ -372,7 +372,10 @@ public class KnowledgeGraphServiceImpl implements KnowledgeGraphService {
 
         // 相互作用
         List<MedicationDetailVO.InteractionRef> interactions = medication.getInteractions().stream()
-                .map(i -> new MedicationDetailVO.InteractionRef(i.getGenericName(), "可能存在相互作用"))
+                .map(i -> MedicationDetailVO.InteractionRef.builder()
+                        .drugName(i.getGenericName())
+                        .interactionType("可能存在相互作用")
+                        .build())
                 .collect(Collectors.toList());
 
         return MedicationDetailVO.builder()

@@ -1,6 +1,6 @@
 # 本地开发环境配置 - Auth Service
 server:
-  port: 9101
+  port: 8081
 
 spring:
   application:

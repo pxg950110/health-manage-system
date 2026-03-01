@@ -62,4 +62,30 @@ public class MedicationDetailVO {
 
     @Schema(description = "药物相互作用")
     private List<InteractionRef> interactions;
+
+    /**
+     * 药物相互作用引用（内部类）
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Schema(description = "药物相互作用")
+    public static class InteractionRef {
+
+        @Schema(description = "相互作用药物名称")
+        private String drugName;
+
+        @Schema(description = "相互作用类型")
+        private String interactionType;
+
+        @Schema(description = "相互作用描述")
+        private String description;
+
+        @Schema(description = "严重程度（轻微、中度、严重）")
+        private String severity;
+
+        @Schema(description = "处理建议")
+        private String recommendation;
+    }
 }

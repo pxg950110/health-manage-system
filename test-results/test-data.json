@@ -1,0 +1,84 @@
+{
+  "testUsers": [
+    {
+      "username": "testpatient1",
+      "password": "Test@123456",
+      "email": "patient1@test.com",
+      "phone": "13800138001",
+      "role": "PATIENT"
+    },
+    {
+      "username": "testdoctor1",
+      "password": "Test@123456",
+      "email": "doctor1@test.com",
+      "phone": "13800138002",
+      "role": "DOCTOR"
+    },
+    {
+      "username": "testadmin1",
+      "password": "Test@123456",
+      "email": "admin1@test.com",
+      "phone": "13800138003",
+      "role": "ADMIN"
+    }
+  ],
+  "testPatients": [
+    {
+      "name": "测试患者1",
+      "gender": "MALE",
+      "birthDate": "1990-01-15",
+      "idCard": "110101199001150011",
+      "phone": "13800138011",
+      "address": "北京市朝阳区测试路1号"
+    },
+    {
+      "name": "测试患者2",
+      "gender": "FEMALE",
+      "birthDate": "1985-06-20",
+      "idCard": "110101198506200022",
+      "phone": "13800138012",
+      "address": "北京市海淀区测试街2号"
+    }
+  ],
+  "testHealthRecords": [
+    {
+      "patientId": 1,
+      "recordType": "BLOOD_PRESSURE",
+      "systolicPressure": 120,
+      "diastolicPressure": 80,
+      "measureTime": "2026-03-01T10:00:00"
+    },
+    {
+      "patientId": 1,
+      "recordType": "BLOOD_GLUCOSE",
+      "bloodGlucose": 5.5,
+      "measureTime": "2026-03-01T10:00:00"
+    },
+    {
+      "patientId": 1,
+      "recordType": "HEART_RATE",
+      "heartRate": 72,
+      "measureTime": "2026-03-01T10:00:00"
+    }
+  ],
+  "testQuestionnaires": [
+    {
+      "templateId": 1,
+      "patientId": 1,
+      "answers": [
+        {
+          "questionId": 1,
+          "answer": "偶尔"
+        },
+        {
+          "questionId": 2,
+          "answer": "每周1-2次"
+        },
+        {
+          "questionId": 3,
+          "answer": "良好"
+        }
+      ]
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -44,6 +45,9 @@ class AlertRuleServiceTest {
     @Mock
     private RedisTemplate<String, Object> redisTemplate;
 
+    @Mock
+    private ValueOperations<String, Object> valueOperations;
+
     @InjectMocks
     private AlertRuleServiceImpl ruleService;
 
@@ -52,6 +56,9 @@ class AlertRuleServiceTest {
 
     @BeforeEach
     void setUp() {
+        // Configure redisTemplate mock
+        lenient().when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+
         testRule = new AlertRule();
         testRule.setId(1L);
         testRule.setName("血压高压预警规则");
@@ -200,7 +207,6 @@ class AlertRuleServiceTest {
     void testDeleteRule_Success() {
         // Given
         when(ruleRepository.existsById(1L)).thenReturn(true);
-        when(ruleRepository.findById(1L)).thenReturn(Optional.of(testRule));
         doNothing().when(ruleRepository).deleteById(1L);
 
         // When

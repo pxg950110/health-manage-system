@@ -1,9 +1,13 @@
 server:
-  port: 8086
+  port: 8087
 
 spring:
   application:
     name: health-knowledge-service
+  
+  # Nacos配置导入
+  config:
+    import: optional:nacos:health-knowledge-service.yml?refresh=true
 
   # Nacos配置
   cloud:
@@ -12,11 +16,14 @@ spring:
         server-addr: localhost:8848
         namespace: health-system
         group: DEFAULT_GROUP
+        enabled: false
       config:
         server-addr: localhost:8848
         namespace: health-system
         group: DEFAULT_GROUP
         file-extension: yml
+        import-check:
+          enabled: false
 
   # Neo4j配置
   neo4j:
@@ -82,6 +89,6 @@ springdoc:
     tags-sorter: alpha
     operations-sorter: alpha
   group-configs:
-    - group: knowledge
+    - group: knowledge-api
       paths-to-match: /api/knowledge/**
       display-name: Knowledge Graph API

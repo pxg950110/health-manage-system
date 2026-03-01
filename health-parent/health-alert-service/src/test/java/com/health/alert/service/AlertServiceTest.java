@@ -23,6 +23,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
@@ -34,6 +35,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 /**
@@ -55,6 +57,9 @@ class AlertServiceTest {
     private RedisTemplate<String, Object> redisTemplate;
 
     @Mock
+    private ValueOperations<String, Object> valueOperations;
+
+    @Mock
     private ObjectMapper objectMapper;
 
     @InjectMocks
@@ -66,6 +71,9 @@ class AlertServiceTest {
 
     @BeforeEach
     void setUp() {
+        // Configure redisTemplate mock
+        lenient().when(redisTemplate.opsForValue()).thenReturn(valueOperations);
+
         testAlert = new Alert();
         testAlert.setId(1L);
         testAlert.setPatientId(100L);
@@ -111,7 +119,6 @@ class AlertServiceTest {
     void testCreateAlert() {
         // Given
         when(alertRepository.save(any(Alert.class))).thenReturn(testAlert);
-        when(alertRepository.findByPatientId(anyLong())).thenReturn(Collections.emptyList());
 
         // When
         Alert result = alertService.createAlert(createRequest);
@@ -141,6 +148,7 @@ class AlertServiceTest {
         // Given
         List<Alert> alerts = Arrays.asList(testAlert);
         when(alertRepository.findByPatientId(100L)).thenReturn(alerts);
+        when(handlingRepository.countByAlertId(1L)).thenReturn(0L);
 
         // When
         List<AlertVO> result = alertService.getAlertsByPatientId(100L);
@@ -168,14 +176,13 @@ class AlertServiceTest {
     void testBatchUpdateStatus() {
         // Given
         List<Long> ids = Arrays.asList(1L, 2L);
-        when(alertRepository.findAllById(ids)).thenReturn(Arrays.asList(testAlert));
-        when(alertRepository.saveAll(anyList())).thenReturn(Arrays.asList(testAlert));
+        when(alertRepository.batchUpdateStatus(anyList(), any(), anyLong(), any())).thenReturn(2);
 
         // When
         alertService.batchUpdateStatus(ids, Alert.AlertStatus.RESOLVED, 1L);
 
         // Then
-        verify(alertRepository, times(1)).saveAll(anyList());
+        verify(alertRepository, times(1)).batchUpdateStatus(anyList(), any(), anyLong(), any());
     }
 
     @Test
