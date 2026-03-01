@@ -25,7 +25,7 @@ spring:
         enabled: false
 
   config:
-    import: "optional:nacos:"
+    import: "optional:nacos:health-alert-service.yml?refresh=true"
 
   datasource:
     driver-class-name: org.postgresql.Driver
