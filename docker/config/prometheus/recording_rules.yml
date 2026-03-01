@@ -1,0 +1,49 @@
+groups:
+  - name: health_recording_rules
+    interval: 30s
+    rules:
+      # CPU使用率记录
+      - record: instance:cpu:usage:percent
+        expr: (100 - (avg by (instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100))
+
+      # 内存使用率记录
+      - record: instance:memory:usage:percent
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
+
+      # 磁盘使用率记录
+      - record: instance:disk:usage:percent
+        expr: (1 - (node_filesystem_avail_bytes{fstype!~"tmpfs|fuse.*"} / node_filesystem_size_bytes{fstype!~"tmpfs|fuse.*"})) * 100
+
+      # 网络流量记录
+      - record: instance:network:in:bytes
+        expr: rate(node_network_receive_bytes_total[5m])
+
+      - record: instance:network:out:bytes
+        expr: rate(node_network_transmit_bytes_total[5m])
+
+      # 容器CPU使用率
+      - record: container:cpu:usage:percent
+        expr: rate(container_cpu_usage_seconds_total{name!=""}[5m]) * 100
+
+      # 容器内存使用率
+      - record = container:memory:usage:percent
+        expr: (container_memory_usage_bytes{name!=""} / container_spec_memory_limit_bytes{name!=""}) * 100
+
+  - name: health_aggregation_rules
+    interval: 30s
+    rules:
+      # 集群平均CPU
+      - record: cluster:cpu:usage:avg
+        expr: avg(instance:cpu:usage:percent)
+
+      # 集群平均内存
+      - record = cluster:memory:usage:avg
+        expr: avg(instance:memory:usage:percent)
+
+      # 集群网络总入流量
+      - record: cluster:network:in:total
+        expr: sum(instance:network:in:bytes)
+
+      # 集群网络总出流量
+      - record: cluster:network:out:total
+        expr: sum(instance:network:out:bytes)

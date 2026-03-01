@@ -1,0 +1,118 @@
+groups:
+  - name: health_system_alerts
+    interval: 30s
+    rules:
+      # 服务可用性告警
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: availability
+        annotations:
+          summary: "服务 {{ $labels.job }} 宕机"
+          description: "{{ $labels.instance }} 的服务 {{ $labels.job }} 已宕机超过1分钟"
+
+      # 高CPU使用率告警
+      - alert: HighCPUUsage
+        expr: (100 - (avg by (instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)) > 80
+        for: 5m
+        labels:
+          severity: warning
+          category: resource
+        annotations:
+          summary: "CPU使用率过高"
+          description: "{{ $labels.instance }} CPU使用率超过80%，当前值: {{ $value }}%"
+
+      # 高内存使用率告警
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+          category: resource
+        annotations:
+          summary: "内存使用率过高"
+          description: "{{ $labels.instance }} 内存使用率超过85%，当前值: {{ $value }}%"
+
+      # 磁盘空间告警
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 < 20
+        for: 5m
+        labels:
+          severity: warning
+          category: storage
+        annotations:
+          summary: "磁盘空间不足"
+          description: "{{ $labels.instance }} 根分区可用空间低于20%，当前值: {{ $value }}%"
+
+      # 容器状态告警
+      - alert: ContainerNotRunning
+        expr: cadvisor_container_last_seen{name!=""} < time() - 300
+        for: 5m
+        labels:
+          severity: warning
+          category: container
+        annotations:
+          summary: "容器异常停止"
+          description: "容器 {{ $labels.name }} 已停止运行"
+
+      # Kafka消费者延迟告警
+      - alert: KafkaConsumerLag
+        expr: kafka_consumergroup_lag > 1000
+        for: 5m
+        labels:
+          severity: warning
+          category: kafka
+        annotations:
+          summary: "Kafka消费延迟过高"
+          description: "消费者组 {{ $labels.consumergroup }} 在主题 {{ $labels.topic }} 的延迟超过1000条"
+
+      # Redis连接数告警
+      - alert: RedisHighConnections
+        expr: redis_connected_clients / redis_config_maxclients * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          category: redis
+        annotations:
+          summary: "Redis连接数过高"
+          description: "Redis实例 {{ $labels.instance }} 连接数使用率超过80%"
+
+  - name: prometheus_alerts
+    interval: 30s
+    rules:
+      # Prometheus自身告警
+      - alert: PrometheusConfigReloadFailed
+        expr: prometheus_config_last_reload_successful == 0
+        for: 5m
+        labels:
+          severity: warning
+          category: prometheus
+        annotations:
+          summary: "Prometheus配置重载失败"
+          description: "Prometheus配置文件重载失败"
+
+      - alert: PrometheusNotificationQueueFull
+        expr: prometheus_notifications_queue_length > 100
+        for: 5m
+        labels:
+          severity: warning
+          category: prometheus
+        annotations:
+          summary: "Prometheus通知队列积压"
+          description: "Prometheus通知队列长度超过100"
+
+  - name: alertmanager_alerts
+    interval: 30s
+    rules:
+      # AlertManager自身告警
+      - alert: AlertmanagerConfigInvalid
+        expr: alertmanager_config_last_reload_successful == 0
+        for: 5m
+        labels:
+          severity: critical
+          category: alertmanager
+        annotations:
+          summary: "AlertManager配置无效"
+          description: "AlertManager配置文件重载失败"

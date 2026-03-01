@@ -1,0 +1,88 @@
+# Filebeat配置文件
+
+filebeat.inputs:
+  # Docker容器日志采集
+  - type: container
+    enabled: true
+    paths:
+      - '/var/lib/docker/containers/*/*.log'
+    processors:
+      - add_docker_metadata:
+          host: "unix:///var/run/docker.sock"
+      - decode_json_fields:
+          fields: ["message"]
+          target: "json"
+          overwrite_keys: true
+
+  # 应用日志文件
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/health-system/*.log
+    fields:
+      service: health-system
+      environment: production
+    multiline:
+      pattern: '^\d{4}-\d{2}-\d{2}'
+      negate: true
+      match: after
+
+  # Kafka日志
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/kafka/*.log
+    fields:
+      service: kafka
+    multiline:
+      pattern: '^\['
+      negate: true
+      match: after
+
+  # Redis日志
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/redis/*.log
+    fields:
+      service: redis
+
+# 处理器
+processors:
+  - add_host_metadata:
+      when.not.contains.tags: forwarded
+  - add_cloud_metadata: ~
+  - add_fields:
+      target: ''
+      fields:
+        cluster: health-system
+        environment: production
+
+# 输出到Logstash
+output.logstash:
+  hosts: ["logstash:5044"]
+  loadbalance: true
+  indices:
+    - index: "health-logs-%{+yyyy.MM.dd}"
+
+# 输出到Elasticsearch（可选）
+output.elasticsearch:
+  enabled: false
+  hosts: ["elasticsearch-1:9200"]
+  indices:
+    - index: "health-logs-%{+yyyy.MM.dd}"
+  protocol: "http"
+
+# Kibana配置（用于索引模式）
+setup.kibana:
+  host: "kibana:5601"
+  protocol: "http"
+
+# 日志级别
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644

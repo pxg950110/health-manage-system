@@ -1,0 +1,110 @@
+# AlertManager配置文件
+
+global:
+  # SMTP配置
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'alerts@health-system.com'
+  smtp_auth_username: 'alerts@health-system.com'
+  smtp_auth_password: 'your-password'
+  smtp_require_tls: true
+
+  # 全局解析超时
+  resolve_timeout: 5m
+
+# 路由配置
+route:
+  group_by: ['alertname', 'cluster', 'service']
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 12h
+  receiver: 'default'
+
+  # 子路由
+  routes:
+    # 关键告警 - 立即发送
+    - match:
+        severity: critical
+      receiver: 'critical-alerts'
+      group_wait: 10s
+      repeat_interval: 5m
+
+    # 警告告警 - 5分钟聚合
+    - match:
+        severity: warning
+      receiver: 'warning-alerts'
+      group_wait: 30s
+      repeat_interval: 30m
+
+    # Kafka相关告警
+    - match:
+        category: kafka
+      receiver: 'kafka-alerts'
+      group_wait: 1m
+      repeat_interval: 15m
+
+    # 资源告警
+    - match:
+        category: resource
+      receiver: 'resource-alerts'
+      group_wait: 5m
+      repeat_interval: 1h
+
+# 接收者配置
+receivers:
+  # 默认接收者
+  - name: 'default'
+    email_configs:
+      - to: 'admin@health-system.com'
+        headers:
+          Subject: '[Alert] {{ .GroupLabels.alertname }}'
+    webhook_configs:
+      - url: 'http://localhost:5000/alerts/webhook'
+
+  # 关键告警接收者
+  - name: 'critical-alerts'
+    email_configs:
+      - to: 'oncall@health-system.com'
+        headers:
+          Subject: '[CRITICAL] {{ .GroupLabels.alertname }}'
+    webhook_configs:
+      - url: 'http://host.docker.internal:8080/api/alerts/critical'
+    wechat_configs:
+      - corp_id: 'your-corp-id'
+        api_secret: 'your-api-secret'
+        to_party: '1'
+        agent_id: 'your-agent-id'
+
+  # 警告告警接收者
+  - name: 'warning-alerts'
+    email_configs:
+      - to: 'ops@health-system.com'
+        headers:
+          Subject: '[WARNING] {{ .GroupLabels.alertname }}'
+
+  # Kafka告警接收者
+  - name: 'kafka-alerts'
+    email_configs:
+      - to: 'kafka-team@health-system.com'
+        headers:
+          Subject: '[Kafka] {{ .GroupLabels.alertname }}'
+
+  # 资源告警接收者
+  - name: 'resource-alerts'
+    email_configs:
+      - to: 'ops@health-system.com'
+        headers:
+          Subject: '[Resource] {{ .GroupLabels.alertname }}'
+
+# 抑制规则
+inhibit_rules:
+  # 如果服务宕机，抑制该服务的所有资源告警
+  - source_match:
+      severity: 'critical'
+      alertname: 'ServiceDown'
+    target_match:
+      severity: 'warning'
+    equal: ['instance', 'job']
+
+# 模板配置
+templates:
+  - '/etc/alertmanager/templates/*.tmpl'
