@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * AI服务Feign客户端
  */
-@FeignClient(name = "ai-service", url = "${ai.service.url:http://ai-service:8085}")
+@FeignClient(name = "ai-service", contextId = "dataServiceAiClient", url = "${ai.service.url:http://ai-service:8085}")
 public interface AIClient {
 
     /**

@@ -18,15 +18,15 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * 全局异常处理器
+ * 预警服务全局异常处理器
  *
  * @author Health System
  */
 @Slf4j
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class AlertGlobalExceptionHandler {
 
-    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private static final Logger log = LoggerFactory.getLogger(AlertGlobalExceptionHandler.class);
 
     /**
      * 处理预警不存在异常
