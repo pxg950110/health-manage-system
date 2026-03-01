@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: health-data-service
+  main:
+    allow-bean-definition-overriding: true
 
   cloud:
     nacos:
