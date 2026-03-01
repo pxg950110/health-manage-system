@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者健康管理Web端 - 项目甘特图</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 500px;
+            margin-bottom: 30px;
+        }
+        
+        .module-section {
+            margin-bottom: 30px;
+        }
+        
+        .module-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .module-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .module-stats {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ddd;
+        }
+        
+        .task-item {
+            position: relative;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 3px solid #667eea;
+        }
+        
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+        
+        .task-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .task-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .priority-p0 {
+            border-left-color: #ff6b6b;
+        }
+        
+        .priority-p0::before {
+            background: #ff6b6b;
+        }
+        
+        .priority-p1 {
+            border-left-color: #feca57;
+        }
+        
+        .priority-p1::before {
+            background: #feca57;
+        }
+        
+        .priority-p2 {
+            border-left-color: #48dbfb;
+        }
+        
+        .priority-p2::before {
+            background: #48dbfb;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .task-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 患者健康管理Web端 - 项目甘特图</h1>
+        <p class="subtitle">原子化任务拆分 · 96个任务 · 118.3小时 · 3周完成</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">96</div>
+                <div class="stat-label">总任务数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">118.3</div>
+                <div class="stat-label">预估工时(小时)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">9</div>
+                <div class="stat-label">核心模块</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">开发周数</div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ff6b6b;"></div>
+                <span>P0 - 高优先级 (第一周)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #feca57;"></div>
+                <span>P1 - 中优先级 (第二周)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #48dbfb;"></div>
+                <span>P2 - 低优先级 (第三周)</span>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="ganttChart"></canvas>
+        </div>
+        
+        <div class="module-section">
+            <div class="module-header">
+                <div class="module-title">第一周：基础设施 + 核心功能</div>
+                <div class="module-stats">任务数: 25 | 工时: 32.5h</div>
+            </div>
+            <div class="timeline">
+                <div class="task-item priority-p0">
+                    <div class="task-name">项目初始化和环境搭建</div>
+                    <div class="task-meta">
+                        <span>📁 通用组件开发</span>
+                        <span>⏱️ 2.0h</span>
+                        <span>👤 前端工程师A</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p0">
+                    <div class="task-name">登录认证功能</div>
+                    <div class="task-meta">
+                        <span>📁 登录与认证</span>
+                        <span>⏱️ 3.75h</span>
+                        <span>👤 前端工程师B</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p0">
+                    <div class="task-name">主布局和导航</div>
+                    <div class="task-meta">
+                        <span>📁 布局与导航</span>
+                        <span>⏱️ 5.0h</span>
+                        <span>👤 前端工程师A</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p0">
+                    <div class="task-name">患者列表和详情页面</div>
+                    <div class="task-meta">
+                        <span>📁 患者管理</span>
+                        <span>⏱️ 19.3h</span>
+                        <span>👤 前端工程师B/C</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p0">
+                    <div class="task-name">API接口层和状态管理</div>
+                    <div class="task-meta">
+                        <span>📁 API + Store</span>
+                        <span>⏱️ 12.75h</span>
+                        <span>👤 前端工程师D</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="module-section">
+            <div class="module-header">
+                <div class="module-title">第二周：业务模块开发</div>
+                <div class="module-stats">任务数: 38 | 工时: 44.6h</div>
+            </div>
+            <div class="timeline">
+                <div class="task-item priority-p1">
+                    <div class="task-name">慢病管理模块</div>
+                    <div class="task-meta">
+                        <span>📁 慢病管理</span>
+                        <span>⏱️ 7.8h</span>
+                        <span>👤 前端工程师A</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p1">
+                    <div class="task-name">随访管理模块</div>
+                    <div class="task-meta">
+                        <span>📁 随访管理</span>
+                        <span>⏱️ 7.8h</span>
+                        <span>👤 前端工程师B</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p1">
+                    <div class="task-name">检验报告模块</div>
+                    <div class="task-meta">
+                        <span>📁 检验报告</span>
+                        <span>⏱️ 10.5h</span>
+                        <span>👤 前端工程师C</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p1">
+                    <div class="task-name">预警中心模块</div>
+                    <div class="task-meta">
+                        <span>📁 预警中心</span>
+                        <span>⏱️ 10.5h</span>
+                        <span>👤 前端工程师D</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p1">
+                    <div class="task-name">系统管理模块</div>
+                    <div class="task-meta">
+                        <span>📁 系统管理</span>
+                        <span>⏱️ 37.3h</span>
+                        <span>👤 前端工程师A/D</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="module-section">
+            <div class="module-header">
+                <div class="module-title">第三周：高级功能完善</div>
+                <div class="module-stats">任务数: 33 | 工时: 41.2h</div>
+            </div>
+            <div class="timeline">
+                <div class="task-item priority-p2">
+                    <div class="task-name">健康仪表板</div>
+                    <div class="task-meta">
+                        <span>📁 健康仪表板</span>
+                        <span>⏱️ 11.0h</span>
+                        <span>👤 前端工程师B</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p2">
+                    <div class="task-name">问卷管理</div>
+                    <div class="task-meta">
+                        <span>📁 问卷管理</span>
+                        <span>⏱️ 8.3h</span>
+                        <span>👤 前端工程师C</span>
+                    </div>
+                </div>
+                <div class="task-item priority-p2">
+                    <div class="task-name">统计分析</div>
+                    <div class="task-meta">
+                        <span>📁 统计分析</span>
+                        <span>⏱️ 6.0h</span>
+                        <span>👤 前端工程师D</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📅 生成日期: 2026-03-01 | 📊 总计: 96个任务 | ⏱️ 预估工时: 118.3小时</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #999;">建议按P0 → P1 → P2顺序开发，确保核心功能优先完成</p>
+        </div>
+    </div>
+    
+    <script>
+        // 甘特图数据
+        const ctx = document.getElementById('ganttChart').getContext('2d');
+        
+        const modules = [
+            '项目初始化',
+            '登录认证',
+            '主布局导航',
+            '患者管理',
+            'API+状态管理',
+            '慢病管理',
+            '随访管理',
+            '检验报告',
+            '预警中心',
+            '系统管理',
+            '健康仪表板',
+            '问卷管理',
+            '统计分析'
+        ];
+        
+        const data = {
+            labels: modules,
+            datasets: [
+                {
+                    label: '第一周 (P0)',
+                    data: [2, 3.75, 5, 19.3, 12.75, 0, 0, 0, 0, 0, 0, 0, 0],
+                    backgroundColor: '#ff6b6b',
+                    borderColor: '#ff5252',
+                    borderWidth: 1
+                },
+                {
+                    label: '第二周 (P1)',
+                    data: [0, 0, 0, 0, 0, 7.8, 7.8, 10.5, 10.5, 37.3, 0, 0, 0],
+                    backgroundColor: '#feca57',
+                    borderColor: '#ff9f43',
+                    borderWidth: 1
+                },
+                {
+                    label: '第三周 (P2)',
+                    data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 8.3, 6],
+                    backgroundColor: '#48dbfb',
+                    borderColor: '#0abde3',
+                    borderWidth: 1
+                }
+            ]
+        };
+        
+        const ganttChart = new Chart(ctx, {
+            type: 'bar',
+            data: data,
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '模块开发时间分布（小时）',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.x + '小时';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: true,
+                        title: {
+                            display: true,
+                            text: '工时 (小时)'
+                        }
+                    },
+                    y: {
+                        stacked: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

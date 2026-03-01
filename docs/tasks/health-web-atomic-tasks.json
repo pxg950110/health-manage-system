@@ -1,0 +1,1686 @@
+{
+  "project": "health-manager-system",
+  "module": "患者健康管理Web端",
+  "generated_date": "2026-03-01",
+  "total_tasks": 95,
+  "estimated_hours": 122,
+  "tasks": [
+    {
+      "id": "1.1.1",
+      "module": "患者管理",
+      "feature": "患者列表页面",
+      "title": "创建患者列表页面框架",
+      "file": "src/views/patients/index.vue",
+      "estimated_minutes": 30,
+      "priority": "P0",
+      "content": [
+        "创建页面基本结构",
+        "添加页面标题和面包屑",
+        "定义页面布局（搜索区+表格区+分页区）"
+      ],
+      "acceptance_criteria": "页面可正常访问，显示基本布局",
+      "status": "pending"
+    },
+    {
+      "id": "1.1.2",
+      "module": "患者管理",
+      "feature": "患者列表页面",
+      "title": "实现患者搜索表单",
+      "file": "src/views/patients/index.vue",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "姓名输入框",
+        "病历号输入框",
+        "手机号输入框",
+        "性别下拉选择",
+        "年龄范围输入（最小年龄-最大年龄）",
+        "状态下拉选择（住院/门诊/随访中）",
+        "风险等级下拉选择（高/中/低）",
+        "搜索按钮",
+        "重置按钮"
+      ],
+      "acceptance_criteria": "所有筛选条件可正常输入和清空",
+      "status": "pending"
+    },
+    {
+      "id": "1.1.3",
+      "module": "患者管理",
+      "feature": "患者列表页面",
+      "title": "实现患者数据表格",
+      "file": "src/views/patients/index.vue",
+      "estimated_minutes": 90,
+      "priority": "P0",
+      "content": [
+        "患者编号列",
+        "姓名列",
+        "性别列",
+        "年龄列（根据出生日期计算）",
+        "手机号列",
+        "主要诊断列",
+        "风险等级列（带颜色标识）",
+        "状态列（带标签样式）",
+        "最后随访时间列",
+        "操作列（查看详情、编辑、随访）"
+      ],
+      "acceptance_criteria": "表格可正常显示数据，列宽合理",
+      "status": "pending"
+    },
+    {
+      "id": "1.1.4",
+      "module": "患者管理",
+      "feature": "患者列表页面",
+      "title": "实现分页功能",
+      "file": "src/views/patients/index.vue",
+      "estimated_minutes": 30,
+      "priority": "P0",
+      "content": [
+        "每页条数选择器（10/20/50/100）",
+        "页码切换器",
+        "总条数显示",
+        "跳转到指定页"
+      ],
+      "acceptance_criteria": "分页功能正常，数据正确加载",
+      "status": "pending"
+    },
+    {
+      "id": "1.1.5",
+      "module": "患者管理",
+      "feature": "患者列表页面",
+      "title": "实现搜索功能API集成",
+      "file": "src/api/patient.ts, src/views/patients/index.vue",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "定义患者列表API接口",
+        "实现参数映射（搜索条件→API参数）",
+        "处理loading状态",
+        "处理错误提示",
+        "数据绑定到表格"
+      ],
+      "acceptance_criteria": "搜索功能正常，数据正确显示",
+      "status": "pending",
+      "dependencies": ["11.1.2", "11.2.1"]
+    },
+    {
+      "id": "1.1.6",
+      "module": "患者管理",
+      "feature": "患者列表页面",
+      "title": "实现行点击跳转详情",
+      "file": "src/views/patients/index.vue",
+      "estimated_minutes": 15,
+      "priority": "P0",
+      "content": [
+        "表格行添加点击事件",
+        "跳转到患者详情页（携带患者ID）"
+      ],
+      "acceptance_criteria": "点击行可跳转到详情页",
+      "status": "pending",
+      "dependencies": ["13.1.1", "1.3.1"]
+    },
+    {
+      "id": "1.1.7",
+      "module": "患者管理",
+      "feature": "患者列表页面",
+      "title": "实现新增患者按钮",
+      "file": "src/views/patients/index.vue",
+      "estimated_minutes": 15,
+      "priority": "P0",
+      "content": [
+        "添加新增患者按钮",
+        "点击打开新增患者对话框"
+      ],
+      "acceptance_criteria": "按钮显示正常，点击有响应",
+      "status": "pending",
+      "dependencies": ["1.2.1"]
+    },
+    {
+      "id": "1.2.1",
+      "module": "患者管理",
+      "feature": "新增患者对话框",
+      "title": "创建新增患者对话框组件",
+      "file": "src/components/patient/PatientFormDialog.vue",
+      "estimated_minutes": 120,
+      "priority": "P0",
+      "content": [
+        "对话框基本结构",
+        "表单字段：姓名（必填）",
+        "性别（必填）",
+        "出生日期（必填）",
+        "手机号（必填，11位验证）",
+        "身份证号（选填，18位验证）",
+        "住址（选填）",
+        "紧急联系人（选填）",
+        "紧急联系电话（选填）",
+        "表单验证规则",
+        "提交按钮",
+        "取消按钮"
+      ],
+      "acceptance_criteria": "表单字段完整，验证规则生效",
+      "status": "pending"
+    },
+    {
+      "id": "1.2.2",
+      "module": "患者管理",
+      "feature": "新增患者对话框",
+      "title": "实现新增患者API集成",
+      "file": "src/api/patient.ts, src/components/patient/PatientFormDialog.vue",
+      "estimated_minutes": 45,
+      "priority": "P0",
+      "content": [
+        "定义新增患者API接口",
+        "表单提交处理",
+        "成功提示",
+        "失败错误处理",
+        "提交后刷新列表"
+      ],
+      "acceptance_criteria": "可成功新增患者",
+      "status": "pending",
+      "dependencies": ["1.2.1", "11.1.2"]
+    },
+    {
+      "id": "1.3.1",
+      "module": "患者管理",
+      "feature": "患者详情页面",
+      "title": "创建患者详情页面框架",
+      "file": "src/views/patients/detail.vue",
+      "estimated_minutes": 30,
+      "priority": "P0",
+      "content": [
+        "页面基本结构",
+        "顶部操作栏（返回按钮、编辑按钮、随访按钮）",
+        "Tab标签页容器"
+      ],
+      "acceptance_criteria": "页面可正常访问",
+      "status": "pending"
+    },
+    {
+      "id": "1.3.2",
+      "module": "患者管理",
+      "feature": "患者详情页面",
+      "title": "实现患者基本信息卡片",
+      "file": "src/views/patients/detail.vue",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "患者头像（默认头像）",
+        "基本信息（姓名、性别、年龄、病历号）",
+        "联系方式（手机号、住址）",
+        "紧急联系人信息",
+        "风险评分显示（数字+颜色标识）",
+        "标签显示（慢病标签）"
+      ],
+      "acceptance_criteria": "信息展示完整，布局合理",
+      "status": "pending"
+    },
+    {
+      "id": "1.3.3",
+      "module": "患者管理",
+      "feature": "患者详情页面",
+      "title": "实现基本信息Tab",
+      "file": "src/views/patients/detail.vue",
+      "estimated_minutes": 90,
+      "priority": "P0",
+      "content": [
+        "既往病史列表",
+        "家族病史列表",
+        "过敏史列表",
+        "手术史列表",
+        "疫苗接种记录"
+      ],
+      "acceptance_criteria": "各类病史信息可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "1.3.4",
+      "module": "患者管理",
+      "feature": "患者详情页面",
+      "title": "实现健康档案Tab",
+      "file": "src/views/patients/detail.vue",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "体检记录卡片列表",
+        "检验报告卡片列表",
+        "检查报告卡片列表",
+        "点击跳转详情"
+      ],
+      "acceptance_criteria": "档案列表可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "1.3.5",
+      "module": "患者管理",
+      "feature": "患者详情页面",
+      "title": "实现慢病管理Tab",
+      "file": "src/views/patients/detail.vue",
+      "estimated_minutes": 90,
+      "priority": "P1",
+      "content": [
+        "慢病档案列表（高血压、糖尿病等）",
+        "每个档案显示：疾病名称、确诊日期、当前状态、风险等级、最新指标",
+        "点击跳转慢病详情"
+      ],
+      "acceptance_criteria": "慢病档案可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "1.3.6",
+      "module": "患者管理",
+      "feature": "患者详情页面",
+      "title": "实现随访记录Tab",
+      "file": "src/views/patients/detail.vue",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "随访记录时间轴",
+        "每条记录显示：随访日期、随访方式、随访内容摘要、执行人",
+        "点击查看详情"
+      ],
+      "acceptance_criteria": "随访记录时间轴显示正常",
+      "status": "pending"
+    },
+    {
+      "id": "1.3.7",
+      "module": "患者管理",
+      "feature": "患者详情页面",
+      "title": "实现患者详情API集成",
+      "file": "src/api/patient.ts, src/views/patients/detail.vue",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "定义获取患者详情API",
+        "定义获取健康档案API",
+        "定义获取慢病档案API",
+        "定义获取随访记录API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载并显示",
+      "status": "pending",
+      "dependencies": ["11.1.2"]
+    },
+    {
+      "id": "1.4.1",
+      "module": "患者管理",
+      "feature": "AI智能检索功能",
+      "title": "创建智能检索对话框",
+      "file": "src/components/search/SmartSearchDialog.vue",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "对话框基本结构",
+        "搜索输入框（支持自然语言）",
+        "搜索示例提示",
+        "搜索按钮"
+      ],
+      "acceptance_criteria": "对话框可正常打开和关闭",
+      "status": "pending"
+    },
+    {
+      "id": "1.4.2",
+      "module": "患者管理",
+      "feature": "AI智能检索功能",
+      "title": "实现搜索历史记录",
+      "file": "src/components/search/SmartSearchDialog.vue",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "显示最近5条搜索记录",
+        "点击历史记录可快速搜索",
+        "清空历史记录按钮",
+        "本地存储搜索历史"
+      ],
+      "acceptance_criteria": "历史记录可正常显示和使用",
+      "status": "pending"
+    },
+    {
+      "id": "1.4.3",
+      "module": "患者管理",
+      "feature": "AI智能检索功能",
+      "title": "实现AI智能检索API集成",
+      "file": "src/api/ai.ts, src/components/search/SmartSearchDialog.vue",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "定义智能检索API接口",
+        "发送自然语言查询",
+        "接收结构化搜索条件",
+        "显示搜索条件解释",
+        "执行患者检索"
+      ],
+      "acceptance_criteria": "可通过自然语言搜索患者",
+      "status": "pending",
+      "dependencies": ["11.1.7"]
+    },
+    {
+      "id": "1.4.4",
+      "module": "患者管理",
+      "feature": "AI智能检索功能",
+      "title": "实现搜索结果展示",
+      "file": "src/components/search/SmartSearchDialog.vue",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "显示AI解析的搜索条件",
+        "显示匹配的患者列表",
+        "患者卡片展示（姓名、匹配原因）",
+        "点击跳转患者详情"
+      ],
+      "acceptance_criteria": "搜索结果正确显示",
+      "status": "pending"
+    },
+    {
+      "id": "1.4.5",
+      "module": "患者管理",
+      "feature": "AI智能检索功能",
+      "title": "在患者列表页添加智能检索入口",
+      "file": "src/views/patients/index.vue",
+      "estimated_minutes": 15,
+      "priority": "P1",
+      "content": [
+        "添加智能检索按钮",
+        "点击打开智能检索对话框"
+      ],
+      "acceptance_criteria": "按钮功能正常",
+      "status": "pending",
+      "dependencies": ["1.4.1"]
+    },
+    {
+      "id": "2.1.1",
+      "module": "慢病管理",
+      "feature": "慢病档案列表",
+      "title": "创建慢病档案列表页面",
+      "file": "src/views/chronic/index.vue",
+      "estimated_minutes": 90,
+      "priority": "P1",
+      "content": [
+        "页面基本结构",
+        "筛选条件（疾病类型、风险等级、管理状态）",
+        "档案列表表格",
+        "分页功能"
+      ],
+      "acceptance_criteria": "列表页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "2.1.2",
+      "module": "慢病管理",
+      "feature": "慢病档案列表",
+      "title": "实现慢病档案API集成",
+      "file": "src/api/chronic.ts, src/views/chronic/index.vue",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "定义获取慢病档案列表API",
+        "数据加载和绑定",
+        "错误处理"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending",
+      "dependencies": ["11.1.3"]
+    },
+    {
+      "id": "2.2.1",
+      "module": "慢病管理",
+      "feature": "慢病档案详情",
+      "title": "创建慢病档案详情页面",
+      "file": "src/views/chronic/detail.vue",
+      "estimated_minutes": 120,
+      "priority": "P1",
+      "content": [
+        "患者基本信息摘要",
+        "疾病基本信息（确诊日期、分期等）",
+        "风险评分雷达图",
+        "指标监测趋势图",
+        "随访计划时间轴",
+        "用药记录列表",
+        "干预记录列表"
+      ],
+      "acceptance_criteria": "详情页面信息完整",
+      "status": "pending"
+    },
+    {
+      "id": "2.2.2",
+      "module": "慢病管理",
+      "feature": "慢病档案详情",
+      "title": "实现风险评分雷达图",
+      "file": "src/components/chronic/RiskRadarChart.vue",
+      "estimated_minutes": 90,
+      "priority": "P1",
+      "content": [
+        "使用ECharts雷达图",
+        "显示多维度风险评分（年龄、疾病、指标、行为）",
+        "显示标准值对比"
+      ],
+      "acceptance_criteria": "雷达图正确显示风险评分",
+      "status": "pending"
+    },
+    {
+      "id": "2.2.3",
+      "module": "慢病管理",
+      "feature": "慢病档案详情",
+      "title": "实现指标监测趋势图",
+      "file": "src/components/chronic/IndicatorTrendChart.vue",
+      "estimated_minutes": 120,
+      "priority": "P1",
+      "content": [
+        "使用ECharts折线图",
+        "显示关键指标趋势（如血压、血糖）",
+        "显示参考范围线",
+        "异常值标记",
+        "时间范围筛选"
+      ],
+      "acceptance_criteria": "趋势图正确显示指标变化",
+      "status": "pending"
+    },
+    {
+      "id": "3.1.1",
+      "module": "随访管理",
+      "feature": "随访计划列表",
+      "title": "创建随访计划列表页面",
+      "file": "src/views/follow-up/plan-list.vue",
+      "estimated_minutes": 90,
+      "priority": "P1",
+      "content": [
+        "筛选条件（计划日期、执行状态、随访方式）",
+        "计划列表表格",
+        "分页功能",
+        "新增计划按钮"
+      ],
+      "acceptance_criteria": "列表页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "3.1.2",
+      "module": "随访管理",
+      "feature": "随访计划列表",
+      "title": "实现随访计划API集成",
+      "file": "src/api/follow-up.ts, src/views/follow-up/plan-list.vue",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "定义获取随访计划列表API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending",
+      "dependencies": ["11.1.4"]
+    },
+    {
+      "id": "3.2.1",
+      "module": "随访管理",
+      "feature": "随访执行",
+      "title": "创建随访执行表单",
+      "file": "src/views/follow-up/execution.vue",
+      "estimated_minutes": 180,
+      "priority": "P1",
+      "content": [
+        "患者基本信息展示",
+        "随访表单字段：随访方式（门诊/电话/家庭/视频/微信）",
+        "随访日期",
+        "症状询问（多选）",
+        "生命体征（血压、血糖、心率、体重）",
+        "用药情况（依从性、不良反应）",
+        "生活方式（饮食、运动、睡眠）",
+        "健康教育内容",
+        "下次随访计划",
+        "表单验证",
+        "提交按钮",
+        "保存草稿按钮"
+      ],
+      "acceptance_criteria": "表单字段完整，可正常提交",
+      "status": "pending"
+    },
+    {
+      "id": "3.2.2",
+      "module": "随访管理",
+      "feature": "随访执行",
+      "title": "实现随访执行API集成",
+      "file": "src/api/follow-up.ts, src/views/follow-up/execution.vue",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "定义提交随访记录API",
+        "定义保存草稿API",
+        "数据提交处理",
+        "成功/失败提示"
+      ],
+      "acceptance_criteria": "可成功提交随访记录",
+      "status": "pending",
+      "dependencies": ["11.1.4"]
+    },
+    {
+      "id": "3.3.1",
+      "module": "随访管理",
+      "feature": "随访记录查看",
+      "title": "创建随访记录详情页面",
+      "file": "src/views/follow-up/record-detail.vue",
+      "estimated_minutes": 90,
+      "priority": "P1",
+      "content": [
+        "随访基本信息",
+        "症状记录",
+        "生命体征数据",
+        "用药情况",
+        "生活方式记录",
+        "健康教育内容",
+        "执行人信息"
+      ],
+      "acceptance_criteria": "详情页面信息完整",
+      "status": "pending"
+    },
+    {
+      "id": "4.1.1",
+      "module": "检验报告",
+      "feature": "检验报告列表",
+      "title": "创建检验报告列表页面",
+      "file": "src/views/cdr/lab-report/index.vue",
+      "estimated_minutes": 90,
+      "priority": "P1",
+      "content": [
+        "筛选条件（患者、检验类型、日期范围）",
+        "报告列表表格",
+        "分页功能"
+      ],
+      "acceptance_criteria": "列表页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "4.1.2",
+      "module": "检验报告",
+      "feature": "检验报告列表",
+      "title": "实现检验报告API集成",
+      "file": "src/api/cdr.ts, src/views/cdr/lab-report/index.vue",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "定义获取检验报告列表API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending",
+      "dependencies": ["11.1.5"]
+    },
+    {
+      "id": "4.2.1",
+      "module": "检验报告",
+      "feature": "检验报告详情",
+      "title": "创建检验报告详情页面",
+      "file": "src/views/cdr/lab-report/detail.vue",
+      "estimated_minutes": 120,
+      "priority": "P1",
+      "content": [
+        "报告基本信息（报告编号、检验类型、报告日期）",
+        "患者信息摘要",
+        "检验结果表格：检验项目、结果值、单位、参考范围、异常标识（高/低箭头）",
+        "异常结果高亮显示",
+        "查看趋势按钮",
+        "导出按钮",
+        "打印按钮"
+      ],
+      "acceptance_criteria": "详情页面信息完整，异常结果突出显示",
+      "status": "pending"
+    },
+    {
+      "id": "4.2.2",
+      "module": "检验报告",
+      "feature": "检验报告详情",
+      "title": "实现检验结果API集成",
+      "file": "src/api/cdr.ts, src/views/cdr/lab-report/detail.vue",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "定义获取检验结果详情API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending",
+      "dependencies": ["11.1.5"]
+    },
+    {
+      "id": "4.2.3",
+      "module": "检验报告",
+      "feature": "检验报告详情",
+      "title": "实现检验报告导出功能",
+      "file": "src/utils/export.ts, src/views/cdr/lab-report/detail.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "导出为PDF",
+        "导出为Excel",
+        "调用浏览器打印功能"
+      ],
+      "acceptance_criteria": "可成功导出报告",
+      "status": "pending",
+      "dependencies": ["14.1.2"]
+    },
+    {
+      "id": "4.3.1",
+      "module": "检验报告",
+      "feature": "检验趋势分析",
+      "title": "创建检验趋势分析页面",
+      "file": "src/views/cdr/lab-trend/index.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "检验项目选择器",
+        "时间范围选择器",
+        "趋势图展示区"
+      ],
+      "acceptance_criteria": "页面基本结构完整",
+      "status": "pending"
+    },
+    {
+      "id": "4.3.2",
+      "module": "检验报告",
+      "feature": "检验趋势分析",
+      "title": "实现检验趋势图表",
+      "file": "src/components/cdr/LabTrendChart.vue",
+      "estimated_minutes": 150,
+      "priority": "P2",
+      "content": [
+        "使用ECharts折线图",
+        "显示检验结果趋势",
+        "显示参考范围上下限线",
+        "异常值标记（红色圆点）",
+        "鼠标悬停显示详情",
+        "支持多指标对比"
+      ],
+      "acceptance_criteria": "趋势图正确显示，交互流畅",
+      "status": "pending"
+    },
+    {
+      "id": "4.3.3",
+      "module": "检验报告",
+      "feature": "检验趋势分析",
+      "title": "实现检验趋势API集成",
+      "file": "src/api/cdr.ts, src/views/cdr/lab-trend/index.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "定义获取检验趋势数据API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending",
+      "dependencies": ["11.1.5"]
+    },
+    {
+      "id": "5.1.1",
+      "module": "预警中心",
+      "feature": "预警列表",
+      "title": "创建预警列表页面",
+      "file": "src/views/alert/list.vue",
+      "estimated_minutes": 120,
+      "priority": "P1",
+      "content": [
+        "筛选条件（预警级别、预警类型、处理状态、时间范围）",
+        "预警卡片列表：预警级别（红色/橙色/黄色标签）",
+        "患者信息",
+        "预警类型",
+        "预警内容",
+        "生成时间",
+        "处理状态",
+        "操作按钮（查看、处理）",
+        "分页功能"
+      ],
+      "acceptance_criteria": "列表页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "5.1.2",
+      "module": "预警中心",
+      "feature": "预警列表",
+      "title": "实现预警列表API集成",
+      "file": "src/api/alert.ts, src/views/alert/list.vue",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "定义获取预警列表API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending",
+      "dependencies": ["11.1.6"]
+    },
+    {
+      "id": "5.2.1",
+      "module": "预警中心",
+      "feature": "预警详情",
+      "title": "创建预警详情页面",
+      "file": "src/views/alert/detail.vue",
+      "estimated_minutes": 120,
+      "priority": "P1",
+      "content": [
+        "预警基本信息",
+        "患者信息摘要",
+        "预警触发条件",
+        "相关指标趋势图",
+        "处理记录时间轴",
+        "处理表单"
+      ],
+      "acceptance_criteria": "详情页面信息完整",
+      "status": "pending"
+    },
+    {
+      "id": "5.2.2",
+      "module": "预警中心",
+      "feature": "预警详情",
+      "title": "实现预警处理表单",
+      "file": "src/components/alert/AlertHandleForm.vue",
+      "estimated_minutes": 90,
+      "priority": "P1",
+      "content": [
+        "处理意见输入框",
+        "处理方式选择（已处理/误报/需进一步观察）",
+        "后续措施输入",
+        "提交按钮"
+      ],
+      "acceptance_criteria": "表单可正常提交",
+      "status": "pending"
+    },
+    {
+      "id": "5.2.3",
+      "module": "预警中心",
+      "feature": "预警详情",
+      "title": "实现预警处理API集成",
+      "file": "src/api/alert.ts, src/components/alert/AlertHandleForm.vue",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "定义提交预警处理API",
+        "数据提交处理"
+      ],
+      "acceptance_criteria": "可成功提交处理记录",
+      "status": "pending",
+      "dependencies": ["11.1.6"]
+    },
+    {
+      "id": "5.3.1",
+      "module": "预警中心",
+      "feature": "实时预警推送",
+      "title": "实现WebSocket连接",
+      "file": "src/utils/websocket.ts",
+      "estimated_minutes": 90,
+      "priority": "P2",
+      "content": [
+        "创建WebSocket连接",
+        "连接状态管理",
+        "断线重连机制",
+        "心跳检测"
+      ],
+      "acceptance_criteria": "WebSocket连接稳定",
+      "status": "pending"
+    },
+    {
+      "id": "5.3.2",
+      "module": "预警中心",
+      "feature": "实时预警推送",
+      "title": "实现预警消息处理",
+      "file": "src/stores/alert.ts, src/utils/websocket.ts",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "接收预警消息",
+        "存储到状态管理",
+        "触发通知提示"
+      ],
+      "acceptance_criteria": "可接收并处理预警消息",
+      "status": "pending",
+      "dependencies": ["12.1.4", "5.3.1"]
+    },
+    {
+      "id": "5.3.3",
+      "module": "预警中心",
+      "feature": "实时预警推送",
+      "title": "实现预警通知提示",
+      "file": "src/components/alert/AlertNotification.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "浏览器通知",
+        "页面内通知弹窗",
+        "点击跳转到预警详情"
+      ],
+      "acceptance_criteria": "通知功能正常",
+      "status": "pending"
+    },
+    {
+      "id": "6.1.1",
+      "module": "健康仪表板",
+      "feature": "健康数据可视化",
+      "title": "创建健康仪表板页面",
+      "file": "src/views/dashboard/health.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "页面基本布局",
+        "组件容器"
+      ],
+      "acceptance_criteria": "页面可正常访问",
+      "status": "pending"
+    },
+    {
+      "id": "6.1.2",
+      "module": "健康仪表板",
+      "feature": "健康数据可视化",
+      "title": "实现健康指标卡片组件",
+      "file": "src/components/dashboard/HealthMetricCard.vue",
+      "estimated_minutes": 90,
+      "priority": "P2",
+      "content": [
+        "指标名称",
+        "当前值",
+        "单位",
+        "同比/环比变化",
+        "趋势小图标",
+        "4个卡片（血压、血糖、心率、体重）"
+      ],
+      "acceptance_criteria": "卡片显示正常",
+      "status": "pending"
+    },
+    {
+      "id": "6.1.3",
+      "module": "健康仪表板",
+      "feature": "健康数据可视化",
+      "title": "实现血压趋势图组件",
+      "file": "src/components/charts/BPTrendChart.vue",
+      "estimated_minutes": 150,
+      "priority": "P2",
+      "content": [
+        "使用ECharts双Y轴折线图",
+        "收缩压折线",
+        "舒张压折线",
+        "正常范围阴影区域",
+        "异常点标记",
+        "时间范围筛选"
+      ],
+      "acceptance_criteria": "图表正确显示血压趋势",
+      "status": "pending"
+    },
+    {
+      "id": "6.1.4",
+      "module": "健康仪表板",
+      "feature": "健康数据可视化",
+      "title": "实现血糖分布图组件",
+      "file": "src/components/charts/GlucoseChart.vue",
+      "estimated_minutes": 120,
+      "priority": "P2",
+      "content": [
+        "使用ECharts饼图",
+        "显示血糖分布（正常/偏高/偏低）",
+        "显示百分比",
+        "点击查看详情"
+      ],
+      "acceptance_criteria": "图表正确显示血糖分布",
+      "status": "pending"
+    },
+    {
+      "id": "6.1.5",
+      "module": "健康仪表板",
+      "feature": "健康数据可视化",
+      "title": "实现用药依从性组件",
+      "file": "src/components/dashboard/MedicationCompliance.vue",
+      "estimated_minutes": 90,
+      "priority": "P2",
+      "content": [
+        "使用进度环显示依从性百分比",
+        "不同颜色表示不同依从性等级",
+        "显示最近7天/30天切换"
+      ],
+      "acceptance_criteria": "进度环显示正常",
+      "status": "pending"
+    },
+    {
+      "id": "6.1.6",
+      "module": "健康仪表板",
+      "feature": "健康数据可视化",
+      "title": "实现健康目标组件",
+      "file": "src/components/dashboard/HealthGoal.vue",
+      "estimated_minutes": 90,
+      "priority": "P2",
+      "content": [
+        "目标列表（减重、运动、戒烟等）",
+        "每个目标显示进度条",
+        "目标状态标签"
+      ],
+      "acceptance_criteria": "目标进度显示正常",
+      "status": "pending"
+    },
+    {
+      "id": "6.1.7",
+      "module": "健康仪表板",
+      "feature": "健康数据可视化",
+      "title": "实现仪表板数据API集成",
+      "file": "src/api/dashboard.ts, src/views/dashboard/health.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "定义获取仪表板数据API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending"
+    },
+    {
+      "id": "7.1.1",
+      "module": "问卷管理",
+      "feature": "问卷列表",
+      "title": "创建问卷模板列表页面",
+      "file": "src/views/questionnaire/template-list.vue",
+      "estimated_minutes": 90,
+      "priority": "P2",
+      "content": [
+        "筛选条件（问卷类型、状态）",
+        "问卷卡片列表",
+        "分页功能"
+      ],
+      "acceptance_criteria": "列表页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "7.1.2",
+      "module": "问卷管理",
+      "feature": "问卷列表",
+      "title": "实现问卷模板API集成",
+      "file": "src/api/questionnaire.ts, src/views/questionnaire/template-list.vue",
+      "estimated_minutes": 45,
+      "priority": "P2",
+      "content": [
+        "定义获取问卷模板列表API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending"
+    },
+    {
+      "id": "7.2.1",
+      "module": "问卷管理",
+      "feature": "问卷填写",
+      "title": "创建问卷填写页面",
+      "file": "src/views/questionnaire/fill.vue",
+      "estimated_minutes": 180,
+      "priority": "P2",
+      "content": [
+        "问卷标题和说明",
+        "题目列表：单选题（Radio）",
+        "多选题（Checkbox）",
+        "填空题（Input）",
+        "量表题（Slider）",
+        "进度条",
+        "上一题/下一题按钮",
+        "提交按钮"
+      ],
+      "acceptance_criteria": "问卷可正常填写和提交",
+      "status": "pending"
+    },
+    {
+      "id": "7.2.2",
+      "module": "问卷管理",
+      "feature": "问卷填写",
+      "title": "实现问卷提交API集成",
+      "file": "src/api/questionnaire.ts, src/views/questionnaire/fill.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "定义提交问卷答案API",
+        "数据提交处理",
+        "成功/失败提示"
+      ],
+      "acceptance_criteria": "可成功提交问卷",
+      "status": "pending"
+    },
+    {
+      "id": "7.3.1",
+      "module": "问卷管理",
+      "feature": "问卷结果查看",
+      "title": "创建问卷结果页面",
+      "file": "src/views/questionnaire/result.vue",
+      "estimated_minutes": 120,
+      "priority": "P2",
+      "content": [
+        "问卷基本信息",
+        "答题情况展示",
+        "评分结果（如有）",
+        "AI分析结果",
+        "建议和指导"
+      ],
+      "acceptance_criteria": "结果页面信息完整",
+      "status": "pending"
+    },
+    {
+      "id": "8.1.1",
+      "module": "统计分析",
+      "feature": "工作统计",
+      "title": "创建工作统计页面",
+      "file": "src/views/statistics/work.vue",
+      "estimated_minutes": 120,
+      "priority": "P2",
+      "content": [
+        "时间范围选择器",
+        "关键指标卡片（随访数、新增患者数等）",
+        "趋势折线图",
+        "排行榜（医生工作量）"
+      ],
+      "acceptance_criteria": "统计页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "8.1.2",
+      "module": "统计分析",
+      "feature": "工作统计",
+      "title": "实现工作统计API集成",
+      "file": "src/api/statistics.ts, src/views/statistics/work.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "定义获取工作统计数据API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending"
+    },
+    {
+      "id": "8.2.1",
+      "module": "统计分析",
+      "feature": "疾病统计",
+      "title": "创建疾病统计页面",
+      "file": "src/views/statistics/disease.vue",
+      "estimated_minutes": 120,
+      "priority": "P2",
+      "content": [
+        "疾病类型分布饼图",
+        "年龄分布柱状图",
+        "性别分布图",
+        "风险等级分布图",
+        "数据导出按钮"
+      ],
+      "acceptance_criteria": "统计页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "8.2.2",
+      "module": "统计分析",
+      "feature": "疾病统计",
+      "title": "实现疾病统计API集成",
+      "file": "src/api/statistics.ts, src/views/statistics/disease.vue",
+      "estimated_minutes": 60,
+      "priority": "P2",
+      "content": [
+        "定义获取疾病统计数据API",
+        "数据加载和绑定"
+      ],
+      "acceptance_criteria": "数据正确加载",
+      "status": "pending"
+    },
+    {
+      "id": "9.1.1",
+      "module": "系统管理",
+      "feature": "用户管理",
+      "title": "创建用户列表页面",
+      "file": "src/views/system/user-list.vue",
+      "estimated_minutes": 90,
+      "priority": "P2",
+      "content": [
+        "筛选条件（用户名、角色、状态）",
+        "用户列表表格",
+        "新增用户按钮",
+        "编辑用户按钮",
+        "删除用户按钮",
+        "分页功能"
+      ],
+      "acceptance_criteria": "列表页面可正常显示",
+      "status": "pending"
+    },
+    {
+      "id": "9.1.2",
+      "module": "系统管理",
+      "feature": "用户管理",
+      "title": "创建用户表单对话框",
+      "file": "src/components/system/UserFormDialog.vue",
+      "estimated_minutes": 120,
+      "priority": "P2",
+      "content": [
+        "用户名输入",
+        "密码输入（新增时必填，编辑时选填）",
+        "姓名输入",
+        "角色选择",
+        "科室选择",
+        "手机号输入",
+        "邮箱输入",
+        "状态选择",
+        "表单验证"
+      ],
+      "acceptance_criteria": "表单可正常提交",
+      "status": "pending"
+    },
+    {
+      "id": "9.1.3",
+      "module": "系统管理",
+      "feature": "用户管理",
+      "title": "实现用户管理API集成",
+      "file": "src/api/system.ts, src/views/system/user-list.vue",
+      "estimated_minutes": 90,
+      "priority": "P2",
+      "content": [
+        "定义获取用户列表API",
+        "定义新增用户API",
+        "定义编辑用户API",
+        "定义删除用户API",
+        "数据加载和处理"
+      ],
+      "acceptance_criteria": "可成功管理用户",
+      "status": "pending"
+    },
+    {
+      "id": "9.2.1",
+      "module": "系统管理",
+      "feature": "字典管理",
+      "title": "创建字典管理页面",
+      "file": "src/views/system/dict.vue",
+      "estimated_minutes": 120,
+      "priority": "P2",
+      "content": [
+        "字典类型列表（左侧树）",
+        "字典项列表（右侧表格）",
+        "新增/编辑/删除字典项"
+      ],
+      "acceptance_criteria": "页面可正常管理字典",
+      "status": "pending"
+    },
+    {
+      "id": "10.1.1",
+      "module": "通用组件",
+      "feature": "通用UI组件",
+      "title": "创建PageHeader组件",
+      "file": "src/components/common/PageHeader.vue",
+      "estimated_minutes": 30,
+      "priority": "P0",
+      "content": [
+        "页面标题",
+        "面包屑导航",
+        "操作按钮插槽"
+      ],
+      "acceptance_criteria": "组件可复用",
+      "status": "completed"
+    },
+    {
+      "id": "10.1.2",
+      "module": "通用组件",
+      "feature": "通用UI组件",
+      "title": "创建SearchForm组件",
+      "file": "src/components/common/SearchForm.vue",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "动态表单项配置",
+        "展开/收起功能",
+        "搜索按钮",
+        "重置按钮"
+      ],
+      "acceptance_criteria": "组件可复用",
+      "status": "completed"
+    },
+    {
+      "id": "10.1.3",
+      "module": "通用组件",
+      "feature": "通用UI组件",
+      "title": "创建DataTable组件",
+      "file": "src/components/common/DataTable.vue",
+      "estimated_minutes": 90,
+      "priority": "P0",
+      "content": [
+        "列配置",
+        "分页集成",
+        "排序功能",
+        "行选择功能",
+        "加载状态"
+      ],
+      "acceptance_criteria": "组件可复用",
+      "status": "completed"
+    },
+    {
+      "id": "10.1.4",
+      "module": "通用组件",
+      "feature": "通用UI组件",
+      "title": "创建StatusTag组件",
+      "file": "src/components/common/StatusTag.vue",
+      "estimated_minutes": 30,
+      "priority": "P0",
+      "content": [
+        "状态文本",
+        "颜色映射",
+        "不同尺寸"
+      ],
+      "acceptance_criteria": "组件可复用",
+      "status": "completed"
+    },
+    {
+      "id": "10.1.5",
+      "module": "通用组件",
+      "feature": "通用UI组件",
+      "title": "创建RiskScore组件",
+      "file": "src/components/common/RiskScore.vue",
+      "estimated_minutes": 45,
+      "priority": "P0",
+      "content": [
+        "风险分数显示",
+        "颜色映射（高/中/低）",
+        "风险等级文本"
+      ],
+      "acceptance_criteria": "组件可复用",
+      "status": "completed"
+    },
+    {
+      "id": "11.1.1",
+      "module": "API接口层",
+      "feature": "API模块化",
+      "title": "创建认证API模块",
+      "file": "src/api/auth.ts",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "登录接口",
+        "注册接口",
+        "刷新Token接口",
+        "登出接口",
+        "TypeScript类型定义"
+      ],
+      "acceptance_criteria": "接口定义完整",
+      "status": "pending"
+    },
+    {
+      "id": "11.1.2",
+      "module": "API接口层",
+      "feature": "API模块化",
+      "title": "创建患者API模块",
+      "file": "src/api/patient.ts",
+      "estimated_minutes": 90,
+      "priority": "P0",
+      "content": [
+        "获取患者列表接口",
+        "获取患者详情接口",
+        "新增患者接口",
+        "编辑患者接口",
+        "删除患者接口",
+        "TypeScript类型定义"
+      ],
+      "acceptance_criteria": "接口定义完整",
+      "status": "completed"
+    },
+    {
+      "id": "11.1.3",
+      "module": "API接口层",
+      "feature": "API模块化",
+      "title": "创建慢病管理API模块",
+      "file": "src/api/chronic.ts",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "获取慢病档案列表接口",
+        "获取慢病档案详情接口",
+        "TypeScript类型定义"
+      ],
+      "acceptance_criteria": "接口定义完整",
+      "status": "completed"
+    },
+    {
+      "id": "11.1.4",
+      "module": "API接口层",
+      "feature": "API模块化",
+      "title": "创建随访API模块",
+      "file": "src/api/follow-up.ts",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "获取随访计划列表接口",
+        "获取随访记录列表接口",
+        "提交随访记录接口",
+        "TypeScript类型定义"
+      ],
+      "acceptance_criteria": "接口定义完整",
+      "status": "completed"
+    },
+    {
+      "id": "11.1.5",
+      "module": "API接口层",
+      "feature": "API模块化",
+      "title": "创建检验API模块",
+      "file": "src/api/cdr.ts",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "获取检验报告列表接口",
+        "获取检验报告详情接口",
+        "获取检验趋势数据接口",
+        "TypeScript类型定义"
+      ],
+      "acceptance_criteria": "接口定义完整",
+      "status": "completed"
+    },
+    {
+      "id": "11.1.6",
+      "module": "API接口层",
+      "feature": "API模块化",
+      "title": "创建预警API模块",
+      "file": "src/api/alert.ts",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "获取预警列表接口",
+        "提交预警处理接口",
+        "TypeScript类型定义"
+      ],
+      "acceptance_criteria": "接口定义完整",
+      "status": "pending"
+    },
+    {
+      "id": "11.1.7",
+      "module": "API接口层",
+      "feature": "API模块化",
+      "title": "创建AI服务API模块",
+      "file": "src/api/ai.ts",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "智能检索接口",
+        "健康建议接口",
+        "问卷分析接口",
+        "TypeScript类型定义"
+      ],
+      "acceptance_criteria": "接口定义完整",
+      "status": "pending"
+    },
+    {
+      "id": "11.2.1",
+      "module": "API接口层",
+      "feature": "HTTP请求封装",
+      "title": "创建Axios实例配置",
+      "file": "src/utils/request.ts",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "创建Axios实例",
+        "配置baseURL",
+        "配置超时时间",
+        "请求拦截器（添加Token）",
+        "响应拦截器（统一错误处理）"
+      ],
+      "acceptance_criteria": "请求封装可用",
+      "status": "completed"
+    },
+    {
+      "id": "11.2.2",
+      "module": "API接口层",
+      "feature": "HTTP请求封装",
+      "title": "创建错误处理机制",
+      "file": "src/utils/error-handler.ts",
+      "estimated_minutes": 45,
+      "priority": "P0",
+      "content": [
+        "统一错误码映射",
+        "错误消息提示",
+        "Token过期处理",
+        "网络错误处理"
+      ],
+      "acceptance_criteria": "错误处理机制完善",
+      "status": "completed"
+    },
+    {
+      "id": "12.1.1",
+      "module": "状态管理",
+      "feature": "Pinia Store",
+      "title": "创建用户状态Store",
+      "file": "src/stores/user.ts",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "用户信息状态",
+        "Token状态",
+        "登录Action",
+        "登出Action",
+        "更新用户信息Action"
+      ],
+      "acceptance_criteria": "用户状态管理可用",
+      "status": "completed"
+    },
+    {
+      "id": "12.1.2",
+      "module": "状态管理",
+      "feature": "Pinia Store",
+      "title": "创建患者状态Store",
+      "file": "src/stores/patient.ts",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "当前患者信息",
+        "患者搜索条件",
+        "更新患者Action",
+        "清空患者Action"
+      ],
+      "acceptance_criteria": "患者状态管理可用",
+      "status": "completed"
+    },
+    {
+      "id": "12.1.3",
+      "module": "状态管理",
+      "feature": "Pinia Store",
+      "title": "创建应用状态Store",
+      "file": "src/stores/app.ts",
+      "estimated_minutes": 45,
+      "priority": "P0",
+      "content": [
+        "侧边栏折叠状态",
+        "主题设置",
+        "语言设置"
+      ],
+      "acceptance_criteria": "应用状态管理可用",
+      "status": "completed"
+    },
+    {
+      "id": "12.1.4",
+      "module": "状态管理",
+      "feature": "Pinia Store",
+      "title": "创建预警状态Store",
+      "file": "src/stores/alert.ts",
+      "estimated_minutes": 45,
+      "priority": "P1",
+      "content": [
+        "未读预警数量",
+        "预警列表",
+        "更新预警Action"
+      ],
+      "acceptance_criteria": "预警状态管理可用",
+      "status": "completed"
+    },
+    {
+      "id": "13.1.1",
+      "module": "路由配置",
+      "feature": "路由定义",
+      "title": "创建路由配置文件",
+      "file": "src/router/index.ts",
+      "estimated_minutes": 90,
+      "priority": "P0",
+      "content": [
+        "定义所有路由",
+        "路由元信息（标题、权限）",
+        "路由懒加载",
+        "嵌套路由配置"
+      ],
+      "acceptance_criteria": "路由配置完整",
+      "status": "completed"
+    },
+    {
+      "id": "13.1.2",
+      "module": "路由配置",
+      "feature": "路由守卫",
+      "title": "创建路由守卫",
+      "file": "src/router/guards.ts",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "登录验证",
+        "权限验证",
+        "页面标题设置",
+        "进度条控制"
+      ],
+      "acceptance_criteria": "路由守卫功能正常",
+      "status": "pending"
+    },
+    {
+      "id": "14.1.1",
+      "module": "工具函数",
+      "feature": "通用工具函数",
+      "title": "创建日期格式化工具",
+      "file": "src/utils/date.ts",
+      "estimated_minutes": 30,
+      "priority": "P0",
+      "content": [
+        "格式化日期",
+        "格式化时间",
+        "相对时间（3天前）"
+      ],
+      "acceptance_criteria": "函数可正常使用",
+      "status": "completed"
+    },
+    {
+      "id": "14.1.2",
+      "module": "工具函数",
+      "feature": "通用工具函数",
+      "title": "创建数据导出工具",
+      "file": "src/utils/export.ts",
+      "estimated_minutes": 60,
+      "priority": "P1",
+      "content": [
+        "导出为Excel",
+        "导出为PDF",
+        "导出为CSV"
+      ],
+      "acceptance_criteria": "导出功能正常",
+      "status": "completed"
+    },
+    {
+      "id": "14.1.3",
+      "module": "工具函数",
+      "feature": "通用工具函数",
+      "title": "创建表单验证工具",
+      "file": "src/utils/validate.ts",
+      "estimated_minutes": 45,
+      "priority": "P0",
+      "content": [
+        "手机号验证",
+        "身份证号验证",
+        "邮箱验证",
+        "密码强度验证"
+      ],
+      "acceptance_criteria": "验证函数正确",
+      "status": "completed"
+    },
+    {
+      "id": "15.1.1",
+      "module": "登录认证",
+      "feature": "登录页面",
+      "title": "创建登录页面",
+      "file": "src/views/login/index.vue",
+      "estimated_minutes": 120,
+      "priority": "P0",
+      "content": [
+        "登录表单（用户名、密码）",
+        "记住密码复选框",
+        "登录按钮",
+        "表单验证",
+        "登录成功跳转"
+      ],
+      "acceptance_criteria": "登录功能正常",
+      "status": "completed"
+    },
+    {
+      "id": "15.1.2",
+      "module": "登录认证",
+      "feature": "登录页面",
+      "title": "实现登录API集成",
+      "file": "src/api/auth.ts, src/views/login/index.vue",
+      "estimated_minutes": 45,
+      "priority": "P0",
+      "content": [
+        "调用登录API",
+        "存储Token到localStorage",
+        "存储用户信息到Store",
+        "错误提示"
+      ],
+      "acceptance_criteria": "可成功登录",
+      "status": "completed",
+      "dependencies": ["11.1.1", "11.2.1", "12.1.1"]
+    },
+    {
+      "id": "15.1.3",
+      "module": "登录认证",
+      "feature": "登录页面",
+      "title": "实现Token刷新机制",
+      "file": "src/utils/request.ts",
+      "estimated_minutes": 60,
+      "priority": "P0",
+      "content": [
+        "检测Token即将过期",
+        "自动刷新Token",
+        "刷新失败跳转登录"
+      ],
+      "acceptance_criteria": "Token刷新机制正常",
+      "status": "completed",
+      "dependencies": ["11.2.1"]
+    },
+    {
+      "id": "16.1.1",
+      "module": "布局导航",
+      "feature": "主布局",
+      "title": "创建主布局组件",
+      "file": "src/layouts/MainLayout.vue",
+      "estimated_minutes": 120,
+      "priority": "P0",
+      "content": [
+        "顶部导航栏",
+        "侧边菜单",
+        "内容区域",
+        "响应式布局"
+      ],
+      "acceptance_criteria": "布局结构完整",
+      "status": "completed"
+    },
+    {
+      "id": "16.1.2",
+      "module": "布局导航",
+      "feature": "主布局",
+      "title": "创建顶部导航栏",
+      "file": "src/layouts/components/Header.vue",
+      "estimated_minutes": 90,
+      "priority": "P0",
+      "content": [
+        "Logo",
+        "折叠按钮",
+        "面包屑导航",
+        "用户信息下拉菜单",
+        "通知图标",
+        "退出登录按钮"
+      ],
+      "acceptance_criteria": "顶部导航功能完整",
+      "status": "completed"
+    },
+    {
+      "id": "16.1.3",
+      "module": "布局导航",
+      "feature": "主布局",
+      "title": "创建侧边菜单",
+      "file": "src/layouts/components/Sidebar.vue",
+      "estimated_minutes": 90,
+      "priority": "P0",
+      "content": [
+        "菜单树",
+        "菜单折叠",
+        "菜单图标",
+        "激活状态高亮"
+      ],
+      "acceptance_criteria": "侧边菜单功能正常",
+      "status": "completed"
+    }
+  ]
+}

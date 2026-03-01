@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康管理系统 - 任务执行进度报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .progress-section {
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .role-section {
+            margin-bottom: 30px;
+        }
+        
+        .role-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        
+        .role-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .role-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .role-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .role-stat {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .role-stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .role-stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .status-pending {
+            color: #ffc107;
+        }
+        
+        .status-in-progress {
+            color: #17a2b8;
+        }
+        
+        .status-completed {
+            color: #28a745;
+        }
+        
+        .status-blocked {
+            color: #dc3545;
+        }
+        
+        .suggestions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .suggestions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .suggestions ul {
+            color: #856404;
+            padding-left: 20px;
+        }
+        
+        .suggestions li {
+            margin-bottom: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .role-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 健康管理系统 - 任务执行进度报告</h1>
+        <p class="subtitle">生成时间: 2026-03-01 10:31:21</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">236</div>
+                <div class="stat-label">总任务数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">241.0</div>
+                <div class="stat-label">总工时(小时)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0</div>
+                <div class="stat-label">已完成</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">0.0%</div>
+                <div class="stat-label">完成进度</div>
+            </div>
+        </div>
+        
+        <div class="progress-section">
+            <h2>📊 总体进度</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%;">0.0%</div>
+            </div>
+            <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 24px; font-weight: bold; color: #ffc107;">49</div>
+                    <div style="font-size: 14px; color: #666;">待开始</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 24px; font-weight: bold; color: #17a2b8;">0</div>
+                    <div style="font-size: 14px; color: #666;">进行中</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 24px; font-weight: bold; color: #28a745;">0</div>
+                    <div style="font-size: 14px; color: #666;">已完成</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 24px; font-weight: bold; color: #dc3545;">0</div>
+                    <div style="font-size: 14px; color: #666;">已阻塞</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="role-section">
+            <h2>📋 各角色任务统计</h2>
+            
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-title">架构师</div>
+                    <div style="color: #666;">8个任务 | 22.0小时</div>
+                </div>
+                <div class="role-stats">
+                    <div class="role-stat">
+                        <div class="role-stat-label">待开始</div>
+                        <div class="role-stat-value status-pending">8</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进行中</div>
+                        <div class="role-stat-value status-in-progress">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">已完成</div>
+                        <div class="role-stat-value status-completed">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进度</div>
+                        <div class="role-stat-value">0.0%</div>
+                    </div>
+                </div>
+                <div class="progress-bar" style="height: 10px;">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-title">后端工程师</div>
+                    <div style="color: #666;">8个任务 | 36.0小时</div>
+                </div>
+                <div class="role-stats">
+                    <div class="role-stat">
+                        <div class="role-stat-label">待开始</div>
+                        <div class="role-stat-value status-pending">8</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进行中</div>
+                        <div class="role-stat-value status-in-progress">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">已完成</div>
+                        <div class="role-stat-value status-completed">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进度</div>
+                        <div class="role-stat-value">0.0%</div>
+                    </div>
+                </div>
+                <div class="progress-bar" style="height: 10px;">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-title">前端工程师</div>
+                    <div style="color: #666;">6个任务 | 55.0小时</div>
+                </div>
+                <div class="role-stats">
+                    <div class="role-stat">
+                        <div class="role-stat-label">待开始</div>
+                        <div class="role-stat-value status-pending">6</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进行中</div>
+                        <div class="role-stat-value status-in-progress">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">已完成</div>
+                        <div class="role-stat-value status-completed">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进度</div>
+                        <div class="role-stat-value">0.0%</div>
+                    </div>
+                </div>
+                <div class="progress-bar" style="height: 10px;">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-title">需求分析师</div>
+                    <div style="color: #666;">7个任务 | 36.0小时</div>
+                </div>
+                <div class="role-stats">
+                    <div class="role-stat">
+                        <div class="role-stat-label">待开始</div>
+                        <div class="role-stat-value status-pending">7</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进行中</div>
+                        <div class="role-stat-value status-in-progress">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">已完成</div>
+                        <div class="role-stat-value status-completed">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进度</div>
+                        <div class="role-stat-value">0.0%</div>
+                    </div>
+                </div>
+                <div class="progress-bar" style="height: 10px;">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-title">测试工程师</div>
+                    <div style="color: #666;">7个任务 | 41.0小时</div>
+                </div>
+                <div class="role-stats">
+                    <div class="role-stat">
+                        <div class="role-stat-label">待开始</div>
+                        <div class="role-stat-value status-pending">7</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进行中</div>
+                        <div class="role-stat-value status-in-progress">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">已完成</div>
+                        <div class="role-stat-value status-completed">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进度</div>
+                        <div class="role-stat-value">0.0%</div>
+                    </div>
+                </div>
+                <div class="progress-bar" style="height: 10px;">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-title">UI设计师</div>
+                    <div style="color: #666;">6个任务 | 51.0小时</div>
+                </div>
+                <div class="role-stats">
+                    <div class="role-stat">
+                        <div class="role-stat-label">待开始</div>
+                        <div class="role-stat-value status-pending">6</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进行中</div>
+                        <div class="role-stat-value status-in-progress">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">已完成</div>
+                        <div class="role-stat-value status-completed">0</div>
+                    </div>
+                    <div class="role-stat">
+                        <div class="role-stat-label">进度</div>
+                        <div class="role-stat-value">0.0%</div>
+                    </div>
+                </div>
+                <div class="progress-bar" style="height: 10px;">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="suggestions">
+            <h3>💡 建议</h3>
+            <ul>
+                <li>📋 有 49 个任务待开始，建议制定详细计划</li>
+                <li>📊 完成率 0.0%，建议加快推进进度</li>
+                <li>🎯 建议优先启动P0高优先级任务</li>
+                <li>📅 建议按照3周计划逐步推进</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>📅 报告生成时间: 2026-03-01 10:31:21</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #999;">文件路径: E:\appData\health-manager-system\tasks\</p>
+        </div>
+    </div>
+</body>
+</html>
