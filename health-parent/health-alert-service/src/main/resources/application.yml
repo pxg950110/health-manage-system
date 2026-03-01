@@ -1,14 +1,14 @@
 server:
-  port: 8086
+  port: 8088
 
 spring:
   application:
     name: health-alert-service
   cloud:
     nacos:
-      server-addr: localhost:30848
+      server-addr: localhost:8848
       username: nacos
-      password: fGEhhdnFdh
+      password: nacos
       discovery:
         enabled: true
         namespace: dev
@@ -20,6 +20,12 @@ spring:
         file-extension: yml
         import-check:
           enabled: false
+    loadbalancer:
+      ribbon:
+        enabled: false
+
+  config:
+    import: "optional:nacos:"
 
   datasource:
     driver-class-name: org.postgresql.Driver

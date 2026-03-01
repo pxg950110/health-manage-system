@@ -7,9 +7,9 @@ spring:
 
   cloud:
     nacos:
-      server-addr: localhost:30848
+      server-addr: localhost:8848
       username: nacos
-      password: fGEhhdnFdh
+      password: nacos
       discovery:
         enabled: true
         namespace: dev
@@ -19,6 +19,14 @@ spring:
         namespace: dev
         group: DEFAULT_GROUP
         file-extension: yml
+        import-check:
+          enabled: false
+    loadbalancer:
+      ribbon:
+        enabled: false
+
+  config:
+    import: "optional:nacos:"
 
   datasource:
     driver-class-name: org.postgresql.Driver
