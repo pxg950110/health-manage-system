@@ -16,7 +16,6 @@ import io.swagger.v3.oas.models.servers.Server;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.MediaType;
 
 import java.util.List;
 import java.util.Map;
@@ -91,37 +90,8 @@ public class OpenApiConfig {
                         .addSchemas("ErrorResult", createErrorResultSchema())
                 )
                 // 全局安全要求（可针对特定接口禁用）
-                .addSecurityItem(new SecurityRequirement().addList("bearer-jwt"))
-                // 通用响应
-                .paths(Map.of(
-                        "/api/uncategorized",
-                        new ApiResponses()
-                                .addApiResponse("200", new ApiResponse()
-                                        .description("成功响应")
-                                        .content(new Content()
-                                                .addMediaType("application/json",
-                                                        new MediaType().schema(new Schema<>().$ref("#/components/schemas/ApiResponse")))))
-                                .addApiResponse("400", new ApiResponse()
-                                        .description("请求参数错误")
-                                        .content(new Content()
-                                                .addMediaType("application/json",
-                                                        new MediaType().schema(new Schema<>().$ref("#/components/schemas/ErrorResult")))))
-                                .addApiResponse("401", new ApiResponse()
-                                        .description("未授权")
-                                        .content(new Content()
-                                                .addMediaType("application/json",
-                                                        new MediaType().schema(new Schema<>().$ref("#/components/schemas/ErrorResult")))))
-                                .addApiResponse("404", new ApiResponse()
-                                        .description("资源不存在")
-                                        .content(new Content()
-                                                .addMediaType("application/json",
-                                                        new MediaType().schema(new Schema<>().$ref("#/components/schemas/ErrorResult")))))
-                                .addApiResponse("500", new ApiResponse()
-                                        .description("服务器错误")
-                                        .content(new Content()
-                                                .addMediaType("application/json",
-                                                        new MediaType().schema(new Schema<>().$ref("#/components/schemas/ErrorResult")))))
-                ));
+                .addSecurityItem(new SecurityRequirement().addList("bearer-jwt"));
+        // 注意：通用响应路径配置已禁用，如需启用请使用 Paths API
     }
 
     /**

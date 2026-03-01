@@ -1,5 +1,8 @@
 package com.health.alert.rule;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.entity.Alert;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -9,9 +12,9 @@ import java.util.Map;
 /**
  * 血糖预警规则
  */
-@Slf4j
 @Component
 public class BloodGlucoseRule implements AlertRuleInterface {
+    private static final Logger log = LoggerFactory.getLogger(BloodGlucoseRule.class);
 
     // 血糖参考值（单位：mmol/L）
     private static final double FASTING_HIGH = 7.0;        // 空腹血糖高值

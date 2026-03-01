@@ -1,6 +1,7 @@
 package com.health.alert.service;
 
 import com.health.alert.dto.AlertRuleCreateRequest;
+import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertRule;
 import com.health.alert.vo.AlertRuleVO;
 import org.springframework.data.domain.Page;

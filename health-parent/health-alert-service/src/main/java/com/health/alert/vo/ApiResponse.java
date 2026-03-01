@@ -1,11 +1,8 @@
 package com.health.alert.vo;
 
-import lombok.Data;
-
 /**
  * 通用API响应
  */
-@Data
 public class ApiResponse<T> {
 
     private Integer code;
@@ -43,7 +40,44 @@ public class ApiResponse<T> {
         return new ApiResponse<>(code, message, null);
     }
 
+    public static <T> ApiResponse<T> error(String message, T data) {
+        return new ApiResponse<>(500, message, data);
+    }
+
     public static <T> ApiResponse<T> of(Integer code, String message, T data) {
         return new ApiResponse<>(code, message, data);
+    }
+
+    // Getters and Setters
+    public Integer getCode() {
+        return code;
+    }
+
+    public void setCode(Integer code) {
+        this.code = code;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public T getData() {
+        return data;
+    }
+
+    public void setData(T data) {
+        this.data = data;
+    }
+
+    public Long getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Long timestamp) {
+        this.timestamp = timestamp;
     }
 }

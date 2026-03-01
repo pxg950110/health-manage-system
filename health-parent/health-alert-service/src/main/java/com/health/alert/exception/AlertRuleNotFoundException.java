@@ -15,7 +15,5 @@ public class AlertRuleNotFoundException extends AlertRuleException {
         super("RULE_NOT_FOUND", "预警规则不存在: " + ruleCode);
     }
 
-    public AlertRuleNotFoundException(String message) {
-        super("RULE_NOT_FOUND", message);
-    }
+    // Removed duplicate constructor - use ruleCode constructor instead
 }

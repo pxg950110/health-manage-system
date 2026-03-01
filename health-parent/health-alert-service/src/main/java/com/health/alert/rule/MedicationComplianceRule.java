@@ -1,5 +1,8 @@
 package com.health.alert.rule;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.entity.Alert;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -9,9 +12,9 @@ import java.util.Map;
 /**
  * 用药依从性预警规则
  */
-@Slf4j
 @Component
 public class MedicationComplianceRule implements AlertRuleInterface {
+    private static final Logger log = LoggerFactory.getLogger(MedicationComplianceRule.class);
 
     // 依从性阈值
     private static final double COMPLIANCE_THRESHOLD = 0.8;  // 80%

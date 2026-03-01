@@ -1,5 +1,8 @@
 package com.health.alert.rule;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.entity.Alert;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -9,9 +12,9 @@ import java.util.Map;
 /**
  * 心率预警规则
  */
-@Slf4j
 @Component
 public class HeartRateRule implements AlertRuleInterface {
+    private static final Logger log = LoggerFactory.getLogger(HeartRateRule.class);
 
     // 心率参考值（单位：次/分钟）
     private static final int RESTING_HIGH = 100;       // 静息心率高值

@@ -1,5 +1,8 @@
 package com.health.alert.processor;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.health.alert.dto.HealthDataMessage;
@@ -19,10 +22,10 @@ import java.util.Map;
 /**
  * 预警处理器
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class AlertProcessor {
+    private static final Logger log = LoggerFactory.getLogger(AlertProcessor.class);
 
     private final AlertService alertService;
     private final AlertRuleService ruleService;

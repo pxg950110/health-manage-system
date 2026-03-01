@@ -1,5 +1,8 @@
 package com.health.alert.rule;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertRule;
 import com.health.alert.service.AlertRuleService;
@@ -14,10 +17,10 @@ import java.util.stream.Collectors;
 /**
  * 规则引擎
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class RuleEngine {
+    private static final Logger log = LoggerFactory.getLogger(RuleEngine.class);
 
     private final AlertRuleService ruleService;
     private final List<AlertRuleInterface> ruleImplementations;

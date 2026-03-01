@@ -5,8 +5,6 @@ server:
 spring:
   application:
     name: health-alert-service
-  profiles:
-    active: test
 
   # 数据源配置 - 使用H2内存数据库
   datasource:

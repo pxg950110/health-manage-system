@@ -1,24 +1,12 @@
 package com.health.alert.vo;
 
-import com.health.alert.entity.AlertSeverity;
-import com.health.alert.entity.AlertType;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * 健康概览VO
  */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 @Schema(description = "患者健康数据概览")
 public class HealthOverviewVO {
 
@@ -28,7 +16,7 @@ public class HealthOverviewVO {
     @Schema(description = "患者姓名")
     private String patientName;
 
-    @Schema(description = "最新血压-收缩压")
+    @Schema(description = "最新血压")
     private BloodPressureVO latestBloodPressure;
 
     @Schema(description = "最新血糖")
@@ -54,108 +42,341 @@ public class HealthOverviewVO {
 
     @Schema(description = "更新时间")
     private LocalDateTime updateTime;
-}
 
-/**
- * 血压VO
- */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Schema(description = "血压数据")
-public class BloodPressureVO {
+    // Getters and Setters
+    public Long getPatientId() {
+        return patientId;
+    }
 
-    @Schema(description = "收缩压(mmHg)")
-    private Integer systolic;
+    public void setPatientId(Long patientId) {
+        this.patientId = patientId;
+    }
 
-    @Schema(description = "舒张压(mmHg)")
-    private Integer diastolic;
+    public String getPatientName() {
+        return patientName;
+    }
 
-    @Schema(description = "心率(次/分)")
-    private Integer pulse;
+    public void setPatientName(String patientName) {
+        this.patientName = patientName;
+    }
 
-    @Schema(description = "测量时间")
-    private LocalDateTime measureTime;
+    public BloodPressureVO getLatestBloodPressure() {
+        return latestBloodPressure;
+    }
 
-    @Schema(description = "是否正常")
-    private Boolean isNormal;
+    public void setLatestBloodPressure(BloodPressureVO latestBloodPressure) {
+        this.latestBloodPressure = latestBloodPressure;
+    }
 
-    @Schema(description = "状态")
-    private String status;
-}
+    public BloodGlucoseVO getLatestBloodGlucose() {
+        return latestBloodGlucose;
+    }
 
-/**
- * 血糖VO
- */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Schema(description = "血糖数据")
-public class BloodGlucoseVO {
+    public void setLatestBloodGlucose(BloodGlucoseVO latestBloodGlucose) {
+        this.latestBloodGlucose = latestBloodGlucose;
+    }
 
-    @Schema(description = "血糖值(mmol/L)")
-    private Double glucose;
+    public HeartRateVO getLatestHeartRate() {
+        return latestHeartRate;
+    }
 
-    @Schema(description = "测量类型")
-    private String measureType;
+    public void setLatestHeartRate(HeartRateVO latestHeartRate) {
+        this.latestHeartRate = latestHeartRate;
+    }
 
-    @Schema(description = "测量时间")
-    private LocalDateTime measureTime;
+    public WeightVO getLatestWeight() {
+        return latestWeight;
+    }
 
-    @Schema(description = "是否正常")
-    private Boolean isNormal;
+    public void setLatestWeight(WeightVO latestWeight) {
+        this.latestWeight = latestWeight;
+    }
 
-    @Schema(description = "状态")
-    private String status;
-}
+    public Double getBmi() {
+        return bmi;
+    }
 
-/**
- * 心率VO
- */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Schema(description = "心率数据")
-public class HeartRateVO {
+    public void setBmi(Double bmi) {
+        this.bmi = bmi;
+    }
 
-    @Schema(description = "心率(次/分)")
-    private Integer heartRate;
+    public Integer getHealthScore() {
+        return healthScore;
+    }
 
-    @Schema(description = "测量时间")
-    private LocalDateTime measureTime;
+    public void setHealthScore(Integer healthScore) {
+        this.healthScore = healthScore;
+    }
 
-    @Schema(description = "是否正常")
-    private Boolean isNormal;
+    public Integer getAlertCount() {
+        return alertCount;
+    }
 
-    @Schema(description = "状态")
-    private String status;
-}
+    public void setAlertCount(Integer alertCount) {
+        this.alertCount = alertCount;
+    }
 
-/**
- * 体重VO
- */
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Schema(description = "体重数据")
-public class WeightVO {
+    public Integer getUnreadAlertCount() {
+        return unreadAlertCount;
+    }
 
-    @Schema(description = "体重(kg)")
-    private Double weight;
+    public void setUnreadAlertCount(Integer unreadAlertCount) {
+        this.unreadAlertCount = unreadAlertCount;
+    }
 
-    @Schema(description = "身高(cm)")
-    private Integer height;
+    public LocalDateTime getUpdateTime() {
+        return updateTime;
+    }
 
-    @Schema(description = "BMI")
-    private Double bmi;
+    public void setUpdateTime(LocalDateTime updateTime) {
+        this.updateTime = updateTime;
+    }
 
-    @Schema(description = "测量时间")
-    private LocalDateTime measureTime;
+    /**
+     * 血压VO - 嵌套类
+     */
+    @Schema(description = "血压数据")
+    public static class BloodPressureVO {
 
-    @Schema(description = "BMI状态")
-    private String bmiStatus;
+        @Schema(description = "收缩压(mmHg)")
+        private Integer systolic;
+
+        @Schema(description = "舒张压(mmHg)")
+        private Integer diastolic;
+
+        @Schema(description = "心率(次/分)")
+        private Integer pulse;
+
+        @Schema(description = "测量时间")
+        private LocalDateTime measureTime;
+
+        @Schema(description = "是否正常")
+        private Boolean isNormal;
+
+        @Schema(description = "状态")
+        private String status;
+
+        public Integer getSystolic() {
+            return systolic;
+        }
+
+        public void setSystolic(Integer systolic) {
+            this.systolic = systolic;
+        }
+
+        public Integer getDiastolic() {
+            return diastolic;
+        }
+
+        public void setDiastolic(Integer diastolic) {
+            this.diastolic = diastolic;
+        }
+
+        public Integer getPulse() {
+            return pulse;
+        }
+
+        public void setPulse(Integer pulse) {
+            this.pulse = pulse;
+        }
+
+        public LocalDateTime getMeasureTime() {
+            return measureTime;
+        }
+
+        public void setMeasureTime(LocalDateTime measureTime) {
+            this.measureTime = measureTime;
+        }
+
+        public Boolean getIsNormal() {
+            return isNormal;
+        }
+
+        public void setIsNormal(Boolean isNormal) {
+            this.isNormal = isNormal;
+        }
+
+        public String getStatus() {
+            return status;
+        }
+
+        public void setStatus(String status) {
+            this.status = status;
+        }
+    }
+
+    /**
+     * 血糖VO - 嵌套类
+     */
+    @Schema(description = "血糖数据")
+    public static class BloodGlucoseVO {
+
+        @Schema(description = "血糖值(mmol/L)")
+        private Double glucose;
+
+        @Schema(description = "测量类型")
+        private String measureType;
+
+        @Schema(description = "测量时间")
+        private LocalDateTime measureTime;
+
+        @Schema(description = "是否正常")
+        private Boolean isNormal;
+
+        @Schema(description = "状态")
+        private String status;
+
+        public Double getGlucose() {
+            return glucose;
+        }
+
+        public void setGlucose(Double glucose) {
+            this.glucose = glucose;
+        }
+
+        public String getMeasureType() {
+            return measureType;
+        }
+
+        public void setMeasureType(String measureType) {
+            this.measureType = measureType;
+        }
+
+        public LocalDateTime getMeasureTime() {
+            return measureTime;
+        }
+
+        public void setMeasureTime(LocalDateTime measureTime) {
+            this.measureTime = measureTime;
+        }
+
+        public Boolean getIsNormal() {
+            return isNormal;
+        }
+
+        public void setIsNormal(Boolean isNormal) {
+            this.isNormal = isNormal;
+        }
+
+        public String getStatus() {
+            return status;
+        }
+
+        public void setStatus(String status) {
+            this.status = status;
+        }
+    }
+
+    /**
+     * 心率VO - 嵌套类
+     */
+    @Schema(description = "心率数据")
+    public static class HeartRateVO {
+
+        @Schema(description = "心率(次/分)")
+        private Integer heartRate;
+
+        @Schema(description = "测量时间")
+        private LocalDateTime measureTime;
+
+        @Schema(description = "是否正常")
+        private Boolean isNormal;
+
+        @Schema(description = "状态")
+        private String status;
+
+        public Integer getHeartRate() {
+            return heartRate;
+        }
+
+        public void setHeartRate(Integer heartRate) {
+            this.heartRate = heartRate;
+        }
+
+        public LocalDateTime getMeasureTime() {
+            return measureTime;
+        }
+
+        public void setMeasureTime(LocalDateTime measureTime) {
+            this.measureTime = measureTime;
+        }
+
+        public Boolean getIsNormal() {
+            return isNormal;
+        }
+
+        public void setIsNormal(Boolean isNormal) {
+            this.isNormal = isNormal;
+        }
+
+        public String getStatus() {
+            return status;
+        }
+
+        public void setStatus(String status) {
+            this.status = status;
+        }
+    }
+
+    /**
+     * 体重VO - 嵌套类
+     */
+    @Schema(description = "体重数据")
+    public static class WeightVO {
+
+        @Schema(description = "体重(kg)")
+        private Double weight;
+
+        @Schema(description = "身高(cm)")
+        private Integer height;
+
+        @Schema(description = "BMI")
+        private Double bmi;
+
+        @Schema(description = "测量时间")
+        private LocalDateTime measureTime;
+
+        @Schema(description = "BMI状态")
+        private String bmiStatus;
+
+        public Double getWeight() {
+            return weight;
+        }
+
+        public void setWeight(Double weight) {
+            this.weight = weight;
+        }
+
+        public Integer getHeight() {
+            return height;
+        }
+
+        public void setHeight(Integer height) {
+            this.height = height;
+        }
+
+        public Double getBmi() {
+            return bmi;
+        }
+
+        public void setBmi(Double bmi) {
+            this.bmi = bmi;
+        }
+
+        public LocalDateTime getMeasureTime() {
+            return measureTime;
+        }
+
+        public void setMeasureTime(LocalDateTime measureTime) {
+            this.measureTime = measureTime;
+        }
+
+        public String getBmiStatus() {
+            return bmiStatus;
+        }
+
+        public void setBmiStatus(String bmiStatus) {
+            this.bmiStatus = bmiStatus;
+        }
+    }
 }

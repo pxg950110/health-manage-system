@@ -1,5 +1,8 @@
 package com.health.alert.websocket;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,8 +18,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 预警WebSocket处理器
  */
-@Slf4j
 public class AlertWebSocketHandler extends TextWebSocketHandler {
+    private static final Logger log = LoggerFactory.getLogger(AlertWebSocketHandler.class);
 
     private final Map<String, WebSocketSession> sessions = new ConcurrentHashMap<>();
     private final Map<String, String> patientSessions = new ConcurrentHashMap<>();

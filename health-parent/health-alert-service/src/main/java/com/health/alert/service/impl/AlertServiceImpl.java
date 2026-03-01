@@ -1,5 +1,8 @@
 package com.health.alert.service.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.health.alert.dto.AlertCreateRequest;
@@ -36,10 +39,10 @@ import java.util.stream.Collectors;
 /**
  * 预警服务实现类
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AlertServiceImpl implements AlertService {
+    private static final Logger log = LoggerFactory.getLogger(AlertServiceImpl.class);
 
     private final AlertRepository alertRepository;
     private final AlertHandlingRepository handlingRepository;
@@ -334,7 +337,7 @@ public class AlertServiceImpl implements AlertService {
 
         // 获取处理统计
         Long handlingCount = handlingRepository.countByAlertId(alert.getId());
-        vo.setHandlingCount(handlingCount.intValue());
+        vo.setHandlingCount(handlingCount);
 
         return vo;
     }

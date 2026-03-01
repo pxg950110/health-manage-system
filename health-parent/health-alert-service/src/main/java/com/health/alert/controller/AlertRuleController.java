@@ -1,5 +1,8 @@
 package com.health.alert.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.dto.AlertRuleCreateRequest;
 import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertRule;
@@ -23,12 +26,12 @@ import java.util.List;
 /**
  * 预警规则Controller
  */
-@Slf4j
 @RestController
 @RequestMapping("/api/rules")
 @RequiredArgsConstructor
 @Tag(name = "预警规则管理", description = "健康预警规则相关接口")
 public class AlertRuleController {
+    private static final Logger log = LoggerFactory.getLogger(AlertRuleController.class);
 
     private final AlertRuleService ruleService;
 

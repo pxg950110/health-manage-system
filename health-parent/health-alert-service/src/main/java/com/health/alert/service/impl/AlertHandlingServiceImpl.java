@@ -1,5 +1,8 @@
 package com.health.alert.service.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.dto.AlertHandlingRequest;
 import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertHandling;
@@ -22,10 +25,10 @@ import java.util.stream.Collectors;
  *
  * @author Health System
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AlertHandlingServiceImpl implements AlertHandlingService {
+    private static final Logger log = LoggerFactory.getLogger(AlertHandlingServiceImpl.class);
 
     private final AlertHandlingRepository handlingRepository;
     private final AlertRepository alertRepository;

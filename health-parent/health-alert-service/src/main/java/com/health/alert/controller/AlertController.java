@@ -1,5 +1,8 @@
 package com.health.alert.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.dto.AlertCreateRequest;
 import com.health.alert.dto.AlertQueryRequest;
 import com.health.alert.dto.AlertUpdateRequest;
@@ -23,12 +26,12 @@ import java.util.List;
 /**
  * 预警Controller
  */
-@Slf4j
 @RestController
 @RequestMapping("/api/alerts")
 @RequiredArgsConstructor
 @Tag(name = "预警管理", description = "健康数据预警相关接口")
 public class AlertController {
+    private static final Logger log = LoggerFactory.getLogger(AlertController.class);
 
     private final AlertService alertService;
 

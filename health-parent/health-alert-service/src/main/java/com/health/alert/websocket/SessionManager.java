@@ -1,5 +1,8 @@
 package com.health.alert.websocket;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.WebSocketSession;
@@ -11,9 +14,9 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * WebSocket会话管理器
  */
-@Slf4j
 @Component
 public class SessionManager {
+    private static final Logger log = LoggerFactory.getLogger(SessionManager.class);
 
     private final Map<String, WebSocketSession> sessions = new ConcurrentHashMap<>();
     private final Map<String, Set<String>> patientSessions = new ConcurrentHashMap<>();

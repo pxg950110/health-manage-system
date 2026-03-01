@@ -1,5 +1,8 @@
 package com.health.alert.consumer;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.health.alert.dto.HealthDataMessage;
 import com.health.alert.processor.AlertProcessor;
@@ -16,10 +19,10 @@ import java.util.List;
 /**
  * 健康数据Kafka消费者
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class HealthDataConsumer {
+    private static final Logger log = LoggerFactory.getLogger(HealthDataConsumer.class);
 
     private final ObjectMapper objectMapper;
     private final AlertProcessor alertProcessor;

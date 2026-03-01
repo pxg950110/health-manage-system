@@ -2,8 +2,6 @@ package com.health.alert.rule;
 
 import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertRule;
-import com.health.alert.entity.AlertSeverity;
-import com.health.alert.entity.AlertType;
 import com.health.alert.repository.AlertRuleRepository;
 import com.health.alert.service.AlertRuleService;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,15 +35,6 @@ class RuleEngineTest {
     @InjectMocks
     private RuleEngine ruleEngine;
 
-    @Mock
-    private BloodPressureRule bloodPressureRule;
-
-    @Mock
-    private BloodGlucoseRule bloodGlucoseRule;
-
-    @Mock
-    private HeartRateRule heartRateRule;
-
     private AlertRule testRule;
 
     @BeforeEach
@@ -53,126 +42,107 @@ class RuleEngineTest {
         testRule = new AlertRule();
         testRule.setId(1L);
         testRule.setName("高血压预警规则");
-        testRule.setAlertType(AlertType.BLOOD_PRESSURE);
-        testRule.setSeverity(AlertSeverity.HIGH);
-        testRule.setCondition("systolic > 140");
-        testRule.setEnabled(true);
+        testRule.setRuleType(Alert.AlertType.BLOOD_PRESSURE);
+        testRule.setSeverity(Alert.AlertSeverity.HIGH);
+        testRule.setConditions("{\"systolic\": {\"min\": 140}}");
+        testRule.setIsActive(true);
+        testRule.setPriority(10);
     }
 
     @Test
-    void testEvaluateBloodPressureRule_HighSystolic() {
+    void testBloodPressureRule_MatchesAbnormal() {
         // Given
         Map<String, Object> healthData = new HashMap<>();
         healthData.put("systolic", 150);
         healthData.put("diastolic", 85);
 
-        when(bloodPressureRule.evaluate(healthData)).thenReturn(testRule);
+        BloodPressureRule rule = new BloodPressureRule();
 
         // When
-        AlertRule result = bloodPressureRule.evaluate(healthData);
+        boolean matches = rule.matches(healthData);
 
         // Then
-        assertThat(result).isNotNull();
-        assertThat(result.getAlertType()).isEqualTo(AlertType.BLOOD_PRESSURE);
-        assertThat(result.getSeverity()).isEqualTo(AlertSeverity.HIGH);
+        assertThat(matches).isTrue();
+        assertThat(rule.getAlertType()).isEqualTo(Alert.AlertType.BLOOD_PRESSURE);
+        assertThat(rule.getSeverity()).isEqualTo(Alert.AlertSeverity.MEDIUM);
+        assertThat(rule.getTitle()).isEqualTo("血压异常预警");
     }
 
     @Test
-    void testEvaluateBloodPressureRule_Normal() {
+    void testBloodPressureRule_NoMatchNormal() {
         // Given
         Map<String, Object> healthData = new HashMap<>();
         healthData.put("systolic", 120);
         healthData.put("diastolic", 80);
 
-        when(bloodPressureRule.evaluate(healthData)).thenReturn(null);
+        BloodPressureRule rule = new BloodPressureRule();
 
         // When
-        AlertRule result = bloodPressureRule.evaluate(healthData);
+        boolean matches = rule.matches(healthData);
 
         // Then
-        assertThat(result).isNull();
+        assertThat(matches).isFalse();
     }
 
     @Test
-    void testEvaluateBloodGlucoseRule_High() {
-        // Given
-        Map<String, Object> healthData = new HashMap<>();
-        healthData.put("fastingGlucose", 7.5);
-        healthData.put("postprandialGlucose", 11.5);
-
-        AlertRule glucoseRule = new AlertRule();
-        glucoseRule.setId(2L);
-        glucoseRule.setName("高血糖预警规则");
-        glucoseRule.setAlertType(AlertType.BLOOD_GLUCOSE);
-        glucoseRule.setSeverity(AlertSeverity.HIGH);
-
-        when(bloodGlucoseRule.evaluate(healthData)).thenReturn(glucoseRule);
-
-        // When
-        AlertRule result = bloodGlucoseRule.evaluate(healthData);
-
-        // Then
-        assertThat(result).isNotNull();
-        assertThat(result.getAlertType()).isEqualTo(AlertType.BLOOD_GLUCOSE);
-    }
-
-    @Test
-    void testEvaluateHeartRateRule_Tachycardia() {
-        // Given
-        Map<String, Object> healthData = new HashMap<>();
-        healthData.put("heartRate", 120);
-
-        AlertRule hrRule = new AlertRule();
-        hrRule.setId(3L);
-        hrRule.setName("心率过速预警");
-        hrRule.setAlertType(AlertType.HEART_RATE);
-        hrRule.setSeverity(AlertSeverity.MEDIUM);
-
-        when(heartRateRule.evaluate(healthData)).thenReturn(hrRule);
-
-        // When
-        AlertRule result = heartRateRule.evaluate(healthData);
-
-        // Then
-        assertThat(result).isNotNull();
-        assertThat(result.getAlertType()).isEqualTo(AlertType.HEART_RATE);
-        assertThat(result.getSeverity()).isEqualTo(AlertSeverity.MEDIUM);
-    }
-
-    @Test
-    void testRuleEngineExecute() {
+    void testBloodPressureRule_GetCurrentValue() {
         // Given
         Map<String, Object> healthData = new HashMap<>();
         healthData.put("systolic", 150);
         healthData.put("diastolic", 95);
-        healthData.put("patientId", 100L);
 
-        when(alertRuleRepository.findByAlertTypeAndEnabled(AlertType.BLOOD_PRESSURE, true))
-                .thenReturn(java.util.List.of(testRule));
-
-        when(bloodPressureRule.evaluate(healthData)).thenReturn(testRule);
+        BloodPressureRule rule = new BloodPressureRule();
 
         // When
-        AlertRule result = ruleEngine.execute(AlertType.BLOOD_PRESSURE, healthData);
+        Object currentValue = rule.getCurrentValue(healthData);
 
         // Then
-        assertThat(result).isNotNull();
-        assertThat(result.getSeverity()).isEqualTo(AlertSeverity.HIGH);
+        assertThat(currentValue).isEqualTo("150.0/95.0 mmHg");
     }
 
     @Test
-    void testRuleEngineExecuteNoRuleMatch() {
+    void testBloodPressureRule_GetReferenceRange() {
         // Given
-        Map<String, Object> healthData = new HashMap<>();
-        healthData.put("systolic", 120);
-        healthData.put("diastolic", 80);
-
-        when(bloodPressureRule.evaluate(healthData)).thenReturn(null);
+        BloodPressureRule rule = new BloodPressureRule();
 
         // When
-        AlertRule result = bloodPressureRule.evaluate(healthData);
+        String referenceRange = rule.getReferenceRange();
 
         // Then
-        assertThat(result).isNull();
+        assertThat(referenceRange).contains("收缩压");
+        assertThat(referenceRange).contains("舒张压");
+    }
+
+    @Test
+    void testBloodPressureRule_IsCritical() {
+        // Given
+        Map<String, Object> healthData = new HashMap<>();
+        healthData.put("systolic", 190);
+        healthData.put("diastolic", 120);
+
+        BloodPressureRule rule = new BloodPressureRule();
+
+        // When
+        boolean isCritical = rule.isCritical(healthData);
+
+        // Then
+        assertThat(isCritical).isTrue();
+    }
+
+    @Test
+    void testBloodPressureRule_GetDescription() {
+        // Given
+        Map<String, Object> healthData = new HashMap<>();
+        healthData.put("systolic", 150);
+        healthData.put("diastolic", 95);
+
+        BloodPressureRule rule = new BloodPressureRule();
+
+        // When
+        String description = rule.getDescription(healthData);
+
+        // Then
+        assertThat(description).isNotEmpty();
+        assertThat(description).contains("血压");
     }
 }

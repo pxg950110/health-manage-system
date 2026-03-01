@@ -1,5 +1,8 @@
 package com.health.alert.rule;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.health.alert.entity.Alert;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -9,9 +12,9 @@ import java.util.Map;
 /**
  * 血压预警规则
  */
-@Slf4j
 @Component
 public class BloodPressureRule implements AlertRuleInterface {
+    private static final Logger log = LoggerFactory.getLogger(BloodPressureRule.class);
 
     // 血压参考值（单位：mmHg）
     private static final double SYSTOLIC_HIGH = 140;      // 收缩压高压

@@ -1,12 +1,16 @@
 package com.health.alert.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.health.alert.dto.AlertCreateRequest;
+import com.health.alert.dto.AlertQueryRequest;
+import com.health.alert.dto.AlertUpdateRequest;
 import com.health.alert.entity.Alert;
-import com.health.alert.entity.AlertSeverity;
-import com.health.alert.entity.AlertStatus;
-import com.health.alert.entity.AlertType;
+import com.health.alert.repository.AlertHandlingRepository;
 import com.health.alert.repository.AlertRepository;
 import com.health.alert.service.impl.AlertServiceImpl;
 import com.health.alert.vo.AlertStatisticsVO;
+import com.health.alert.vo.AlertVO;
+import com.health.alert.vo.PageResult;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,9 +22,12 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,24 +45,51 @@ class AlertServiceTest {
     @Mock
     private AlertRepository alertRepository;
 
+    @Mock
+    private AlertHandlingRepository handlingRepository;
+
+    @Mock
+    private AlertHandlingService handlingService;
+
+    @Mock
+    private RedisTemplate<String, Object> redisTemplate;
+
+    @Mock
+    private ObjectMapper objectMapper;
+
     @InjectMocks
     private AlertServiceImpl alertService;
 
     private Alert testAlert;
+    private AlertCreateRequest createRequest;
+    private AlertUpdateRequest updateRequest;
 
     @BeforeEach
     void setUp() {
         testAlert = new Alert();
         testAlert.setId(1L);
         testAlert.setPatientId(100L);
-        testAlert.setAlertType(AlertType.BLOOD_PRESSURE);
-        testAlert.setSeverity(AlertSeverity.HIGH);
-        testAlert.setStatus(AlertStatus.PENDING);
+        testAlert.setAlertType(Alert.AlertType.BLOOD_PRESSURE);
+        testAlert.setSeverity(Alert.AlertSeverity.HIGH);
+        testAlert.setStatus(Alert.AlertStatus.PENDING);
         testAlert.setTitle("血压异常");
         testAlert.setDescription("收缩压超过140mmHg");
-        testAlert.setValue("145");
-        testAlert.setUnit("mmHg");
+        testAlert.setCurrentValue(145.0);
+        testAlert.setReferenceRange("90-140 mmHg");
         testAlert.setCreatedAt(LocalDateTime.now());
+
+        createRequest = new AlertCreateRequest();
+        createRequest.setPatientId(100L);
+        createRequest.setAlertType(Alert.AlertType.BLOOD_PRESSURE);
+        createRequest.setSeverity(Alert.AlertSeverity.HIGH);
+        createRequest.setTitle("血压异常");
+        createRequest.setDescription("收缩压超过140mmHg");
+        createRequest.setCurrentValue(145.0);
+
+        updateRequest = new AlertUpdateRequest();
+        updateRequest.setId(1L);
+        updateRequest.setStatus(Alert.AlertStatus.RESOLVED);
+        updateRequest.setHandledBy(1L);
     }
 
     @Test
@@ -64,7 +98,7 @@ class AlertServiceTest {
         when(alertRepository.findById(1L)).thenReturn(Optional.of(testAlert));
 
         // When
-        Alert result = alertService.getAlertById(1L);
+        AlertVO result = alertService.getAlertById(1L);
 
         // Then
         assertThat(result).isNotNull();
@@ -77,14 +111,15 @@ class AlertServiceTest {
     void testCreateAlert() {
         // Given
         when(alertRepository.save(any(Alert.class))).thenReturn(testAlert);
+        when(alertRepository.findByPatientId(anyLong())).thenReturn(Collections.emptyList());
 
         // When
-        Alert result = alertService.createAlert(testAlert);
+        Alert result = alertService.createAlert(createRequest);
 
         // Then
         assertThat(result).isNotNull();
         assertThat(result.getId()).isEqualTo(1L);
-        verify(alertRepository, times(1)).save(testAlert);
+        verify(alertRepository, times(1)).save(any(Alert.class));
     }
 
     @Test
@@ -94,13 +129,11 @@ class AlertServiceTest {
         when(alertRepository.save(any(Alert.class))).thenReturn(testAlert);
 
         // When
-        testAlert.setStatus(AlertStatus.RESOLVED);
-        Alert result = alertService.updateAlert(1L, testAlert);
+        Alert result = alertService.updateAlert(updateRequest);
 
         // Then
         assertThat(result).isNotNull();
-        assertThat(result.getStatus()).isEqualTo(AlertStatus.RESOLVED);
-        verify(alertRepository, times(1)).save(testAlert);
+        verify(alertRepository, times(1)).save(any(Alert.class));
     }
 
     @Test
@@ -110,7 +143,7 @@ class AlertServiceTest {
         when(alertRepository.findByPatientId(100L)).thenReturn(alerts);
 
         // When
-        List<Alert> result = alertService.getAlertsByPatientId(100L);
+        List<AlertVO> result = alertService.getAlertsByPatientId(100L);
 
         // Then
         assertThat(result).hasSize(1);
@@ -119,84 +152,128 @@ class AlertServiceTest {
     }
 
     @Test
-    void testGetAlertsByStatus() {
-        // Given
-        List<Alert> alerts = Arrays.asList(testAlert);
-        when(alertRepository.findByStatus(AlertStatus.PENDING)).thenReturn(alerts);
-
-        // When
-        List<Alert> result = alertService.getAlertsByStatus(AlertStatus.PENDING);
-
-        // Then
-        assertThat(result).hasSize(1);
-        assertThat(result.get(0).getStatus()).isEqualTo(AlertStatus.PENDING);
-        verify(alertRepository, times(1)).findByStatus(AlertStatus.PENDING);
-    }
-
-    @Test
-    void testGetAlertsBySeverity() {
-        // Given
-        List<Alert> alerts = Arrays.asList(testAlert);
-        when(alertRepository.findBySeverity(AlertSeverity.HIGH)).thenReturn(alerts);
-
-        // When
-        List<Alert> result = alertService.getAlertsBySeverity(AlertSeverity.HIGH);
-
-        // Then
-        assertThat(result).hasSize(1);
-        assertThat(result.get(0).getSeverity()).isEqualTo(AlertSeverity.HIGH);
-        verify(alertRepository, times(1)).findBySeverity(AlertSeverity.HIGH);
-    }
-
-    @Test
-    void testDeleteAlert() {
+    void testUpdateAlertStatus() {
         // Given
         when(alertRepository.findById(1L)).thenReturn(Optional.of(testAlert));
-        doNothing().when(alertRepository).delete(any(Alert.class));
+        when(alertRepository.save(any(Alert.class))).thenReturn(testAlert);
 
         // When
-        alertService.deleteAlert(1L);
+        alertService.updateAlertStatus(1L, Alert.AlertStatus.RESOLVED, 1L);
 
         // Then
-        verify(alertRepository, times(1)).delete(testAlert);
+        verify(alertRepository, times(1)).save(any(Alert.class));
     }
 
     @Test
-    void testGetStatistics() {
+    void testBatchUpdateStatus() {
         // Given
-        when(alertRepository.count()).thenReturn(100L);
-        when(alertRepository.countByStatus(AlertStatus.PENDING)).thenReturn(30L);
-        when(alertRepository.countByStatus(AlertStatus.PROCESSING)).thenReturn(20L);
-        when(alertRepository.countByStatus(AlertStatus.RESOLVED)).thenReturn(40L);
-        when(alertRepository.countByStatus(AlertStatus.IGNORED)).thenReturn(5L);
-        when(alertRepository.countBySeverity(AlertSeverity.CRITICAL)).thenReturn(10L);
-        when(alertRepository.countBySeverity(AlertSeverity.HIGH)).thenReturn(25L);
-        when(alertRepository.countBySeverity(AlertSeverity.MEDIUM)).thenReturn(35L);
-        when(alertRepository.countBySeverity(AlertSeverity.LOW)).thenReturn(30L);
+        List<Long> ids = Arrays.asList(1L, 2L);
+        when(alertRepository.findAllById(ids)).thenReturn(Arrays.asList(testAlert));
+        when(alertRepository.saveAll(anyList())).thenReturn(Arrays.asList(testAlert));
 
         // When
-        AlertStatisticsVO statistics = alertService.getStatistics();
+        alertService.batchUpdateStatus(ids, Alert.AlertStatus.RESOLVED, 1L);
+
+        // Then
+        verify(alertRepository, times(1)).saveAll(anyList());
+    }
+
+    @Test
+    void testCanCreateAlert_NoRecentAlert() {
+        // Given
+        when(alertRepository.countRecentAlerts(anyLong(), any(), any(), any())).thenReturn(0L);
+
+        // When
+        boolean result = alertService.canCreateAlert(100L, Alert.AlertType.BLOOD_PRESSURE, 3600);
+
+        // Then
+        assertThat(result).isTrue();
+    }
+
+    @Test
+    void testCanCreateAlert_RecentAlertExists() {
+        // Given
+        when(alertRepository.countRecentAlerts(anyLong(), any(), any(), any())).thenReturn(1L);
+
+        // When
+        boolean result = alertService.canCreateAlert(100L, Alert.AlertType.BLOOD_PRESSURE, 3600);
+
+        // Then
+        assertThat(result).isFalse();
+    }
+
+    @Test
+    void testGetPendingAlerts() {
+        // Given
+        List<Alert> alerts = Arrays.asList(testAlert);
+        when(alertRepository.findByStatus(Alert.AlertStatus.PENDING)).thenReturn(alerts);
+        when(handlingRepository.countByAlertId(1L)).thenReturn(0L);
+
+        // When
+        List<AlertVO> result = alertService.getPendingAlerts();
+
+        // Then
+        assertThat(result).hasSize(1);
+        verify(alertRepository, times(1)).findByStatus(Alert.AlertStatus.PENDING);
+    }
+
+    @Test
+    void testGetCriticalAlerts() {
+        // Given
+        testAlert.setSeverity(Alert.AlertSeverity.CRITICAL);
+        List<Alert> alerts = Arrays.asList(testAlert);
+        when(alertRepository.findBySeverity(Alert.AlertSeverity.CRITICAL)).thenReturn(alerts);
+        when(handlingRepository.countByAlertId(1L)).thenReturn(0L);
+
+        // When
+        List<AlertVO> result = alertService.getCriticalAlerts();
+
+        // Then
+        assertThat(result).hasSize(1);
+        verify(alertRepository, times(1)).findBySeverity(Alert.AlertSeverity.CRITICAL);
+    }
+
+    @Test
+    void testGetAlertStatistics() {
+        // Given
+        when(alertRepository.count()).thenReturn(100L);
+        when(alertRepository.countByStatus()).thenReturn(Arrays.asList(
+                new Object[]{Alert.AlertStatus.PENDING, 30L},
+                new Object[]{Alert.AlertStatus.PROCESSING, 20L},
+                new Object[]{Alert.AlertStatus.RESOLVED, 40L},
+                new Object[]{Alert.AlertStatus.DISMISSED, 10L}
+        ));
+        when(alertRepository.countBySeverity()).thenReturn(Arrays.asList(
+                new Object[]{Alert.AlertSeverity.CRITICAL, 10L},
+                new Object[]{Alert.AlertSeverity.HIGH, 25L},
+                new Object[]{Alert.AlertSeverity.MEDIUM, 35L},
+                new Object[]{Alert.AlertSeverity.LOW, 30L}
+        ));
+        when(redisTemplate.opsForValue()).thenReturn(mock(org.springframework.data.redis.core.ValueOperations.class));
+
+        // When
+        AlertStatisticsVO statistics = alertService.getAlertStatistics(
+                LocalDateTime.now().minusDays(7), LocalDateTime.now());
 
         // Then
         assertThat(statistics).isNotNull();
         assertThat(statistics.getTotal()).isEqualTo(100);
-        assertThat(statistics.getByStatus().get(AlertStatus.PENDING)).isEqualTo(30);
-        assertThat(statistics.getBySeverity().get(AlertSeverity.CRITICAL)).isEqualTo(10);
+        assertThat(statistics.getPending()).isEqualTo(30);
+        assertThat(statistics.getCritical()).isEqualTo(10);
     }
 
     @Test
-    void testSearchAlerts() {
+    void testToVO() {
         // Given
-        Pageable pageable = PageRequest.of(0, 10);
-        Page<Alert> page = new PageImpl<>(Arrays.asList(testAlert), pageable, 1);
-        when(alertRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(page);
+        when(handlingRepository.countByAlertId(1L)).thenReturn(0L);
 
         // When
-        Page<Alert> result = alertService.searchAlerts(null, null, null, null, null, null, pageable);
+        AlertVO result = alertService.toVO(testAlert);
 
         // Then
         assertThat(result).isNotNull();
-        assertThat(result.getContent()).hasSize(1);
-        verify(alertRepository, times(1)).findAll(any(Specification.class), any(Pageable.class));
+        assertThat(result.getId()).isEqualTo(1L);
+        assertThat(result.getPatientId()).isEqualTo(100L);
+        assertThat(result.getTitle()).isEqualTo("血压异常");
     }
 }

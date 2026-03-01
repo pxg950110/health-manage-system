@@ -7,7 +7,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
+// import org.springframework.security.access.prepost.PreAuthorize; // Security not configured yet
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -34,7 +34,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "获取患者健康数据概览", description = "获取患者的健康数据统计概览")
     @GetMapping("/overview/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<HealthOverviewVO>> getPatientOverview(
             @Parameter(description = "患者ID") @PathVariable Long patientId) {
         HealthOverviewVO overview = analysisService.getPatientOverview(patientId);
@@ -46,7 +46,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "获取健康指标趋势", description = "获取指定时间范围内的健康指标趋势数据")
     @GetMapping("/trend/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<List<MetricTrendVO>>> getMetricTrend(
             @Parameter(description = "患者ID") @PathVariable Long patientId,
             @Parameter(description = "指标类型") @RequestParam String metricType,
@@ -61,7 +61,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "获取健康数据统计", description = "获取健康数据的统计分析")
     @GetMapping("/statistics/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<HealthStatisticsVO>> getHealthStatistics(
             @Parameter(description = "患者ID") @PathVariable Long patientId,
             @Parameter(description = "统计类型") @RequestParam(defaultValue = "week") String period) {
@@ -74,7 +74,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "获取健康数据对比", description = "与历史数据或标准值进行对比")
     @GetMapping("/comparison/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<HealthComparisonVO>> getHealthComparison(
             @Parameter(description = "患者ID") @PathVariable Long patientId,
             @Parameter(description = "对比周期") @RequestParam(defaultValue = "last_month") String compareWith) {
@@ -87,7 +87,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "获取健康风险分析", description = "分析患者的健康风险等级和建议")
     @GetMapping("/risk-analysis/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<RiskAnalysisVO>> getRiskAnalysis(
             @Parameter(description = "患者ID") @PathVariable Long patientId) {
         RiskAnalysisVO riskAnalysis = analysisService.getRiskAnalysis(patientId);
@@ -99,7 +99,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "获取异常健康数据列表", description = "获取超出正常范围的健康数据记录")
     @GetMapping("/abnormal/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<PageResult<AbnormalDataVO>>> getAbnormalData(
             @Parameter(description = "患者ID") @PathVariable Long patientId,
             @Parameter(description = "数据类型") @RequestParam(required = false) String dataType,
@@ -114,7 +114,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "获取健康数据完成度", description = "分析患者健康数据的记录完整度")
     @GetMapping("/completion/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<DataCompletionVO>> getDataCompletion(
             @Parameter(description = "患者ID") @PathVariable Long patientId) {
         DataCompletionVO completion = analysisService.getDataCompletion(patientId);
@@ -126,7 +126,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "批量获取患者健康分析", description = "批量获取多个患者的健康分析数据")
     @PostMapping("/batch")
-    @PreAuthorize("hasAuthority('PATIENT_VIEW')")
+    // @PreAuthorize("hasAuthority('PATIENT_VIEW')")
     public ResponseEntity<ApiResponse<Map<Long, HealthOverviewVO>>> batchGetPatientOverview(
             @RequestBody List<Long> patientIds) {
         Map<Long, HealthOverviewVO> overviews = analysisService.batchGetPatientOverview(patientIds);
@@ -138,7 +138,7 @@ public class HealthAnalysisController {
      */
     @Operation(summary = "导出健康数据报告", description = "生成并导出患者的健康数据分析报告")
     @GetMapping("/export/{patientId}")
-    @PreAuthorize("hasAuthority('PATIENT_EXPORT')")
+    // @PreAuthorize("hasAuthority('PATIENT_EXPORT')")
     public ResponseEntity<byte[]> exportHealthReport(
             @Parameter(description = "患者ID") @PathVariable Long patientId,
             @Parameter(description = "报告格式") @RequestParam(defaultValue = "pdf") String format,

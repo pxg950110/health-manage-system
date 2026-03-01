@@ -11,6 +11,8 @@ import com.health.alert.vo.AlertRuleVO;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -32,6 +34,8 @@ import java.util.concurrent.TimeUnit;
 @Service
 @RequiredArgsConstructor
 public class AlertRuleServiceImpl implements AlertRuleService {
+
+    private static final Logger log = LoggerFactory.getLogger(AlertRuleServiceImpl.class);
 
     private final AlertRuleRepository ruleRepository;
     private final RedisTemplate<String, Object> redisTemplate;

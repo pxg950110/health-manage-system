@@ -26,43 +26,49 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
         log.debug("Getting patient overview for patientId: {}", patientId);
 
         // 模拟数据
-        return HealthOverviewVO.builder()
-                .patientId(patientId)
-                .patientName("张三")
-                .latestBloodPressure(BloodPressureVO.builder()
-                        .systolic(135)
-                        .diastolic(85)
-                        .pulse(78)
-                        .measureTime(LocalDateTime.now())
-                        .isNormal(true)
-                        .status("正常")
-                        .build())
-                .latestBloodGlucose(BloodGlucoseVO.builder()
-                        .glucose(5.8)
-                        .measureType("空腹")
-                        .measureTime(LocalDateTime.now().minusHours(2))
-                        .isNormal(true)
-                        .status("正常")
-                        .build())
-                .latestHeartRate(HeartRateVO.builder()
-                        .heartRate(72)
-                        .measureTime(LocalDateTime.now().minusMinutes(30))
-                        .isNormal(true)
-                        .status("正常")
-                        .build())
-                .latestWeight(WeightVO.builder()
-                        .weight(68.5)
-                        .height(170)
-                        .bmi(23.7)
-                        .measureTime(LocalDateTime.now().minusDays(1))
-                        .bmiStatus("正常")
-                        .build())
-                .bmi(23.7)
-                .healthScore(85)
-                .alertCount(2)
-                .unreadAlertCount(1)
-                .updateTime(LocalDateTime.now())
-                .build();
+        HealthOverviewVO overview = new HealthOverviewVO();
+        overview.setPatientId(patientId);
+        overview.setPatientName("张三");
+
+        HealthOverviewVO.BloodPressureVO bp = new HealthOverviewVO.BloodPressureVO();
+        bp.setSystolic(135);
+        bp.setDiastolic(85);
+        bp.setPulse(78);
+        bp.setMeasureTime(LocalDateTime.now());
+        bp.setIsNormal(true);
+        bp.setStatus("正常");
+        overview.setLatestBloodPressure(bp);
+
+        HealthOverviewVO.BloodGlucoseVO glucose = new HealthOverviewVO.BloodGlucoseVO();
+        glucose.setGlucose(5.8);
+        glucose.setMeasureType("空腹");
+        glucose.setMeasureTime(LocalDateTime.now().minusHours(2));
+        glucose.setIsNormal(true);
+        glucose.setStatus("正常");
+        overview.setLatestBloodGlucose(glucose);
+
+        HealthOverviewVO.HeartRateVO heartRate = new HealthOverviewVO.HeartRateVO();
+        heartRate.setHeartRate(72);
+        heartRate.setMeasureTime(LocalDateTime.now().minusMinutes(30));
+        heartRate.setIsNormal(true);
+        heartRate.setStatus("正常");
+        overview.setLatestHeartRate(heartRate);
+
+        HealthOverviewVO.WeightVO weight = new HealthOverviewVO.WeightVO();
+        weight.setWeight(68.5);
+        weight.setHeight(170);
+        weight.setBmi(23.7);
+        weight.setMeasureTime(LocalDateTime.now().minusDays(1));
+        weight.setBmiStatus("正常");
+        overview.setLatestWeight(weight);
+
+        overview.setBmi(23.7);
+        overview.setHealthScore(85);
+        overview.setAlertCount(2);
+        overview.setUnreadAlertCount(1);
+        overview.setUpdateTime(LocalDateTime.now());
+
+        return overview;
     }
 
     @Override
@@ -84,15 +90,15 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
 
         for (int i = 0; i <= daysBetween; i++) {
             LocalDate date = startDate.plusDays(i);
-            trend.add(MetricTrendVO.builder()
-                    .date(date.toString())
-                    .time("08:00")
-                    .value(generateMockValue(metricType))
-                    .unit(getUnit(metricType))
-                    .referenceMin(getReferenceMin(metricType))
-                    .referenceMax(getReferenceMax(metricType))
-                    .abnormal(false)
-                    .build());
+            com.health.alert.vo.MetricTrendVO trendVO = new com.health.alert.vo.MetricTrendVO();
+            trendVO.setDate(date.toString());
+            trendVO.setTime("08:00");
+            trendVO.setValue(generateMockValue(metricType));
+            trendVO.setUnit(getUnit(metricType));
+            trendVO.setReferenceMin(getReferenceMin(metricType));
+            trendVO.setReferenceMax(getReferenceMax(metricType));
+            trendVO.setAbnormal(false);
+            trend.add(trendVO);
         }
 
         return trend;
@@ -106,23 +112,24 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
         LocalDate endDate = LocalDate.now();
         LocalDate startDate = getStartDate(period);
 
-        return HealthStatisticsVO.builder()
-                .period(period)
-                .startDate(startDate.toString())
-                .endDate(endDate.toString())
-                .avgSystolic(128.5)
-                .avgDiastolic(82.3)
-                .avgFastingGlucose(5.8)
-                .avgPostprandialGlucose(7.2)
-                .avgHeartRate(72)
-                .avgWeight(68.5)
-                .normalBpCount(18)
-                .totalBpCount(21)
-                .bpComplianceRate(85.7)
-                .medicationCompliance(92.3)
-                .recordDays(21)
-                .metricStats(new HashMap<>())
-                .build();
+        HealthStatisticsVO stats = new HealthStatisticsVO();
+        stats.setPeriod(period);
+        stats.setStartDate(startDate.toString());
+        stats.setEndDate(endDate.toString());
+        stats.setAvgSystolic(128.5);
+        stats.setAvgDiastolic(82.3);
+        stats.setAvgFastingGlucose(5.8);
+        stats.setAvgPostprandialGlucose(7.2);
+        stats.setAvgHeartRate(72.0);
+        stats.setAvgWeight(68.5);
+        stats.setNormalBpCount(18);
+        stats.setTotalBpCount(21);
+        stats.setBpComplianceRate(85.7);
+        stats.setMedicationCompliance(92.3);
+        stats.setRecordDays(21);
+        stats.setMetricStats(new HashMap<>());
+
+        return stats;
     }
 
     @Override
@@ -132,27 +139,31 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
         LocalDate currentDate = LocalDate.now();
         LocalDate previousDate = getCompareDate(compareWith);
 
-        return HealthComparisonVO.builder()
-                .comparePeriod(compareWith)
-                .dateRange(previousDate + " ~ " + currentDate)
-                .current(HealthComparisonVO.ComparisonData.builder()
-                        .avgSystolic(128.5)
-                        .avgDiastolic(82.3)
-                        .avgGlucose(5.8)
-                        .avgHeartRate(72)
-                        .avgWeight(68.5)
-                        .medicationCompliance(92.3)
-                        .build())
-                .previous(HealthComparisonVO.ComparisonData.builder()
-                        .avgSystolic(132.0)
-                        .avgDiastolic(85.0)
-                        .avgGlucose(6.1)
-                        .avgHeartRate(75)
-                        .avgWeight(69.0)
-                        .medicationCompliance(88.5)
-                        .build())
-                .changes(createChangeInfo())
-                .build();
+        HealthComparisonVO comparison = new HealthComparisonVO();
+        comparison.setComparePeriod(compareWith);
+        comparison.setDateRange(previousDate + " ~ " + currentDate);
+
+        HealthComparisonVO.ComparisonData current = new HealthComparisonVO.ComparisonData();
+        current.setAvgSystolic(128.5);
+        current.setAvgDiastolic(82.3);
+        current.setAvgGlucose(5.8);
+        current.setAvgHeartRate(72.0);
+        current.setAvgWeight(68.5);
+        current.setMedicationCompliance(92.3);
+        comparison.setCurrent(current);
+
+        HealthComparisonVO.ComparisonData previous = new HealthComparisonVO.ComparisonData();
+        previous.setAvgSystolic(132.0);
+        previous.setAvgDiastolic(85.0);
+        previous.setAvgGlucose(6.1);
+        previous.setAvgHeartRate(75.0);
+        previous.setAvgWeight(69.0);
+        previous.setMedicationCompliance(88.5);
+        comparison.setPrevious(previous);
+
+        comparison.setChanges(createChangeInfo());
+
+        return comparison;
     }
 
     @Override
@@ -160,46 +171,49 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
     public RiskAnalysisVO getRiskAnalysis(Long patientId) {
         log.debug("Getting risk analysis for patientId: {}", patientId);
 
-        List<RiskAnalysisVO.RiskItem> riskItems = Arrays.asList(
-                RiskAnalysisVO.RiskItem.builder()
-                        .type("BLOOD_PRESSURE")
-                        .name("血压风险")
-                        .score(25)
-                        .level(RiskAnalysisVO.RiskLevel.LOW)
-                        .description("血压控制良好，继续保持")
-                        .suggestion("保持健康生活方式")
-                        .build(),
-                RiskAnalysisVO.RiskItem.builder()
-                        .type("BLOOD_GLUCOSE")
-                        .name("血糖风险")
-                        .score(35)
-                        .level(RiskAnalysisVO.RiskLevel.LOW)
-                        .description("空腹血糖略有波动")
-                        .suggestion("注意饮食控制，定期监测")
-                        .build(),
-                RiskAnalysisVO.RiskItem.builder()
-                        .type("WEIGHT")
-                        .name("体重风险")
-                        .score(20)
-                        .level(RiskAnalysisVO.RiskLevel.LOW)
-                        .description("体重指数正常")
-                        .suggestion("保持当前体重")
-                        .build()
-        );
+        List<RiskAnalysisVO.RiskItem> riskItems = new ArrayList<>();
 
-        return RiskAnalysisVO.builder()
-                .overallRisk(RiskAnalysisVO.RiskLevel.LOW)
-                .overallScore(27)
-                .riskItems(riskItems)
-                .recommendations(Arrays.asList(
-                        "继续保持健康的生活方式",
-                        "定期监测血压和血糖",
-                        "按时服用药物"
-                ))
-                .attentionMetrics(new ArrayList<>())
-                .nextCheckDate("1个月后")
-                .analysisTime(LocalDateTime.now().toString())
-                .build();
+        RiskAnalysisVO.RiskItem bpRisk = new RiskAnalysisVO.RiskItem();
+        bpRisk.setType("BLOOD_PRESSURE");
+        bpRisk.setName("血压风险");
+        bpRisk.setScore(25);
+        bpRisk.setLevel(RiskAnalysisVO.RiskLevel.LOW);
+        bpRisk.setDescription("血压控制良好，继续保持");
+        bpRisk.setSuggestion("保持健康生活方式");
+        riskItems.add(bpRisk);
+
+        RiskAnalysisVO.RiskItem glucoseRisk = new RiskAnalysisVO.RiskItem();
+        glucoseRisk.setType("BLOOD_GLUCOSE");
+        glucoseRisk.setName("血糖风险");
+        glucoseRisk.setScore(35);
+        glucoseRisk.setLevel(RiskAnalysisVO.RiskLevel.LOW);
+        glucoseRisk.setDescription("空腹血糖略有波动");
+        glucoseRisk.setSuggestion("注意饮食控制，定期监测");
+        riskItems.add(glucoseRisk);
+
+        RiskAnalysisVO.RiskItem weightRisk = new RiskAnalysisVO.RiskItem();
+        weightRisk.setType("WEIGHT");
+        weightRisk.setName("体重风险");
+        weightRisk.setScore(20);
+        weightRisk.setLevel(RiskAnalysisVO.RiskLevel.LOW);
+        weightRisk.setDescription("体重指数正常");
+        weightRisk.setSuggestion("保持当前体重");
+        riskItems.add(weightRisk);
+
+        RiskAnalysisVO analysis = new RiskAnalysisVO();
+        analysis.setOverallRisk(RiskAnalysisVO.RiskLevel.LOW);
+        analysis.setOverallScore(27);
+        analysis.setRiskItems(riskItems);
+        analysis.setRecommendations(Arrays.asList(
+                "继续保持健康的生活方式",
+                "定期监测血压和血糖",
+                "按时服用药物"
+        ));
+        analysis.setAttentionMetrics(new ArrayList<>());
+        analysis.setNextCheckDate("1个月后");
+        analysis.setAnalysisTime(LocalDateTime.now().toString());
+
+        return analysis;
     }
 
     @Override
@@ -208,22 +222,22 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
 
         List<AbnormalDataVO> abnormalDataList = new ArrayList<>();
         // 模拟数据
-        abnormalDataList.add(AbnormalDataVO.builder()
-                .id(1L)
-                .patientId(patientId)
-                .dataType("vital_signs")
-                .metricName("blood_pressure")
-                .detectedValue("145/95")
-                .unit("mmHg")
-                .normalMin("90-140")
-                .normalMax("60-90")
-                .severity("HIGH")
-                .description("收缩压偏高")
-                .measureTime(LocalDateTime.now().minusDays(1))
-                .createTime(LocalDateTime.now().minusDays(1))
-                .build());
+        com.health.alert.vo.AbnormalDataVO abnormalData = new com.health.alert.vo.AbnormalDataVO();
+        abnormalData.setId(1L);
+        abnormalData.setPatientId(patientId);
+        abnormalData.setDataType("vital_signs");
+        abnormalData.setMetricName("blood_pressure");
+        abnormalData.setDetectedValue("145/95");
+        abnormalData.setUnit("mmHg");
+        abnormalData.setNormalMin("90-140");
+        abnormalData.setNormalMax("60-90");
+        abnormalData.setSeverity("HIGH");
+        abnormalData.setDescription("收缩压偏高");
+        abnormalData.setMeasureTime(LocalDateTime.now().minusDays(1));
+        abnormalData.setCreateTime(LocalDateTime.now().minusDays(1));
+        abnormalDataList.add(abnormalData);
 
-        return new PageResult<>(abnormalDataList, abnormalDataList.size(), page, size);
+        return new PageResult<>(abnormalDataList, (long) abnormalDataList.size(), page, size);
     }
 
     @Override
@@ -231,20 +245,23 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
     public DataCompletionVO getDataCompletion(Long patientId) {
         log.debug("Getting data completion for patientId: {}", patientId);
 
-        return DataCompletionVO.builder()
-                .overallCompletion(85.5)
-                .qualityLevel("良好")
-                .totalDays(90)
-                .metricCompletion(DataCompletionVO.MetricCompletion.builder()
-                        .bloodPressure(90.0)
-                        .bloodGlucose(85.0)
-                        .heartRate(80.0)
-                        .weight(70.0)
-                        .medication(95.0)
-                        .symptom(88.0)
-                        .build())
-                .recentStats(createRecentStats())
-                .build();
+        DataCompletionVO completion = new DataCompletionVO();
+        completion.setOverallCompletion(85.5);
+        completion.setQualityLevel("良好");
+        completion.setTotalDays(90);
+
+        DataCompletionVO.MetricCompletion metricCompletion = new DataCompletionVO.MetricCompletion();
+        metricCompletion.setBloodPressure(90.0);
+        metricCompletion.setBloodGlucose(85.0);
+        metricCompletion.setHeartRate(80.0);
+        metricCompletion.setWeight(70.0);
+        metricCompletion.setMedication(95.0);
+        metricCompletion.setSymptom(88.0);
+        completion.setMetricCompletion(metricCompletion);
+
+        completion.setRecentStats(createRecentStats());
+
+        return completion;
     }
 
     @Override
@@ -348,33 +365,33 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
     private Map<String, HealthComparisonVO.ChangeInfo> createChangeInfo() {
         Map<String, HealthComparisonVO.ChangeInfo> changes = new HashMap<>();
 
-        changes.put("systolic", HealthComparisonVO.ChangeInfo.builder()
-                .value(-3.5)
-                .percent(-2.7)
-                .trend("improve")
-                .evaluation("收缩压较上期有所下降，继续保持")
-                .build());
+        HealthComparisonVO.ChangeInfo systolic = new HealthComparisonVO.ChangeInfo();
+        systolic.setValue(-3.5);
+        systolic.setPercent(-2.7);
+        systolic.setTrend("improve");
+        systolic.setEvaluation("收缩压较上期有所下降，继续保持");
+        changes.put("systolic", systolic);
 
-        changes.put("diastolic", HealthComparisonVO.ChangeInfo.builder()
-                .value(-2.7)
-                .percent(-3.2)
-                .trend("improve")
-                .evaluation("舒张压有所改善")
-                .build());
+        HealthComparisonVO.ChangeInfo diastolic = new HealthComparisonVO.ChangeInfo();
+        diastolic.setValue(-2.7);
+        diastolic.setPercent(-3.2);
+        diastolic.setTrend("improve");
+        diastolic.setEvaluation("舒张压有所改善");
+        changes.put("diastolic", diastolic);
 
-        changes.put("glucose", HealthComparisonVO.ChangeInfo.builder()
-                .value(-0.3)
-                .percent(-4.9)
-                .trend("improve")
-                .evaluation("血糖控制有所改善")
-                .build());
+        HealthComparisonVO.ChangeInfo glucose = new HealthComparisonVO.ChangeInfo();
+        glucose.setValue(-0.3);
+        glucose.setPercent(-4.9);
+        glucose.setTrend("improve");
+        glucose.setEvaluation("血糖控制有所改善");
+        changes.put("glucose", glucose);
 
-        changes.put("weight", HealthComparisonVO.ChangeInfo.builder()
-                .value(-0.5)
-                .percent(-0.7)
-                .trend("improve")
-                .evaluation("体重略有下降")
-                .build());
+        HealthComparisonVO.ChangeInfo weight = new HealthComparisonVO.ChangeInfo();
+        weight.setValue(-0.5);
+        weight.setPercent(-0.7);
+        weight.setTrend("improve");
+        weight.setEvaluation("体重略有下降");
+        changes.put("weight", weight);
 
         return changes;
     }
@@ -385,11 +402,12 @@ public class HealthAnalysisServiceImpl implements HealthAnalysisService {
             dailyRecord.put(LocalDate.now().minusDays(i).toString(), i % 2 == 0);
         }
 
-        return DataCompletionVO.RecentRecordStats.builder()
-                .daysWithRecord(4)
-                .consecutiveDays(2)
-                .completionRate(57.1)
-                .dailyRecord(dailyRecord)
-                .build();
+        DataCompletionVO.RecentRecordStats stats = new DataCompletionVO.RecentRecordStats();
+        stats.setDaysWithRecord(4);
+        stats.setConsecutiveDays(2);
+        stats.setCompletionRate(57.1);
+        stats.setDailyRecord(dailyRecord);
+
+        return stats;
     }
 }

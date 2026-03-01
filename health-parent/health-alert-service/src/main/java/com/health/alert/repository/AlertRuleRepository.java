@@ -1,5 +1,6 @@
 package com.health.alert.repository;
 
+import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertRule;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
