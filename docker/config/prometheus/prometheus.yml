@@ -60,6 +60,11 @@ scrape_configs:
     static_configs:
       - targets: ['pushgateway:9091']
 
+  # cAdvisor (disabled due to network issues)
+  # - job_name: 'cadvisor'
+  #   static_configs:
+  #     - targets: ['cadvisor:8080']
+
   # 健康管理服务 - Kafka
   - job_name: 'kafka'
     static_configs:
@@ -80,11 +85,3 @@ scrape_configs:
         target_label: service
         regex: '([^:]+):.*'
         replacement: '$1'
-
-# 存储配置
-storage:
-  tsdb:
-    path: /prometheus
-    retention:
-      time: 30d
-      size: 10GB

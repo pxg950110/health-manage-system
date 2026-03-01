@@ -26,7 +26,7 @@ groups:
         expr: rate(container_cpu_usage_seconds_total{name!=""}[5m]) * 100
 
       # 容器内存使用率
-      - record = container:memory:usage:percent
+      - record: container:memory:usage:percent
         expr: (container_memory_usage_bytes{name!=""} / container_spec_memory_limit_bytes{name!=""}) * 100
 
   - name: health_aggregation_rules
@@ -37,7 +37,7 @@ groups:
         expr: avg(instance:cpu:usage:percent)
 
       # 集群平均内存
-      - record = cluster:memory:usage:avg
+      - record: cluster:memory:usage:avg
         expr: avg(instance:memory:usage:percent)
 
       # 集群网络总入流量

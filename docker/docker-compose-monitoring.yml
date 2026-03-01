@@ -67,7 +67,7 @@ services:
     networks:
       - monitoring-network
     ports:
-      - "3000:3000"
+      - "3030:3000"
     depends_on:
       - prometheus
     healthcheck:
@@ -92,7 +92,7 @@ services:
     networks:
       - monitoring-network
     ports:
-      - "9093:9093"
+      - "9095:9093"
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9093/-/healthy"]
       interval: 30s
@@ -116,7 +116,7 @@ services:
     networks:
       - monitoring-network
     ports:
-      - "9100:9100"
+      - "9101:9100"
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9100/metrics"]
       interval: 30s
@@ -124,30 +124,26 @@ services:
       retries: 3
 
   # ==================== cAdvisor (容器指标采集) ====================
-  cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.47.2
-    container_name: cadvisor
-    restart: unless-stopped
-    command:
-      - '--housekeeping_interval=30s'
-      - '--resolution=30s'
-      - '--port=8080'
-    volumes:
-      - /:/rootfs:ro
-      - /var/run:/var/run:ro
-      - /sys:/sys:ro
-      - /var/lib/docker/:/var/lib/docker:ro
-      - /dev/disk/:/dev/disk:ro
-    networks:
-      - monitoring-network
-    ports:
-      - "8080:8080"
-    privileged: true
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/healthz"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+  # cAdvisor temporarily disabled due to network issues
+  # cadvisor:
+  #   image: zxcaddy/cadvisor:v0.47.2
+  #   container_name: cadvisor
+  #   restart: unless-stopped
+  #   command:
+  #     - '--housekeeping_interval=30s'
+  #     - '--resolution=30s'
+  #     - '--port=8080'
+  #   volumes:
+  #     - /:/rootfs:ro
+  #     - /var/run:/var/run:ro
+  #     - /sys:/sys:ro
+  #     - /var/lib/docker/:/var/lib/docker:ro
+  #     - /dev/disk/:/dev/disk:ro
+  #   networks:
+  #     - monitoring-network
+  #   ports:
+  #     - "8080:8080"
+  #   privileged: true
 
   # ==================== Pushgateway (短任务指标) ====================
   pushgateway:
@@ -157,4 +153,4 @@ services:
     networks:
       - monitoring-network
     ports:
-      - "9091:9091"
+      - "9096:9091"

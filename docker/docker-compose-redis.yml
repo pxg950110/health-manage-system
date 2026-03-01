@@ -20,6 +20,8 @@ volumes:
     driver: local
   redis-data-6:
     driver: local
+  redis-insight-data:
+    driver: local
 
 services:
   # ==================== Redis节点 (Cluster模式) ====================
@@ -30,13 +32,13 @@ services:
     restart: unless-stopped
     command: >
       redis-server
-      --port 6379
+      --port 7000
       --cluster-enabled yes
       --cluster-config-file nodes.conf
       --cluster-node-timeout 5000
       --cluster-announce-ip redis-1
-      --cluster-announce-port 6379
-      --cluster-announce-bus-port 16379
+      --cluster-announce-port 7000
+      --cluster-announce-bus-port 17000
       --appendonly yes
       --appendfilename "appendonly.aof"
       --appendfsync everysec
@@ -47,10 +49,10 @@ services:
     networks:
       - redis-network
     ports:
-      - "6379:6379"
-      - "16379:16379"
+      - "7000:7000"
+      - "17000:17000"
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "health123", "ping"]
+      test: ["CMD", "redis-cli", "-p", "7000", "-a", "health123", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -62,13 +64,13 @@ services:
     restart: unless-stopped
     command: >
       redis-server
-      --port 6379
+      --port 7001
       --cluster-enabled yes
       --cluster-config-file nodes.conf
       --cluster-node-timeout 5000
       --cluster-announce-ip redis-2
-      --cluster-announce-port 6379
-      --cluster-announce-bus-port 16379
+      --cluster-announce-port 7001
+      --cluster-announce-bus-port 17001
       --appendonly yes
       --appendfilename "appendonly.aof"
       --appendfsync everysec
@@ -79,10 +81,10 @@ services:
     networks:
       - redis-network
     ports:
-      - "6380:6379"
-      - "16380:16379"
+      - "7001:7001"
+      - "17001:17001"
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "health123", "ping"]
+      test: ["CMD", "redis-cli", "-p", "7001", "-a", "health123", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -94,13 +96,13 @@ services:
     restart: unless-stopped
     command: >
       redis-server
-      --port 6379
+      --port 7002
       --cluster-enabled yes
       --cluster-config-file nodes.conf
       --cluster-node-timeout 5000
       --cluster-announce-ip redis-3
-      --cluster-announce-port 6379
-      --cluster-announce-bus-port 16379
+      --cluster-announce-port 7002
+      --cluster-announce-bus-port 17002
       --appendonly yes
       --appendfilename "appendonly.aof"
       --appendfsync everysec
@@ -111,10 +113,10 @@ services:
     networks:
       - redis-network
     ports:
-      - "6381:6379"
-      - "16381:16379"
+      - "7002:7002"
+      - "17002:17002"
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "health123", "ping"]
+      test: ["CMD", "redis-cli", "-p", "7002", "-a", "health123", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -126,13 +128,13 @@ services:
     restart: unless-stopped
     command: >
       redis-server
-      --port 6379
+      --port 7003
       --cluster-enabled yes
       --cluster-config-file nodes.conf
       --cluster-node-timeout 5000
       --cluster-announce-ip redis-4
-      --cluster-announce-port 6379
-      --cluster-announce-bus-port 16379
+      --cluster-announce-port 7003
+      --cluster-announce-bus-port 17003
       --appendonly yes
       --appendfilename "appendonly.aof"
       --appendfsync everysec
@@ -143,10 +145,10 @@ services:
     networks:
       - redis-network
     ports:
-      - "6382:6379"
-      - "16382:16379"
+      - "7003:7003"
+      - "17003:17003"
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "health123", "ping"]
+      test: ["CMD", "redis-cli", "-p", "7003", "-a", "health123", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -158,13 +160,13 @@ services:
     restart: unless-stopped
     command: >
       redis-server
-      --port 6379
+      --port 7004
       --cluster-enabled yes
       --cluster-config-file nodes.conf
       --cluster-node-timeout 5000
       --cluster-announce-ip redis-5
-      --cluster-announce-port 6379
-      --cluster-announce-bus-port 16379
+      --cluster-announce-port 7004
+      --cluster-announce-bus-port 17004
       --appendonly yes
       --appendfilename "appendonly.aof"
       --appendfsync everysec
@@ -175,10 +177,10 @@ services:
     networks:
       - redis-network
     ports:
-      - "6383:6379"
-      - "16383:16379"
+      - "7004:7004"
+      - "17004:17004"
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "health123", "ping"]
+      test: ["CMD", "redis-cli", "-p", "7004", "-a", "health123", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -190,13 +192,13 @@ services:
     restart: unless-stopped
     command: >
       redis-server
-      --port 6379
+      --port 7005
       --cluster-enabled yes
       --cluster-config-file nodes.conf
       --cluster-node-timeout 5000
       --cluster-announce-ip redis-6
-      --cluster-announce-port 6379
-      --cluster-announce-bus-port 16379
+      --cluster-announce-port 7005
+      --cluster-announce-bus-port 17005
       --appendonly yes
       --appendfilename "appendonly.aof"
       --appendfsync everysec
@@ -207,10 +209,10 @@ services:
     networks:
       - redis-network
     ports:
-      - "6384:6379"
-      - "16384:16379"
+      - "7005:7005"
+      - "17005:17005"
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "health123", "ping"]
+      test: ["CMD", "redis-cli", "-p", "7005", "-a", "health123", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -230,7 +232,3 @@ services:
       - redis-1
       - redis-2
       - redis-3
-
-volumes:
-  redis-insight-data:
-    driver: local
