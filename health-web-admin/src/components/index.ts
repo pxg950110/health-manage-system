@@ -1,3 +1,7 @@
 export * from './common'
 export * from './business'
+export * from './alert'
+export * from './dashboard'
+export * from './gamification'
+export * from './ai'
 export { default as LanguageSwitcher } from './LanguageSwitcher.vue'

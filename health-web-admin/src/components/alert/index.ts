@@ -3,3 +3,5 @@ export { default as AlertNotificationCenter } from './AlertNotificationCenter.vu
 export { default as AlertCard } from './AlertCard.vue'
 export { default as AlertList } from './AlertList.vue'
 export { default as AlertStatistics } from './AlertStatistics.vue'
+export { default as RiskScore } from './RiskScore.vue'
+export { default as AlertHandleForm } from './AlertHandleForm.vue'

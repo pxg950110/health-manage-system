@@ -331,6 +331,46 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/HealthAlerts.vue'),
         meta: { showInMenu: false }
       },
+      // 预警中心路由
+      {
+        path: 'alert/:id',
+        name: 'AlertDetail',
+        component: () => import('@/views/alert/detail.vue'),
+        meta: {
+          title: 'alert.detail',
+          showInMenu: false
+        }
+      },
+      // 激励系统路由
+      {
+        path: 'gamification',
+        name: 'AchievementCenter',
+        component: () => import('@/views/gamification/index.vue'),
+        meta: {
+          title: 'nav.achievementCenter',
+          icon: 'Trophy',
+          showInMenu: true,
+          order: 6
+        }
+      },
+      {
+        path: 'gamification/leaderboard',
+        name: 'Leaderboard',
+        component: () => import('@/components/gamification/Leaderboard.vue'),
+        meta: {
+          title: 'nav.leaderboard',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'gamification/points-mall',
+        name: 'PointsMall',
+        component: () => import('@/components/gamification/PointsMall.vue'),
+        meta: {
+          title: 'nav.pointsMall',
+          showInMenu: false
+        }
+      },
       // CDR 模块路由
       {
         path: 'cdr',

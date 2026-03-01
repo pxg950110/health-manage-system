@@ -79,6 +79,28 @@ services:
       - health_network
     restart: unless-stopped
 
+  # Alert Service
+  health-alert-service:
+    build:
+      context: ./health-parent/health-alert-service
+      dockerfile: Dockerfile
+    container_name: health_alert_service
+    ports:
+      - "8086:8086"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    extra_hosts:
+      - "localhost:host-gateway"
+    networks:
+      - health_network
+    depends_on:
+      - kafka
+      - redis
+    restart: unless-stopped
+
   # AI Service (Python FastAPI)
   health-ai-service:
     build:
