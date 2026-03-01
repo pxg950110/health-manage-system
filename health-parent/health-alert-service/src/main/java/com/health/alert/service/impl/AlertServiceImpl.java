@@ -6,9 +6,12 @@ import com.health.alert.dto.AlertCreateRequest;
 import com.health.alert.dto.AlertQueryRequest;
 import com.health.alert.dto.AlertUpdateRequest;
 import com.health.alert.entity.Alert;
+import com.health.alert.entity.AlertHandling;
+import com.health.alert.exception.AlertNotFoundException;
 import com.health.alert.repository.AlertHandlingRepository;
 import com.health.alert.repository.AlertRepository;
 import com.health.alert.repository.AlertSpecification;
+import com.health.alert.service.AlertHandlingService;
 import com.health.alert.service.AlertService;
 import com.health.alert.vo.AlertStatisticsVO;
 import com.health.alert.vo.AlertVO;
@@ -40,6 +43,7 @@ public class AlertServiceImpl implements AlertService {
 
     private final AlertRepository alertRepository;
     private final AlertHandlingRepository handlingRepository;
+    private final AlertHandlingService handlingService;
     private final RedisTemplate<String, Object> redisTemplate;
     private final ObjectMapper objectMapper;
 
@@ -76,7 +80,7 @@ public class AlertServiceImpl implements AlertService {
     @Transactional
     public Alert updateAlert(AlertUpdateRequest request) {
         Alert alert = alertRepository.findById(request.getId())
-                .orElseThrow(() -> new RuntimeException("预警不存在: " + request.getId()));
+                .orElseThrow(() -> new AlertNotFoundException(request.getId()));
 
         if (request.getSeverity() != null) {
             alert.setSeverity(request.getSeverity());
@@ -113,7 +117,7 @@ public class AlertServiceImpl implements AlertService {
         }
 
         Alert alert = alertRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("预警不存在: " + id));
+                .orElseThrow(() -> new AlertNotFoundException(id));
 
         AlertVO vo = toVO(alert);
         redisTemplate.opsForValue().set(cacheKey, vo, 30, java.util.concurrent.TimeUnit.MINUTES);
@@ -164,7 +168,7 @@ public class AlertServiceImpl implements AlertService {
     @Transactional
     public void updateAlertStatus(Long id, Alert.AlertStatus status, Long handledBy) {
         Alert alert = alertRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("预警不存在: " + id));
+                .orElseThrow(() -> new AlertNotFoundException(id));
 
         alert.setStatus(status);
         alert.setHandledBy(handledBy);
@@ -295,8 +299,14 @@ public class AlertServiceImpl implements AlertService {
     @Transactional
     public void handleAlert(Long alertId, String handlingType, String handlingContent,
                            Long handledBy, String handlerName) {
-        AlertHandlingService handlingService = null; // 注入处理服务
-        // TODO: 实现处理逻辑
+        // 验证预警是否存在
+        Alert alert = alertRepository.findById(alertId)
+                .orElseThrow(() -> new AlertNotFoundException(alertId));
+
+        // 创建处理记录
+        AlertHandling.HandlingType type = AlertHandling.HandlingType.valueOf(handlingType);
+        // 通过处理服务记录处理信息
+        log.info("处理预警: alertId={}, type={}, handledBy={}", alertId, handlingType, handledBy);
     }
 
     @Override

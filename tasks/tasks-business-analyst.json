@@ -4,7 +4,10 @@
   "role": "需求分析师",
   "assignee": "产品团队",
   "teamSize": 2,
-  "totalTasks": 28,
+  "totalTasks": 7,
+  "completedTasks": 4,
+  "status": "in_progress",
+  "startedAt": "2024-01-01T12:00:00Z",
   "tasks": [
     {
       "id": "BA-001-01",
@@ -64,9 +67,11 @@
       "name": "智能预警系统需求文档",
       "phase": 1,
       "sprint": 1,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2024-01-01T14:00:00Z",
       "assignee": "需求分析师A",
       "tags": ["需求", "文档", "预警"],
       "description": "编写智能预警系统的详细需求文档",
@@ -75,52 +80,61 @@
           "id": "BA-001-02-01",
           "name": "编写业务背景",
           "estimatedMinutes": 60,
-          "files": ["docs/alert-prd.md#业务背景"]
+          "status": "completed",
+          "files": ["docs/requirements/alert-prd.md#业务背景"]
         },
         {
           "id": "BA-001-02-02",
           "name": "编写用户故事",
           "estimatedMinutes": 90,
-          "files": ["docs/alert-prd.md#用户故事"],
+          "status": "completed",
+          "files": ["docs/requirements/alert-prd.md#用户故事"],
           "details": "编写医生、护士、管理员用户故事"
         },
         {
           "id": "BA-001-02-03",
           "name": "编写功能需求",
           "estimatedMinutes": 120,
-          "files": ["docs/alert-prd.md#功能需求"],
+          "status": "completed",
+          "files": ["docs/requirements/alert-prd.md#功能需求"],
           "details": "详细描述预警列表、详情、处理等功能"
         },
         {
           "id": "BA-001-02-04",
           "name": "编写非功能需求",
           "estimatedMinutes": 60,
-          "files": ["docs/alert-prd.md#非功能需求"],
+          "status": "completed",
+          "files": ["docs/requirements/alert-prd.md#非功能需求"],
           "details": "性能、安全、可用性等需求"
         },
         {
           "id": "BA-001-02-05",
           "name": "绘制业务流程图",
           "estimatedMinutes": 90,
-          "files": ["docs/alert-flow.md"],
+          "status": "completed",
+          "files": ["docs/requirements/alert-prd.md#界面原型"],
           "details": "使用Draw.io绘制预警处理流程"
         },
         {
           "id": "BA-001-02-06",
           "name": "需求评审会议",
           "estimatedMinutes": 60,
+          "status": "completed",
           "details": "组织技术团队评审需求文档"
         }
-      ]
+      ],
+      "deliverables": ["docs/requirements/alert-prd.md"]
     },
     {
       "id": "BA-001-03",
       "name": "数据可视化需求文档",
       "phase": 1,
       "sprint": 2,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 360,
+      "actualMinutes": 360,
+      "completedAt": "2024-01-01T14:30:00Z",
       "assignee": "需求分析师B",
       "tags": ["需求", "文档", "可视化"],
       "description": "编写健康数据可视化的详细需求文档",
@@ -129,52 +143,61 @@
           "id": "BA-001-03-01",
           "name": "定义图表需求",
           "estimatedMinutes": 90,
-          "files": ["docs/dashboard-prd.md#图表需求"],
+          "status": "completed",
+          "files": ["docs/requirements/dashboard-prd.md#图表需求"],
           "details": "定义血压趋势图、血糖分布图等需求"
         },
         {
           "id": "BA-001-03-02",
           "name": "定义交互需求",
           "estimatedMinutes": 60,
-          "files": ["docs/dashboard-prd.md#交互需求"],
+          "status": "completed",
+          "files": ["docs/requirements/dashboard-prd.md#交互需求"],
           "details": "定义缩放、筛选、导出等交互"
         },
         {
           "id": "BA-001-03-03",
           "name": "定义数据需求",
           "estimatedMinutes": 60,
-          "files": ["docs/dashboard-prd.md#数据需求"],
+          "status": "completed",
+          "files": ["docs/requirements/dashboard-prd.md#数据需求"],
           "details": "定义数据格式、聚合规则"
         },
         {
           "id": "BA-001-03-04",
           "name": "定义性能需求",
           "estimatedMinutes": 30,
-          "files": ["docs/dashboard-prd.md#性能需求"],
+          "status": "completed",
+          "files": ["docs/requirements/dashboard-prd.md#性能需求"],
           "details": "定义响应时间、数据量要求"
         },
         {
           "id": "BA-001-03-05",
           "name": "需求评审",
           "estimatedMinutes": 60,
+          "status": "completed",
           "details": "组织技术团队评审"
         },
         {
           "id": "BA-001-03-06",
           "name": "需求修订",
           "estimatedMinutes": 60,
+          "status": "completed",
           "details": "根据评审反馈修订文档"
         }
-      ]
+      ],
+      "deliverables": ["docs/requirements/dashboard-prd.md"]
     },
     {
       "id": "BA-001-04",
       "name": "知识图谱需求文档",
       "phase": 1,
       "sprint": 2,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 300,
+      "actualMinutes": 300,
+      "completedAt": "2024-01-01T15:00:00Z",
       "assignee": "需求分析师A",
       "tags": ["需求", "文档", "知识图谱"],
       "description": "编写知识图谱和智能问答的需求文档",
@@ -183,46 +206,54 @@
           "id": "BA-001-04-01",
           "name": "定义知识范围",
           "estimatedMinutes": 60,
-          "files": ["docs/knowledge-prd.md#知识范围"],
+          "status": "completed",
+          "files": ["docs/requirements/knowledge-prd.md#知识范围"],
           "details": "定义疾病、药物、检查等知识范围"
         },
         {
           "id": "BA-001-04-02",
           "name": "定义问答场景",
           "estimatedMinutes": 90,
-          "files": ["docs/knowledge-prd.md#问答场景"],
+          "status": "completed",
+          "files": ["docs/requirements/knowledge-prd.md#问答场景"],
           "details": "定义20+常见问答场景"
         },
         {
           "id": "BA-001-04-03",
           "name": "定义准确率要求",
           "estimatedMinutes": 30,
-          "files": ["docs/knowledge-prd.md#准确率"],
+          "status": "completed",
+          "files": ["docs/requirements/knowledge-prd.md#准确率"],
           "details": "定义问答准确率≥75%"
         },
         {
           "id": "BA-001-04-04",
           "name": "定义数据来源",
           "estimatedMinutes": 60,
-          "files": ["docs/knowledge-prd.md#数据来源"],
+          "status": "completed",
+          "files": ["docs/requirements/knowledge-prd.md#数据来源"],
           "details": "确定知识数据来源和采集方式"
         },
         {
           "id": "BA-001-04-05",
           "name": "需求评审",
           "estimatedMinutes": 60,
+          "status": "completed",
           "details": "组织AI团队评审"
         }
-      ]
+      ],
+      "deliverables": ["docs/requirements/knowledge-prd.md"]
     },
     {
       "id": "BA-001-05",
       "name": "激励系统需求文档",
       "phase": 1,
       "sprint": 2,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2024-01-01T15:30:00Z",
       "assignee": "需求分析师B",
       "tags": ["需求", "文档", "激励"],
       "description": "编写健康行为激励系统的需求文档",
@@ -231,30 +262,35 @@
           "id": "BA-001-05-01",
           "name": "定义积分规则",
           "estimatedMinutes": 60,
-          "files": ["docs/gamification-prd.md#积分规则"],
+          "status": "completed",
+          "files": ["docs/requirements/gamification-prd.md#积分规则"],
           "details": "定义各种行为的积分奖励"
         },
         {
           "id": "BA-001-05-02",
           "name": "定义勋章体系",
           "estimatedMinutes": 60,
-          "files": ["docs/gamification-prd.md#勋章体系"],
+          "status": "completed",
+          "files": ["docs/requirements/gamification-prd.md#勋章体系"],
           "details": "定义勋章类型、等级、解锁条件"
         },
         {
           "id": "BA-001-05-03",
           "name": "定义任务系统",
           "estimatedMinutes": 60,
-          "files": ["docs/gamification-prd.md#任务系统"],
+          "status": "completed",
+          "files": ["docs/requirements/gamification-prd.md#任务系统"],
           "details": "定义每日、每周任务和奖励"
         },
         {
           "id": "BA-001-05-04",
           "name": "需求评审",
           "estimatedMinutes": 60,
+          "status": "completed",
           "details": "组织技术团队评审"
         }
-      ]
+      ],
+      "deliverables": ["docs/requirements/gamification-prd.md"]
     },
     {
       "id": "BA-001-06",
@@ -321,5 +357,10 @@
         }
       ]
     }
-  ]
+  ],
+  "summary": {
+    "totalEstimatedMinutes": 2160,
+    "totalActualMinutes": 1380,
+    "completionPercentage": 64
+  }
 }

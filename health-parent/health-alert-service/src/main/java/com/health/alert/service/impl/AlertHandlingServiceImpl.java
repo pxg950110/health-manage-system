@@ -3,6 +3,7 @@ package com.health.alert.service.impl;
 import com.health.alert.dto.AlertHandlingRequest;
 import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertHandling;
+import com.health.alert.exception.AlertNotFoundException;
 import com.health.alert.repository.AlertHandlingRepository;
 import com.health.alert.repository.AlertRepository;
 import com.health.alert.service.AlertHandlingService;
@@ -18,6 +19,8 @@ import java.util.stream.Collectors;
 
 /**
  * 预警处理服务实现类
+ *
+ * @author Health System
  */
 @Slf4j
 @Service
@@ -32,7 +35,7 @@ public class AlertHandlingServiceImpl implements AlertHandlingService {
     public AlertHandling createHandling(AlertHandlingRequest request, Long handledBy, String handlerName) {
         // 验证预警是否存在
         Alert alert = alertRepository.findById(request.getAlertId())
-                .orElseThrow(() -> new RuntimeException("预警不存在: " + request.getAlertId()));
+                .orElseThrow(() -> new AlertNotFoundException(request.getAlertId()));
 
         AlertHandling handling = new AlertHandling();
         handling.setAlertId(request.getAlertId());
@@ -111,6 +114,9 @@ public class AlertHandlingServiceImpl implements AlertHandlingService {
         return vo;
     }
 
+    /**
+     * 根据处理类型确定新的预警状态
+     */
     private Alert.AlertStatus determineNewStatus(AlertHandling.HandlingType handlingType) {
         switch (handlingType) {
             case RESOLVED:

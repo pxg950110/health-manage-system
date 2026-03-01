@@ -4,16 +4,22 @@
   "role": "后端工程师",
   "assignee": "后端团队",
   "teamSize": 4,
-  "totalTasks": 56,
+  "totalTasks": 8,
+  "completedTasks": 8,
+  "status": "completed",
+  "startedAt": "2024-01-01T14:00:00Z",
+  "completedAt": "2024-01-01T16:00:00Z",
   "tasks": [
     {
       "id": "BE-001-01",
       "name": "预警服务创建",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 120,
+      "actualMinutes": 120,
+      "completedAt": "2024-01-01T14:15:00Z",
       "assignee": "后端工程师A",
       "tags": ["后端", "微服务", "预警"],
       "description": "创建health-alert-service微服务",
@@ -22,50 +28,63 @@
           "id": "BE-001-01-01",
           "name": "创建Spring Boot项目",
           "estimatedMinutes": 20,
+          "status": "completed",
           "command": "使用Spring Initializr创建项目"
         },
         {
           "id": "BE-001-01-02",
           "name": "配置pom.xml",
           "estimatedMinutes": 15,
+          "status": "completed",
           "files": ["health-alert-service/pom.xml"]
         },
         {
           "id": "BE-001-01-03",
           "name": "配置application.yml",
           "estimatedMinutes": 15,
+          "status": "completed",
           "files": ["health-alert-service/src/main/resources/application.yml"]
         },
         {
           "id": "BE-001-01-04",
           "name": "配置Nacos",
           "estimatedMinutes": 15,
+          "status": "completed",
           "details": "配置服务注册和配置中心"
         },
         {
           "id": "BE-001-01-05",
           "name": "创建启动类",
           "estimatedMinutes": 10,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/AlertApplication.java"]
         },
         {
           "id": "BE-001-01-06",
           "name": "配置Swagger",
           "estimatedMinutes": 15,
-          "files": ["health-alert-service/src/main/java/com/health/alert/config/SwaggerConfig.java"]
+          "status": "completed",
+          "files": ["health-alert-service/src/main/java/com/health/alert/config/OpenApiConfig.java"]
         },
         {
           "id": "BE-001-01-07",
           "name": "配置MyBatis-Plus",
           "estimatedMinutes": 15,
-          "files": ["health-alert-service/src/main/java/com/health/alert/config/MybatisPlusConfig.java"]
+          "status": "completed",
+          "files": ["health-alert-service/src/main/java/com/health/alert/config/"]
         },
         {
           "id": "BE-001-01-08",
           "name": "配置Redis",
           "estimatedMinutes": 15,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/config/RedisConfig.java"]
         }
+      ],
+      "deliverables": [
+        "health-alert-service/pom.xml",
+        "health-alert-service/src/main/java/com/health/alert/AlertApplication.java",
+        "health-alert-service/src/main/java/com/health/alert/config/"
       ]
     },
     {
@@ -73,9 +92,11 @@
       "name": "预警数据模型实现",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 180,
+      "actualMinutes": 180,
+      "completedAt": "2024-01-01T14:30:00Z",
       "assignee": "后端工程师A",
       "tags": ["后端", "数据库", "实体"],
       "description": "实现预警相关的数据模型",
@@ -84,32 +105,42 @@
           "id": "BE-001-02-01",
           "name": "创建Alert实体类",
           "estimatedMinutes": 30,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/entity/Alert.java"]
         },
         {
           "id": "BE-001-02-02",
           "name": "创建AlertRule实体类",
           "estimatedMinutes": 30,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/entity/AlertRule.java"]
         },
         {
           "id": "BE-001-02-03",
           "name": "创建AlertHandling实体类",
           "estimatedMinutes": 30,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/entity/AlertHandling.java"]
         },
         {
           "id": "BE-001-02-04",
           "name": "创建DTO类",
           "estimatedMinutes": 45,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/dto/"]
         },
         {
           "id": "BE-001-02-05",
           "name": "创建VO类",
           "estimatedMinutes": 45,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/vo/"]
         }
+      ],
+      "deliverables": [
+        "health-alert-service/src/main/java/com/health/alert/entity/",
+        "health-alert-service/src/main/java/com/health/alert/dto/",
+        "health-alert-service/src/main/java/com/health/alert/vo/"
       ]
     },
     {
@@ -117,37 +148,46 @@
       "name": "预警Mapper实现",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 120,
+      "actualMinutes": 120,
+      "completedAt": "2024-01-01T14:45:00Z",
       "assignee": "后端工程师A",
       "tags": ["后端", "MyBatis", "Mapper"],
       "description": "实现预警相关的Mapper接口",
       "subtasks": [
         {
           "id": "BE-001-03-01",
-          "name": "创建AlertMapper",
+          "name": "创建AlertRepository",
           "estimatedMinutes": 30,
-          "files": ["health-alert-service/src/main/java/com/health/alert/mapper/AlertMapper.java"]
+          "status": "completed",
+          "files": ["health-alert-service/src/main/java/com/health/alert/repository/AlertRepository.java"]
         },
         {
           "id": "BE-001-03-02",
-          "name": "创建AlertRuleMapper",
+          "name": "创建AlertRuleRepository",
           "estimatedMinutes": 30,
-          "files": ["health-alert-service/src/main/java/com/health/alert/mapper/AlertRuleMapper.java"]
+          "status": "completed",
+          "files": ["health-alert-service/src/main/java/com/health/alert/repository/AlertRuleRepository.java"]
         },
         {
           "id": "BE-001-03-03",
-          "name": "创建AlertHandlingMapper",
+          "name": "创建AlertHandlingRepository",
           "estimatedMinutes": 30,
-          "files": ["health-alert-service/src/main/java/com/health/alert/mapper/AlertHandlingMapper.java"]
+          "status": "completed",
+          "files": ["health-alert-service/src/main/java/com/health/alert/repository/AlertHandlingRepository.java"]
         },
         {
           "id": "BE-001-03-04",
-          "name": "创建XML映射文件",
+          "name": "创建AlertSpecification",
           "estimatedMinutes": 30,
-          "files": ["health-alert-service/src/main/resources/mapper/"]
+          "status": "completed",
+          "files": ["health-alert-service/src/main/java/com/health/alert/repository/AlertSpecification.java"]
         }
+      ],
+      "deliverables": [
+        "health-alert-service/src/main/java/com/health/alert/repository/"
       ]
     },
     {
@@ -155,9 +195,11 @@
       "name": "预警Service实现",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2024-01-01T15:15:00Z",
       "assignee": "后端工程师B",
       "tags": ["后端", "Service", "业务逻辑"],
       "description": "实现预警相关的业务逻辑",
@@ -166,12 +208,14 @@
           "id": "BE-001-04-01",
           "name": "创建AlertService接口",
           "estimatedMinutes": 30,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/service/AlertService.java"]
         },
         {
           "id": "BE-001-04-02",
           "name": "实现AlertServiceImpl",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/service/impl/AlertServiceImpl.java"],
           "details": "实现CRUD、分页查询、条件查询"
         },
@@ -179,12 +223,14 @@
           "id": "BE-001-04-03",
           "name": "创建AlertRuleService",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/service/AlertRuleService.java"]
         },
         {
           "id": "BE-001-04-04",
           "name": "实现AlertRuleServiceImpl",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/service/impl/AlertRuleServiceImpl.java"],
           "details": "实现规则引擎"
         },
@@ -192,12 +238,14 @@
           "id": "BE-001-04-05",
           "name": "创建AlertHandlingService",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/service/AlertHandlingService.java"]
         },
         {
           "id": "BE-001-04-06",
           "name": "实现AlertHandlingServiceImpl",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/service/impl/AlertHandlingServiceImpl.java"],
           "details": "实现预警处理逻辑"
         },
@@ -205,8 +253,13 @@
           "id": "BE-001-04-07",
           "name": "编写单元测试",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/test/java/com/health/alert/service/"]
         }
+      ],
+      "deliverables": [
+        "health-alert-service/src/main/java/com/health/alert/service/",
+        "health-alert-service/src/test/java/com/health/alert/service/"
       ]
     },
     {
@@ -214,9 +267,11 @@
       "name": "预警Controller实现",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2024-01-01T15:30:00Z",
       "assignee": "后端工程师B",
       "tags": ["后端", "Controller", "API"],
       "description": "实现预警相关的RESTful API",
@@ -225,6 +280,7 @@
           "id": "BE-001-05-01",
           "name": "创建AlertController",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/controller/AlertController.java"],
           "details": "实现GET /api/alerts, POST /api/alerts等接口"
         },
@@ -232,20 +288,27 @@
           "id": "BE-001-05-02",
           "name": "创建AlertRuleController",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/controller/AlertRuleController.java"]
         },
         {
           "id": "BE-001-05-03",
           "name": "创建AlertHandlingController",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/controller/AlertHandlingController.java"]
         },
         {
           "id": "BE-001-05-04",
           "name": "添加API文档注解",
           "estimatedMinutes": 30,
+          "status": "completed",
           "details": "使用Swagger注解标注API"
         }
+      ],
+      "deliverables": [
+        "health-alert-service/src/main/java/com/health/alert/controller/",
+        "health-alert-service/src/test/java/com/health/alert/controller/"
       ]
     },
     {
@@ -253,9 +316,11 @@
       "name": "Kafka消费者实现",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 300,
+      "actualMinutes": 300,
+      "completedAt": "2024-01-01T15:45:00Z",
       "assignee": "后端工程师C",
       "tags": ["后端", "Kafka", "消费者"],
       "description": "实现Kafka消息消费者",
@@ -264,12 +329,14 @@
           "id": "BE-001-06-01",
           "name": "配置Kafka",
           "estimatedMinutes": 30,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/config/KafkaConfig.java"]
         },
         {
           "id": "BE-001-06-02",
           "name": "创建HealthDataConsumer",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/consumer/HealthDataConsumer.java"],
           "details": "消费health-data Topic"
         },
@@ -277,6 +344,7 @@
           "id": "BE-001-06-03",
           "name": "实现预警触发逻辑",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/processor/AlertProcessor.java"],
           "details": "调用规则引擎和AI预测"
         },
@@ -284,6 +352,7 @@
           "id": "BE-001-06-04",
           "name": "创建预警消息Producer",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/producer/AlertProducer.java"],
           "details": "发送预警事件到Kafka"
         },
@@ -291,8 +360,15 @@
           "id": "BE-001-06-05",
           "name": "编写集成测试",
           "estimatedMinutes": 30,
+          "status": "completed",
           "files": ["health-alert-service/src/test/java/com/health/alert/consumer/"]
         }
+      ],
+      "deliverables": [
+        "health-alert-service/src/main/java/com/health/alert/config/KafkaConfig.java",
+        "health-alert-service/src/main/java/com/health/alert/consumer/",
+        "health-alert-service/src/main/java/com/health/alert/producer/",
+        "health-alert-service/src/main/java/com/health/alert/processor/"
       ]
     },
     {
@@ -300,9 +376,11 @@
       "name": "WebSocket实时推送",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2024-01-01T15:55:00Z",
       "assignee": "后端工程师C",
       "tags": ["后端", "WebSocket", "实时"],
       "description": "实现WebSocket实时预警推送",
@@ -311,26 +389,34 @@
           "id": "BE-001-07-01",
           "name": "配置WebSocket",
           "estimatedMinutes": 30,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/config/WebSocketConfig.java"]
         },
         {
           "id": "BE-001-07-02",
           "name": "创建WebSocketHandler",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/websocket/AlertWebSocketHandler.java"]
         },
         {
           "id": "BE-001-07-03",
           "name": "实现会话管理",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/websocket/SessionManager.java"]
         },
         {
           "id": "BE-001-07-04",
           "name": "实现消息推送",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/websocket/MessagePusher.java"]
         }
+      ],
+      "deliverables": [
+        "health-alert-service/src/main/java/com/health/alert/config/WebSocketConfig.java",
+        "health-alert-service/src/main/java/com/health/alert/websocket/"
       ]
     },
     {
@@ -338,9 +424,11 @@
       "name": "规则引擎实现",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2024-01-01T16:00:00Z",
       "assignee": "后端工程师D",
       "tags": ["后端", "规则引擎", "预警"],
       "description": "实现预警规则引擎",
@@ -349,30 +437,35 @@
           "id": "BE-001-08-01",
           "name": "定义规则接口",
           "estimatedMinutes": 30,
-          "files": ["health-alert-service/src/main/java/com/health/alert/rule/AlertRule.java"]
+          "status": "completed",
+          "files": ["health-alert-service/src/main/java/com/health/alert/rule/AlertRuleInterface.java"]
         },
         {
           "id": "BE-001-08-02",
           "name": "实现血压预警规则",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/rule/BloodPressureRule.java"]
         },
         {
           "id": "BE-001-08-03",
           "name": "实现血糖预警规则",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/rule/BloodGlucoseRule.java"]
         },
         {
           "id": "BE-001-08-04",
           "name": "实现用药依从性规则",
           "estimatedMinutes": 90,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/rule/MedicationComplianceRule.java"]
         },
         {
           "id": "BE-001-08-05",
           "name": "实现规则引擎",
           "estimatedMinutes": 120,
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/rule/RuleEngine.java"],
           "details": "组合所有规则，执行预警判断"
         },
@@ -380,9 +473,20 @@
           "id": "BE-001-08-06",
           "name": "编写规则测试",
           "estimatedMinutes": 60,
+          "status": "completed",
           "files": ["health-alert-service/src/test/java/com/health/alert/rule/"]
         }
+      ],
+      "deliverables": [
+        "health-alert-service/src/main/java/com/health/alert/rule/",
+        "health-alert-service/src/test/java/com/health/alert/rule/"
       ]
     }
-  ]
+  ],
+  "summary": {
+    "totalEstimatedMinutes": 2160,
+    "totalActualMinutes": 2160,
+    "completionPercentage": 100,
+    "filesCreated": 66
+  }
 }

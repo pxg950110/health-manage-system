@@ -3,6 +3,8 @@ package com.health.alert.service.impl;
 import com.health.alert.dto.AlertRuleCreateRequest;
 import com.health.alert.entity.Alert;
 import com.health.alert.entity.AlertRule;
+import com.health.alert.exception.AlertRuleNotFoundException;
+import com.health.alert.exception.DuplicateRuleCodeException;
 import com.health.alert.repository.AlertRuleRepository;
 import com.health.alert.service.AlertRuleService;
 import com.health.alert.vo.AlertRuleVO;
@@ -23,6 +25,8 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * 预警规则服务实现类
+ *
+ * @author Health System
  */
 @Slf4j
 @Service
@@ -39,7 +43,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
     public AlertRule createRule(AlertRuleCreateRequest request) {
         // 检查规则代码是否存在
         if (ruleRepository.existsByRuleCode(request.getRuleCode())) {
-            throw new RuntimeException("规则代码已存在: " + request.getRuleCode());
+            throw new DuplicateRuleCodeException(request.getRuleCode());
         }
 
         AlertRule rule = new AlertRule();
@@ -69,12 +73,12 @@ public class AlertRuleServiceImpl implements AlertRuleService {
     @Transactional
     public AlertRule updateRule(Long id, AlertRuleCreateRequest request) {
         AlertRule rule = ruleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("规则不存在: " + id));
+                .orElseThrow(() -> new AlertRuleNotFoundException(id));
 
         // 检查规则代码是否被其他规则使用
         if (!rule.getRuleCode().equals(request.getRuleCode())
                 && ruleRepository.existsByRuleCodeAndIdNot(request.getRuleCode(), id)) {
-            throw new RuntimeException("规则代码已被使用: " + request.getRuleCode());
+            throw new DuplicateRuleCodeException(request.getRuleCode());
         }
 
         rule.setName(request.getName());
@@ -106,7 +110,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
         }
 
         AlertRule rule = ruleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("规则不存在: " + id));
+                .orElseThrow(() -> new AlertRuleNotFoundException(id));
 
         AlertRuleVO vo = toVO(rule);
         redisTemplate.opsForValue().set(cacheKey, vo, 30, TimeUnit.MINUTES);
@@ -133,7 +137,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
     @Transactional
     public void deleteRule(Long id) {
         if (!ruleRepository.existsById(id)) {
-            throw new RuntimeException("规则不存在: " + id);
+            throw new AlertRuleNotFoundException(id);
         }
 
         ruleRepository.deleteById(id);
@@ -147,7 +151,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
     @Transactional
     public void toggleRuleStatus(Long id, Boolean isActive) {
         AlertRule rule = ruleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("规则不存在: " + id));
+                .orElseThrow(() -> new AlertRuleNotFoundException(id));
 
         rule.setIsActive(isActive);
         ruleRepository.save(rule);
