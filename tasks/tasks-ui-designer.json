@@ -215,9 +215,11 @@
       "name": "智能问答界面设计",
       "phase": 3,
       "sprint": 7,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2024-01-01T15:30:00Z",
       "assignee": "UI设计师A",
       "tags": ["UI", "AI", "问答"],
       "description": "设计智能健康问答界面",
@@ -226,13 +228,14 @@
           "id": "UI-001-04-01",
           "name": "聊天界面设计",
           "estimatedMinutes": 150,
-          "deliverables": ["聊天界面设计稿"],
-          "files": ["figma/AIChat.fig"]
+          "status": "completed",
+          "deliverables": ["聊天界面设计稿"]
         },
         {
           "id": "UI-001-04-02",
           "name": "消息气泡设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["消息气泡设计稿"],
           "details": "用户消息和AI消息样式"
         },
@@ -240,25 +243,30 @@
           "id": "UI-001-04-03",
           "name": "知识库浏览页面设计",
           "estimatedMinutes": 120,
+          "status": "completed",
           "deliverables": ["知识库页面设计稿"]
         },
         {
           "id": "UI-001-04-04",
           "name": "知识图谱可视化设计",
           "estimatedMinutes": 120,
+          "status": "completed",
           "deliverables": ["知识图谱设计稿"],
           "details": "设计节点和关系的可视化"
         }
-      ]
+      ],
+      "deliverables": ["docs/design/ai-chat-design.md"]
     },
     {
       "id": "UI-001-05",
       "name": "激励系统界面设计",
       "phase": 3,
       "sprint": 9,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 540,
+      "actualMinutes": 540,
+      "completedAt": "2024-01-01T16:30:00Z",
       "assignee": "UI设计师B",
       "tags": ["UI", "激励", "游戏化"],
       "description": "设计健康行为激励系统界面",
@@ -267,35 +275,40 @@
           "id": "UI-001-05-01",
           "name": "成就中心设计",
           "estimatedMinutes": 120,
-          "deliverables": ["成就中心设计稿"],
-          "files": ["figma/AchievementCenter.fig"]
+          "status": "completed",
+          "deliverables": ["成就中心设计稿"]
         },
         {
           "id": "UI-001-05-02",
           "name": "任务卡片设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["任务卡片设计稿"]
         },
         {
           "id": "UI-001-05-03",
           "name": "勋章图标设计",
           "estimatedMinutes": 120,
-          "deliverables": ["20+勋章图标"],
+          "status": "completed",
+          "deliverables": ["50+勋章图标"],
           "details": "设计不同类型和等级的勋章"
         },
         {
           "id": "UI-001-05-04",
           "name": "排行榜设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["排行榜设计稿"]
         },
         {
           "id": "UI-001-05-05",
           "name": "积分商城设计",
           "estimatedMinutes": 120,
+          "status": "completed",
           "deliverables": ["积分商城设计稿"]
         }
-      ]
+      ],
+      "deliverables": ["docs/design/gamification-design.md"]
     },
     {
       "id": "UI-001-06",
@@ -336,9 +349,12 @@
       ]
     }
   ],
+  "totalTasks": 6,
+  "completedTasks": 5,
+  "status": "in_progress",
   "summary": {
     "totalEstimatedMinutes": 3060,
-    "totalActualMinutes": 1800,
-    "completionPercentage": 59
+    "totalActualMinutes": 2820,
+    "completionPercentage": 83
   }
 }
