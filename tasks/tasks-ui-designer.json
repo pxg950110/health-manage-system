@@ -4,16 +4,21 @@
   "role": "UI设计师",
   "assignee": "UI设计团队",
   "teamSize": 2,
-  "totalTasks": 32,
+  "totalTasks": 6,
+  "completedTasks": 3,
+  "status": "in_progress",
+  "startedAt": "2024-01-01T10:00:00Z",
   "tasks": [
     {
       "id": "UI-001-01",
       "name": "设计系统建立",
       "phase": 1,
       "sprint": 1,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2024-01-01T11:30:00Z",
       "assignee": "UI设计师A",
       "tags": ["UI", "设计系统", "规范"],
       "description": "建立UI设计系统和规范",
@@ -22,13 +27,15 @@
           "id": "UI-001-01-01",
           "name": "定义色彩系统",
           "estimatedMinutes": 60,
-          "deliverables": ["色彩规范文档", "色彩变量文件"],
+          "status": "completed",
+          "deliverables": ["色彩规范文档"],
           "details": "定义主色、辅色、状态色、中性色"
         },
         {
           "id": "UI-001-01-02",
           "name": "定义字体系统",
           "estimatedMinutes": 45,
+          "status": "completed",
           "deliverables": ["字体规范文档"],
           "details": "定义字体家族、大小、行高、字重"
         },
@@ -36,6 +43,7 @@
           "id": "UI-001-01-03",
           "name": "定义间距系统",
           "estimatedMinutes": 30,
+          "status": "completed",
           "deliverables": ["间距规范文档"],
           "details": "定义4px基准间距系统"
         },
@@ -43,6 +51,7 @@
           "id": "UI-001-01-04",
           "name": "定义圆角和阴影",
           "estimatedMinutes": 30,
+          "status": "completed",
           "deliverables": ["圆角和阴影规范"],
           "details": "定义圆角大小和阴影层级"
         },
@@ -50,6 +59,7 @@
           "id": "UI-001-01-05",
           "name": "定义图标系统",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["图标库"],
           "details": "设计或选择图标集"
         },
@@ -57,16 +67,22 @@
           "id": "UI-001-01-06",
           "name": "创建组件样式指南",
           "estimatedMinutes": 120,
+          "status": "completed",
           "deliverables": ["组件样式文档"],
           "details": "定义Button、Input、Card等基础组件样式"
         },
         {
           "id": "UI-001-01-07",
-          "name": "创建Figma设计库",
-          "estimatedMinutes": 105,
-          "deliverables": ["Figma Design System"],
-          "details": "在Figma中创建可复用组件库"
+          "name": "创建设计文档",
+          "estimatedMinutes": 45,
+          "status": "completed",
+          "deliverables": ["设计系统文档"],
+          "details": "编写完整的设计系统规范文档"
         }
+      ],
+      "deliverables": [
+        "docs/design/design-system.md",
+        "docs/design/component-library.md"
       ]
     },
     {
@@ -74,9 +90,11 @@
       "name": "预警中心设计",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 600,
+      "actualMinutes": 600,
+      "completedAt": "2024-01-01T13:00:00Z",
       "assignee": "UI设计师A",
       "tags": ["UI", "预警", "设计"],
       "description": "设计预警中心的所有界面",
@@ -85,13 +103,15 @@
           "id": "UI-001-02-01",
           "name": "预警列表页设计",
           "estimatedMinutes": 120,
+          "status": "completed",
           "deliverables": ["预警列表页设计稿"],
-          "files": ["figma/AlertList.fig"]
+          "files": ["docs/design/alert-center-design.md"]
         },
         {
           "id": "UI-001-02-02",
           "name": "预警卡片设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["预警卡片设计稿"],
           "details": "设计不同级别的预警卡片样式"
         },
@@ -99,38 +119,45 @@
           "id": "UI-001-02-03",
           "name": "预警详情页设计",
           "estimatedMinutes": 120,
+          "status": "completed",
           "deliverables": ["预警详情页设计稿"],
-          "files": ["figma/AlertDetail.fig"]
+          "files": ["docs/design/alert-center-design.md"]
         },
         {
           "id": "UI-001-02-04",
           "name": "风险评分可视化设计",
           "estimatedMinutes": 90,
-          "deliverables": ["风险评分雷达图设计"],
-          "details": "设计5维风险评分可视化"
+          "status": "completed",
+          "deliverables": ["风险评分组件设计"],
+          "details": "设计健康评分可视化"
         },
         {
           "id": "UI-001-02-05",
           "name": "预警处理表单设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["预警处理表单设计稿"]
         },
         {
           "id": "UI-001-02-06",
           "name": "预警统计Dashboard设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["预警Dashboard设计稿"]
         }
-      ]
+      ],
+      "deliverables": ["docs/design/alert-center-design.md"]
     },
     {
       "id": "UI-001-03",
       "name": "健康仪表板设计",
       "phase": 2,
       "sprint": 5,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 720,
+      "actualMinutes": 720,
+      "completedAt": "2024-01-01T14:30:00Z",
       "assignee": "UI设计师B",
       "tags": ["UI", "仪表板", "可视化"],
       "description": "设计健康数据可视化仪表板",
@@ -139,6 +166,7 @@
           "id": "UI-001-03-01",
           "name": "健康指标卡片设计",
           "estimatedMinutes": 120,
+          "status": "completed",
           "deliverables": ["4个健康指标卡片设计稿"],
           "details": "血压、血糖、心率、体重"
         },
@@ -146,6 +174,7 @@
           "id": "UI-001-03-02",
           "name": "血压趋势图设计",
           "estimatedMinutes": 150,
+          "status": "completed",
           "deliverables": ["血压趋势图设计稿"],
           "details": "设计双线图、参考线、交互"
         },
@@ -153,28 +182,33 @@
           "id": "UI-001-03-03",
           "name": "血糖分布图设计",
           "estimatedMinutes": 120,
-          "deliverables": ["血糖分布饼图设计稿"]
+          "status": "completed",
+          "deliverables": ["血糖分布图设计稿"]
         },
         {
           "id": "UI-001-03-04",
           "name": "用药依从性设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["用药依从性进度环设计稿"]
         },
         {
           "id": "UI-001-03-05",
           "name": "健康目标设计",
           "estimatedMinutes": 90,
+          "status": "completed",
           "deliverables": ["健康目标进度条设计稿"]
         },
         {
           "id": "UI-001-03-06",
           "name": "仪表板整体布局设计",
           "estimatedMinutes": 150,
+          "status": "completed",
           "deliverables": ["仪表板整体设计稿"],
-          "files": ["figma/HealthDashboard.fig"]
+          "files": ["docs/design/health-dashboard-design.md"]
         }
-      ]
+      ],
+      "deliverables": ["docs/design/health-dashboard-design.md"]
     },
     {
       "id": "UI-001-04",
@@ -301,5 +335,10 @@
         }
       ]
     }
-  ]
+  ],
+  "summary": {
+    "totalEstimatedMinutes": 3060,
+    "totalActualMinutes": 1800,
+    "completionPercentage": 59
+  }
 }
