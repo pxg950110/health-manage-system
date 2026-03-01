@@ -19,7 +19,7 @@
         "定义页面布局（搜索区+表格区+分页区）"
       ],
       "acceptance_criteria": "页面可正常访问，显示基本布局",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.1.2",
@@ -41,7 +41,7 @@
         "重置按钮"
       ],
       "acceptance_criteria": "所有筛选条件可正常输入和清空",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.1.3",
@@ -64,7 +64,7 @@
         "操作列（查看详情、编辑、随访）"
       ],
       "acceptance_criteria": "表格可正常显示数据，列宽合理",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.1.4",
@@ -81,7 +81,7 @@
         "跳转到指定页"
       ],
       "acceptance_criteria": "分页功能正常，数据正确加载",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.1.5",
@@ -99,7 +99,7 @@
         "数据绑定到表格"
       ],
       "acceptance_criteria": "搜索功能正常，数据正确显示",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.2", "11.2.1"]
     },
     {
@@ -115,7 +115,7 @@
         "跳转到患者详情页（携带患者ID）"
       ],
       "acceptance_criteria": "点击行可跳转到详情页",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["13.1.1", "1.3.1"]
     },
     {
@@ -131,7 +131,7 @@
         "点击打开新增患者对话框"
       ],
       "acceptance_criteria": "按钮显示正常，点击有响应",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["1.2.1"]
     },
     {
@@ -157,7 +157,7 @@
         "取消按钮"
       ],
       "acceptance_criteria": "表单字段完整，验证规则生效",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.2.2",
@@ -175,7 +175,7 @@
         "提交后刷新列表"
       ],
       "acceptance_criteria": "可成功新增患者",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["1.2.1", "11.1.2"]
     },
     {
@@ -192,7 +192,7 @@
         "Tab标签页容器"
       ],
       "acceptance_criteria": "页面可正常访问",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.3.2",
@@ -211,7 +211,7 @@
         "标签显示（慢病标签）"
       ],
       "acceptance_criteria": "信息展示完整，布局合理",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.3.3",
@@ -229,7 +229,7 @@
         "疫苗接种记录"
       ],
       "acceptance_criteria": "各类病史信息可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.3.4",
@@ -246,7 +246,7 @@
         "点击跳转详情"
       ],
       "acceptance_criteria": "档案列表可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.3.5",
@@ -262,7 +262,7 @@
         "点击跳转慢病详情"
       ],
       "acceptance_criteria": "慢病档案可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.3.6",
@@ -278,7 +278,7 @@
         "点击查看详情"
       ],
       "acceptance_criteria": "随访记录时间轴显示正常",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.3.7",
@@ -296,7 +296,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载并显示",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.2"]
     },
     {
@@ -314,7 +314,7 @@
         "搜索按钮"
       ],
       "acceptance_criteria": "对话框可正常打开和关闭",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.4.2",
@@ -331,7 +331,7 @@
         "本地存储搜索历史"
       ],
       "acceptance_criteria": "历史记录可正常显示和使用",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.4.3",
@@ -349,7 +349,7 @@
         "执行患者检索"
       ],
       "acceptance_criteria": "可通过自然语言搜索患者",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.7"]
     },
     {
@@ -367,7 +367,7 @@
         "点击跳转患者详情"
       ],
       "acceptance_criteria": "搜索结果正确显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "1.4.5",
@@ -382,7 +382,7 @@
         "点击打开智能检索对话框"
       ],
       "acceptance_criteria": "按钮功能正常",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["1.4.1"]
     },
     {
@@ -400,7 +400,7 @@
         "分页功能"
       ],
       "acceptance_criteria": "列表页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "2.1.2",
@@ -416,7 +416,7 @@
         "错误处理"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.3"]
     },
     {
@@ -437,7 +437,7 @@
         "干预记录列表"
       ],
       "acceptance_criteria": "详情页面信息完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "2.2.2",
@@ -453,7 +453,7 @@
         "显示标准值对比"
       ],
       "acceptance_criteria": "雷达图正确显示风险评分",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "2.2.3",
@@ -471,7 +471,7 @@
         "时间范围筛选"
       ],
       "acceptance_criteria": "趋势图正确显示指标变化",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "3.1.1",
@@ -488,7 +488,7 @@
         "新增计划按钮"
       ],
       "acceptance_criteria": "列表页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "3.1.2",
@@ -503,7 +503,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.4"]
     },
     {
@@ -529,7 +529,7 @@
         "保存草稿按钮"
       ],
       "acceptance_criteria": "表单字段完整，可正常提交",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "3.2.2",
@@ -546,7 +546,7 @@
         "成功/失败提示"
       ],
       "acceptance_criteria": "可成功提交随访记录",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.4"]
     },
     {
@@ -567,7 +567,7 @@
         "执行人信息"
       ],
       "acceptance_criteria": "详情页面信息完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "4.1.1",
@@ -583,7 +583,7 @@
         "分页功能"
       ],
       "acceptance_criteria": "列表页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "4.1.2",
@@ -598,7 +598,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.5"]
     },
     {
@@ -619,7 +619,7 @@
         "打印按钮"
       ],
       "acceptance_criteria": "详情页面信息完整，异常结果突出显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "4.2.2",
@@ -634,7 +634,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.5"]
     },
     {
@@ -651,7 +651,7 @@
         "调用浏览器打印功能"
       ],
       "acceptance_criteria": "可成功导出报告",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["14.1.2"]
     },
     {
@@ -668,7 +668,7 @@
         "趋势图展示区"
       ],
       "acceptance_criteria": "页面基本结构完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "4.3.2",
@@ -687,7 +687,7 @@
         "支持多指标对比"
       ],
       "acceptance_criteria": "趋势图正确显示，交互流畅",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "4.3.3",
@@ -702,7 +702,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.5"]
     },
     {
@@ -725,7 +725,7 @@
         "分页功能"
       ],
       "acceptance_criteria": "列表页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "5.1.2",
@@ -740,7 +740,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.6"]
     },
     {
@@ -760,7 +760,7 @@
         "处理表单"
       ],
       "acceptance_criteria": "详情页面信息完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "5.2.2",
@@ -777,7 +777,7 @@
         "提交按钮"
       ],
       "acceptance_criteria": "表单可正常提交",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "5.2.3",
@@ -792,7 +792,7 @@
         "数据提交处理"
       ],
       "acceptance_criteria": "可成功提交处理记录",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["11.1.6"]
     },
     {
@@ -810,7 +810,7 @@
         "心跳检测"
       ],
       "acceptance_criteria": "WebSocket连接稳定",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "5.3.2",
@@ -826,7 +826,7 @@
         "触发通知提示"
       ],
       "acceptance_criteria": "可接收并处理预警消息",
-      "status": "pending",
+      "status": "completed",
       "dependencies": ["12.1.4", "5.3.1"]
     },
     {
@@ -843,7 +843,7 @@
         "点击跳转到预警详情"
       ],
       "acceptance_criteria": "通知功能正常",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "6.1.1",
@@ -858,7 +858,7 @@
         "组件容器"
       ],
       "acceptance_criteria": "页面可正常访问",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "6.1.2",
@@ -877,7 +877,7 @@
         "4个卡片（血压、血糖、心率、体重）"
       ],
       "acceptance_criteria": "卡片显示正常",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "6.1.3",
@@ -896,7 +896,7 @@
         "时间范围筛选"
       ],
       "acceptance_criteria": "图表正确显示血压趋势",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "6.1.4",
@@ -913,7 +913,7 @@
         "点击查看详情"
       ],
       "acceptance_criteria": "图表正确显示血糖分布",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "6.1.5",
@@ -929,7 +929,7 @@
         "显示最近7天/30天切换"
       ],
       "acceptance_criteria": "进度环显示正常",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "6.1.6",
@@ -945,7 +945,7 @@
         "目标状态标签"
       ],
       "acceptance_criteria": "目标进度显示正常",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "6.1.7",
@@ -960,7 +960,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "7.1.1",
@@ -976,7 +976,7 @@
         "分页功能"
       ],
       "acceptance_criteria": "列表页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "7.1.2",
@@ -991,7 +991,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "7.2.1",
@@ -1012,7 +1012,7 @@
         "提交按钮"
       ],
       "acceptance_criteria": "问卷可正常填写和提交",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "7.2.2",
@@ -1028,7 +1028,7 @@
         "成功/失败提示"
       ],
       "acceptance_criteria": "可成功提交问卷",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "7.3.1",
@@ -1046,7 +1046,7 @@
         "建议和指导"
       ],
       "acceptance_criteria": "结果页面信息完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "8.1.1",
@@ -1063,7 +1063,7 @@
         "排行榜（医生工作量）"
       ],
       "acceptance_criteria": "统计页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "8.1.2",
@@ -1078,7 +1078,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "8.2.1",
@@ -1096,7 +1096,7 @@
         "数据导出按钮"
       ],
       "acceptance_criteria": "统计页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "8.2.2",
@@ -1111,7 +1111,7 @@
         "数据加载和绑定"
       ],
       "acceptance_criteria": "数据正确加载",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "9.1.1",
@@ -1130,7 +1130,7 @@
         "分页功能"
       ],
       "acceptance_criteria": "列表页面可正常显示",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "9.1.2",
@@ -1152,7 +1152,7 @@
         "表单验证"
       ],
       "acceptance_criteria": "表单可正常提交",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "9.1.3",
@@ -1170,7 +1170,7 @@
         "数据加载和处理"
       ],
       "acceptance_criteria": "可成功管理用户",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "9.2.1",
@@ -1186,7 +1186,7 @@
         "新增/编辑/删除字典项"
       ],
       "acceptance_criteria": "页面可正常管理字典",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "10.1.1",
@@ -1287,7 +1287,7 @@
         "TypeScript类型定义"
       ],
       "acceptance_criteria": "接口定义完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "11.1.2",
@@ -1372,7 +1372,7 @@
         "TypeScript类型定义"
       ],
       "acceptance_criteria": "接口定义完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "11.1.7",
@@ -1389,7 +1389,7 @@
         "TypeScript类型定义"
       ],
       "acceptance_criteria": "接口定义完整",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "11.2.1",
@@ -1525,7 +1525,7 @@
         "进度条控制"
       ],
       "acceptance_criteria": "路由守卫功能正常",
-      "status": "pending"
+      "status": "completed"
     },
     {
       "id": "14.1.1",
