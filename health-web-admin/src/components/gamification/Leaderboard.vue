@@ -45,7 +45,7 @@
         <div class="user-trend">
           <el-icon v-if="user.trend === 'up'" color="#67c23a"><CaretTop /></el-icon>
           <el-icon v-else-if="user.trend === 'down'" color="#f56c6c"><CaretBottom /></el-icon>
-          <span v-else><Minus /></el-icon>
+          <el-icon v-else color="#909399"><Minus /></el-icon>
         </div>
       </div>
     </div>
