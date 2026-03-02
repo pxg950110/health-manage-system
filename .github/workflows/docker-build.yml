@@ -1,0 +1,259 @@
+# Docker镜像构建和推送工作流
+name: Docker Build & Push
+
+on:
+  push:
+    branches: [ master, develop, 'release/*' ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: '部署环境'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: health-system
+  JAVA_VERSION: '17'
+  NODE_VERSION: '20'
+
+jobs:
+  # ================================
+  # 构建后端服务镜像
+  # ================================
+  build-backend:
+    name: Build Backend Services
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service:
+          - { name: gateway, path: health-parent/health-gateway, port: 8080 }
+          - { name: auth-service, path: health-parent/health-auth-service, port: 8081 }
+          - { name: user-service, path: health-parent/health-user-service, port: 8082 }
+          - { name: data-service, path: health-parent/health-data-service, port: 8083 }
+          - { name: questionnaire-service, path: health-parent/health-questionnaire-service, port: 8084 }
+          - { name: alert-service, path: health-parent/health-alert-service, port: 8086 }
+      fail-fast: false
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.IMAGE_PREFIX }}-${{ matrix.service.name }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: ${{ matrix.service.path }}
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          platforms: linux/amd64,linux/arm64
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.IMAGE_PREFIX }}-${{ matrix.service.name }}:${{ github.sha }}
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v2
+        if: always()
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+  # ================================
+  # 构建AI服务镜像
+  # ================================
+  build-ai-service:
+    name: Build AI Service
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.IMAGE_PREFIX }}-ai-service
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: health-parent/health-ai-service
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ================================
+  # 构建前端镜像
+  # ================================
+  build-frontend:
+    name: Build Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository }}/${{ env.IMAGE_PREFIX }}-frontend
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: health-web-admin
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ================================
+  # 构建移动端镜像
+  # ================================
+  build-mobile:
+    name: Build Mobile App
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        working-directory: health-mobile/health-app
+        run: npm ci
+
+      - name: Build H5
+        working-directory: health-mobile/health-app
+        run: npm run build:h5
+
+      - name: Upload H5 build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-h5
+          path: health-mobile/health-app/dist/build/h5
+
+  # ================================
+  # 生成部署清单
+  # ================================
+  generate-manifest:
+    name: Generate Deployment Manifest
+    runs-on: ubuntu-latest
+    needs: [build-backend, build-ai-service, build-frontend]
+    if: github.event_name != 'pull_request'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Generate deployment manifest
+        run: |
+          cat > deployment-manifest.yaml << EOF
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: deployment-info
+            namespace: health-system
+          data:
+            sha: "${{ github.sha }}"
+            ref: "${{ github.ref }}"
+            run_id: "${{ github.run_id }}"
+            run_number: "${{ github.run_number }}"
+            actor: "${{ github.actor }}"
+            event: "${{ github.event_name }}"
+            timestamp: "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          ---
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: image-tags
+            namespace: health-system
+          data:
+            gateway: "${{ github.ref_name }}-${{ github.sha }}"
+            auth-service: "${{ github.ref_name }}-${{ github.sha }}"
+            user-service: "${{ github.ref_name }}-${{ github.sha }}"
+            data-service: "${{ github.ref_name }}-${{ github.sha }}"
+            questionnaire-service: "${{ github.ref_name }}-${{ github.sha }}"
+            alert-service: "${{ github.ref_name }}-${{ github.sha }}"
+            ai-service: "${{ github.ref_name }}-${{ github.sha }}"
+            frontend: "${{ github.ref_name }}-${{ github.sha }}"
+          EOF
+
+      - name: Upload manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-manifest
+          path: deployment-manifest.yaml

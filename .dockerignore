@@ -1,0 +1,116 @@
+# Docker ignore file - 优化构建上下文
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# CI/CD
+.github
+.vscode
+
+# Documentation
+*.md
+docs
+doc_v2
+doc_v3
+
+# IDE
+.idea
+*.iml
+*.iws
+*.ipr
+.vs
+.vscode
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs
+log
+
+# Temp files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+dist
+dist-ssr
+*.local
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+env
+venv
+.venv
+*.egg-info
+.pytest_cache
+.coverage
+htmlcov
+
+# Java/Maven
+target/
+!.target/*.jar
+*.class
+*.jar
+*.war
+*.ear
+.mvn
+mvnw
+mvnw.cmd
+
+# Docker
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Test coverage
+coverage
+.nyc_output
+test-results
+*.test.ts
+
+# Build artifacts
+build
+dist
+out
+
+# Uploads
+uploads
+
+# Backups
+backups
+*.bak
+*.backup
+
+# Database
+*.sql
+*.db
+*.sqlite
+
+# Screenshots
+screenshots
+*.png
+*.jpg
+*.jpeg
+*.gif
+!**/public/assets/*.png
+!**/public/assets/*.jpg
+!**/public/assets/*.svg
