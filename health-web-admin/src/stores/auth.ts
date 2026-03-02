@@ -19,26 +19,29 @@ export const useAuthStore = defineStore('auth', () => {
   // 登录
   async function login(credentials: { username: string; password: string }) {
     try {
-      const response = await authApi.login(credentials)
+      const response = await authApi.login(credentials) as any
 
-      token.value = response.data.accessToken
-      refreshToken.value = response.data.refreshToken
+      // request.ts 响应拦截器已返回 data.data，即实际的业务数据
+      // response 直接就是 { accessToken, refreshToken, userId, username, email }
+      token.value = response.accessToken
+      refreshToken.value = response.refreshToken
       user.value = {
-        id: response.data.userId,
-        username: response.data.username,
-        email: response.data.email
+        id: response.userId,
+        username: response.username,
+        email: response.email
       }
-      roles.value = response.data.roles || []
-      permissions.value = response.data.permissions || []
 
       // 持久化
       localStorage.setItem('token', token.value)
       localStorage.setItem('refreshToken', refreshToken.value)
       localStorage.setItem('user', JSON.stringify(user.value))
 
+      // 设置默认角色
+      roles.value = ['user']
+
       return true
     } catch (error: any) {
-      ElMessage.error(error.response?.data?.message || '登录失败')
+      ElMessage.error(error.response?.data?.detail || error.message || '登录失败')
       return false
     }
   }
@@ -78,13 +81,17 @@ export const useAuthStore = defineStore('auth', () => {
   // 获取用户信息
   async function getUserInfo() {
     try {
-      const response = await authApi.getUserInfo()
-      user.value = response.data
-      roles.value = response.data.roles || []
-      permissions.value = response.data.permissions || []
+      const response = await authApi.getUserInfo() as any
+      user.value = response
+      roles.value = response.roles || []
+      permissions.value = response.permissions || []
       return true
     } catch (error) {
-      logout()
+      // 如果接口不存在，使用登录时返回的信息
+      if (user.value) {
+        roles.value = ['user']
+        return true
+      }
       return false
     }
   }
@@ -92,9 +99,9 @@ export const useAuthStore = defineStore('auth', () => {
   // 刷新Token
   async function refreshAccessToken() {
     try {
-      const response = await authApi.refreshToken(refreshToken.value)
-      token.value = response.data.accessToken
-      refreshToken.value = response.data.refreshToken
+      const response = await authApi.refreshToken(refreshToken.value) as any
+      token.value = response.accessToken
+      refreshToken.value = response.refreshToken
       localStorage.setItem('token', token.value)
       localStorage.setItem('refreshToken', refreshToken.value)
       return true

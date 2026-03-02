@@ -114,7 +114,8 @@ const responseInterceptor = (response: AxiosResponse) => {
   
   // 业务状态码判断
   if (data.code === 200 || data.code === 0) {
-    return data
+    // 返回实际的业务数据（data字段）
+    return data.data !== undefined ? data.data : data
   }
 
   // 处理未包装在 Result 中的响应（如 PageResult 直接返回的情况）

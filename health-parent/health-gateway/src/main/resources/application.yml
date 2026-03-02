@@ -10,12 +10,12 @@ spring:
     import: "optional:nacos:"
   cloud:
     nacos:
-      server-addr: localhost:30848
+      server-addr: localhost:8848
       username: nacos
-      password: fGEhhdnFdh
+      password: nacos
       discovery:
         enabled: true
-        namespace: dev
+        namespace: ""
         group: DEFAULT_GROUP
         # Nacos 2.x 使用 gRPC 协议，需要配置此参数
         naming-load-cache-at-start: true

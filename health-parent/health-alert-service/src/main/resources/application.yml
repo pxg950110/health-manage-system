@@ -11,11 +11,11 @@ spring:
       password: nacos
       discovery:
         enabled: true
-        namespace: dev
+        namespace: ""
         group: DEFAULT_GROUP
       config:
         enabled: true
-        namespace: dev
+        namespace: ""
         group: DEFAULT_GROUP
         file-extension: yml
         import-check:

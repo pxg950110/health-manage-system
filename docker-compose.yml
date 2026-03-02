@@ -1,85 +1,93 @@
 version: '3.8'
 
+networks:
+  health_network:
+    external: true
+
 services:
-  # API Gateway
+  # ==================== Gateway ====================
   health-gateway:
     build:
-      context: ./services/health-gateway
+      context: ./health-parent/health-gateway
       dockerfile: Dockerfile
-    container_name: health_api_gateway
+    container_name: health_gateway
     ports:
       - "8080:8080"
     environment:
+      SPRING_PROFILES_ACTIVE: docker
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
     extra_hosts:
-      - "localhost:host-gateway"
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
 
-  # Auth Service
+  # ==================== Auth Service ====================
   health-auth-service:
     build:
-      context: ./services/health-auth-service
+      context: ./health-parent/health-auth-service
       dockerfile: Dockerfile
     container_name: health_auth_service
     ports:
       - "8081:8081"
     environment:
+      SPRING_PROFILES_ACTIVE: docker
       JWT_SECRET: health-management-system-secret-key-2024-change-in-production-environment
     extra_hosts:
-      - "localhost:host-gateway"
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
 
-  # User Service
+  # ==================== User Service ====================
   health-user-service:
     build:
-      context: ./services/health-user-service
+      context: ./health-parent/health-user-service
       dockerfile: Dockerfile
     container_name: health_user_service
     ports:
       - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
     extra_hosts:
-      - "localhost:host-gateway"
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
 
-  # Health Service
+  # ==================== Data Service ====================
   health-data-service:
     build:
-      context: ./services/health-data-service
+      context: ./health-parent/health-data-service
       dockerfile: Dockerfile
     container_name: health_data_service
     ports:
       - "8083:8083"
     environment:
-      AI_SERVICE_URL: http://health-ai-service:8085
+      SPRING_PROFILES_ACTIVE: docker
     extra_hosts:
-      - "localhost:host-gateway"
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
 
-  # Questionnaire Service
+  # ==================== Questionnaire Service ====================
   health-questionnaire-service:
     build:
-      context: ./services/health-questionnaire-service
+      context: ./health-parent/health-questionnaire-service
       dockerfile: Dockerfile
     container_name: health_questionnaire_service
     ports:
       - "8084:8084"
     environment:
-      AI_SERVICE_URL: http://health-ai-service:8085
+      SPRING_PROFILES_ACTIVE: docker
     extra_hosts:
-      - "localhost:host-gateway"
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
     restart: unless-stopped
 
-  # Alert Service
+  # ==================== Alert Service ====================
   health-alert-service:
     build:
       context: ./health-parent/health-alert-service
@@ -89,22 +97,64 @@ services:
       - "8086:8086"
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-      REDIS_HOST: redis
-      REDIS_PORT: 6379
     extra_hosts:
-      - "localhost:host-gateway"
+      - "host.docker.internal:host-gateway"
     networks:
       - health_network
-    depends_on:
-      - kafka
-      - redis
     restart: unless-stopped
 
-  # AI Service (Python FastAPI)
+  # ==================== Knowledge Service ====================
+  health-knowledge-service:
+    build:
+      context: ./health-parent/health-knowledge-service
+      dockerfile: Dockerfile
+    container_name: health_knowledge_service
+    ports:
+      - "8087:8087"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - health_network
+    restart: unless-stopped
+
+  # ==================== Gamification Service ====================
+  health-gamification-service:
+    build:
+      context: ./health-parent/health-gamification-service
+      dockerfile: Dockerfile
+    container_name: health_gamification_service
+    ports:
+      - "8088:8088"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - health_network
+    restart: unless-stopped
+
+  # ==================== Management Service ====================
+  health-management-service:
+    build:
+      context: ./health-parent/health-management-service
+      dockerfile: Dockerfile
+    container_name: health_management_service
+    ports:
+      - "8089:8089"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - health_network
+    restart: unless-stopped
+
+  # ==================== AI Service (Python FastAPI) ====================
   health-ai-service:
     build:
-      context: ./services/health-ai-service
+      context: ./health-parent/health-ai-service
       dockerfile: Dockerfile
     container_name: health_ai_service
     ports:
@@ -116,20 +166,3 @@ services:
     networks:
       - health_network
     restart: unless-stopped
-
-  # Frontend (Nginx)
-  frontend:
-    image: nginx:alpine
-    container_name: health_frontend
-    ports:
-      - "80:80"
-    volumes:
-      - ./frontend/dist:/usr/share/nginx/html
-      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-    networks:
-      - health_network
-    restart: unless-stopped
-
-networks:
-  health_network:
-    driver: bridge

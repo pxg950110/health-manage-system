@@ -25,7 +25,8 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:9100',
-        changeOrigin: true
+        changeOrigin: true,
+        rewrite: (path) => path
       }
     }
   },

@@ -8,12 +8,12 @@ spring:
     name: health-data-service
   cloud:
     nacos:
-      server-addr: localhost:30848
+      server-addr: localhost:8848
       username: nacos
       password: nacos
       discovery:
         enabled: true
-        namespace: dev
+        namespace: ""
         group: DEFAULT_GROUP
       config:
         enabled: false

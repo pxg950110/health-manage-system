@@ -1,7 +1,7 @@
 export interface User {
-  id: string
+  id: number | string
   username: string
-  name: string
+  name?: string
   email?: string
   phone?: string
   avatar?: string
@@ -17,13 +17,11 @@ export interface LoginCredentials {
 }
 
 export interface LoginResponse {
-  data: {
-    accessToken: string
-    refreshToken: string
-    tokenType: string
-    expiresIn: number
-    userId: number
-    username: string
-    email: string
-  }
+  accessToken: string
+  refreshToken: string
+  tokenType: string
+  expiresIn: number
+  userId: number
+  username: string
+  email: string
 }

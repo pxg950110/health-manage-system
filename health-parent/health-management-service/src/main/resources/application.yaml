@@ -11,21 +11,21 @@ spring:
   cloud:
     nacos:
       discovery:
-        server-addr: localhost:30848
-        namespace: dev
+        server-addr: localhost:8848
+        namespace: ""
         group: DEFAULT_GROUP
         username: nacos
-        password: fGEhhdnFdh
+        password: nacos
       config:
         enabled: false
         import-check:
           enabled: false
-        server-addr: localhost:30848
-        namespace: dev
+        server-addr: localhost:8848
+        namespace: ""
         group: DEFAULT_GROUP
         file-extension: yaml
         username: nacos
-        password: fGEhhdnFdh
+        password: nacos
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/postgres?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai

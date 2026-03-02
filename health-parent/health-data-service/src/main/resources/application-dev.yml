@@ -13,19 +13,19 @@ spring:
 
   cloud:
     nacos:
-      server-addr: ${NACOS_SERVER:localhost}:30848
+      server-addr: ${NACOS_SERVER:localhost}:8848
       username: ${NACOS_USERNAME:nacos}
       password: ${NACOS_PASSWORD:dev-nacos-password}
       discovery:
         enabled: true
-        namespace: dev
+        namespace: ""
         group: DEFAULT_GROUP
-        server-addr: ${NACOS_SERVER:localhost}:30848
+        server-addr: ${NACOS_SERVER:localhost}:8848
       config:
         enabled: true
-        namespace: dev
+        namespace: ""
         group: DEFAULT_GROUP
-        server-addr: ${NACOS_SERVER:localhost}:30848
+        server-addr: ${NACOS_SERVER:localhost}:8848
         file-extension: yml
 
   datasource:
