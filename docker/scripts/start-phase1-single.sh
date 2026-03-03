@@ -38,10 +38,10 @@ echo ""
 
 # 获取脚本目录
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-cd "$SCRIPT_DIR/../.."
+cd "$SCRIPT_DIR/.."
 
-echo -e "${BLUE}[2/6]${NC} Starting Core Infrastructure (PostgreSQL, Redis, Nacos, Neo4j)..."
-docker-compose -f docker-compose.infra.yml up -d
+echo -e "${BLUE}[2/6]${NC} Starting Core Infrastructure (Redis, Nacos, Neo4j)..."
+docker compose -f docker-compose.infra.yml up -d
 echo -e "${GREEN}[OK]${NC} Core infrastructure started"
 echo ""
 
@@ -50,17 +50,17 @@ sleep 30
 echo ""
 
 echo -e "${BLUE}[4/6]${NC} Starting Kafka (KRaft Single Node Mode)..."
-docker-compose -f docker-compose.kafka-single.yml up -d
+docker compose -f docker-compose.kafka-kraft.yml up -d
 echo -e "${GREEN}[OK]${NC} Kafka started"
 echo ""
 
 echo -e "${BLUE}[5/6]${NC} Starting Monitoring System (Prometheus, Grafana)..."
-docker-compose -f docker-compose.monitoring.yml up -d
+docker compose -f docker-compose.monitoring.yml up -d
 echo -e "${GREEN}[OK]${NC} Monitoring system started"
 echo ""
 
 echo -e "${BLUE}[6/6]${NC} Starting AI Platform (MLflow, TensorFlow Serving)..."
-docker-compose -f docker-compose-ai.yml up -d || echo -e "${YELLOW}[WARNING]${NC} Failed to start AI platform. Continuing..."
+docker compose -f docker-compose.ai.yml up -d || echo -e "${YELLOW}[WARNING]${NC} Failed to start AI platform. Continuing..."
 echo -e "${GREEN}[OK]${NC} AI platform started"
 echo ""
 
@@ -93,9 +93,9 @@ echo ""
 echo "============================================================"
 echo ""
 echo "Useful Commands:"
-echo "  - View logs:    docker-compose -f docker-compose.infra.yml logs -f"
+echo "  - View logs:    docker compose -f docker-compose.infra.yml logs -f"
 echo "  - Stop all:     ./docker/scripts/stop-phase1-single.sh"
-echo "  - Check status: docker-compose -f docker-compose.infra.yml ps"
+echo "  - Check status: docker compose -f docker-compose.infra.yml ps"
 echo ""
 echo "For detailed documentation, see: docker/docs/04-phase1-single-instances.md"
 echo ""

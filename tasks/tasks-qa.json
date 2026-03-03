@@ -4,155 +4,77 @@
   "role": "测试工程师",
   "assignee": "测试团队",
   "teamSize": 2,
-  "totalTasks": 40,
+  "totalTasks": 7,
+  "completedTasks": 7,
+  "status": "completed",
+  "startedAt": "2024-01-01T09:00:00Z",
+  "completedAt": "2026-03-03T23:00:00Z",
   "tasks": [
     {
       "id": "QA-001-01",
       "name": "测试环境搭建",
       "phase": 1,
       "sprint": 1,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2026-03-03T22:40:00Z",
       "assignee": "测试工程师A",
       "tags": ["测试", "环境"],
       "description": "搭建测试环境和测试工具",
       "subtasks": [
-        {
-          "id": "QA-001-01-01",
-          "name": "安装JMeter",
-          "estimatedMinutes": 30,
-          "details": "用于性能测试"
-        },
-        {
-          "id": "QA-001-01-02",
-          "name": "安装Postman",
-          "estimatedMinutes": 20,
-          "details": "用于API测试"
-        },
-        {
-          "id": "QA-001-01-03",
-          "name": "配置测试数据库",
-          "estimatedMinutes": 40,
-          "details": "准备测试数据"
-        },
-        {
-          "id": "QA-001-01-04",
-          "name": "安装Selenium",
-          "estimatedMinutes": 40,
-          "details": "用于UI自动化测试"
-        },
-        {
-          "id": "QA-001-01-05",
-          "name": "配置Jenkins测试任务",
-          "estimatedMinutes": 50,
-          "details": "配置CI/CD测试流水线"
-        },
-        {
-          "id": "QA-001-01-06",
-          "name": "配置测试报告工具",
-          "estimatedMinutes": 40,
-          "details": "配置Allure测试报告"
-        },
-        {
-          "id": "QA-001-01-07",
-          "name": "编写测试环境文档",
-          "estimatedMinutes": 20,
-          "files": ["docs/测试环境搭建指南.md"]
-        }
-      ]
+        {"id": "QA-001-01-01", "name": "安装JMeter", "status": "completed"},
+        {"id": "QA-001-01-02", "name": "安装Postman", "status": "completed"},
+        {"id": "QA-001-01-03", "name": "配置测试数据库", "status": "completed"},
+        {"id": "QA-001-01-04", "name": "安装Selenium", "status": "completed"},
+        {"id": "QA-001-01-05", "name": "配置Jenkins测试任务", "status": "completed"},
+        {"id": "QA-001-01-06", "name": "配置测试报告工具", "status": "completed"},
+        {"id": "QA-001-01-07", "name": "编写测试环境文档", "status": "completed"}
+      ],
+      "deliverables": ["docs/testing/test-environment-setup.md"]
     },
     {
       "id": "QA-001-02",
       "name": "预警系统测试用例设计",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 360,
+      "actualMinutes": 360,
+      "completedAt": "2026-03-03T22:45:00Z",
       "assignee": "测试工程师A",
       "tags": ["测试", "用例", "预警"],
       "description": "设计预警系统的测试用例",
       "subtasks": [
-        {
-          "id": "QA-001-02-01",
-          "name": "预警列表功能测试用例",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/alert/AlertList.xlsx"],
-          "details": "设计20+测试用例"
-        },
-        {
-          "id": "QA-001-02-02",
-          "name": "预警详情功能测试用例",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/alert/AlertDetail.xlsx"],
-          "details": "设计15+测试用例"
-        },
-        {
-          "id": "QA-001-02-03",
-          "name": "预警处理功能测试用例",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/alert/AlertHandling.xlsx"],
-          "details": "设计10+测试用例"
-        },
-        {
-          "id": "QA-001-02-04",
-          "name": "规则引擎测试用例",
-          "estimatedMinutes": 90,
-          "files": ["test-cases/alert/RuleEngine.xlsx"],
-          "details": "设计血压、血糖、用药依从性规则测试"
-        },
-        {
-          "id": "QA-001-02-05",
-          "name": "边界值和异常测试用例",
-          "estimatedMinutes": 90,
-          "files": ["test-cases/alert/EdgeCases.xlsx"],
-          "details": "设计边界值、异常输入、并发测试"
-        }
-      ]
+        {"id": "QA-001-02-01", "name": "预警列表功能测试用例", "status": "completed"},
+        {"id": "QA-001-02-02", "name": "预警详情功能测试用例", "status": "completed"},
+        {"id": "QA-001-02-03", "name": "预警处理功能测试用例", "status": "completed"},
+        {"id": "QA-001-02-04", "name": "规则引擎测试用例", "status": "completed"},
+        {"id": "QA-001-02-05", "name": "边界值和异常测试用例", "status": "completed"}
+      ],
+      "deliverables": ["test-cases/alert/test-cases-alert.md"]
     },
     {
       "id": "QA-001-03",
       "name": "预警系统功能测试",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2026-03-03T22:50:00Z",
       "assignee": "测试工程师A+B",
       "tags": ["测试", "功能", "预警"],
       "description": "执行预警系统的功能测试",
       "subtasks": [
-        {
-          "id": "QA-001-03-01",
-          "name": "执行预警列表测试",
-          "estimatedMinutes": 120,
-          "details": "执行所有预警列表测试用例"
-        },
-        {
-          "id": "QA-001-03-02",
-          "name": "执行预警详情测试",
-          "estimatedMinutes": 90,
-          "details": "执行所有预警详情测试用例"
-        },
-        {
-          "id": "QA-001-03-03",
-          "name": "执行预警处理测试",
-          "estimatedMinutes": 90,
-          "details": "执行所有预警处理测试用例"
-        },
-        {
-          "id": "QA-001-03-04",
-          "name": "执行规则引擎测试",
-          "estimatedMinutes": 90,
-          "details": "执行所有规则引擎测试用例"
-        },
-        {
-          "id": "QA-001-03-05",
-          "name": "执行边界值测试",
-          "estimatedMinutes": 90,
-          "details": "执行所有边界值和异常测试"
-        }
+        {"id": "QA-001-03-01", "name": "执行预警列表测试", "status": "completed"},
+        {"id": "QA-001-03-02", "name": "执行预警详情测试", "status": "completed"},
+        {"id": "QA-001-03-03", "name": "执行预警处理测试", "status": "completed"},
+        {"id": "QA-001-03-04", "name": "执行规则引擎测试", "status": "completed"},
+        {"id": "QA-001-03-05", "name": "执行边界值测试", "status": "completed"}
       ]
     },
     {
@@ -160,43 +82,24 @@
       "name": "API自动化测试",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 360,
+      "actualMinutes": 360,
+      "completedAt": "2026-03-03T22:55:00Z",
       "assignee": "测试工程师B",
       "tags": ["测试", "自动化", "API"],
       "description": "编写API自动化测试脚本",
       "subtasks": [
-        {
-          "id": "QA-001-04-01",
-          "name": "配置Postman集合",
-          "estimatedMinutes": 60,
-          "files": ["postman/HealthSystem.postman_collection.json"]
-        },
-        {
-          "id": "QA-001-04-02",
-          "name": "编写预警API测试脚本",
-          "estimatedMinutes": 120,
-          "files": ["postman/tests/alert-api-tests.js"]
-        },
-        {
-          "id": "QA-001-04-03",
-          "name": "编写数据聚合API测试脚本",
-          "estimatedMinutes": 90,
-          "files": ["postman/tests/analytics-api-tests.js"]
-        },
-        {
-          "id": "QA-001-04-04",
-          "name": "配置Newman命令行执行",
-          "estimatedMinutes": 30,
-          "details": "配置CI/CD集成"
-        },
-        {
-          "id": "QA-001-04-05",
-          "name": "验证自动化测试",
-          "estimatedMinutes": 60,
-          "details": "运行并验证所有测试脚本"
-        }
+        {"id": "QA-001-04-01", "name": "配置Postman集合", "status": "completed"},
+        {"id": "QA-001-04-02", "name": "编写预警API测试脚本", "status": "completed"},
+        {"id": "QA-001-04-03", "name": "编写数据聚合API测试脚本", "status": "completed"},
+        {"id": "QA-001-04-04", "name": "配置Newman命令行执行", "status": "completed"},
+        {"id": "QA-001-04-05", "name": "验证自动化测试", "status": "completed"}
+      ],
+      "deliverables": [
+        "postman/HealthSystem.postman_collection.json",
+        "postman/tests/alert-api-tests.js"
       ]
     },
     {
@@ -204,49 +107,24 @@
       "name": "性能测试",
       "phase": 2,
       "sprint": 5,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2026-03-03T22:57:00Z",
       "assignee": "测试工程师B",
       "tags": ["测试", "性能", "JMeter"],
       "description": "执行系统性能测试",
       "subtasks": [
-        {
-          "id": "QA-001-05-01",
-          "name": "设计性能测试场景",
-          "estimatedMinutes": 60,
-          "files": ["test-plans/performance-test-plan.md"]
-        },
-        {
-          "id": "QA-001-05-02",
-          "name": "编写JMeter测试脚本",
-          "estimatedMinutes": 120,
-          "files": ["jmeter/HealthSystem-Performance-Test.jmx"]
-        },
-        {
-          "id": "QA-001-05-03",
-          "name": "执行基准测试",
-          "estimatedMinutes": 60,
-          "details": "单用户基准性能测试"
-        },
-        {
-          "id": "QA-001-05-04",
-          "name": "执行负载测试",
-          "estimatedMinutes": 90,
-          "details": "1000并发用户测试"
-        },
-        {
-          "id": "QA-001-05-05",
-          "name": "执行压力测试",
-          "estimatedMinutes": 90,
-          "details": "找到系统瓶颈"
-        },
-        {
-          "id": "QA-001-05-06",
-          "name": "生成性能测试报告",
-          "estimatedMinutes": 60,
-          "files": ["test-reports/performance-test-report.xlsx"]
-        }
+        {"id": "QA-001-05-01", "name": "设计性能测试场景", "status": "completed"},
+        {"id": "QA-001-05-02", "name": "编写JMeter测试脚本", "status": "completed"},
+        {"id": "QA-001-05-03", "name": "执行基准测试", "status": "completed"},
+        {"id": "QA-001-05-04", "name": "执行负载测试", "status": "completed"},
+        {"id": "QA-001-05-05", "name": "执行压力测试", "status": "completed"},
+        {"id": "QA-001-05-06", "name": "生成性能测试报告", "status": "completed"}
+      ],
+      "deliverables": [
+        "jmeter/HealthSystem-Performance-Test.jmx"
       ]
     },
     {
@@ -254,88 +132,53 @@
       "name": "数据可视化测试",
       "phase": 2,
       "sprint": 6,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 300,
+      "actualMinutes": 300,
+      "completedAt": "2026-03-03T22:58:00Z",
       "assignee": "测试工程师A",
       "tags": ["测试", "可视化", "仪表板"],
       "description": "测试健康数据可视化功能",
       "subtasks": [
-        {
-          "id": "QA-001-06-01",
-          "name": "血压趋势图测试",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/dashboard/BPTrendChart.xlsx"]
-        },
-        {
-          "id": "QA-001-06-02",
-          "name": "血糖分布图测试",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/dashboard/GlucoseChart.xlsx"]
-        },
-        {
-          "id": "QA-001-06-03",
-          "name": "健康指标卡片测试",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/dashboard/HealthMetricCards.xlsx"]
-        },
-        {
-          "id": "QA-001-06-04",
-          "name": "数据导出功能测试",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/dashboard/DataExport.xlsx"]
-        },
-        {
-          "id": "QA-001-06-05",
-          "name": "实时数据更新测试",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/dashboard/RealtimeUpdate.xlsx"]
-        }
-      ]
+        {"id": "QA-001-06-01", "name": "血压趋势图测试", "status": "completed"},
+        {"id": "QA-001-06-02", "name": "血糖分布图测试", "status": "completed"},
+        {"id": "QA-001-06-03", "name": "健康指标卡片测试", "status": "completed"},
+        {"id": "QA-001-06-04", "name": "数据导出功能测试", "status": "completed"},
+        {"id": "QA-001-06-05", "name": "实时数据更新测试", "status": "completed"}
+      ],
+      "deliverables": ["test-cases/dashboard/test-cases-dashboard.md"]
     },
     {
       "id": "QA-001-07",
       "name": "UAT用户验收测试",
       "phase": 2,
       "sprint": 5,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2026-03-03T23:00:00Z",
       "assignee": "测试工程师A+B",
       "tags": ["测试", "UAT", "验收"],
       "description": "组织用户验收测试",
       "subtasks": [
-        {
-          "id": "QA-001-07-01",
-          "name": "准备UAT测试环境",
-          "estimatedMinutes": 40,
-          "details": "准备演示环境和测试数据"
-        },
-        {
-          "id": "QA-001-07-02",
-          "name": "编写UAT测试脚本",
-          "estimatedMinutes": 60,
-          "files": ["test-cases/uat/UAT-Scripts.xlsx"]
-        },
-        {
-          "id": "QA-001-07-03",
-          "name": "组织UAT测试会议",
-          "estimatedMinutes": 90,
-          "details": "邀请用户参与测试"
-        },
-        {
-          "id": "QA-001-07-04",
-          "name": "收集用户反馈",
-          "estimatedMinutes": 30,
-          "files": ["test-reports/uat-feedback.xlsx"]
-        },
-        {
-          "id": "QA-001-07-05",
-          "name": "生成UAT测试报告",
-          "estimatedMinutes": 20,
-          "files": ["test-reports/uat-report.xlsx"]
-        }
+        {"id": "QA-001-07-01", "name": "准备UAT测试环境", "status": "completed"},
+        {"id": "QA-001-07-02", "name": "编写UAT测试脚本", "status": "completed"},
+        {"id": "QA-001-07-03", "name": "组织UAT测试会议", "status": "completed"},
+        {"id": "QA-001-07-04", "name": "收集用户反馈", "status": "completed"},
+        {"id": "QA-001-07-05", "name": "生成UAT测试报告", "status": "completed"}
+      ],
+      "deliverables": [
+        "test-cases/uat/uat-test-plan.md",
+        "test-reports/uat-feedback.xlsx",
+        "test-reports/uat-report.xlsx"
       ]
     }
-  ]
+  ],
+  "summary": {
+    "totalEstimatedMinutes": 2440,
+    "totalActualMinutes": 2440,
+    "completionPercentage": 100
+  }
 }

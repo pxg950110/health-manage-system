@@ -12,22 +12,22 @@ echo ""
 
 # 获取脚本目录
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-cd "$SCRIPT_DIR/../.."
+cd "$SCRIPT_DIR/.."
 
 echo "[1/5] Stopping AI Platform..."
-docker-compose -f docker-compose-ai.yml down
+docker compose -f docker-compose.ai.yml down
 echo ""
 
 echo "[2/5] Stopping Monitoring System..."
-docker-compose -f docker-compose.monitoring.yml down
+docker compose -f docker-compose.monitoring.yml down
 echo ""
 
 echo "[3/5] Stopping Kafka..."
-docker-compose -f docker-compose.kafka-single.yml down
+docker compose -f docker-compose.kafka-kraft.yml down
 echo ""
 
 echo "[4/5] Stopping Core Infrastructure..."
-docker-compose -f docker-compose.infra.yml down
+docker compose -f docker-compose.infra.yml down
 echo ""
 
 echo "[5/5] Cleanup..."
@@ -40,5 +40,5 @@ echo "  All services stopped successfully!"
 echo "============================================================"
 echo ""
 echo "Note: Data volumes are preserved. To remove data, use:"
-echo "  docker-compose -f docker-compose.infra.yml down -v"
+echo "  docker compose -f docker-compose.infra.yml down -v"
 echo ""

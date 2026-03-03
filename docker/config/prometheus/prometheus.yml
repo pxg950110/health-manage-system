@@ -1,87 +1,128 @@
-# Prometheus配置文件
+# ============================================================================
+# Prometheus 配置文件
+# Prometheus Configuration
+# ============================================================================
 
 global:
   scrape_interval: 15s
   scrape_timeout: 10s
   evaluation_interval: 15s
   external_labels:
-    cluster: 'health-system'
+    cluster: 'health-manager-system'
     environment: 'production'
 
 # 告警规则文件
 rule_files:
-  - 'alerts.yml'
-  - 'recording_rules.yml'
+  - '/etc/prometheus/alerts.yml'
+  - '/etc/prometheus/recording_rules.yml'
 
-# 告警管理器配置
-alerting:
-  alertmanagers:
-    - static_configs:
-        - targets:
-            - alertmanager:9093
-
-# 数据采集配置
+# 抓取配置
 scrape_configs:
-  # Prometheus自身监控
+  # ==================== Prometheus 自身监控 ====================
   - job_name: 'prometheus'
     static_configs:
       - targets: ['localhost:9090']
-    relabel_configs:
-      - source_labels: [__address__]
-        target_label: instance
-        replacement: 'prometheus'
+        labels:
+          service: 'prometheus'
+          component: 'monitoring'
 
-  # Node Exporter - 系统指标
+  # ==================== Node Exporter (系统指标) ====================
   - job_name: 'node-exporter'
     static_configs:
       - targets: ['node-exporter:9100']
-    relabel_configs:
-      - source_labels: [__address__]
-        target_label: instance
-        replacement: 'docker-host'
+        labels:
+          service: 'node-exporter'
+          component: 'infrastructure'
 
-  # cAdvisor - 容器指标
+  # ==================== cAdvisor (容器指标) ====================
   - job_name: 'cadvisor'
     static_configs:
       - targets: ['cadvisor:8080']
-    relabel_configs:
-      - source_labels: [__address__]
-        target_label: instance
-        replacement: 'docker-host'
+        labels:
+          service: 'cadvisor'
+          component: 'infrastructure'
 
-  # AlertManager监控
+  # ==================== AlertManager ====================
   - job_name: 'alertmanager'
     static_configs:
       - targets: ['alertmanager:9093']
+        labels:
+          service: 'alertmanager'
+          component: 'monitoring'
 
-  # Pushgateway监控
+  # ==================== Pushgateway ====================
   - job_name: 'pushgateway'
     honor_labels: true
     static_configs:
       - targets: ['pushgateway:9091']
+        labels:
+          service: 'pushgateway'
+          component: 'monitoring'
 
-  # cAdvisor (disabled due to network issues)
-  # - job_name: 'cadvisor'
-  #   static_configs:
-  #     - targets: ['cadvisor:8080']
-
-  # 健康管理服务 - Kafka
-  - job_name: 'kafka'
+  # ==================== Redis Exporter ====================
+  - job_name: 'redis-exporter'
     static_configs:
-      - targets: ['kafka-1:9999', 'kafka-2:9999', 'kafka-3:9999']
-    metrics_path: '/metrics'
+      - targets: ['redis-exporter:9121']
+        labels:
+          service: 'redis'
+          component: 'cache'
 
-  # 健康管理服务 - 应用服务
-  - job_name: 'health-services'
+  # ==================== Kafka Exporter ====================
+  - job_name: 'kafka-exporter'
+    static_configs:
+      - targets: ['kafka-exporter:9308']
+        labels:
+          service: 'kafka'
+          component: 'messaging'
+
+  # ==================== Spring Boot 应用 (自动发现) ====================
+  - job_name: 'spring-boot-apps'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 30s
     static_configs:
       - targets:
-          - 'host.docker.internal:8080'  # Gateway
-          - 'host.docker.internal:8081'  # Auth Service
-          - 'host.docker.internal:8082'  # User Service
-          - 'host.docker.internal:8083'  # Data Service
-          - 'host.docker.internal:8084'  # Alert Service
-    relabel_configs:
-      - source_labels: [__address__]
-        target_label: service
-        regex: '([^:]+):.*'
-        replacement: '$1'
+          - 'host.docker.internal:8081'  # health-data-service
+          - 'host.docker.internal:8082'  # health-alert-service
+          - 'host.docker.internal:8083'  # health-knowledge-service
+          - 'host.docker.internal:8084'  # health-gamification-service
+          - 'host.docker.internal:8085'  # health-analytics-service
+        labels:
+          service: 'spring-boot'
+          component: 'application'
+
+  # ==================== PostgreSQL Exporter ====================
+  - job_name: 'postgres-exporter'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+        labels:
+          service: 'postgres'
+          component: 'database'
+
+  # ==================== JVM 应用 ====================
+  - job_name: 'jmx-applications'
+    static_configs:
+      - targets: ['host.docker.internal:9999']
+        labels:
+          service: 'kafka-jmx'
+          component: 'messaging'
+
+# 告警配置
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - 'alertmanager:9093'
+      timeout: 10s
+      api_version: v2
+
+# 远程写入配置 (可选)
+# remote_write:
+#   - url: "https://your-remote-storage/api/v1/write"
+#     queue_config:
+#       capacity: 10000
+#       max_shards: 200
+#       min_shards: 1
+#       max_samples_per_send: 5000
+#       batch_send_deadline: 5s
+#       min_backoff: 30ms
+#       max_backoff: 100ms

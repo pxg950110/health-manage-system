@@ -1,0 +1,211 @@
+# ============================================================================
+# 链路追踪系统部署配置 (SkyWalking + Elasticsearch)
+# Distributed Tracing System
+# ============================================================================
+# 使用方式:
+#   启动: docker-compose -f docker-compose.skywalking.yml up -d
+#   停止: docker-compose -f docker-compose.skywalking.yml down
+# ============================================================================
+
+version: '3.8'
+
+networks:
+  skywalking-network:
+    driver: bridge
+
+volumes:
+  elasticsearch-data:
+    driver: local
+  skywalking-oap-data:
+    driver: local
+
+services:
+  # ==================== Elasticsearch ====================
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    container_name: health_elasticsearch_skywalking
+    hostname: elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - cluster.name=health-skywalking
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - xpack.security.enabled=false
+      - action.destructive_requires_name=true
+      - cluster.routing.allocation.disk.threshold_enabled=false
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - skywalking-network
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+
+  # ==================== SkyWalking OAP Server ====================
+  oap:
+    image: apache/skywalking-oap-server:10.0.1
+    container_name: health_skywalking_oap
+    hostname: oap
+    restart: unless-stopped
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    command:
+      - "-oap.experts.elasticsearch.addressChain=elasticsearch:9200"
+      - "-oap.experts.elasticsearch.user="
+      - "-oap.experts.elasticsearch.password="
+      - "-oap.server.port=12800"
+      - "-oap.metrics.publisher=gRPC"
+      - "-oap.metrics.dataCarrier.enableDatabaseSession=true"
+      - "-oap.storage.elasticsearch.useSearchV3=true"
+      - "-oap.storage.elasticsearch.shardsNumber=2"
+      - "-oap.storage.replicasNumber=1"
+      - "-oap.storage.indexReplicaNumber=1"
+      - "-oap.storage.indexFreshness=0.01"
+      - "-oap.enableDataKeeperExecutorService=false"
+    environment:
+      SW_STORAGE: elasticsearch
+      SW_STORAGE_ES_CLUSTER_NODES: elasticsearch:9200
+      JAVA_OPTS: "-Xms512m -Xmx512m"
+      SW_TELEMETRY: prometheus
+      SW_PROMETHEUS_FETCHER_ENABLED: "true"
+      SW_PROMETHEUS_ENDPOINT: http://prometheus:9090
+    volumes:
+      - skywalking-oap-data:/skywalking/oap
+    networks:
+      - skywalking-network
+    ports:
+      - "11800:11800"  # gRPC 接收器
+      - "12800:12800"  # HTTP 接收器
+      - "1234:1234"    # UI 端口
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:12800/healthcheck || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+
+  # ==================== SkyWalking UI ====================
+  ui:
+    image: apache/skywalking-ui:10.0.1
+    container_name: health_skywalking_ui
+    hostname: skywalking-ui
+    restart: unless-stopped
+    depends_on:
+      oap:
+        condition: service_healthy
+    environment:
+      SW_OAP_ADDRESS: http://oap:12800
+      SW_ZIPKIN_ADDRESS: http://oap:9411
+      SW_CORE_ZIPKIN_ENABLE: "true"
+    networks:
+      - skywalking-network
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.5'
+        reservations:
+          memory: 128M
+          cpus: '0.1'
+
+  # ==================== SkyWalking Agent (示例配置) ====================
+  # Agent 需要在应用服务中通过 volume 或 sidecar 方式注入
+  # 以下是 Agent 配置文件模板
+  # agent-config:
+  #   image: busybox
+  #   volumes:
+  #     - ./config/skywalking/agent.config:/skywalking/agent/config/agent.config:ro
+
+  # ==================== Zipkin (兼容层) ====================
+  zipkin:
+    image: openzipkin/zipkin:latest
+    container_name: health_zipkin
+    hostname: zipkin
+    restart: unless-stopped
+    environment:
+      STORAGE_TYPE: elasticsearch
+      ES_HOSTS: elasticsearch:9300
+    networks:
+      - skywalking-network
+    ports:
+      - "9411:9411"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.1'
+
+  # ==================== Jaeger (兼容层) ====================
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: health_jaeger
+    hostname: jaeger
+    restart: unless-stopped
+    environment:
+      COLLECTOR_ZIPKIN_HOST_PORT: :9412
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: elasticsearch
+      ES_SERVER_URLS: http://elasticsearch:9200
+    networks:
+      - skywalking-network
+    ports:
+      - "5775:5775/udp"     # accept zipkin.thrift over compact thrift protocol
+      - "6831:6831/udp"     # accept jaeger.thrift over compact thrift protocol
+      - "6832:6832/udp"     # accept jaeger.thrift over binary thrift protocol
+      - "5778:5778"         # serve configs
+      - "16686:16686"       # serve frontend
+      - "14268:14268"       # accept jaeger.thrift directly from clients
+      - "14250:14250"       # accept model.proto
+      - "9412:9412"         # Zipkin compatible endpoint
+      - "4317:4317"         # OTLP gRPC receiver
+      - "4318:4318"         # OTLP HTTP receiver
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.1'

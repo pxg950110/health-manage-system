@@ -1,49 +1,148 @@
+# ============================================================================
+# Prometheus 记录规则配置
+# Prometheus Recording Rules
+# ============================================================================
+
 groups:
-  - name: health_recording_rules
+  # ==================== 系统指标聚合 ====================
+  - name: system_recording
     interval: 30s
     rules:
-      # CPU使用率记录
+      # CPU 使用率
       - record: instance:cpu:usage:percent
-        expr: (100 - (avg by (instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100))
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
 
-      # 内存使用率记录
+      # 内存使用率
       - record: instance:memory:usage:percent
         expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
 
-      # 磁盘使用率记录
+      # 磁盘使用率
       - record: instance:disk:usage:percent
-        expr: (1 - (node_filesystem_avail_bytes{fstype!~"tmpfs|fuse.*"} / node_filesystem_size_bytes{fstype!~"tmpfs|fuse.*"})) * 100
+        expr: (1 - (node_filesystem_avail_bytes{fstype!="tmpfs"} / node_filesystem_size_bytes{fstype!="tmpfs"})) * 100
 
-      # 网络流量记录
-      - record: instance:network:in:bytes
+      # 网络入站流量
+      - record: instance:network:in:rate
         expr: rate(node_network_receive_bytes_total[5m])
 
-      - record: instance:network:out:bytes
+      # 网络出站流量
+      - record: instance:network:out:rate
         expr: rate(node_network_transmit_bytes_total[5m])
 
-      # 容器CPU使用率
+      # 磁盘读速率
+      - record: instance:disk:read:rate
+        expr: rate(node_disk_read_bytes_total[5m])
+
+      # 磁盘写速率
+      - record: instance:disk:write:rate
+        expr: rate(node_disk_written_bytes_total[5m])
+
+      # IO等待时间
+      - record: instance:cpu:iowait:percent
+        expr: rate(node_cpu_seconds_total{mode="iowait"}[5m]) * 100
+
+  # ==================== Redis 指标聚合 ====================
+  - name: redis_recording
+    interval: 30s
+    rules:
+      # Redis 内存使用率
+      - record: redis:memory:usage:percent
+        expr: (redis_memory_used_bytes / redis_memory_max_bytes) * 100
+
+      # Redis 连接使用率
+      - record: redis:connections:usage:percent
+        expr: (redis_connected_clients / redis_config_maxclients) * 100
+
+      # Redis 命令执行速率
+      - record: redis:commands:rate
+        expr: rate(redis_commands_processed_total[5m])
+
+      # Redis 键命中率
+      - record: redis:keyspace:hit:rate
+        expr: rate(redis_keyspace_hits_total[5m]) / (rate(redis_keyspace_hits_total[5m]) + rate(redis_keyspace_misses_total[5m])) * 100
+
+      # Redis 键过期速率
+      - record: redis:expired:rate
+        expr: rate(redis_expired_keys_total[5m])
+
+      # Redis 驱逐速率
+      - record: redis:evicted:rate
+        expr: rate(redis_evicted_keys_total[5m])
+
+  # ==================== Kafka 指标聚合 ====================
+  - name: kafka_recording
+    interval: 30s
+    rules:
+      # Kafka 消息生产速率
+      - record: kafka:producer:rate
+        expr: rate(kafka_producer_record_send_total[5m])
+
+      # Kafka 消息消费速率
+      - record: kafka:consumer:rate
+        expr: rate(kafka_consumer_records_consumed_total[5m])
+
+      # Kafka 消费组延迟
+      - record: kafka:consumergroup:lag
+        expr: kafka_consumergroup_lag
+
+      # Kafka 请求平均耗时
+      - record: kafka:request:latency:avg
+        expr: rate(kafka_network_request_avg_seconds_sum[5m]) / rate(kafka_network_request_avg_seconds_count[5m])
+
+  # ==================== 应用指标聚合 ====================
+  - name: application_recording
+    interval: 30s
+    rules:
+      # HTTP 请求速率
+      - record: http:request:rate
+        expr: rate(http_server_requests_seconds_count[5m])
+
+      # HTTP 错误率
+      - record: http:error:rate:percent
+        expr: rate(http_server_requests_seconds_count{status=~"5.."}[5m]) / rate(http_server_requests_seconds_count[5m]) * 100
+
+      # HTTP P95 响应时间
+      - record: http:response:p95
+        expr: histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[5m]))
+
+      # HTTP P99 响应时间
+      - record: http:response:p99
+        expr: histogram_quantile(0.99, rate(http_server_requests_seconds_bucket[5m]))
+
+      # JVM 堆内存使用率
+      - record: jvm:heap:usage:percent
+        expr: (jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"}) * 100
+
+      # JVM GC 时间占比
+      - record: jvm:gc:time:percent
+        expr: rate(jvm_gc_pause_seconds_sum[5m]) * 100
+
+      # JVM 线程数
+      - record: jvm:threads:count
+        expr: jvm_threads_current_threads
+
+  # ==================== 容器指标聚合 ====================
+  - name: container_recording
+    interval: 30s
+    rules:
+      # 容器 CPU 使用率
       - record: container:cpu:usage:percent
         expr: rate(container_cpu_usage_seconds_total{name!=""}[5m]) * 100
 
       # 容器内存使用率
       - record: container:memory:usage:percent
-        expr: (container_memory_usage_bytes{name!=""} / container_spec_memory_limit_bytes{name!=""}) * 100
+        expr: container_memory_usage_bytes{name!=""} / container_spec_memory_limit_bytes{name!=""} * 100
 
-  - name: health_aggregation_rules
-    interval: 30s
-    rules:
-      # 集群平均CPU
-      - record: cluster:cpu:usage:avg
-        expr: avg(instance:cpu:usage:percent)
+      # 容器网络入站速率
+      - record: container:network:in:rate
+        expr: rate(container_network_receive_bytes_total{name!=""}[5m])
 
-      # 集群平均内存
-      - record: cluster:memory:usage:avg
-        expr: avg(instance:memory:usage:percent)
+      # 容器网络出站速率
+        expr: rate(container_network_transmit_bytes_total{name!=""}[5m])
 
-      # 集群网络总入流量
-      - record: cluster:network:in:total
-        expr: sum(instance:network:in:bytes)
+      # 容器块IO读速率
+      - record: container:blockio:read:rate
+        expr: rate(container_fs_reads_bytes_total{name!=""}[5m])
 
-      # 集群网络总出流量
-      - record: cluster:network:out:total
-        expr: sum(instance:network:out:bytes)
+      # 容器块IO写速率
+      - record: container:blockio:write:rate
+        expr: rate(container_fs_writes_bytes_total{name!=""}[5m])

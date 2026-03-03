@@ -33,10 +33,10 @@ echo [OK] Docker Compose is available
 echo.
 
 REM 切换到docker目录
-cd /d "%~dp0..\.."
+cd /d "%~dp0.."
 
-echo [2/6] Starting Core Infrastructure (PostgreSQL, Redis, Nacos, Neo4j)...
-docker-compose -f docker-compose.infra.yml up -d
+echo [2/6] Starting Core Infrastructure (Redis, Nacos, Neo4j)...
+docker compose -f docker-compose.infra.yml up -d
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to start core infrastructure.
     pause
@@ -50,7 +50,7 @@ timeout /t 30 /nobreak >nul
 echo.
 
 echo [4/6] Starting Kafka (KRaft Single Node Mode)...
-docker-compose -f docker-compose.kafka-single.yml up -d
+docker compose -f docker-compose.kafka-kraft.yml up -d
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to start Kafka.
     pause
@@ -60,7 +60,7 @@ echo [OK] Kafka started
 echo.
 
 echo [5/6] Starting Monitoring System (Prometheus, Grafana)...
-docker-compose -f docker-compose.monitoring.yml up -d
+docker compose -f docker-compose.monitoring.yml up -d
 if %errorlevel% neq 0 (
     echo [ERROR] Failed to start monitoring system.
     pause
@@ -70,7 +70,7 @@ echo [OK] Monitoring system started
 echo.
 
 echo [6/6] Starting AI Platform (MLflow, TensorFlow Serving)...
-docker-compose -f docker-compose-ai.yml up -d
+docker compose -f docker-compose.ai.yml up -d
 if %errorlevel% neq 0 (
     echo [WARNING] Failed to start AI platform. Continuing...
 ) else (
@@ -107,12 +107,12 @@ echo.
 echo ============================================================
 echo.
 echo Useful Commands:
-echo   - View logs:    docker-compose -f docker-compose.infra.yml logs -f
-echo   - Stop all:     docker-compose -f docker-compose.infra.yml down
-echo                  docker-compose -f docker-compose.kafka-single.yml down
-echo                  docker-compose -f docker-compose.monitoring.yml down
-echo                  docker-compose -f docker-compose-ai.yml down
-echo   - Check status: docker-compose -f docker-compose.infra.yml ps
+echo   - View logs:    docker compose -f docker-compose.infra.yml logs -f
+echo   - Stop all:     docker compose -f docker-compose.infra.yml down
+echo                  docker compose -f docker-compose.kafka-kraft.yml down
+echo                  docker compose -f docker-compose.monitoring.yml down
+echo                  docker compose -f docker-compose.ai.yml down
+echo   - Check status: docker compose -f docker-compose.infra.yml ps
 echo.
 echo For detailed documentation, see: docker/docs/04-phase1-single-instances.md
 echo.

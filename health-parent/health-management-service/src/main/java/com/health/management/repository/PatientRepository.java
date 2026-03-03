@@ -32,15 +32,15 @@ public interface PatientRepository extends JpaRepository<Patient, Long>, JpaSpec
     @Query(value = "SELECT * FROM patients WHERE " +
            "(:name IS NULL OR name LIKE CONCAT('%', CAST(:name AS VARCHAR), '%')) AND " +
            "(:patientNo IS NULL OR patient_no LIKE CONCAT('%', CAST(:patientNo AS VARCHAR), '%')) AND " +
-           "(:phone IS NULL OR phone_number LIKE CONCAT('%', CAST(:phone AS VARCHAR), '%')) AND " +
-           "(:gender IS NULL OR gender_code = :gender) AND " +
+           "(:phone IS NULL OR phone LIKE CONCAT('%', CAST(:phone AS VARCHAR), '%')) AND " +
+           "(:gender IS NULL OR gender = :gender) AND " +
            "(:status IS NULL OR status = :status) AND " +
            "(:riskLevel IS NULL OR risk_level = :riskLevel)",
            countQuery = "SELECT COUNT(*) FROM patients WHERE " +
            "(:name IS NULL OR name LIKE CONCAT('%', CAST(:name AS VARCHAR), '%')) AND " +
            "(:patientNo IS NULL OR patient_no LIKE CONCAT('%', CAST(:patientNo AS VARCHAR), '%')) AND " +
-           "(:phone IS NULL OR phone_number LIKE CONCAT('%', CAST(:phone AS VARCHAR), '%')) AND " +
-           "(:gender IS NULL OR gender_code = :gender) AND " +
+           "(:phone IS NULL OR phone LIKE CONCAT('%', CAST(:phone AS VARCHAR), '%')) AND " +
+           "(:gender IS NULL OR gender = :gender) AND " +
            "(:status IS NULL OR status = :status) AND " +
            "(:riskLevel IS NULL OR risk_level = :riskLevel)",
            nativeQuery = true)

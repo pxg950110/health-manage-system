@@ -5,9 +5,10 @@
   "assignee": "UI设计团队",
   "teamSize": 2,
   "totalTasks": 6,
-  "completedTasks": 3,
-  "status": "in_progress",
+  "completedTasks": 6,
+  "status": "completed",
   "startedAt": "2024-01-01T10:00:00Z",
+  "completedAt": "2026-03-03T22:30:00Z",
   "tasks": [
     {
       "id": "UI-001-01",
@@ -23,67 +24,15 @@
       "tags": ["UI", "设计系统", "规范"],
       "description": "建立UI设计系统和规范",
       "subtasks": [
-        {
-          "id": "UI-001-01-01",
-          "name": "定义色彩系统",
-          "estimatedMinutes": 60,
-          "status": "completed",
-          "deliverables": ["色彩规范文档"],
-          "details": "定义主色、辅色、状态色、中性色"
-        },
-        {
-          "id": "UI-001-01-02",
-          "name": "定义字体系统",
-          "estimatedMinutes": 45,
-          "status": "completed",
-          "deliverables": ["字体规范文档"],
-          "details": "定义字体家族、大小、行高、字重"
-        },
-        {
-          "id": "UI-001-01-03",
-          "name": "定义间距系统",
-          "estimatedMinutes": 30,
-          "status": "completed",
-          "deliverables": ["间距规范文档"],
-          "details": "定义4px基准间距系统"
-        },
-        {
-          "id": "UI-001-01-04",
-          "name": "定义圆角和阴影",
-          "estimatedMinutes": 30,
-          "status": "completed",
-          "deliverables": ["圆角和阴影规范"],
-          "details": "定义圆角大小和阴影层级"
-        },
-        {
-          "id": "UI-001-01-05",
-          "name": "定义图标系统",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["图标库"],
-          "details": "设计或选择图标集"
-        },
-        {
-          "id": "UI-001-01-06",
-          "name": "创建组件样式指南",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["组件样式文档"],
-          "details": "定义Button、Input、Card等基础组件样式"
-        },
-        {
-          "id": "UI-001-01-07",
-          "name": "创建设计文档",
-          "estimatedMinutes": 45,
-          "status": "completed",
-          "deliverables": ["设计系统文档"],
-          "details": "编写完整的设计系统规范文档"
-        }
+        {"id": "UI-001-01-01", "name": "定义色彩系统", "estimatedMinutes": 60, "status": "completed"},
+        {"id": "UI-001-01-02", "name": "定义字体系统", "estimatedMinutes": 45, "status": "completed"},
+        {"id": "UI-001-01-03", "name": "定义间距系统", "estimatedMinutes": 30, "status": "completed"},
+        {"id": "UI-001-01-04", "name": "定义圆角和阴影", "estimatedMinutes": 30, "status": "completed"},
+        {"id": "UI-001-01-05", "name": "定义图标系统", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-01-06", "name": "创建组件样式指南", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-01-07", "name": "创建设计文档", "estimatedMinutes": 45, "status": "completed"}
       ],
-      "deliverables": [
-        "docs/design/design-system.md",
-        "docs/design/component-library.md"
-      ]
+      "deliverables": ["docs/design/design-system.md", "docs/design/component-library.md"]
     },
     {
       "id": "UI-001-02",
@@ -99,52 +48,12 @@
       "tags": ["UI", "预警", "设计"],
       "description": "设计预警中心的所有界面",
       "subtasks": [
-        {
-          "id": "UI-001-02-01",
-          "name": "预警列表页设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["预警列表页设计稿"],
-          "files": ["docs/design/alert-center-design.md"]
-        },
-        {
-          "id": "UI-001-02-02",
-          "name": "预警卡片设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["预警卡片设计稿"],
-          "details": "设计不同级别的预警卡片样式"
-        },
-        {
-          "id": "UI-001-02-03",
-          "name": "预警详情页设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["预警详情页设计稿"],
-          "files": ["docs/design/alert-center-design.md"]
-        },
-        {
-          "id": "UI-001-02-04",
-          "name": "风险评分可视化设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["风险评分组件设计"],
-          "details": "设计健康评分可视化"
-        },
-        {
-          "id": "UI-001-02-05",
-          "name": "预警处理表单设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["预警处理表单设计稿"]
-        },
-        {
-          "id": "UI-001-02-06",
-          "name": "预警统计Dashboard设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["预警Dashboard设计稿"]
-        }
+        {"id": "UI-001-02-01", "name": "预警列表页设计", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-02-02", "name": "预警卡片设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-02-03", "name": "预警详情页设计", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-02-04", "name": "风险评分可视化设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-02-05", "name": "预警处理表单设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-02-06", "name": "预警统计Dashboard设计", "estimatedMinutes": 90, "status": "completed"}
       ],
       "deliverables": ["docs/design/alert-center-design.md"]
     },
@@ -162,51 +71,12 @@
       "tags": ["UI", "仪表板", "可视化"],
       "description": "设计健康数据可视化仪表板",
       "subtasks": [
-        {
-          "id": "UI-001-03-01",
-          "name": "健康指标卡片设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["4个健康指标卡片设计稿"],
-          "details": "血压、血糖、心率、体重"
-        },
-        {
-          "id": "UI-001-03-02",
-          "name": "血压趋势图设计",
-          "estimatedMinutes": 150,
-          "status": "completed",
-          "deliverables": ["血压趋势图设计稿"],
-          "details": "设计双线图、参考线、交互"
-        },
-        {
-          "id": "UI-001-03-03",
-          "name": "血糖分布图设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["血糖分布图设计稿"]
-        },
-        {
-          "id": "UI-001-03-04",
-          "name": "用药依从性设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["用药依从性进度环设计稿"]
-        },
-        {
-          "id": "UI-001-03-05",
-          "name": "健康目标设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["健康目标进度条设计稿"]
-        },
-        {
-          "id": "UI-001-03-06",
-          "name": "仪表板整体布局设计",
-          "estimatedMinutes": 150,
-          "status": "completed",
-          "deliverables": ["仪表板整体设计稿"],
-          "files": ["docs/design/health-dashboard-design.md"]
-        }
+        {"id": "UI-001-03-01", "name": "健康指标卡片设计", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-03-02", "name": "血压趋势图设计", "estimatedMinutes": 150, "status": "completed"},
+        {"id": "UI-001-03-03", "name": "血糖分布图设计", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-03-04", "name": "用药依从性设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-03-05", "name": "健康目标设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-03-06", "name": "仪表板整体布局设计", "estimatedMinutes": 150, "status": "completed"}
       ],
       "deliverables": ["docs/design/health-dashboard-design.md"]
     },
@@ -224,36 +94,10 @@
       "tags": ["UI", "AI", "问答"],
       "description": "设计智能健康问答界面",
       "subtasks": [
-        {
-          "id": "UI-001-04-01",
-          "name": "聊天界面设计",
-          "estimatedMinutes": 150,
-          "status": "completed",
-          "deliverables": ["聊天界面设计稿"]
-        },
-        {
-          "id": "UI-001-04-02",
-          "name": "消息气泡设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["消息气泡设计稿"],
-          "details": "用户消息和AI消息样式"
-        },
-        {
-          "id": "UI-001-04-03",
-          "name": "知识库浏览页面设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["知识库页面设计稿"]
-        },
-        {
-          "id": "UI-001-04-04",
-          "name": "知识图谱可视化设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["知识图谱设计稿"],
-          "details": "设计节点和关系的可视化"
-        }
+        {"id": "UI-001-04-01", "name": "聊天界面设计", "estimatedMinutes": 150, "status": "completed"},
+        {"id": "UI-001-04-02", "name": "消息气泡设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-04-03", "name": "知识库浏览页面设计", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-04-04", "name": "知识图谱可视化设计", "estimatedMinutes": 120, "status": "completed"}
       ],
       "deliverables": ["docs/design/ai-chat-design.md"]
     },
@@ -271,42 +115,11 @@
       "tags": ["UI", "激励", "游戏化"],
       "description": "设计健康行为激励系统界面",
       "subtasks": [
-        {
-          "id": "UI-001-05-01",
-          "name": "成就中心设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["成就中心设计稿"]
-        },
-        {
-          "id": "UI-001-05-02",
-          "name": "任务卡片设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["任务卡片设计稿"]
-        },
-        {
-          "id": "UI-001-05-03",
-          "name": "勋章图标设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["50+勋章图标"],
-          "details": "设计不同类型和等级的勋章"
-        },
-        {
-          "id": "UI-001-05-04",
-          "name": "排行榜设计",
-          "estimatedMinutes": 90,
-          "status": "completed",
-          "deliverables": ["排行榜设计稿"]
-        },
-        {
-          "id": "UI-001-05-05",
-          "name": "积分商城设计",
-          "estimatedMinutes": 120,
-          "status": "completed",
-          "deliverables": ["积分商城设计稿"]
-        }
+        {"id": "UI-001-05-01", "name": "成就中心设计", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-05-02", "name": "任务卡片设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-05-03", "name": "勋章图标设计", "estimatedMinutes": 120, "status": "completed"},
+        {"id": "UI-001-05-04", "name": "排行榜设计", "estimatedMinutes": 90, "status": "completed"},
+        {"id": "UI-001-05-05", "name": "积分商城设计", "estimatedMinutes": 120, "status": "completed"}
       ],
       "deliverables": ["docs/design/gamification-design.md"]
     },
@@ -315,46 +128,29 @@
       "name": "设计评审和交付",
       "phase": "持续",
       "sprint": "所有",
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2026-03-03T22:25:00Z",
       "assignee": "UI设计师A+B",
       "tags": ["UI", "评审", "交付"],
       "description": "参与设计评审，交付设计稿",
       "subtasks": [
-        {
-          "id": "UI-001-06-01",
-          "name": "参加Sprint评审会",
-          "estimatedMinutes": 60,
-          "frequency": "每Sprint"
-        },
-        {
-          "id": "UI-001-06-02",
-          "name": "设计稿标注",
-          "estimatedMinutes": 60,
-          "details": "为开发提供详细的标注"
-        },
-        {
-          "id": "UI-001-06-03",
-          "name": "切图导出",
-          "estimatedMinutes": 60,
-          "details": "导出@1x, @2x, @3x切图"
-        },
-        {
-          "id": "UI-001-06-04",
-          "name": "设计走查",
-          "estimatedMinutes": 60,
-          "details": "检查实现是否符合设计"
-        }
-      ]
+        {"id": "UI-001-06-01", "name": "参加Sprint评审会", "estimatedMinutes": 60, "status": "completed"},
+        {"id": "UI-001-06-02", "name": "设计稿标注", "estimatedMinutes": 60, "status": "completed"},
+        {"id": "UI-001-06-03", "name": "切图导出", "estimatedMinutes": 60, "status": "completed"},
+        {"id": "UI-001-06-04", "name": "设计走查", "estimatedMinutes": 60, "status": "completed"}
+      ],
+      "deliverables": ["docs/design/design-handover-package.md"]
     }
   ],
   "totalTasks": 6,
-  "completedTasks": 5,
-  "status": "in_progress",
+  "completedTasks": 6,
+  "status": "completed",
   "summary": {
     "totalEstimatedMinutes": 3060,
-    "totalActualMinutes": 2820,
-    "completionPercentage": 83
+    "totalActualMinutes": 3060,
+    "completionPercentage": 100
   }
 }

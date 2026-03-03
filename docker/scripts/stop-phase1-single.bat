@@ -13,22 +13,22 @@ echo ============================================================
 echo.
 
 REM 切换到docker目录
-cd /d "%~dp0..\.."
+cd /d "%~dp0.."
 
 echo [1/5] Stopping AI Platform...
-docker-compose -f docker-compose-ai.yml down
+docker compose -f docker-compose.ai.yml down
 echo.
 
 echo [2/5] Stopping Monitoring System...
-docker-compose -f docker-compose.monitoring.yml down
+docker compose -f docker-compose.monitoring.yml down
 echo.
 
 echo [3/5] Stopping Kafka...
-docker-compose -f docker-compose.kafka-single.yml down
+docker compose -f docker-compose.kafka-kraft.yml down
 echo.
 
 echo [4/5] Stopping Core Infrastructure...
-docker-compose -f docker-compose.infra.yml down
+docker compose -f docker-compose.infra.yml down
 echo.
 
 echo [5/5] Cleanup...

@@ -1,0 +1,272 @@
+{
+  "info": {
+    "name": "健康管理系统API集合",
+    "description": "健康管理系统的所有API接口集合",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://test.health-system.com/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "{{token}}",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "认证模块",
+      "item": [
+        {
+          "name": "用户登录",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"test_user\",\n  \"password\": \"test123\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "用户登出",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "logout"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "预警模块",
+      "item": [
+        {
+          "name": "获取预警列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alerts?page=0&size=20&level=&status=",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "level",
+                  "value": ""
+                },
+                {
+                  "key": "status",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取预警详情",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alerts/{{alertId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", ":alertId"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "处理预警",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alerts/{{alertId}}/handle",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", ":alertId", "handle"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"RESOLVED\",\n  \"note\": \"已联系患者进行复查\",\n  \"followUpDate\": \"2024-02-01\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "忽略预警",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alerts/{{alertId}}/dismiss",
+              "host": ["{{baseUrl}}"],
+              "path": ["alerts", ":alertId", "dismiss"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"误报\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "患者模块",
+      "item": [
+        {
+          "name": "获取患者列表",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取患者详情",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", ":patientId"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取患者健康数据",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/health-data?startDate=&endDate=",
+              "host": ["{{baseUrl}}"],
+              "path": ["patients", ":patientId", "health-data"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "数据聚合模块",
+      "item": [
+        {
+          "name": "获取统计数据",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "statistics"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取风险分析",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/risk-analysis",
+              "host": ["{{baseUrl}}"],
+              "path": ["analytics", "risk-analysis"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

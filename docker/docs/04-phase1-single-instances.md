@@ -118,13 +118,13 @@
 cd docker
 
 # 启动核心基础设施
-docker-compose -f docker-compose.infra.yml up -d
+docker compose -f docker-compose.infra.yml up -d
 
 # 查看服务状态
-docker-compose -f docker-compose.infra.yml ps
+docker compose -f docker-compose.infra.yml ps
 
 # 查看日志
-docker-compose -f docker-compose.infra.yml logs -f
+docker compose -f docker-compose.infra.yml logs -f
 ```
 
 **验证:**
@@ -147,13 +147,13 @@ curl -u neo4j:health123 http://localhost:7474
 
 ```bash
 # 启动 Kafka (KRaft模式，无需ZooKeeper)
-docker-compose -f docker-compose.kafka-single.yml up -d
+docker compose -f docker-compose.kafka-kraft.yml up -d
 
 # 查看状态
-docker-compose -f docker-compose.kafka-single.yml ps
+docker compose -f docker-compose.kafka-kraft.yml ps
 
 # 查看日志
-docker-compose -f docker-compose.kafka-single.yml logs -f kafka
+docker compose -f docker-compose.kafka-kraft.yml logs -f kafka
 ```
 
 **KRaft模式说明:**
@@ -242,10 +242,10 @@ docker exec -it health_redis redis-cli BGSAVE
 
 ```bash
 # 启动监控系统
-docker-compose -f docker-compose.monitoring.yml up -d
+docker compose -f docker-compose.monitoring.yml up -d
 
 # 查看状态
-docker-compose -f docker-compose.monitoring.yml ps
+docker compose -f docker-compose.monitoring.yml ps
 ```
 
 **访问监控界面:**
@@ -266,10 +266,10 @@ docker-compose -f docker-compose.monitoring.yml ps
 
 ```bash
 # 启动AI平台
-docker-compose -f docker-compose-ai.yml up -d
+docker compose -f docker-compose-ai.yml up -d
 
 # 查看状态
-docker-compose -f docker-compose.ai.yml ps
+docker compose -f docker-compose.ai.yml ps
 ```
 
 **访问AI平台:**
@@ -291,19 +291,19 @@ echo Starting Health Management System Infrastructure...
 cd docker
 
 echo Starting core infrastructure...
-docker-compose -f docker-compose.infra.yml up -d
+docker compose -f docker-compose.infra.yml up -d
 
 echo Waiting for services to be ready...
 timeout /t 30 /nobreak
 
 echo Starting Kafka...
-docker-compose -f docker-compose.kafka-single.yml up -d
+docker compose -f docker-compose.kafka-kraft.yml up -d
 
 echo Starting monitoring...
-docker-compose -f docker-compose.monitoring.yml up -d
+docker compose -f docker-compose.monitoring.yml up -d
 
 echo Starting AI platform...
-docker-compose -f docker-compose-ai.yml up -d
+docker compose -f docker-compose-ai.yml up -d
 
 echo All services started!
 echo.
@@ -326,19 +326,19 @@ echo "Starting Health Management System Infrastructure..."
 cd docker
 
 echo "Starting core infrastructure..."
-docker-compose -f docker-compose.infra.yml up -d
+docker compose -f docker-compose.infra.yml up -d
 
 echo "Waiting for services to be ready..."
 sleep 30
 
 echo "Starting Kafka..."
-docker-compose -f docker-compose.kafka-single.yml up -d
+docker compose -f docker-compose.kafka-kraft.yml up -d
 
 echo "Starting monitoring..."
-docker-compose -f docker-compose.monitoring.yml up -d
+docker compose -f docker-compose.monitoring.yml up -d
 
 echo "Starting AI platform..."
-docker-compose -f docker-compose-ai.yml up -d
+docker compose -f docker-compose-ai.yml up -d
 
 echo "All services started!"
 echo ""
@@ -380,27 +380,27 @@ echo "- MLflow: http://localhost:5000"
 
 ```bash
 # 查看所有服务状态
-docker-compose -f docker-compose.infra.yml ps
-docker-compose -f docker-compose.kafka-single.yml ps
-docker-compose -f docker-compose.monitoring.yml ps
-docker-compose -f docker-compose.ai.yml ps
+docker compose -f docker-compose.infra.yml ps
+docker compose -f docker-compose.kafka-kraft.yml ps
+docker compose -f docker-compose.monitoring.yml ps
+docker compose -f docker-compose.ai.yml ps
 
 # 重启特定服务
-docker-compose -f docker-compose.infra.yml restart postgres
-docker-compose -f docker-compose.kafka-single.yml restart kafka
+docker compose -f docker-compose.infra.yml restart postgres
+docker compose -f docker-compose.kafka-kraft.yml restart kafka
 
 # 查看日志
-docker-compose -f docker-compose.infra.yml logs -f postgres
-docker-compose -f docker-compose.kafka-single.yml logs -f kafka
+docker compose -f docker-compose.infra.yml logs -f postgres
+docker compose -f docker-compose.kafka-kraft.yml logs -f kafka
 
 # 停止所有服务
-docker-compose -f docker-compose.infra.yml down
-docker-compose -f docker-compose.kafka-single.yml down
-docker-compose -f docker-compose.monitoring.yml down
-docker-compose -f docker-compose.ai.yml down
+docker compose -f docker-compose.infra.yml down
+docker compose -f docker-compose.kafka-kraft.yml down
+docker compose -f docker-compose.monitoring.yml down
+docker compose -f docker-compose.ai.yml down
 
 # 停止并删除数据
-docker-compose -f docker-compose.infra.yml down -v
+docker compose -f docker-compose.infra.yml down -v
 ```
 
 ### 数据备份
@@ -426,7 +426,7 @@ cat backup_YYYYMMDD.sql | docker exec -i health_postgres psql -U postgres
 
 # 恢复 Redis
 docker cp redis_backup_YYYYMMDD.rdb health_redis:/data/dump.rdb
-docker-compose -f docker-compose.infra.yml restart redis
+docker compose -f docker-compose.infra.yml restart redis
 ```
 
 ## 故障排除
@@ -441,8 +441,8 @@ docker logs health_kafka --tail 100
 docker exec health_kafka ls -la /var/lib/kafka/data/
 
 # 重新初始化 KRaft
-docker-compose -f docker-compose.kafka-single.yml down -v
-docker-compose -f docker-compose.kafka-single.yml up -d
+docker compose -f docker-compose.kafka-kraft.yml down -v
+docker compose -f docker-compose.kafka-kraft.yml up -d
 ```
 
 ### Redis 数据丢失
@@ -560,7 +560,7 @@ environment:
 ```
 docker/
 ├── docker-compose.infra.yml          # 核心基础设施
-├── docker-compose.kafka-single.yml   # Kafka单机(KRaft)
+├── docker-compose.kafka-kraft.yml   # Kafka单机(KRaft)
 ├── docker-compose.kafka.yml          # Kafka集群(3节点)
 ├── docker-compose.redis.yml          # Redis集群(6节点)
 ├── docker-compose.monitoring.yml     # 监控系统

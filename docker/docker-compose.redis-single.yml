@@ -1,0 +1,123 @@
+# ============================================================================
+# Redis 单节点部署配置 (单机模式 + RDB+AOF双持久化)
+# Single Node Redis Deployment with Dual Persistence
+# ============================================================================
+# 使用方式:
+#   启动: docker-compose -f docker-compose.redis-single.yml up -d
+#   停止: docker-compose -f docker-compose.redis-single.yml down
+#   清理: docker-compose -f docker-compose.redis-single.yml down -v
+# ============================================================================
+
+version: '3.8'
+
+networks:
+  redis-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+    driver: local
+  redisinsight-data:
+    driver: local
+
+services:
+  # ==================== Redis 单节点 ====================
+  redis:
+    image: redis:7.2-alpine
+    container_name: health_redis_single
+    hostname: redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --port 6379
+      --requirepass health123
+      --appendonly yes
+      --appendfilename "appendonly.aof"
+      --appendfsync everysec
+      --appendfsync-on-write-no
+      --save 900 1
+      --save 300 10
+      --save 60 10000
+      --rdbcompression yes
+      --rdbchecksum yes
+      --dbfilename dump.rdb
+      --maxmemory 512mb
+      --maxmemory-policy allkeys-lru
+      --lazyfree-lazy-eviction yes
+      --lazyfree-lazy-expire yes
+      --lazyfree-lazy-server-del yes
+      --replica-lazy-flush yes
+      --activedefrag yes
+      --active-defrag-ignore-bytes 100mb
+      --active-defrag-threshold-lower 10
+      --active-defrag-threshold-upper 100
+      --active-defrag-cycle-min 25
+      --active-defrag-cycle-max 75
+    volumes:
+      - redis-data:/data
+      - ./config/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    networks:
+      - redis-network
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "health123", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    sysctls:
+      - net.core.somaxconn=1024
+    deploy:
+      resources:
+        limits:
+          memory: 640M
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+  # ==================== Redis Insight (可视化管理工具) ====================
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: health_redisinsight_single
+    restart: unless-stopped
+    depends_on:
+      - redis
+    networks:
+      - redis-network
+    ports:
+      - "8001:8001"
+    volumes:
+      - redisinsight-data:/db
+    environment:
+      - RI_APP_HOST=0.0.0.0
+      - RI_APP_PORT=8001
+      - RI_DEFAULT_CONNECTION_URI=redis://:health123@redis:6379
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+        reservations:
+          memory: 128M
+
+  # ==================== Redis Commander (Web管理界面) ====================
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: health_redis_commander
+    restart: unless-stopped
+    depends_on:
+      - redis
+    networks:
+      - redis-network
+    ports:
+      - "8081:8081"
+    environment:
+      - REDIS_HOSTS=local:redis:6379:0:health123
+      - HTTP_USER=admin
+      - HTTP_PASSWORD=admin123
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+        reservations:
+          memory: 64M

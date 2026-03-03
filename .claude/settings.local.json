@@ -111,7 +111,15 @@
       "Bash(kubectl delete:*)",
       "Bash(jps:*)",
       "Bash(TOKEN=\"eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuYWNvcyIsImV4cCI6MTc3MjQ3MjMzMH0.B2QU5zoym6yH3pnupF_av1YKm8Ur7Y7yV2odhWrvimfkAYN9CmO8KDcXSrvnOISC\")",
-      "Bash(tail:*)"
+      "Bash(tail:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjU0ODMwNiwiZXhwIjoxNzcyNjM0NzA2fQ.f93g3FCwJ5gun3PHGNPtPbciy3UVj36ifX6rYcAFnGHj25W0qrg2uqc7FUF0GbCpOayItdb2v-qufrQ5MfyKgQ\")",
+      "Bash(copy phase1docker-compose.kafka-kraft.yml . /Y)",
+      "Bash(copy phase1docker-compose.redis-single.yml . /Y)",
+      "Bash(copy:*)",
+      "Bash(copy phase1docker-compose.ai.yml . /Y)",
+      "Bash(copy phase1docker-compose.skywalking.yml . /Y)",
+      "Bash(kill:*)",
+      "Bash(fuser:*)"
     ]
   }
 }

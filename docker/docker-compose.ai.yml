@@ -1,0 +1,266 @@
+# ============================================================================
+# AI 平台部署配置 (TensorFlow Serving + MLflow)
+# AI Platform Deployment
+# ============================================================================
+# 使用方式:
+#   启动: docker-compose -f docker-compose.ai.yml up -d
+#   停止: docker-compose -f docker-compose.ai.yml down
+# ============================================================================
+
+version: '3.8'
+
+networks:
+  ai-network:
+    driver: bridge
+
+volumes:
+  mlflow-data:
+    driver: local
+  postgres-mlflow-data:
+    driver: local
+  minio-data:
+    driver: local
+  tf-models:
+    driver: local
+
+services:
+  # ==================== PostgreSQL for MLflow ====================
+  postgres-mlflow:
+    image: postgres:15-alpine
+    container_name: health_postgres_mlflow
+    hostname: postgres-mlflow
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_PASSWORD: mlflow123
+      POSTGRES_DB: mlflow
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres-mlflow-data:/var/lib/postgresql/data
+    networks:
+      - ai-network
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+  # ==================== MinIO (对象存储) ====================
+  minio:
+    image: minio/minio:latest
+    container_name: health_minio
+    hostname: minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+      MINIO_DEFAULT_BUCKETS: mlflow,models,data
+    volumes:
+      - minio-data:/data
+    networks:
+      - ai-network
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+  # ==================== MLflow Server ====================
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.11.0
+    container_name: health_mlflow
+    hostname: mlflow
+    restart: unless-stopped
+    depends_on:
+      postgres-mlflow:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    command: >
+      mlflow server
+      --backend-store-uri postgresql://mlflow:mlflow123@postgres-mlflow:5432/mlflow
+      --default-artifact-root s3://mlflow/
+      --host 0.0.0.0
+      --port 5000
+    environment:
+      MLFLOW_TRACKING_URI: http://localhost:5000
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin123
+    networks:
+      - ai-network
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+
+  # ==================== TensorFlow Serving (CPU版本) ====================
+  tensorflow-serving:
+    image: tensorflow/serving:2.15.0-gpu
+    container_name: health_tensorflow_serving
+    hostname: tf-serving
+    restart: unless-stopped
+    runtime: nvidia
+    environment:
+      MODEL_NAME: health_prediction
+      MODEL_BASE_PATH: /models
+      NVIDIA_VISIBLE_DEVICES: all
+    volumes:
+      - tf-models:/models
+    networks:
+      - ai-network
+    ports:
+      - "8500:8500"  # gRPC
+      - "8501:8501"  # REST API
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/v1/models/health_prediction"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '2.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+
+  # ==================== TensorFlow Serving (CPU版本 - 备用) ====================
+  tensorflow-serving-cpu:
+    image: tensorflow/serving:2.15.0
+    container_name: health_tensorflow_serving_cpu
+    hostname: tf-serving-cpu
+    restart: unless-stopped
+    profiles:
+      - cpu-only
+    environment:
+      MODEL_NAME: health_prediction
+      MODEL_BASE_PATH: /models
+    volumes:
+      - tf-models:/models
+    networks:
+      - ai-network
+    ports:
+      - "8510:8500"  # gRPC
+      - "8511:8501"  # REST API
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '2.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+
+  # ==================== Jupyter Lab ====================
+  jupyter:
+    image: jupyter/tensorflow-notebook:latest
+    container_name: health_jupyter
+    hostname: jupyter
+    restart: unless-stopped
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      JUPYTER_TOKEN: jupyter123
+      GRANT_SUDO: "yes"
+      NB_UID: 1000
+      NB_GID: 100
+    volumes:
+      - ../../notebooks:/home/jovyan/work
+      - tf-models:/home/jovyan/models
+    networks:
+      - ai-network
+    ports:
+      - "8888:8888"
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '2.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+
+  # ==================== Redis Cache (MLflow缓存) ====================
+  redis-mlflow:
+    image: redis:7.2-alpine
+    container_name: health_redis_mlflow
+    hostname: redis-mlflow
+    restart: unless-stopped
+    command: >
+      redis-server
+      --port 6379
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --save ""
+      --appendonly no
+    networks:
+      - ai-network
+    ports:
+      - "6380:6379"
+    deploy:
+      resources:
+        limits:
+          memory: 300M
+          cpus: '0.5'
+        reservations:
+          memory: 128M
+          cpus: '0.1'
+
+  # ==================== MLflow UI (Nginx反向代理) ====================
+  mlflow-proxy:
+    image: nginx:alpine
+    container_name: health_mlflow_proxy
+    hostname: mlflow-proxy
+    restart: unless-stopped
+    depends_on:
+      - mlflow
+    volumes:
+      - ./config/nginx/mlflow.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - ai-network
+    ports:
+      - "5001:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: '0.2'
+        reservations:
+          memory: 64M
+          cpus: '0.1'

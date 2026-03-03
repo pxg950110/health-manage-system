@@ -1,74 +1,114 @@
+# ============================================================================
+# Prometheus 告警规则配置
+# Prometheus Alert Rules
+# ============================================================================
+
 groups:
-  - name: health_system_alerts
+  # ==================== 系统资源告警 ====================
+  - name: system_alerts
     interval: 30s
     rules:
-      # 服务可用性告警
-      - alert: ServiceDown
-        expr: up == 0
+      # CPU 使用率告警
+      - alert: HighCPUUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+          category: system
+        annotations:
+          summary: "CPU使用率过高"
+          description: "实例 {{ $labels.instance }} CPU使用率超过80% (当前值: {{ $value }}%)"
+
+      - alert: CriticalCPUUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 95
+        for: 2m
+        labels:
+          severity: critical
+          category: system
+        annotations:
+          summary: "CPU使用率严重过高"
+          description: "实例 {{ $labels.instance }} CPU使用率超过95% (当前值: {{ $value }}%)"
+
+      # 内存使用率告警
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          category: system
+        annotations:
+          summary: "内存使用率过高"
+          description: "实例 {{ $labels.instance }} 内存使用率超过80% (当前值: {{ $value }}%)"
+
+      - alert: CriticalMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 95
+        for: 2m
+        labels:
+          severity: critical
+          category: system
+        annotations:
+          summary: "内存使用率严重过高"
+          description: "实例 {{ $labels.instance }} 内存使用率超过95% (当前值: {{ $value }}%)"
+
+      # 磁盘使用率告警
+      - alert: HighDiskUsage
+        expr: (1 - (node_filesystem_avail_bytes{fstype!="tmpfs"} / node_filesystem_size_bytes{fstype!="tmpfs"})) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          category: system
+        annotations:
+          summary: "磁盘使用率过高"
+          description: "实例 {{ $labels.instance }} 挂载点 {{ $labels.mountpoint }} 磁盘使用率超过80% (当前值: {{ $value }}%)"
+
+      - alert: CriticalDiskUsage
+        expr: (1 - (node_filesystem_avail_bytes{fstype!="tmpfs"} / node_filesystem_size_bytes{fstype!="tmpfs"})) * 100 > 95
+        for: 2m
+        labels:
+          severity: critical
+          category: system
+        annotations:
+          summary: "磁盘使用率严重过高"
+          description: "实例 {{ $labels.instance }} 挂载点 {{ $labels.mountpoint }} 磁盘使用率超过95% (当前值: {{ $value }}%)"
+
+      # 磁盘IO等待时间告警
+      - alert: HighDiskIOWait
+        expr: rate(node_cpu_seconds_total{mode="iowait"}[5m]) * 100 > 20
+        for: 5m
+        labels:
+          severity: warning
+          category: system
+        annotations:
+          summary: "磁盘IO等待时间过长"
+          description: "实例 {{ $labels.instance }} IO等待时间超过20% (当前值: {{ $value }}%)"
+
+  # ==================== Redis 告警 ====================
+  - name: redis_alerts
+    interval: 30s
+    rules:
+      # Redis 下线告警
+      - alert: RedisDown
+        expr: redis_up == 0
         for: 1m
         labels:
           severity: critical
-          category: availability
+          category: redis
         annotations:
-          summary: "服务 {{ $labels.job }} 宕机"
-          description: "{{ $labels.instance }} 的服务 {{ $labels.job }} 已宕机超过1分钟"
+          summary: "Redis 服务离线"
+          description: "Redis 实例 {{ $labels.instance }} 已离线"
 
-      # 高CPU使用率告警
-      - alert: HighCPUUsage
-        expr: (100 - (avg by (instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)) > 80
+      # Redis 内存使用率告警
+      - alert: RedisHighMemoryUsage
+        expr: (redis_memory_used_bytes / redis_memory_max_bytes) * 100 > 80
         for: 5m
         labels:
           severity: warning
-          category: resource
+          category: redis
         annotations:
-          summary: "CPU使用率过高"
-          description: "{{ $labels.instance }} CPU使用率超过80%，当前值: {{ $value }}%"
+          summary: "Redis 内存使用率过高"
+          description: "Redis 实例 {{ $labels.instance }} 内存使用率超过80% (当前值: {{ $value }}%)"
 
-      # 高内存使用率告警
-      - alert: HighMemoryUsage
-        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
-        for: 5m
-        labels:
-          severity: warning
-          category: resource
-        annotations:
-          summary: "内存使用率过高"
-          description: "{{ $labels.instance }} 内存使用率超过85%，当前值: {{ $value }}%"
-
-      # 磁盘空间告警
-      - alert: DiskSpaceLow
-        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 < 20
-        for: 5m
-        labels:
-          severity: warning
-          category: storage
-        annotations:
-          summary: "磁盘空间不足"
-          description: "{{ $labels.instance }} 根分区可用空间低于20%，当前值: {{ $value }}%"
-
-      # 容器状态告警
-      - alert: ContainerNotRunning
-        expr: cadvisor_container_last_seen{name!=""} < time() - 300
-        for: 5m
-        labels:
-          severity: warning
-          category: container
-        annotations:
-          summary: "容器异常停止"
-          description: "容器 {{ $labels.name }} 已停止运行"
-
-      # Kafka消费者延迟告警
-      - alert: KafkaConsumerLag
-        expr: kafka_consumergroup_lag > 1000
-        for: 5m
-        labels:
-          severity: warning
-          category: kafka
-        annotations:
-          summary: "Kafka消费延迟过高"
-          description: "消费者组 {{ $labels.consumergroup }} 在主题 {{ $labels.topic }} 的延迟超过1000条"
-
-      # Redis连接数告警
+      # Redis 连接数告警
       - alert: RedisHighConnections
         expr: redis_connected_clients / redis_config_maxclients * 100 > 80
         for: 5m
@@ -76,43 +116,149 @@ groups:
           severity: warning
           category: redis
         annotations:
-          summary: "Redis连接数过高"
-          description: "Redis实例 {{ $labels.instance }} 连接数使用率超过80%"
+          summary: "Redis 连接数过高"
+          description: "Redis 实例 {{ $labels.instance }} 连接数超过80% (当前值: {{ $value }}%)"
 
-  - name: prometheus_alerts
+      # Redis 拒绝连接告警
+      - alert: RedisRejectedConnections
+        expr: rate(redis_rejected_connections_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+          category: redis
+        annotations:
+          summary: "Redis 拒绝连接"
+          description: "Redis 实例 {{ $labels.instance }} 正在拒绝连接"
+
+      # Redis 键过期告警
+      - alert: RedisHighExpiredKeys
+        expr: rate(redis_expired_keys_total[5m]) > 100
+        for: 5m
+        labels:
+          severity: info
+          category: redis
+        annotations:
+          summary: "Redis 键过期率高"
+          description: "Redis 实例 {{ $labels.instance }} 键过期率过高 (当前值: {{ $value }} keys/s)"
+
+  # ==================== Kafka 告警 ====================
+  - name: kafka_alerts
     interval: 30s
     rules:
-      # Prometheus自身告警
-      - alert: PrometheusConfigReloadFailed
-        expr: prometheus_config_last_reload_successful == 0
+      # Kafka 消息积压告警
+      - alert: KafkaHighConsumerLag
+        expr: kafka_consumergroup_lag > 10000
         for: 5m
         labels:
           severity: warning
-          category: prometheus
+          category: kafka
         annotations:
-          summary: "Prometheus配置重载失败"
-          description: "Prometheus配置文件重载失败"
+          summary: "Kafka 消费组延迟过高"
+          description: "Kafka 消费组 {{ $labels.consumergroup }} 在主题 {{ $labels.topic }} 分区 {{ $labels.partition }} 延迟超过10000 (当前值: {{ $value }})"
 
-      - alert: PrometheusNotificationQueueFull
-        expr: prometheus_notifications_queue_length > 100
-        for: 5m
-        labels:
-          severity: warning
-          category: prometheus
-        annotations:
-          summary: "Prometheus通知队列积压"
-          description: "Prometheus通知队列长度超过100"
-
-  - name: alertmanager_alerts
-    interval: 30s
-    rules:
-      # AlertManager自身告警
-      - alert: AlertmanagerConfigInvalid
-        expr: alertmanager_config_last_reload_successful == 0
-        for: 5m
+      # Kafka 下线告警
+      - alert: KafkaDown
+        expr: kafka_brokers < 1
+        for: 1m
         labels:
           severity: critical
-          category: alertmanager
+          category: kafka
         annotations:
-          summary: "AlertManager配置无效"
-          description: "AlertManager配置文件重载失败"
+          summary: "Kafka Broker 离线"
+          description: "Kafka 集群 Broker 数量不足 (当前值: {{ $value }})"
+
+      # Kafka 消息吞吐量告警
+      - alert: KafkaLowThroughput
+        expr: rate(kafka_producer_record_send_total[5m]) < 10
+        for: 10m
+        labels:
+          severity: info
+          category: kafka
+        annotations:
+          summary: "Kafka 消息吞吐量低"
+          description: "Kafka 消息生产速率过低 (当前值: {{ $value }} msg/s)"
+
+  # ==================== 应用服务告警 ====================
+  - name: application_alerts
+    interval: 30s
+    rules:
+      # 服务下线告警
+      - alert: ServiceDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+          category: application
+        annotations:
+          summary: "应用服务离线"
+          description: "服务 {{ $labels.job }} 实例 {{ $labels.instance }} 已离线"
+
+      # 高错误率告警
+      - alert: HighErrorRate
+        expr: rate(http_server_requests_seconds_count{status=~"5.."}[5m]) / rate(http_server_requests_seconds_count[5m]) * 100 > 5
+        for: 5m
+        labels:
+          severity: warning
+          category: application
+        annotations:
+          summary: "服务错误率过高"
+          description: "服务 {{ $labels.job }} 错误率超过5% (当前值: {{ $value }}%)"
+
+      # 高响应时间告警
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+          category: application
+        annotations:
+          summary: "服务响应时间过长"
+          description: "服务 {{ $labels.job }} P95响应时间超过1秒 (当前值: {{ $value }}s)"
+
+      # GC 时间过长告警
+      - alert: LongGcTime
+        expr: rate(jvm_gc_pause_seconds_sum[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          category: application
+        annotations:
+          summary: "JVM GC 时间过长"
+          description: "服务 {{ $labels.job }} GC 时间占比过高 (当前值: {{ $value }})"
+
+  # ==================== 容器告警 ====================
+  - name: container_alerts
+    interval: 30s
+    rules:
+      # 容器 CPU 使用率告警
+      - alert: ContainerHighCPU
+        expr: rate(container_cpu_usage_seconds_total{name!=""}[5m]) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          category: container
+        annotations:
+          summary: "容器 CPU 使用率过高"
+          description: "容器 {{ $labels.name }} CPU使用率超过80% (当前值: {{ $value }}%)"
+
+      # 容器内存使用率告警
+      - alert: ContainerHighMemory
+        expr: container_memory_usage_bytes{name!=""} / container_spec_memory_limit_bytes{name!=""} * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          category: container
+        annotations:
+          summary: "容器内存使用率过高"
+          description: "容器 {{ $labels.name }} 内存使用率超过80% (当前值: {{ $value }}%)"
+
+      # 容器 OOMKilled 告警
+      - alert: ContainerOOMKilled
+        expr: increase(container_tasks_state{name!="", state="oomkilled"}[5m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+          category: container
+        annotations:
+          summary: "容器发生 OOM"
+          description: "容器 {{ $labels.name }} 发生内存溢出被杀死"
