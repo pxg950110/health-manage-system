@@ -192,8 +192,8 @@
 
 ## 🔗 相关文档
 
-- [需求分析文档](./表模型管理和AI模型管理需求分析.md)
-- [数据库设计文档](../../database/migrations/V1.0.8__model_management.sql)
+- [需求分析文档](表模型管理和AI模型管理需求分析.md)
+- [数据库设计文档](../../../database/migrations/V1.0.8__model_management.sql)
 - [API接口文档](http://localhost:8080/swagger-ui.html)
 
 ---

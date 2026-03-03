@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   screenshot-service:
-    build: .
+    build:
+      context: ../screenshot-service
+      dockerfile: ./services/screenshot-service.Dockerfile
     container_name: screenshot-service
     ports:
       - "3001:3001"
