@@ -13,110 +13,117 @@
   "tasks": [
     {
       "id": "PHASE1-001",
-      "name": "Kafka集群部署",
+      "name": "Kafka单机部署",
       "phase": 1,
       "sprint": 1,
       "status": "pending",
       "priority": "P0",
       "assignee": "DevOps工程师",
-      "estimatedHours": 5,
+      "estimatedHours": 2,
       "actualHours": 0,
       "progress": 0,
       "startDate": "2026-03-11",
-      "dueDate": "2026-03-15",
+      "dueDate": "2026-03-12",
       "dependencies": [],
       "subtasks": [
         {
           "id": "PHASE1-001-01",
-          "name": "准备3台服务器",
+          "name": "准备单台服务器",
           "status": "pending",
-          "estimatedHours": 1,
+          "estimatedHours": 0.3,
           "completedAt": null
         },
         {
           "id": "PHASE1-001-02",
-          "name": "安装ZooKeeper集群",
+          "name": "安装Kafka(KRaft模式)",
           "status": "pending",
-          "estimatedHours": 1.5,
+          "estimatedHours": 0.8,
           "completedAt": null
         },
         {
           "id": "PHASE1-001-03",
-          "name": "安装Kafka集群",
+          "name": "创建Topic",
           "status": "pending",
-          "estimatedHours": 1.5,
+          "estimatedHours": 0.3,
           "completedAt": null
         },
         {
           "id": "PHASE1-001-04",
-          "name": "创建Topic",
+          "name": "配置持久化和日志",
           "status": "pending",
-          "estimatedHours": 0.5,
+          "estimatedHours": 0.3,
           "completedAt": null
         },
         {
           "id": "PHASE1-001-05",
-          "name": "配置监控",
+          "name": "配置基础监控",
           "status": "pending",
-          "estimatedHours": 0.5,
+          "estimatedHours": 0.3,
           "completedAt": null
         }
       ],
       "checklist": [
-        "3节点ZooKeeper正常运行",
-        "3节点Kafka正常运行",
+        "Kafka单机服务正常运行(KRaft模式)",
         "Topic创建成功",
         "生产者消费者测试通过",
-        "监控指标采集正常"
+        "数据持久化配置完成",
+        "JMX监控指标采集正常"
       ],
       "blockers": [],
-      "notes": []
+      "notes": ["使用KRaft模式替代ZooKeeper，简化部署"]
     },
     {
       "id": "PHASE1-002",
-      "name": "Redis集群升级",
+      "name": "Redis单机部署",
       "phase": 1,
       "sprint": 1,
       "status": "pending",
       "priority": "P0",
       "assignee": "后端工程师",
-      "estimatedHours": 3,
+      "estimatedHours": 1.5,
       "actualHours": 0,
       "progress": 0,
       "startDate": "2026-03-11",
-      "dueDate": "2026-03-13",
+      "dueDate": "2026-03-12",
       "dependencies": [],
       "subtasks": [
         {
           "id": "PHASE1-002-01",
-          "name": "部署6节点Redis Cluster",
+          "name": "安装Redis单机服务",
           "status": "pending",
-          "estimatedHours": 1.5,
+          "estimatedHours": 0.5,
           "completedAt": null
         },
         {
           "id": "PHASE1-002-02",
-          "name": "配置持久化",
+          "name": "配置RDB+AOF持久化",
           "status": "pending",
           "estimatedHours": 0.5,
           "completedAt": null
         },
         {
           "id": "PHASE1-002-03",
-          "name": "实现分布式锁",
+          "name": "配置内存淘汰策略",
           "status": "pending",
-          "estimatedHours": 1,
+          "estimatedHours": 0.3,
+          "completedAt": null
+        },
+        {
+          "id": "PHASE1-002-04",
+          "name": "实现基础分布式锁",
+          "status": "pending",
+          "estimatedHours": 0.2,
           "completedAt": null
         }
       ],
       "checklist": [
-        "6节点Redis Cluster正常运行",
-        "故障转移测试通过",
-        "性能测试达标",
-        "分布式锁实现完成"
+        "Redis单机服务正常运行",
+        "RDB和AOF持久化配置完成",
+        "内存策略配置完成",
+        "基础分布式锁实现完成"
       ],
       "blockers": [],
-      "notes": []
+      "notes": ["单机模式，使用RDB+AOF双持久化保证数据安全"]
     },
     {
       "id": "PHASE1-003",
@@ -390,7 +397,7 @@
     "inProgress": 0,
     "completed": 0,
     "blocked": 0,
-    "totalEstimatedHours": 32,
+    "totalEstimatedHours": 27.5,
     "totalActualHours": 0,
     "overallProgress": 0
   }
