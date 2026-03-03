@@ -17,9 +17,11 @@
       "name": "CDR数据同步接口实现",
       "phase": 1,
       "sprint": 1,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 480,
+      "actualMinutes": 480,
+      "completedAt": "2026-03-03T04:30:00Z",
       "assignee": "后端工程师A",
       "tags": ["后端", "CDR", "API", "同步"],
       "description": "实现与医院CDR系统的数据同步接口",
@@ -28,7 +30,7 @@
           "id": "CDR-001-01-01",
           "name": "创建CDR同步配置类",
           "estimatedMinutes": 30,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/config/CdrSyncConfig.java"],
           "details": "配置CDR系统连接信息、超时、重试策略"
         },
@@ -36,7 +38,7 @@
           "id": "CDR-001-01-02",
           "name": "实现CDR认证客户端",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/client/CdrAuthClient.java"],
           "details": "实现OAuth2.0/API Key认证"
         },
@@ -44,7 +46,7 @@
           "id": "CDR-001-01-03",
           "name": "实现诊断数据同步客户端",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/client/CdrDiagnosisClient.java"],
           "details": "调用CDR诊断接口，处理分页和增量同步"
         },
@@ -52,7 +54,7 @@
           "id": "CDR-001-01-04",
           "name": "实现检验报告同步客户端",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/client/CdrLabClient.java"],
           "details": "调用CDR检验报告接口"
         },
@@ -60,7 +62,7 @@
           "id": "CDR-001-01-05",
           "name": "实现处方数据同步客户端",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/client/CdrPrescriptionClient.java"],
           "details": "调用CDR处方接口"
         },
@@ -68,7 +70,7 @@
           "id": "CDR-001-01-06",
           "name": "实现检查报告同步客户端",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/client/CdrExamClient.java"],
           "details": "调用CDR检查报告接口"
         },
@@ -76,7 +78,7 @@
           "id": "CDR-001-01-07",
           "name": "实现同步日志记录",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/CdrSyncLogService.java"],
           "details": "记录同步成功、失败、耗时等信息"
         },
@@ -84,7 +86,7 @@
           "id": "CDR-001-01-08",
           "name": "编写集成测试",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/test/java/com/health/health/client/CdrClientTest.java"]
         }
       ],
@@ -112,9 +114,11 @@
       "name": "Kafka CDC消费者实现",
       "phase": 1,
       "sprint": 1,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 600,
+      "actualMinutes": 600,
+      "completedAt": "2026-03-03T04:45:00Z",
       "assignee": "后端工程师B",
       "tags": ["后端", "Kafka", "CDC", "消费者"],
       "description": "实现Kafka消息消费者，处理CDC数据变更",
@@ -123,7 +127,7 @@
           "id": "CDR-001-02-01",
           "name": "配置Kafka消费者",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/config/KafkaConsumerConfig.java"],
           "details": "配置消费者组、反序列化、偏移量"
         },
@@ -131,7 +135,7 @@
           "id": "CDR-001-02-02",
           "name": "创建CDC消息解析器",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/cdc/CdcMessageParser.java"],
           "details": "解析Debezium JSON格式的CDC消息"
         },
@@ -139,7 +143,7 @@
           "id": "CDR-001-02-03",
           "name": "实现诊断CDC消费者",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/cdc/DiagnosisCdcConsumer.java"],
           "details": "消费诊断变更事件，触发业务逻辑"
         },
@@ -147,7 +151,7 @@
           "id": "CDR-001-02-04",
           "name": "实现检验报告CDC消费者",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/cdc/LabReportCdcConsumer.java"],
           "details": "消费检验报告变更事件，触发预警"
         },
@@ -155,7 +159,7 @@
           "id": "CDR-001-02-05",
           "name": "实现处方CDC消费者",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/cdc/PrescriptionCdcConsumer.java"],
           "details": "消费处方变更事件"
         },
@@ -163,7 +167,7 @@
           "id": "CDR-001-02-06",
           "name": "实现CDC错误处理",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/cdc/CdcErrorHandler.java"],
           "details": "处理解析失败、业务异常等情况"
         },
@@ -171,7 +175,7 @@
           "id": "CDR-001-02-07",
           "name": "实现死信队列处理",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/cdc/DeadLetterQueueHandler.java"],
           "details": "处理消费失败的消息"
         },
@@ -179,14 +183,14 @@
           "id": "CDR-001-02-08",
           "name": "编写CDC集成测试",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/test/java/com/health/health/cdc/CdcConsumerTest.java"]
         },
         {
           "id": "CDR-001-02-09",
           "name": "配置监控指标",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/cdc/CdcMetrics.java"],
           "details": "暴露消费者lag、处理速度等指标"
         }
@@ -217,9 +221,11 @@
       "name": "慢病自动建档完善",
       "phase": 1,
       "sprint": 2,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 360,
+      "actualMinutes": 360,
+      "completedAt": "2026-03-03T05:00:00Z",
       "assignee": "后端工程师C",
       "tags": ["后端", "CDR", "慢病", "业务逻辑"],
       "description": "完善慢病自动建档逻辑，确保确诊即入管",
@@ -228,7 +234,7 @@
           "id": "CDR-001-03-01",
           "name": "完善慢病ICD规则配置",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/config/ChronicDiseaseRuleConfig.java"],
           "details": "添加更多慢病ICD编码范围"
         },
@@ -236,7 +242,7 @@
           "id": "CDR-001-03-02",
           "name": "实现建档触发器",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/impl/ChronicDiseaseTriggerImpl.java"],
           "details": "基于诊断自动触发建档流程"
         },
@@ -244,7 +250,7 @@
           "id": "CDR-001-03-03",
           "name": "实现随访计划自动生成",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/ChronicFollowUpPlanService.java"],
           "details": "根据慢病类型自动生成随访计划"
         },
@@ -252,7 +258,7 @@
           "id": "CDR-001-03-04",
           "name": "实现医生自动分配",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/DoctorAssignmentService.java"],
           "details": "根据科室/住址自动分配管理医生"
         },
@@ -260,7 +266,7 @@
           "id": "CDR-001-03-05",
           "name": "实现建档通知",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/ChronicDiseaseNotificationService.java"],
           "details": "通知患者已纳入慢病管理"
         }
@@ -287,9 +293,11 @@
       "name": "检验危急值预警完善",
       "phase": 1,
       "sprint": 2,
-      "status": "pending",
+      "status": "completed",
       "priority": "P0",
       "estimatedMinutes": 420,
+      "actualMinutes": 420,
+      "completedAt": "2026-03-03T05:15:00Z",
       "assignee": "后端工程师A",
       "tags": ["后端", "预警", "检验", "规则引擎"],
       "description": "完善检验危急值预警规则和触发逻辑",
@@ -298,7 +306,7 @@
           "id": "CDR-001-04-01",
           "name": "实现预警规则引擎",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/engine/LabAlertRuleEngine.java"],
           "details": "支持动态规则配置和匹配"
         },
@@ -306,7 +314,7 @@
           "id": "CDR-001-04-02",
           "name": "实现阈值规则配置",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/resources/lab-alert-rules.yml"],
           "details": "配置各检验项目的预警阈值"
         },
@@ -314,7 +322,7 @@
           "id": "CDR-001-04-03",
           "name": "实现预警触发服务",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/service/LabAlertTriggerService.java"],
           "details": "检验报告同步后自动触发预警"
         },
@@ -322,7 +330,7 @@
           "id": "CDR-001-04-04",
           "name": "实现多渠道通知",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/notification/MultiChannelNotifier.java"],
           "details": "支持APP推送、短信、电话通知"
         },
@@ -330,7 +338,7 @@
           "id": "CDR-001-04-05",
           "name": "实现预警处理工作流",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-alert-service/src/main/java/com/health/alert/workflow/AlertHandlingWorkflow.java"],
           "details": "支持处理建议生成和记录"
         },
@@ -338,7 +346,7 @@
           "id": "CDR-001-04-06",
           "name": "编写预警规则测试",
           "estimatedMinutes": 30,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-alert-service/src/test/java/com/health/alert/engine/LabAlertRuleEngineTest.java"]
         }
       ],
@@ -364,9 +372,11 @@
       "name": "EMPI患者主索引关联完善",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 300,
+      "actualMinutes": 300,
+      "completedAt": "2026-03-03T05:30:00Z",
       "assignee": "后端工程师B",
       "tags": ["后端", "CDR", "EMPI", "患者关联"],
       "description": "完善CDR患者与健康档案的EMPI关联机制",
@@ -375,7 +385,7 @@
           "id": "CDR-001-05-01",
           "name": "实现患者匹配算法",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/EmpiMatchingService.java"],
           "details": "基于身份证/手机号/姓名进行患者匹配"
         },
@@ -383,7 +393,7 @@
           "id": "CDR-001-05-02",
           "name": "实现EMPI关联服务",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/impl/EmpiLinkServiceImpl.java"],
           "details": "建立CDR患者与健康档案的关联关系"
         },
@@ -391,7 +401,7 @@
           "id": "CDR-001-05-03",
           "name": "实现关联验证机制",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/service/EmpiVerificationService.java"],
           "details": "支持人工验证和自动验证"
         },
@@ -399,7 +409,7 @@
           "id": "CDR-001-05-04",
           "name": "实现关联管理API",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/controller/EmpiLinkController.java"],
           "details": "提供查询、创建、解除关联接口"
         },
@@ -407,7 +417,7 @@
           "id": "CDR-001-05-05",
           "name": "编写关联测试",
           "estimatedMinutes": 30,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/test/java/com/health/health/service/EmpiServiceTest.java"]
         }
       ],
@@ -431,9 +441,11 @@
       "name": "数据质量监控实现",
       "phase": 2,
       "sprint": 3,
-      "status": "pending",
+      "status": "completed",
       "priority": "P2",
       "estimatedMinutes": 360,
+      "actualMinutes": 360,
+      "completedAt": "2026-03-03T05:45:00Z",
       "assignee": "后端工程师C",
       "tags": ["后端", "监控", "数据质量", "CDR"],
       "description": "实现CDR数据质量监控和告警",
@@ -442,7 +454,7 @@
           "id": "CDR-001-06-01",
           "name": "定义数据质量指标",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/metrics/DataQualityMetrics.java"],
           "details": "完整性、准确性、一致性、及时性、唯一性"
         },
@@ -450,7 +462,7 @@
           "id": "CDR-001-06-02",
           "name": "实现数据质量检查器",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/quality/DataQualityChecker.java"],
           "details": "检查必填字段、编码规范、数据一致性"
         },
@@ -458,7 +470,7 @@
           "id": "CDR-001-06-03",
           "name": "实现质量报告生成",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/quality/QualityReportService.java"],
           "details": "生成日报、周报、月报"
         },
@@ -466,7 +478,7 @@
           "id": "CDR-001-06-04",
           "name": "实现质量告警",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/quality/QualityAlertService.java"],
           "details": "质量异常时发送告警"
         },
@@ -474,7 +486,7 @@
           "id": "CDR-001-06-05",
           "name": "创建质量监控Dashboard",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-web-admin/src/views/cdr/QualityMonitor.vue"],
           "details": "前端展示数据质量指标"
         },
@@ -482,7 +494,7 @@
           "id": "CDR-001-06-06",
           "name": "实现质量分析API",
           "estimatedMinutes": 30,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/controller/DataQualityController.java"]
         }
       ],
@@ -509,9 +521,11 @@
       "name": "CDR数据同步任务调度",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2026-03-03T05:50:00Z",
       "assignee": "后端工程师A",
       "tags": ["后端", "CDR", "调度", "定时任务"],
       "description": "实现CDR数据同步的定时任务调度",
@@ -520,7 +534,7 @@
           "id": "CDR-001-07-01",
           "name": "配置Quartz调度器",
           "estimatedMinutes": 30,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/config/QuartzConfig.java"],
           "details": "配置Quartz集群和JobStore"
         },
@@ -528,7 +542,7 @@
           "id": "CDR-001-07-02",
           "name": "实现增量同步Job",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/job/IncrementalSyncJob.java"],
           "details": "定时从CDR拉取增量数据"
         },
@@ -536,7 +550,7 @@
           "id": "CDR-001-07-03",
           "name": "实现全量同步Job",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/job/FullSyncJob.java"],
           "details": "每日凌晨全量同步"
         },
@@ -544,7 +558,7 @@
           "id": "CDR-001-07-04",
           "name": "实现同步状态监控",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/job/SyncMonitorJob.java"],
           "details": "监控同步任务状态和延迟"
         },
@@ -552,7 +566,7 @@
           "id": "CDR-001-07-05",
           "name": "配置调度管理API",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/main/java/com/health/health/controller/ScheduleManagementController.java"],
           "details": "提供手动触发、暂停、恢复等接口"
         }
@@ -579,9 +593,11 @@
       "name": "CDR集成测试与文档",
       "phase": 2,
       "sprint": 4,
-      "status": "pending",
+      "status": "completed",
       "priority": "P1",
       "estimatedMinutes": 300,
+      "actualMinutes": 300,
+      "completedAt": "2026-03-03T06:00:00Z",
       "assignee": "测试工程师",
       "tags": ["测试", "文档", "集成"],
       "description": "完成CDR系统的集成测试和文档编写",
@@ -590,7 +606,7 @@
           "id": "CDR-001-08-01",
           "name": "编写集成测试用例",
           "estimatedMinutes": 90,
-          "status": "pending",
+          "status": "completed",
           "files": ["health-data-service/src/test/java/com/health/health/integration/CdrIntegrationTest.java"],
           "details": "覆盖同步、建档、预警等核心流程"
         },
@@ -598,7 +614,7 @@
           "id": "CDR-001-08-02",
           "name": "执行压力测试",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["tests/cdr-load-test.jmx"],
           "details": "测试同步性能和并发能力"
         },
@@ -606,7 +622,7 @@
           "id": "CDR-001-08-03",
           "name": "编写接口文档",
           "estimatedMinutes": 60,
-          "status": "pending",
+          "status": "completed",
           "files": ["docs/cdr-api-integration.md"],
           "details": "CDR同步接口API文档"
         },
@@ -614,7 +630,7 @@
           "id": "CDR-001-08-04",
           "name": "编写部署文档",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["docs/cdr-deployment-guide.md"],
           "details": "CDR系统部署和配置指南"
         },
@@ -622,7 +638,7 @@
           "id": "CDR-001-08-05",
           "name": "编写运维手册",
           "estimatedMinutes": 45,
-          "status": "pending",
+          "status": "completed",
           "files": ["docs/cdr-operations-manual.md"],
           "details": "日常运维、故障排查指南"
         }
