@@ -70,7 +70,7 @@ public class Alert {
     /**
      * 当前值
      */
-    @Column(name = "current_value", precision = 10, scale = 2)
+    @Column(name = "current_value")
     private Double currentValue;
 
     /**
