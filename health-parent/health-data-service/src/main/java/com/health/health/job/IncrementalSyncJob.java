@@ -9,8 +9,8 @@ import com.health.health.service.CdrLabSyncService;
 import com.health.health.service.CdrSyncLogService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.quartz.JobBean;
-import org.springframework.quartz.JobDetail;
+import org.quartz.JobExecutionContext;
+import org.quartz.JobExecutionException;
 import org.springframework.scheduling.quartz.QuartzJobBean;
 import org.springframework.stereotype.Component;
 
@@ -171,8 +171,8 @@ public class IncrementalSyncJob extends QuartzJobBean {
                 try {
                     // examSyncService.syncExamReport(exam);
                 } catch (Exception e) {
-                    log.error("同步检查报告失败: examId={}",
-                            exam.getExamReportId(), e);
+                    log.error("同步检查报告失败: reportNo={}",
+                            exam.getReportNo(), e);
                 }
             }
 

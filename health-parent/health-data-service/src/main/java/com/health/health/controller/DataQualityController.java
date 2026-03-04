@@ -1,6 +1,6 @@
 package com.health.health.controller;
 
-import com.health.common.api.Result;
+import com.health.common.dto.Result;
 import com.health.health.quality.DataQualityChecker;
 import com.health.health.quality.DataQualityChecker.DataQualityReport;
 import com.health.health.quality.QualityAlertService;

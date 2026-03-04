@@ -30,13 +30,18 @@ public interface FollowUpRecordRepository extends JpaRepository<FollowUpRecord, 
         @Param("end") LocalDateTime end
     );
 
-    @Query("SELECT f FROM FollowUpRecord f WHERE " +
-           "f.followerId = :followerId " +
-           "ORDER BY f.followUpDate DESC")
-    List<FollowUpRecord> findByFollowerId(@Param("followerId") Long followerId);
+    // 注释掉此方法，因为 followerId 是 @Transient 字段
+    // @Query("SELECT f FROM FollowUpRecord f WHERE " +
+    //        "f.followerId = :followerId " +
+    //        "ORDER BY f.followUpDate DESC")
+    // List<FollowUpRecord> findByFollowerId(@Param("followerId") Long followerId);
 
     long countByPatientId(Long patientId);
 
-    @Query("SELECT COUNT(f) FROM FollowUpRecord f WHERE f.status = :status AND f.nextFollowUpDate <= :date")
-    long countByStatusAndNextFollowUpDateBefore(@Param("status") String status, @Param("date") LocalDateTime date);
+    // 注释掉此方法，因为 status 和 nextFollowUpDate 是 @Transient 字段
+    // @Query("SELECT COUNT(f) FROM FollowUpRecord f WHERE f.status = :status AND f.nextFollowUpDate <= :date")
+    // long countByStatusAndNextFollowUpDateBefore(@Param("status") String status, @Param("date") LocalDateTime date);
+    
+    // 替代方案：按随访日期统计
+    long countByFollowUpDateBefore(LocalDateTime date);
 }

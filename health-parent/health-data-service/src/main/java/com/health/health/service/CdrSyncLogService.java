@@ -139,6 +139,79 @@ public class CdrSyncLogService {
     }
 
     /**
+     * 获取最后一次成功同步时间（所有数据类型）
+     *
+     * @return 最后成功同步时间
+     */
+    public LocalDateTime getLastSuccessSyncTime() {
+        return cdrSyncLogRepository.findFirstByStatusOrderByEndTimeDesc("success")
+                .map(CdrSyncLog::getEndTime)
+                .orElse(null);
+    }
+
+    /**
+     * 获取今日同步次数
+     *
+     * @return 今日同步次数
+     */
+    public int getTodaySyncCount() {
+        LocalDateTime startOfDay = LocalDateTime.now().toLocalDate().atStartOfDay();
+        return cdrSyncLogRepository.countByCreatedTimeAfter(startOfDay);
+    }
+
+    /**
+     * 创建同步日志
+     */
+    public Long createSyncLog(String dataType, String syncType, String status, int totalCount, int successCount, long duration) {
+        CdrSyncLog syncLog = new CdrSyncLog();
+        syncLog.setDataType(dataType);
+        syncLog.setSyncType(syncType);
+        syncLog.setStatus(status);
+        syncLog.setTotalCount(totalCount);
+        syncLog.setSuccessCount(successCount);
+        syncLog.setFailedCount(totalCount - successCount);
+        syncLog.setStartTime(LocalDateTime.now().minusSeconds((int) duration));
+        syncLog.setEndTime(LocalDateTime.now());
+        syncLog.setCreatedTime(LocalDateTime.now());
+
+        CdrSyncLog saved = cdrSyncLogRepository.save(syncLog);
+        log.info("创建同步日志: id={}, dataType={}, status={}", saved.getId(), dataType, status);
+        return saved.getId();
+    }
+
+    /**
+     * 获取最后一次同步时间
+     */
+    public LocalDateTime getLastSyncTime(String dataType) {
+        return getLastSuccessSyncTime(dataType);
+    }
+
+    /**
+     * 按类型获取最后成功同步时间
+     */
+    public LocalDateTime getLastSuccessSyncTimeByType(String dataType) {
+        return getLastSuccessSyncTime(dataType);
+    }
+
+    /**
+     * 获取今日同步日志
+     */
+    public List<CdrSyncLog> getTodaySyncLogs() {
+        LocalDateTime startOfDay = LocalDateTime.now().toLocalDate().atStartOfDay();
+        return cdrSyncLogRepository.findByCreatedTimeAfter(startOfDay);
+    }
+
+    /**
+     * 获取最近的同步日志（简化版）
+     *
+     * @param limit 返回数量
+     * @return 同步日志列表
+     */
+    public List<CdrSyncLog> getRecentSyncLogs(int limit) {
+        return cdrSyncLogRepository.findTopNByOrderByCreatedTimeDesc(limit);
+    }
+
+    /**
      * 获取同步统计
      *
      * @param dataType 数据类型
@@ -156,7 +229,7 @@ public class CdrSyncLogService {
 
         stats.setSuccessCount((int) successCount);
         stats.setFailedCount((int) failedCount);
-        stats.setSuccessRate(recentLogs.isEmpty() ? 0 : (successCount * 100 / recentLogs.size()));
+        stats.setSuccessRate(recentLogs.isEmpty() ? 0 : (int)(successCount * 100 / recentLogs.size()));
 
         LocalDateTime lastSyncTime = getLastSuccessSyncTime(dataType);
         stats.setLastSyncTime(lastSyncTime);

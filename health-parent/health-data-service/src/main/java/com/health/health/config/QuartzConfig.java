@@ -2,6 +2,8 @@ package com.health.health.config;
 
 import org.quartz.Scheduler;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.quartz.SchedulerFactoryBean;
@@ -14,6 +16,8 @@ import java.util.Properties;
  * 配置Quartz集群和JobStore
  */
 @Configuration
+@ConditionalOnClass(name = "org.quartz.Scheduler")
+@ConditionalOnProperty(name = "quartz.enabled", havingValue = "true", matchIfMissing = false)
 public class QuartzConfig {
 
     @Value("${quartz.enabled:true}")

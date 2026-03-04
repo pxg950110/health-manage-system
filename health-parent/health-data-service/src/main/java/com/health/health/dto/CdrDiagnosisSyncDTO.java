@@ -18,6 +18,11 @@ import java.time.LocalDateTime;
 public class CdrDiagnosisSyncDTO {
 
     /**
+     * 诊断ID（唯一标识）
+     */
+    private String diagnosisId;
+
+    /**
      * 患者ID（CDR系统中的患者标识）
      */
     @NotBlank(message = "患者ID不能为空")

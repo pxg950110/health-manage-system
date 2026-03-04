@@ -129,10 +129,79 @@ cd services && ./start-all.sh
 ### 🔥 立即处理 (P0)
 
 - [x] **导入测试数据** - 已完成 (37 个 SQL 文件)
-- [ ] **启动后端服务** - 解决 503 错误
-  ```bash
-  docker-compose -f docker-compose.infra.yml up -d
-  ```
+- [x] **修复 Management Service 启动问题** - 已完成
+  - 修复了 `FollowUpRecordRepository` 中的 `@Transient` 字段查询问题
+- [x] **启动后端服务** - 大部分完成
+  - ✅ Gateway (8080)
+  - ✅ Auth Service (8081)
+  - ✅ User Service (8082)
+  - ✅ Management Service (8086) - 已修复
+  - ✅ Gamification Service (8087)
+  - ✅ Alert Service (8088)
+  - ✅ Questionnaire Service (8084)
+  - ❌ Data Service (8083) - **编译中**: 需要修复多个 API 兼容性问题
+
+### 📌 Data Service 修复进展
+
+**编译错误 (Lombok 注解处理器问题)**:
+- `DoctorAssignmentService`: 找不到 `log` 变量 (已有 @Slf4j)
+- `PatientDisease`: 找不到 `getId()`, `getNotes()` 方法 (已有 @Data)
+- `IcdCodeValidateResultDTO`: 找不到 `builder()` 方法 (已有 @Builder)
+
+**可能原因**:
+- Maven 编译器插件配置问题
+- Lombok 注解处理器路径配置冲突
+
+**建议修复**:
+```bash
+# 清理并重新安装
+cd E:\appData\health-manager-system\health-parent
+mvn clean install -DskipTests
+```
+
+**已创建的缺失类**:
+- ✅ `FollowUpPlan` 实体
+- ✅ `FollowUpTask` 实体
+- ✅ `Doctor` 实体
+- ✅ `FollowUpPlanRepository`
+- ✅ `FollowUpTaskRepository`
+- ✅ `DoctorRepository`
+- ✅ `LabReportSyncResult` DTO
+- ✅ `BatchLabReportSyncResult` DTO
+
+**已添加的服务方法** (`CdrLabSyncService`):
+- ✅ `syncLabReport(String reportId)`
+- ✅ `syncLabReportAndCheckAlert(Object cdcData)`
+- ✅ `syncLabReports(LocalDate, LocalDate)` - 新增
+- ✅ `syncLabReport(CdrLabReportSyncDTO)`
+- ✅ `batchSyncLabReport(List<CdrLabReportSyncDTO>)`
+- ✅ `getPatientLabHistory(...)`
+- ✅ `getLabReportDetail(...)`
+- ✅ `getLabReportResults(...)`
+- ✅ `getLabResultTrend(...)`
+- ✅ `getAbnormalResults(...)`
+- ✅ `getLatestLabReports(...)`
+- ✅ `deleteLabReport(...)`
+
+**已修复的导入问题**:
+- ✅ `com.health.common.api.Result` → `com.health.common.dto.Result`
+- ✅ `org.springframework.quartz` → `org.quartz`
+- ✅ `KafkaHeaders.RECEIVED_PARTITION_ID` → `KafkaHeaders.RECEIVED_PARTITION`
+- ✅ `SimpleClientHttpRequestFactory.setConnectTimeout(long)` → `Duration`
+- ✅ `Scheduler.getJobState()` → `Scheduler.getTriggerState()`
+- ✅ `CdrExamReportSyncDTO.getExamReportId()` → `getReportNo()`
+
+**已添加的 Repository 方法**:
+- ✅ `CdrSyncLogRepository.findFirstByStatusOrderByEndTimeDesc()`
+- ✅ `CdrSyncLogRepository.countByCreatedTimeAfter()`
+- ✅ `CdrSyncLogRepository.findTopNByOrderByCreatedTimeDesc()`
+- ✅ `CdrSyncLogRepository.findAllByOrderByCreatedTimeDesc()`
+- ✅ `PatientDiseaseRepository.findByAssignedDoctorIdIsNullAndIsActiveTrue()`
+- ✅ `PatientDiseaseRepository.countByAssignedDoctorId()`
+
+**已添加的实体字段**:
+- ✅ `PatientDisease.assignedDoctorId`
+- ✅ `PatientDisease.assignedTime`
 
 ### 📌 高优先级 (P1)
 

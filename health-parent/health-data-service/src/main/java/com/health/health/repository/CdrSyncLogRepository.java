@@ -97,4 +97,39 @@ public interface CdrSyncLogRepository extends JpaRepository<CdrSyncLog, Long> {
      * @return 删除数量
      */
     Long deleteByCreatedTimeBefore(LocalDateTime before);
+
+    /**
+     * 根据状态查询最后一次同步
+     *
+     * @param status 状态
+     * @return 同步日志
+     */
+    Optional<CdrSyncLog> findFirstByStatusOrderByEndTimeDesc(String status);
+
+    /**
+     * 统计指定时间之后的日志数量
+     *
+     * @param after 时间点
+     * @return 数量
+     */
+    int countByCreatedTimeAfter(LocalDateTime after);
+
+    List<CdrSyncLog> findByCreatedTimeAfter(LocalDateTime after);
+
+    /**
+     * 查询最近N条同步日志
+     *
+     * @param pageable 分页参数
+     * @return 同步日志列表
+     */
+    @Query("SELECT s FROM CdrSyncLog s ORDER BY s.createdTime DESC LIMIT :limit")
+    List<CdrSyncLog> findTopNByOrderByCreatedTimeDesc(@Param("limit") int limit);
+
+    /**
+     * 查询所有同步日志（按创建时间倒序）
+     *
+     * @param pageable 分页参数
+     * @return 同步日志分页
+     */
+    Page<CdrSyncLog> findAllByOrderByCreatedTimeDesc(Pageable pageable);
 }

@@ -26,7 +26,7 @@ public class CdcErrorHandler {
      */
     public void handleConsumerException(Message<?> message, Exception exception) {
         String topic = (String) message.getHeaders().get(KafkaHeaders.RECEIVED_TOPIC);
-        Integer partition = (Integer) message.getHeaders().get(KafkaHeaders.RECEIVED_PARTITION_ID);
+        Integer partition = (Integer) message.getHeaders().get(KafkaHeaders.RECEIVED_PARTITION);
         Long offset = (Long) message.getHeaders().get(KafkaHeaders.OFFSET);
 
         log.error("CDC消费异常: topic={}, partition={}, offset={}, payload={}",

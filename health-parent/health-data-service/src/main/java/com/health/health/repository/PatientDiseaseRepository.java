@@ -12,4 +12,6 @@ public interface PatientDiseaseRepository extends JpaRepository<PatientDisease, 
     List<PatientDisease> findByUserIdOrderByDiagnosisDateDesc(Long userId);
     List<PatientDisease> findByUserIdAndIsActiveTrue(Long userId);
     List<PatientDisease> findByDiseaseId(Long diseaseId);
+    List<PatientDisease> findByAssignedDoctorIdIsNullAndIsActiveTrue();
+    Long countByAssignedDoctorId(Long doctorId);
 }

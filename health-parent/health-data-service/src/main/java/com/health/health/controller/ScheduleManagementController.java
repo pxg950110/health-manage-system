@@ -1,6 +1,6 @@
 package com.health.health.controller;
 
-import com.health.common.api.Result;
+import com.health.common.dto.Result;
 import com.health.health.job.SyncMonitorJob.SyncHealthStatus;
 import com.health.health.quality.DataQualityChecker.DataQualityReport;
 import com.health.health.quality.QualityReportService;
@@ -178,7 +178,11 @@ public class ScheduleManagementController {
 
                     Map<String, Object> jobStatus = new HashMap<>();
                     jobStatus.put("key", jobKey.toString());
-                    jobStatus.put("paused", !scheduler.getJobState(jobKey).equals(Trigger.TriggerState.NORMAL));
+                    
+                    // 使用 getTriggerState 而不是 getJobState
+                    Trigger.TriggerState triggerState = scheduler.getTriggerState(triggerKey);
+                    jobStatus.put("paused", triggerState != Trigger.TriggerState.NORMAL);
+                    jobStatus.put("state", triggerState.name());
 
                     if (trigger != null) {
                         jobStatus.put("previousFireTime", trigger.getPreviousFireTime());

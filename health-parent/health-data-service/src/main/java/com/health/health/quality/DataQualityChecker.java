@@ -180,7 +180,7 @@ public class DataQualityChecker {
         // 检查及时性（24小时内）
         LocalDateTime threshold = LocalDateTime.now().minusHours(24);
         long timelyReports = allReports.stream()
-                .filter(r -> r.getReportDate() != null && r.getReportDate().isAfter(threshold))
+                .filter(r -> r.getReportDate() != null && r.getReportDate().atStartOfDay().isAfter(threshold))
                 .count();
 
         report.addMetric(DataQualityMetrics.timeliness(

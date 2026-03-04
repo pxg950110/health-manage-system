@@ -35,6 +35,12 @@ public class PatientDisease {
 
     private LocalDateTime firstDiagnosedAt;
 
+    @Column(name = "assigned_doctor_id")
+    private Long assignedDoctorId;
+
+    @Column(name = "assigned_time")
+    private LocalDateTime assignedTime;
+
     @Column(updatable = false)
     private LocalDateTime createdAt;
 

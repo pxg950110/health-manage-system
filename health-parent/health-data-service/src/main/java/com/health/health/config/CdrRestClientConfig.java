@@ -1,18 +1,18 @@
 package com.health.health.config;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.web.client.ClientHttpRequestFactories;
-import org.springframework.boot.web.client.ClientHttpRequestFactorySettings;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpRequest;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
+import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.util.CollectionUtils;
 import org.springframework.web.client.RestTemplate;
 
+import java.io.IOException;
 import java.time.Duration;
 import java.util.Collections;
 
@@ -32,8 +32,8 @@ public class CdrRestClientConfig {
 
         // 配置超时
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
-        requestFactory.setConnectTimeout(Duration.ofSeconds(cdrSyncConfig.getConnectTimeout()).toMillis());
-        requestFactory.setReadTimeout(Duration.ofSeconds(cdrSyncConfig.getReadTimeout()).toMillis());
+        requestFactory.setConnectTimeout(Duration.ofSeconds(cdrSyncConfig.getConnectTimeout()));
+        requestFactory.setReadTimeout(Duration.ofSeconds(cdrSyncConfig.getReadTimeout()));
 
         restTemplate.setRequestFactory(requestFactory);
 
@@ -54,11 +54,7 @@ public class CdrRestClientConfig {
         }
 
         @Override
-        public org.springframework.http.client.ClientHttpRequest intercept(
-                org.springframework.http.client.ClientHttpRequest request,
-                byte[] body,
-                org.springframework.http.client.ClientHttpRequestExecution execution) throws java.io.IOException {
-
+        public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution) throws IOException {
             // 添加认证头
             HttpHeaders headers = request.getHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -88,7 +84,6 @@ public class CdrRestClientConfig {
 
         private String getOAuthToken() {
             // TODO: 实现OAuth2 token获取逻辑
-            // 这里可以集成OAuth2客户端或从缓存获取token
             return null;
         }
     }
