@@ -1,0 +1,218 @@
+{
+  "taskId": "TASK-CHECK-001",
+  "taskName": "任务检查报告",
+  "generatedAt": "2026-03-04T23:45:00Z",
+  "summary": {
+    "totalTaskFiles": 17,
+    "totalIssues": 15,
+    "highPriority": 1,
+    "mediumPriority": 6,
+    "lowPriority": 3,
+    "fixed": 4,
+    "blocked": 1
+  },
+  "files": [
+    {
+      "file": "tasks-test-data.json",
+      "totalTasks": 28,
+      "completedTasks": 13,
+      "pendingTasks": 15,
+      "status": "in_progress",
+      "completionRate": 46,
+      "pendingItems": []
+    },
+    {
+      "file": "tasks-phase1.json",
+      "totalTasks": 7,
+      "completedTasks": 7,
+      "pendingTasks": 0,
+      "status": "completed",
+      "completionRate": 100
+    },
+    {
+      "file": "tasks-frontend.json",
+      "status": "documented",
+      "pendingItems": [
+        {
+          "id": "FE-001",
+          "name": "标签页切换功能不显示",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "FE-002",
+          "name": "添加移动端侧边栏菜单按钮",
+          "priority": "low",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "file": "tasks-backend.json",
+      "status": "documented"
+    },
+    {
+      "file": "tasks-api-testing.json",
+      "status": "documented"
+    },
+    {
+      "file": "tasks-qa.json",
+      "status": "documented"
+    },
+    {
+      "file": "tasks-database-testing.json",
+      "status": "documented"
+    },
+    {
+      "file": "tasks-cdr-integration.json",
+      "status": "documented"
+    },
+    {
+      "file": "tasks-architect.json",
+      "status": "documented"
+    },
+    {
+      "file": "tasks-business-analyst.json",
+      "status": "documented"
+    },
+    {
+      "file": "tasks-ui-designer.json",
+      "status": "documented"
+    },
+    {
+      "file": "test-tasks.json",
+      "totalTasks": 69,
+      "categories": 13,
+      "status": "documented"
+    },
+    {
+      "file": "frontend-backend-issues.json",
+      "totalIssues": 15,
+      "fixed": 3,
+      "pending": 11,
+      "blocked": 1,
+      "pendingItems": [
+        {
+          "id": 21,
+          "title": "后端: 添加测试数据以支持前端功能测试",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": 22,
+          "title": "前端: 修复标签页切换功能不显示问题",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": 23,
+          "title": "后端: 检查患者列表API返回空数据的原因",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": 35,
+          "title": "前后端: Dashboard点击功能端到端测试",
+          "priority": "high",
+          "status": "blocked",
+          "blockingReason": "health-auth-service未在Nacos中注册实例"
+        }
+      ]
+    }
+  ],
+  "services": {
+    "backend": {
+      "status": "partially_running",
+      "services": [
+        {
+          "name": "api-gateway",
+          "port": 8080,
+          "status": "running"
+        },
+        {
+          "name": "health-auth-service",
+          "port": 8081,
+          "status": "running"
+        },
+        {
+          "name": "health-user-service",
+          "port": 8082,
+          "status": "running"
+        },
+        {
+          "name": "health-management-service",
+          "port": 8086,
+          "status": "running"
+        },
+        {
+          "name": "health-questionnaire-service",
+          "port": 8088,
+          "status": "running"
+        },
+        {
+          "name": "health-data-service",
+          "port": null,
+          "status": "starting"
+        },
+        {
+          "name": "health-gamification-service",
+          "port": null,
+          "status": "starting"
+        }
+      ]
+    },
+    "frontend": {
+      "url": "http://localhost:3000",
+      "status": "running",
+      "framework": "Vue 3 + Vite"
+    },
+    "infrastructure": {
+      "nacos": {
+        "port": 8848,
+        "status": "running"
+      },
+      "postgres": {
+        "port": 5432,
+        "status": "running"
+      },
+      "redis": {
+        "port": 6379,
+        "status": "running"
+      },
+      "kafka": {
+        "port": 9092,
+        "status": "running"
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "priority": "P0",
+      "action": "完成测试数据构建任务",
+      "items": ["TEST-DATA-001-10", "TEST-DATA-001-11", "TEST-DATA-001-12"],
+      "reason": "测试数据不完整导致API测试无法通过"
+    },
+    {
+      "priority": "P0",
+      "action": "导入SQL测试数据到数据库",
+      "reason": "患者列表为空导致功能无法测试"
+    },
+    {
+      "priority": "P1",
+      "action": "修复前端标签页切换功能",
+      "reason": "影响用户体验"
+    },
+    {
+      "priority": "P1",
+      "action": "验证并更新API端点路径",
+      "reason": "部分API测试使用错误路径"
+    }
+  ],
+  "nextSteps": [
+    "1. 导入tests/test-data/sql/*.sql到PostgreSQL数据库",
+    "2. 验证患者数据加载",
+    "3. 完成端到端Dashboard测试",
+    "4. 修复前端标签页问题",
+    "5. 继续完成测试数据构建剩余任务"
+  ]
+}

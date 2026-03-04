@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-03-04T14:35:39.214Z",
+  "testName": "Chrome DevTools Protocol API Test",
+  "summary": {
+    "total": 6,
+    "passed": 3,
+    "failed": 3
+  },
+  "tests": [
+    {
+      "category": "page",
+      "name": "前端页面加载",
+      "status": "passed",
+      "timestamp": "2026-03-04T14:35:43.643Z",
+      "screenshot": "E:\\appData\\health-manager-system\\tests\\test-results\\chrome-devtools-screenshots\\01-frontend-loaded.png"
+    },
+    {
+      "category": "auth",
+      "name": "登录测试",
+      "status": "failed",
+      "timestamp": "2026-03-04T14:35:46.362Z",
+      "error": "Cannot read properties of undefined (reading 'hasUsername')"
+    },
+    {
+      "category": "dashboard",
+      "name": "Dashboard检查",
+      "status": "failed",
+      "timestamp": "2026-03-04T14:35:49.868Z",
+      "error": "Cannot read properties of undefined (reading 'statCardsCount')"
+    },
+    {
+      "category": "interaction",
+      "name": "统计卡片点击事件",
+      "status": "failed",
+      "timestamp": "2026-03-04T14:35:49.870Z",
+      "error": "Cannot read properties of undefined (reading 'clicked')"
+    },
+    {
+      "category": "interaction",
+      "name": "快捷入口点击",
+      "status": "passed",
+      "timestamp": "2026-03-04T14:35:54.451Z",
+      "url": "http://localhost:3000/login"
+    },
+    {
+      "category": "network",
+      "name": "API请求捕获",
+      "status": "passed",
+      "timestamp": "2026-03-04T14:35:59.460Z",
+      "count": 1,
+      "requests": [
+        {
+          "url": "http://localhost:3000/src/api/auth.ts",
+          "method": "GET"
+        }
+      ]
+    }
+  ]
+}

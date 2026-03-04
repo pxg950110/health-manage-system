@@ -1,0 +1,110 @@
+{
+  "name": "task-schedule-config",
+  "description": "任务监控定时配置",
+  "version": "1.0.0",
+  "schedules": [
+    {
+      "id": "hourly-check",
+      "name": "每小时任务检查",
+      "enabled": true,
+      "platforms": [
+        {
+          "type": "linux",
+          "config": {
+            "type": "cron",
+            "expression": "0 * * * *",
+            "command": "cd /path/to/health-manager-system/tasks && /usr/bin/python3 task_monitor.py >> task_monitor.log 2>&1"
+          }
+        },
+        {
+          "type": "windows",
+          "config": {
+            "type": "task-scheduler",
+            "name": "HealthSystem-TaskMonitor-Hourly",
+            "description": "每小时检查健康管理系统任务状态",
+            "command": "python",
+            "arguments": "task_monitor.py",
+            "workingDirectory": "E:\\appData\\health-manager-system\\tasks",
+            "trigger": {
+              "type": "repetition",
+              "interval": "PT1H"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "quarter-hour-check",
+      "name": "每15分钟检查",
+      "enabled": false,
+      "platforms": [
+        {
+          "type": "linux",
+          "config": {
+            "type": "cron",
+            "expression": "*/15 * * * *",
+            "command": "cd /path/to/health-manager-system/tasks && /usr/bin/python3 task_monitor.py >> task_monitor.log 2>&1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "daily-report",
+      "name": "每天日报生成",
+      "enabled": true,
+      "platforms": [
+        {
+          "type": "linux",
+          "config": {
+            "type": "cron",
+            "expression": "0 9 * * *",
+            "command": "cd /path/to/health-manager-system/tasks && /usr/bin/python3 task_monitor.py --report >> daily_report.log 2>&1"
+          }
+        },
+        {
+          "type": "windows",
+          "config": {
+            "type": "task-scheduler",
+            "name": "HealthSystem-DailyReport",
+            "description": "每天早上9点生成任务日报",
+            "command": "python",
+            "arguments": "task_monitor.py --report",
+            "workingDirectory": "E:\\appData\\health-manager-system\\tasks",
+            "trigger": {
+              "type": "daily",
+              "time": "09:00"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "docker": {
+    "enabled": false,
+    "compose": {
+      "version": "3.8",
+      "services": {
+        "task-monitor": {
+          "build": ".",
+          "volumes": [
+            "./tasks:/app/tasks"
+          ],
+          "environment": {
+            "CHECK_INTERVAL": "3600"
+          },
+          "restart": "always"
+        }
+      }
+    },
+    "dockerfile": {
+      "baseImage": "python:3.11-slim",
+      "workDir": "/app",
+      "dependencies": ["schedule"],
+      "entrypoint": ["python", "task_monitor.py"]
+    }
+  },
+  "pythonScript": {
+    "file": "scheduled_monitor.py",
+    "content": "import schedule\nimport time\nfrom task_monitor import TaskMonitor\n\ndef job():\n    monitor = TaskMonitor()\n    monitor.check_all_tasks()\n    monitor.generate_report()\n\nschedule.every().hour.do(job)\nwhile True:\n    schedule.run_pending()\n    time.sleep(60)"
+  }
+}

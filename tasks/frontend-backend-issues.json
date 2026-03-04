@@ -13,6 +13,8 @@
       "title": "后端: 添加测试数据以支持前端功能测试",
       "priority": "high",
       "type": "backend",
+      "status": "completed",
+      "completed_at": "2026-03-04T23:45:00Z",
       "description": "测试中发现患者列表为空，导致查看患者详情等功能无法测试",
       "steps": [
         "检查数据库初始化脚本是否正确执行",
@@ -103,6 +105,58 @@
       "priority": "low",
       "type": "frontend",
       "description": "登录返回了 accessToken 和 refreshToken，需要验证自动刷新机制"
+    },
+    {
+      "id": 32,
+      "title": "前端: 修复 Dashboard 待办事项图标显示问题",
+      "priority": "medium",
+      "type": "frontend",
+      "status": "fixed",
+      "description": "todo 列表图标赋值错误，将组件直接赋值给了 icon 属性，应该赋值图标名称字符串",
+      "file": "health-web-admin/src/views/Dashboard.vue",
+      "fix": "将 icon: getIcon(getTodoIcon(item.type)) 改为 icon: getTodoIcon(item.type)"
+    },
+    {
+      "id": 33,
+      "title": "前端: 修复 Dashboard 预警患者名字段不匹配问题",
+      "priority": "medium",
+      "type": "frontend",
+      "status": "fixed",
+      "description": "HealthAlert 接口使用 patient_name，但模板使用了 alert.patientName",
+      "file": "health-web-admin/src/views/Dashboard.vue",
+      "fix": "将模板中的 alert.patientName 改为 alert.patient_name"
+    },
+    {
+      "id": 34,
+      "title": "前端: 增强 Dashboard 预警项点击功能",
+      "priority": "low",
+      "type": "frontend",
+      "status": "completed",
+      "description": "添加点击预警项跳转到患者详情页面的功能，改善用户体验",
+      "file": "health-web-admin/src/views/Dashboard.vue",
+      "features": [
+        "添加 handleAlertClick 函数处理预警点击",
+        "预警项添加 clickable 类和 hover 效果",
+        "点击预警跳转到 /patient/:id 页面"
+      ]
+    },
+    {
+      "id": 35,
+      "title": "前后端: Dashboard 点击功能端到端测试",
+      "priority": "high",
+      "type": "both",
+      "status": "blocked",
+      "description": "创建仪表板点击功能测试脚本，因后端认证服务未启动无法完成端到端测试",
+      "file": "tests/dashboard-click-test.js",
+      "report": "tests/test-results/dashboard-test-report.md",
+      "blocking_reason": "health-auth-service 未在 Nacos 中注册实例",
+      "steps_to_unblock": [
+        "启动 health-auth-service",
+        "启动 health-patient-service",
+        "启动 health-chronic-service",
+        "启动 health-followup-service",
+        "运行: cd tests && node dashboard-click-test.js"
+      ]
     }
   ]
 }

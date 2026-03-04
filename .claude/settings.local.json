@@ -5,6 +5,7 @@
   },
   "permissions": {
     "allow": [
+      "Edit(E:\\appData\\health-manager-system/**)",
       "Bash(dir:*)",
       "Bash(docker:*)",
       "Bash(npm run build:*)",
@@ -137,7 +138,23 @@
       "Bash(# 检查 Nacos 是否运行 curl:*)",
       "Bash(__NEW_LINE_91a8a918255e4cb5__ echo \"\")",
       "Bash(__NEW_LINE_09c089793927f392__ echo \"\")",
-      "Bash(# 查找 management-service 的日志文件 find /e/appData/health-manager-system -name \"\"*.log\"\" -mmin -10 -type f)"
+      "Bash(# 查找 management-service 的日志文件 find /e/appData/health-manager-system -name \"\"*.log\"\" -mmin -10 -type f)",
+      "Bash(npx chrome-devtools-mcp:*)",
+      "Bash(for:*)",
+      "Bash(do echo:*)",
+      "Bash(done)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjYzNTE2MCwiZXhwIjoxNzcyNzIxNTYwfQ.vYkf2t1gZwUBMTETLq2IDsg5dLIiG14otovgJGNdbwjMMvGZ-PJzRpC3HgNEjFw8HtSvZSyBeWVc-QIcWbC7Nw\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjYzNjg1NCwiZXhwIjoxNzcyNzIzMjU0fQ.zhrKEgQDNeJVkzvZu95WgJH7upp0aybgNA1C1i_U2IjfXULaUVsKF5H2CPmtpvk2YuAU6nJLouMa9b2Ss8N1Kw\")",
+      "Bash(start:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjYzNzMxNiwiZXhwIjoxNzcyNzIzNzE2fQ.3GWXsI_OiVfM4qj2RnIUhsygpqDA7BYweVsa02iA-qpSS5MWcbf_XP8Nd-KsobuML6-iwoPD_uVnwqIWX8mocg\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjYzNzU3NywiZXhwIjoxNzcyNzIzOTc3fQ.Ypje4KG7RDtWgH-oE-eA35o19w6qKSTaJHQRiRmnYt1Cr0lb_Wp6qeelzI37vKmT8bZWK_ad1UMYVOLwzQnA8w\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjYzNzY1NSwiZXhwIjoxNzcyNzI0MDU1fQ.3j109YB_XKHGAKiZwBATnEg0Gg3r-rvy2U4HatWEVWtI6WA9g0bkBVDS8NIbGiXWUw9m1COuTGURMm_XCWacwA\")",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3MjYzOTc1NywiZXhwIjoxNzcyNzI2MTU3fQ.Il0wnwsp0cvoDyfbuN3lotSxjNcoLdR2i2O_sQfS6T0NB6VUo8vL-Zsou96yvwC_KW0QR1rKFwcKj6OSyT0MfA\")",
+      "Bash(__NEW_LINE_f9ebffb92de4d3cc__ echo \"=== 患者管理 API ===\")",
+      "Bash(__NEW_LINE_2509b1960bf35435__ echo -e \"\\\\n=== Dashboard API ===\")",
+      "Bash(__NEW_LINE_073787608d96465f__ echo -e \"\\\\n=== 慢病管理 API ===\")",
+      "Bash(__NEW_LINE_ba43f9bb7f1fd36c__ echo \"=== Patients API ===\")",
+      "Bash(__NEW_LINE_ba43f9bb7f1fd36c__ echo \"\")"
     ]
   }
 }

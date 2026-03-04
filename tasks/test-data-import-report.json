@@ -1,0 +1,127 @@
+{
+  "reportId": "TEST-DATA-IMPORT-001",
+  "taskName": "测试数据导入完成报告",
+  "generatedAt": "2026-03-04T23:45:00Z",
+  "database": {
+    "type": "PostgreSQL",
+    "host": "health_postgres",
+    "database": "health_db",
+    "port": 5432
+  },
+  "summary": {
+    "totalTables": 8,
+    "totalRecords": 290,
+    "status": "completed"
+  },
+  "dataImported": [
+    {
+      "table": "departments",
+      "description": "部门数据",
+      "count": 15,
+      "status": "completed"
+    },
+    {
+      "table": "users",
+      "description": "用户数据",
+      "count": 15,
+      "details": "管理员2人，医生8人，护士5人",
+      "status": "completed"
+    },
+    {
+      "table": "patients",
+      "description": "患者数据",
+      "count": 100,
+      "details": "心血管患者25人，糖尿病患者25人，其他50人",
+      "status": "completed"
+    },
+    {
+      "table": "chronic_disease_records",
+      "description": "慢病记录",
+      "count": 84,
+      "details": "高血压25例，糖尿病25例，冠心病14例，合并症20例",
+      "status": "completed"
+    },
+    {
+      "table": "health_records",
+      "description": "健康记录",
+      "count": 45,
+      "details": "血压、血糖等测量记录",
+      "status": "completed"
+    },
+    {
+      "table": "follow_up_records",
+      "description": "随访记录",
+      "count": 18,
+      "details": "门诊、电话、家访等随访方式",
+      "status": "completed"
+    },
+    {
+      "table": "questionnaire_templates",
+      "description": "问卷模板",
+      "count": 5,
+      "details": "高血压、糖尿病、慢阻肺等评估问卷",
+      "status": "completed"
+    },
+    {
+      "table": "questionnaire_questions",
+      "description": "问卷问题",
+      "count": 8,
+      "status": "completed"
+    }
+  ],
+  "patientDistribution": {
+    "byRiskLevel": {
+      "high": 30,
+      "medium": 35,
+      "low": 35
+    },
+    "byAgeGroup": {
+      "60+": 50,
+      "50-59": 20,
+      "40-49": 10,
+      "20-39": 10,
+      "other": 10
+    },
+    "byDepartment": {
+      "心血管内科": 30,
+      "内分泌科": 25,
+      "神经内科": 5,
+      "呼吸内科": 5,
+      "全科医学科": 10,
+      "other": 25
+    }
+  },
+  "testAccounts": [
+    {
+      "username": "admin",
+      "password": "password123",
+      "role": "admin",
+      "description": "系统管理员"
+    },
+    {
+      "username": "zhang.doctor",
+      "password": "password123",
+      "role": "doctor",
+      "description": "医生账号"
+    },
+    {
+      "username": "yang.nurse",
+      "password": "password123",
+      "role": "nurse",
+      "description": "护士账号"
+    }
+  ],
+  "nextSteps": [
+    "验证前端患者列表API数据加载",
+    "完成慢病管理功能测试",
+    "完成随访管理功能测试",
+    "完成问卷功能测试"
+  ],
+  "issues": [],
+  "notes": [
+    "测试数据导入成功",
+    "数据库schema使用PostgreSQL格式",
+    "密码使用BCrypt加密，统一为password123",
+    "患者ID从1000开始，避免与系统用户ID冲突"
+  ]
+}

@@ -162,7 +162,7 @@
         </div>
       </header>
 
-      <div class="tabs-container" v-if="tabsStore.tabs.length > 1">
+      <div class="tabs-container" v-if="tabsStore.tabs.length > 0">
         <div class="tabs-wrapper">
           <div
             v-for="tab in tabsStore.tabs"

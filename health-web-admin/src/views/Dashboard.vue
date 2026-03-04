@@ -157,13 +157,14 @@
               v-for="alert in healthAlerts"
               :key="alert.id"
               class="alert-item"
-              :class="alert.level"
+              :class="[alert.level, 'clickable']"
+              @click="handleAlertClick(alert)"
             >
               <div class="alert-icon">
                 <el-icon><Warning /></el-icon>
               </div>
               <div class="alert-info">
-                <div class="alert-title">{{ alert.patientName }}</div>
+                <div class="alert-title">{{ alert.patient_name }}</div>
                 <div class="alert-desc">{{ alert.message }}</div>
               </div>
               <div class="alert-time">{{ alert.time }}</div>
@@ -365,6 +366,13 @@ function handleTodoClick(todo: TodoItem) {
   }
 }
 
+// 预警点击 - 跳转到患者详情
+function handleAlertClick(alert: HealthAlert) {
+  if (alert.patient_id) {
+    router.push(`/patient/${alert.patient_id}`)
+  }
+}
+
 // 初始化饼图
 function initPieChart() {
   if (!pieChartRef.value) return
@@ -523,7 +531,7 @@ async function loadDashboardData() {
 
     todoList.value = (data.todo_list || []).map((item: any) => ({
       ...item,
-      icon: getIcon(getTodoIcon(item.type))
+      icon: getTodoIcon(item.type)
     }))
 
     healthAlerts.value = data.health_alerts || []
@@ -551,7 +559,7 @@ async function loadDashboardData() {
       { id: 2, type: 'questionnaire', title: '待处理问卷', description: '患者提交的待审核问卷', count: 3, path: '/questionnaire', urgent: false },
       { id: 3, type: 'chronic', title: '慢病评估', description: '需要更新评估的慢病患者', count: 8, path: '/chronic', urgent: true },
       { id: 4, type: 'review', title: '复查提醒', description: '需提醒患者复查的项目', count: 12, path: '/patient', urgent: false }
-    ].map(item => ({ ...item, icon: getIcon(getTodoIcon(item.type)) }))
+    ].map(item => ({ ...item, icon: getTodoIcon(item.type) }))
     healthAlerts.value = [
       { id: 1, patient_id: 1, patient_name: '张三', message: '血压持续偏高，建议随访', level: 'high', time: '10分钟前' },
       { id: 2, patient_id: 2, patient_name: '李四', message: '血糖检测值异常', level: 'medium', time: '30分钟前' },
@@ -987,6 +995,16 @@ onMounted(() => {
 
 .alert-item.low {
   background: #f0f9eb;
+}
+
+.alert-item.clickable {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.alert-item.clickable:hover {
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .alert-icon {

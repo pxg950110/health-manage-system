@@ -38,7 +38,7 @@ public class ChronicDiseaseRecord {
     @Column(name = "diagnosis_hospital", length = 200)
     private String diagnosisHospital;
 
-    @Column(name = "diagnosis_doctor", length = 100)
+    @Transient
     private String diagnosisDoctor;
 
     @Column(name = "icd_code", length = 20)
@@ -50,13 +50,13 @@ public class ChronicDiseaseRecord {
     @Column(length = 50)
     private String stage;
 
-    @Column(columnDefinition = "jsonb")
+    @Transient
     private String complications;
 
     @Column(name = "management_plan", columnDefinition = "TEXT")
     private String managementPlan;
 
-    @Column(name = "target_values", columnDefinition = "jsonb")
+    @Transient
     private String targetValues;
 
     @Column(name = "follow_up_frequency")
@@ -65,7 +65,7 @@ public class ChronicDiseaseRecord {
     @Column(name = "next_follow_up")
     private LocalDate nextFollowUp;
 
-    @Column(columnDefinition = "jsonb")
+    @Transient
     private String medications;
 
     @Column(length = 20)
@@ -80,7 +80,7 @@ public class ChronicDiseaseRecord {
     @Column(name = "risk_score")
     private Integer riskScore;
 
-    @Column(columnDefinition = "TEXT")
+    @Transient
     private String notes;
 
     @Column(name = "created_at")

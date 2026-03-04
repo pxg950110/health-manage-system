@@ -1,0 +1,506 @@
+{
+  "metadata": {
+    "generatedAt": "2026-03-04T14:50:00.000Z",
+    "appName": "Health Management System",
+    "version": "1.0.0",
+    "environment": "development",
+    "totalTasks": 69
+  },
+  "categories": [
+    {
+      "id": "AUTH",
+      "name": "用户认证",
+      "priority": "P0-P1",
+      "tasks": [
+        {
+          "id": "AUTH-001",
+          "name": "用户登录 - 正常流程",
+          "priority": "P0",
+          "type": "functional",
+          "api": "POST /api/auth/login",
+          "steps": [
+            "打开登录页面 http://localhost:3000/login",
+            "输入用户名: admin",
+            "输入密码: admin123",
+            "点击登录按钮"
+          ],
+          "expectedResult": "登录成功，跳转到Dashboard页面"
+        },
+        {
+          "id": "AUTH-002",
+          "name": "用户登录 - 错误密码",
+          "priority": "P1",
+          "type": "functional",
+          "steps": [
+            "打开登录页面",
+            "输入正确用户名",
+            "输入错误密码",
+            "点击登录按钮"
+          ],
+          "expectedResult": "显示用户名或密码错误提示"
+        },
+        {
+          "id": "AUTH-003",
+          "name": "Token刷新机制",
+          "priority": "P1",
+          "type": "functional",
+          "api": "POST /api/auth/refresh",
+          "steps": [
+            "登录获取access_token",
+            "等待token接近过期",
+            "使用refresh_token刷新"
+          ],
+          "expectedResult": "获取新的access_token"
+        },
+        {
+          "id": "AUTH-004",
+          "name": "用户登出",
+          "priority": "P1",
+          "type": "functional",
+          "steps": [
+            "登录系统",
+            "点击用户头像",
+            "点击退出登录"
+          ],
+          "expectedResult": "返回登录页面，清除认证信息"
+        },
+        {
+          "id": "AUTH-005",
+          "name": "修改密码",
+          "priority": "P1",
+          "type": "functional",
+          "steps": [
+            "登录系统",
+            "进入个人中心",
+            "输入旧密码和新密码",
+            "提交修改"
+          ],
+          "expectedResult": "密码修改成功"
+        }
+      ]
+    },
+    {
+      "id": "PATIENT",
+      "name": "患者管理",
+      "priority": "P0-P1",
+      "tasks": [
+        {
+          "id": "PAT-001",
+          "name": "患者列表显示",
+          "priority": "P0",
+          "type": "functional",
+          "api": "GET /api/management/patients",
+          "steps": [
+            "登录系统",
+            "点击患者管理菜单",
+            "验证患者列表显示"
+          ],
+          "expectedResult": "显示所有患者基本信息"
+        },
+        {
+          "id": "PAT-002",
+          "name": "患者搜索",
+          "priority": "P0",
+          "type": "functional",
+          "steps": [
+            "在患者列表页面",
+            "输入搜索关键词",
+            "点击搜索按钮"
+          ],
+          "expectedResult": "显示匹配的患者"
+        },
+        {
+          "id": "PAT-003",
+          "name": "新增患者",
+          "priority": "P0",
+          "type": "functional",
+          "steps": [
+            "点击新增患者按钮",
+            "填写患者基本信息",
+            "点击保存"
+          ],
+          "expectedResult": "患者创建成功"
+        },
+        {
+          "id": "PAT-004",
+          "name": "查看患者详情",
+          "priority": "P1",
+          "type": "functional",
+          "steps": [
+            "在患者列表点击查看",
+            "验证详情页信息"
+          ],
+          "expectedResult": "显示患者完整健康档案"
+        },
+        {
+          "id": "PAT-005",
+          "name": "编辑患者信息",
+          "priority": "P1",
+          "type": "functional",
+          "steps": [
+            "打开患者详情",
+            "点击编辑",
+            "修改信息并保存"
+          ],
+          "expectedResult": "修改成功"
+        },
+        {
+          "id": "PAT-006",
+          "name": "患者分页功能",
+          "priority": "P2",
+          "type": "functional",
+          "steps": [
+            "在患者列表页面",
+            "点击不同页码"
+          ],
+          "expectedResult": "分页功能正常"
+        },
+        {
+          "id": "PAT-007",
+          "name": "对话式检索",
+          "priority": "P1",
+          "type": "functional",
+          "steps": [
+            "点击对话式检索",
+            "输入自然语言查询",
+            "查看AI分析结果"
+          ],
+          "expectedResult": "返回相关患者列表"
+        },
+        {
+          "id": "PAT-008",
+          "name": "患者数据导出",
+          "priority": "P2",
+          "type": "functional",
+          "steps": [
+            "选择患者列表",
+            "点击导出",
+            "选择格式"
+          ],
+          "expectedResult": "成功导出数据"
+        }
+      ]
+    },
+    {
+      "id": "CHRONIC",
+      "name": "慢病管理",
+      "priority": "P1",
+      "tasks": [
+        {
+          "id": "CHR-001",
+          "name": "慢病患者列表",
+          "priority": "P1",
+          "api": "GET /api/management/chronic"
+        },
+        {
+          "id": "CHR-002",
+          "name": "高血压患者筛选",
+          "priority": "P1"
+        },
+        {
+          "id": "CHR-003",
+          "name": "糖尿病患者筛选",
+          "priority": "P1"
+        },
+        {
+          "id": "CHR-004",
+          "name": "新增慢病记录",
+          "priority": "P1"
+        },
+        {
+          "id": "CHR-005",
+          "name": "慢病随访计划",
+          "priority": "P1"
+        },
+        {
+          "id": "CHR-006",
+          "name": "慢病风险评估",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "FOLLOWUP",
+      "name": "随访管理",
+      "priority": "P1",
+      "tasks": [
+        {
+          "id": "FOL-001",
+          "name": "待随访患者列表",
+          "priority": "P1",
+          "api": "GET /api/management/followup"
+        },
+        {
+          "id": "FOL-002",
+          "name": "创建随访任务",
+          "priority": "P1"
+        },
+        {
+          "id": "FOL-003",
+          "name": "执行随访记录",
+          "priority": "P1"
+        },
+        {
+          "id": "FOL-004",
+          "name": "随访提醒功能",
+          "priority": "P2"
+        },
+        {
+          "id": "FOL-005",
+          "name": "随访统计分析",
+          "priority": "P2"
+        },
+        {
+          "id": "FOL-006",
+          "name": "批量随访分配",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "QUESTIONNAIRE",
+      "name": "问卷管理",
+      "priority": "P1",
+      "tasks": [
+        {
+          "id": "QUE-001",
+          "name": "问卷模板列表",
+          "priority": "P1",
+          "api": "GET /api/questionnaire"
+        },
+        {
+          "id": "QUE-002",
+          "name": "创建问卷",
+          "priority": "P1"
+        },
+        {
+          "id": "QUE-003",
+          "name": "发布问卷",
+          "priority": "P1"
+        },
+        {
+          "id": "QUE-004",
+          "name": "查看问卷回答",
+          "priority": "P1"
+        },
+        {
+          "id": "QUE-005",
+          "name": "问卷数据导出",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CDR",
+      "name": "CDR中心",
+      "priority": "P1",
+      "tasks": [
+        {
+          "id": "CDR-001",
+          "name": "患者EMPI查询",
+          "priority": "P1"
+        },
+        {
+          "id": "CDR-002",
+          "name": "诊断记录查询",
+          "priority": "P1",
+          "api": "GET /api/cdr/diagnosis"
+        },
+        {
+          "id": "CDR-003",
+          "name": "检验报告查询",
+          "priority": "P1",
+          "api": "GET /api/cdr/lab-report"
+        },
+        {
+          "id": "CDR-004",
+          "name": "检查报告查询",
+          "priority": "P1"
+        },
+        {
+          "id": "CDR-005",
+          "name": "处方记录查询",
+          "priority": "P1"
+        },
+        {
+          "id": "CDR-006",
+          "name": "数据完整性验证",
+          "priority": "P2"
+        },
+        {
+          "id": "CDR-007",
+          "name": "CDR数据统计",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "GAMIFICATION",
+      "name": "激励系统",
+      "priority": "P2",
+      "tasks": [
+        {
+          "id": "GAM-001",
+          "name": "积分记录查询",
+          "priority": "P2",
+          "api": "GET /api/gamification/points"
+        },
+        {
+          "id": "GAM-002",
+          "name": "徽章成就查看",
+          "priority": "P2"
+        },
+        {
+          "id": "GAM-003",
+          "name": "任务列表",
+          "priority": "P2"
+        },
+        {
+          "id": "GAM-004",
+          "name": "完成任务获得积分",
+          "priority": "P2"
+        },
+        {
+          "id": "GAM-005",
+          "name": "排行榜",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "DASHBOARD",
+      "name": "Dashboard",
+      "priority": "P1",
+      "tasks": [
+        {
+          "id": "DASH-001",
+          "name": "统计卡片显示",
+          "priority": "P1",
+          "api": "GET /api/dashboard"
+        },
+        {
+          "id": "DASH-002",
+          "name": "待办事项列表",
+          "priority": "P1"
+        },
+        {
+          "id": "DASH-003",
+          "name": "健康预警列表",
+          "priority": "P1"
+        },
+        {
+          "id": "DASH-004",
+          "name": "快捷入口功能",
+          "priority": "P1"
+        },
+        {
+          "id": "DASH-005",
+          "name": "图表数据刷新",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "SETTINGS",
+      "name": "系统设置",
+      "priority": "P2",
+      "tasks": [
+        {
+          "id": "SET-001",
+          "name": "用户管理",
+          "priority": "P1"
+        },
+        {
+          "id": "SET-002",
+          "name": "角色权限配置",
+          "priority": "P1"
+        },
+        {
+          "id": "SET-003",
+          "name": "术语管理",
+          "priority": "P2",
+          "api": "GET /api/settings/terminology"
+        },
+        {
+          "id": "SET-004",
+          "name": "系统参数配置",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "PERFORMANCE",
+      "name": "性能测试",
+      "priority": "P2",
+      "tasks": [
+        {
+          "id": "PERF-001",
+          "name": "首页加载性能",
+          "priority": "P2",
+          "metrics": "FCP < 2s, LCP < 2.5s"
+        },
+        {
+          "id": "PERF-002",
+          "name": "API响应时间",
+          "priority": "P2",
+          "metrics": "主要API响应 < 500ms"
+        },
+        {
+          "id": "PERF-003",
+          "name": "并发用户测试",
+          "priority": "P2",
+          "metrics": "支持100并发用户"
+        }
+      ]
+    },
+    {
+      "id": "SECURITY",
+      "name": "安全测试",
+      "priority": "P1",
+      "tasks": [
+        {
+          "id": "SEC-001",
+          "name": "SQL注入测试",
+          "priority": "P1"
+        },
+        {
+          "id": "SEC-002",
+          "name": "XSS测试",
+          "priority": "P1"
+        },
+        {
+          "id": "SEC-003",
+          "name": "认证令牌测试",
+          "priority": "P1"
+        },
+        {
+          "id": "SEC-004",
+          "name": "敏感数据加密",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "id": "COMPATIBILITY",
+      "name": "兼容性测试",
+      "priority": "P2",
+      "tasks": [
+        {
+          "id": "COMP-001",
+          "name": "浏览器兼容性",
+          "priority": "P2"
+        },
+        {
+          "id": "COMP-002",
+          "name": "移动端兼容",
+          "priority": "P2"
+        },
+        {
+          "id": "COMP-003",
+          "name": "分辨率适配",
+          "priority": "P2"
+        }
+      ]
+    }
+  ]
+}

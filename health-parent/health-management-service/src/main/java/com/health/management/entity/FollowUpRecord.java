@@ -22,7 +22,7 @@ public class FollowUpRecord {
     @Column(name = "follow_up_date")
     private LocalDateTime followUpDate;
 
-    @Column(name = "follower_id")
+    @Transient
     private Long followerId;
 
     @Column(columnDefinition = "TEXT")
@@ -37,7 +37,7 @@ public class FollowUpRecord {
     @Column(columnDefinition = "jsonb")
     private String lifestyle;
 
-    @Column(name = "lab_results", columnDefinition = "jsonb")
+    @Transient
     private String labResults;
 
     @Column(name = "condition_assessment", length = 20)
@@ -49,13 +49,13 @@ public class FollowUpRecord {
     @Column(name = "next_plan", columnDefinition = "TEXT")
     private String nextPlan;
 
-    @Column(name = "next_follow_up_date")
+    @Transient
     private LocalDateTime nextFollowUpDate;
 
-    @Column(name = "status", length = 20)
+    @Transient
     private String status;
 
-    @Column(columnDefinition = "jsonb")
+    @Transient
     private String attachments;
 
     @Column(name = "created_at")
@@ -69,43 +69,43 @@ public class FollowUpRecord {
     // Manual getters and setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
-    
+
     public Long getChronicRecordId() { return chronicRecordId; }
     public void setChronicRecordId(Long chronicRecordId) { this.chronicRecordId = chronicRecordId; }
-    
+
     public Long getPatientId() { return patientId; }
     public void setPatientId(Long patientId) { this.patientId = patientId; }
-    
+
     public String getFollowUpType() { return followUpType; }
     public void setFollowUpType(String followUpType) { this.followUpType = followUpType; }
-    
+
     public LocalDateTime getFollowUpDate() { return followUpDate; }
     public void setFollowUpDate(LocalDateTime followUpDate) { this.followUpDate = followUpDate; }
-    
+
     public Long getFollowerId() { return followerId; }
     public void setFollowerId(Long followerId) { this.followerId = followerId; }
-    
+
     public String getSymptoms() { return symptoms; }
     public void setSymptoms(String symptoms) { this.symptoms = symptoms; }
-    
+
     public String getVitalSigns() { return vitalSigns; }
     public void setVitalSigns(String vitalSigns) { this.vitalSigns = vitalSigns; }
-    
+
     public String getMedicationCompliance() { return medicationCompliance; }
     public void setMedicationCompliance(String medicationCompliance) { this.medicationCompliance = medicationCompliance; }
-    
+
     public String getLifestyle() { return lifestyle; }
     public void setLifestyle(String lifestyle) { this.lifestyle = lifestyle; }
-    
+
     public String getLabResults() { return labResults; }
     public void setLabResults(String labResults) { this.labResults = labResults; }
-    
+
     public String getConditionAssessment() { return conditionAssessment; }
     public void setConditionAssessment(String conditionAssessment) { this.conditionAssessment = conditionAssessment; }
-    
+
     public String getIntervention() { return intervention; }
     public void setIntervention(String intervention) { this.intervention = intervention; }
-    
+
     public String getNextPlan() { return nextPlan; }
     public void setNextPlan(String nextPlan) { this.nextPlan = nextPlan; }
 
@@ -117,7 +117,7 @@ public class FollowUpRecord {
 
     public String getAttachments() { return attachments; }
     public void setAttachments(String attachments) { this.attachments = attachments; }
-    
+
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

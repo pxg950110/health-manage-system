@@ -1,111 +1,11 @@
 {
-  "timestamp": "2026-03-04T12:56:53.712Z",
+  "timestamp": "2026-03-04T14:28:09.484Z",
   "tests": [
     {
-      "test": "打开前端应用并登录系统",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:56:57.165Z",
-      "loadTime": "2233ms",
-      "loginTitle": "健康管理系统",
-      "hasUsernameInput": true,
-      "hasPasswordInput": true,
-      "hasLoginButton": true,
-      "url": "http://localhost:3004/login"
-    },
-    {
-      "test": "登录成功跳转",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:00.161Z",
-      "currentUrl": "http://localhost:3004/"
-    },
-    {
-      "test": "Dashboard 页面显示",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:00.399Z",
-      "welcomeText": "晚上好，admin",
-      "statCardsCount": 4,
-      "hasChart": true
-    },
-    {
-      "test": "患者管理页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:02.747Z",
-      "url": "http://localhost:3004/patient",
-      "hasTable": true,
-      "hasSearchForm": true
-    },
-    {
-      "test": "患者搜索功能",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:04.999Z",
-      "searchKeyword": "张"
-    },
-    {
-      "test": "新增患者弹窗",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:06.812Z",
-      "hasDialog": true,
-      "dialogTitle": "新增患者"
-    },
-    {
-      "test": "对话式检索功能",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:10.098Z",
-      "hasChatDrawer": true
-    },
-    {
-      "test": "慢病管理页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:12.955Z",
-      "url": "http://localhost:3004/chronic"
-    },
-    {
-      "test": "随访管理页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:14.755Z",
-      "url": "http://localhost:3004/followup"
-    },
-    {
-      "test": "问卷管理页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:16.587Z",
-      "url": "http://localhost:3004/questionnaire"
-    },
-    {
-      "test": "激励中心页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:18.395Z",
-      "url": "http://localhost:3004/gamification"
-    },
-    {
-      "test": "CDR中心页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:20.192Z",
-      "url": "http://localhost:3004/cdr"
-    },
-    {
-      "test": "设置菜单展开",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:21.991Z",
-      "subMenuItemsCount": 9
-    },
-    {
-      "test": "术语管理页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:21.991Z",
-      "url": "http://localhost:3004/settings/terminology"
-    },
-    {
-      "test": "个人中心页面",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:23.833Z",
-      "url": "http://localhost:3004/profile"
-    },
-    {
-      "test": "退出登录",
-      "status": "passed",
-      "timestamp": "2026-03-04T12:57:25.791Z",
-      "currentUrl": "http://localhost:3004/login"
+      "test": "测试执行",
+      "status": "failed",
+      "timestamp": "2026-03-04T14:28:13.472Z",
+      "error": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3004/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3004/\", waiting until \"networkidle\"\u001b[22m\n"
     }
   ]
 }

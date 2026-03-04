@@ -38,22 +38,43 @@ public class Patient {
     @Column(name = "address")
     private String address;
 
+    @Column(name = "province", length = 50)
+    private String province;
+
+    @Column(name = "city", length = 50)
+    private String city;
+
+    @Column(name = "district", length = 50)
+    private String district;
+
+    @Column(name = "emergency_contact_name", length = 100)
+    private String emergencyContact;
+
+    @Column(name = "emergency_contact_phone", length = 20)
+    private String emergencyPhone;
+
+    @Column(name = "department_id")
+    private Long departmentId;
+
+    @Column(name = "primary_doctor_id")
+    private Long primaryDoctorId;
+
+    @Column(name = "primary_nurse_id")
+    private Long primaryNurseId;
+
     @Column(name = "empi_id", length = 50)
     private String empiId;
 
     @Column(name = "blood_type", length = 10)
     private String bloodType;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb")
+    @Transient
     private String allergies;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb")
+    @Transient
     private String medicalHistory;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb")
+    @Transient
     private String familyHistory;
 
     @Column(name = "status", length = 20)
@@ -62,8 +83,7 @@ public class Patient {
     @Column(name = "risk_level", length = 20)
     private String riskLevel = "low";
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(columnDefinition = "jsonb")
+    @Transient
     private String tags;
 
     @Column(name = "created_at")
@@ -110,6 +130,30 @@ public class Patient {
 
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
+
+    public String getProvince() { return province; }
+    public void setProvince(String province) { this.province = province; }
+
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
+
+    public String getDistrict() { return district; }
+    public void setDistrict(String district) { this.district = district; }
+
+    public String getEmergencyContact() { return emergencyContact; }
+    public void setEmergencyContact(String emergencyContact) { this.emergencyContact = emergencyContact; }
+
+    public String getEmergencyPhone() { return emergencyPhone; }
+    public void setEmergencyPhone(String emergencyPhone) { this.emergencyPhone = emergencyPhone; }
+
+    public Long getDepartmentId() { return departmentId; }
+    public void setDepartmentId(Long departmentId) { this.departmentId = departmentId; }
+
+    public Long getPrimaryDoctorId() { return primaryDoctorId; }
+    public void setPrimaryDoctorId(Long primaryDoctorId) { this.primaryDoctorId = primaryDoctorId; }
+
+    public Long getPrimaryNurseId() { return primaryNurseId; }
+    public void setPrimaryNurseId(Long primaryNurseId) { this.primaryNurseId = primaryNurseId; }
 
     public String getEmpiId() { return empiId; }
     public void setEmpiId(String empiId) { this.empiId = empiId; }

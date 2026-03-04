@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "generatedAt": "2026-03-04T14:46:54.129Z",
+    "appName": "Health Management System",
+    "version": "1.0.0",
+    "environment": "development"
+  },
+  "categories": [
+    {
+      "name": "Authentication",
+      "tasks": [
+        {
+          "id": "AUTH-001",
+          "category": "Authentication",
+          "priority": "P0",
+          "name": "用户登录 - 正常流程",
+          "description": "使用正确的用户名和密码登录系统",
+          "preconditions": "用户已注册",
+          "steps": [
+            "打开登录页面",
+            "输入用户名: admin",
+            "输入密码: ********",
+            "点击登录按钮"
+          ],
+          "expectedResult": "登录成功，跳转到Dashboard页面",
+          "apiEndpoint": "/api/auth/login",
+          "method": "POST"
+        },
+        {
+          "id": "AUTH-002",
+          "category": "Authentication",
+          "priority": "P1",
+          "name": "用户登录 - 错误密码",
+          "description": "使用错误的密码登录",
+          "steps": [
+            "打开登录页面",
+            "输入用户名: admin",
+            "输入错误密码",
+            "点击登录按钮"
+          ],
+          "expectedResult": "显示\"用户名或密码错误\"提示"
+        }
+      ]
+    },
+    {
+      "name": "Navigation",
+      "tasks": []
+    },
+    {
+      "name": "Dashboard",
+      "tasks": [
+        {
+          "id": "DASH-002",
+          "category": "Dashboard",
+          "priority": "P2",
+          "name": "图表渲染测试",
+          "description": "验证Dashboard图表正确渲染",
+          "steps": [
+            "登录系统",
+            "查看图表组件"
+          ],
+          "expectedResult": "图表正常显示，数据可视化正确"
+        }
+      ]
+    },
+    {
+      "name": "Interaction",
+      "tasks": [
+        {
+          "id": "BTN-001",
+          "category": "Interaction",
+          "priority": "P2",
+          "name": "按钮点击 - 登录",
+          "description": "点击\"登录\"按钮",
+          "steps": [
+            "定位\"登录\"按钮",
+            "点击按钮"
+          ],
+          "expectedResult": "按钮响应正常"
+        }
+      ]
+    },
+    {
+      "name": "Responsive",
+      "tasks": [
+        {
+          "id": "RESP-001",
+          "category": "Responsive",
+          "priority": "P2",
+          "name": "桌面端显示测试 (1920x1080)",
+          "description": "验证应用在桌面分辨率下正常显示",
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "expectedResult": "布局正常，无横向滚动条"
+        },
+        {
+          "id": "RESP-002",
+          "category": "Responsive",
+          "priority": "P2",
+          "name": "平板端显示测试 (768x1024)",
+          "description": "验证应用在平板分辨率下正常显示",
+          "viewport": {
+            "width": 768,
+            "height": 1024
+          },
+          "expectedResult": "布局自适应正常"
+        },
+        {
+          "id": "RESP-003",
+          "category": "Responsive",
+          "priority": "P2",
+          "name": "移动端显示测试 (375x667)",
+          "description": "验证应用在移动端分辨率下正常显示",
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "expectedResult": "移动端布局正确，可正常操作"
+        }
+      ]
+    },
+    {
+      "name": "Performance",
+      "tasks": [
+        {
+          "id": "PERF-001",
+          "category": "Performance",
+          "priority": "P2",
+          "name": "页面加载性能测试",
+          "description": "验证首页加载时间在可接受范围内",
+          "metric": "FCP (First Contentful Paint)",
+          "threshold": "< 2s",
+          "expectedResult": "首次内容绘制时间小于2秒"
+        },
+        {
+          "id": "PERF-002",
+          "category": "Performance",
+          "priority": "P2",
+          "name": "API响应时间测试",
+          "description": "验证API响应时间在可接受范围内",
+          "metric": "API Response Time",
+          "threshold": "< 500ms",
+          "expectedResult": "主要API响应时间小于500ms"
+        }
+      ]
+    },
+    {
+      "name": "Accessibility",
+      "tasks": [
+        {
+          "id": "A11Y-001",
+          "category": "Accessibility",
+          "priority": "P3",
+          "name": "键盘导航测试",
+          "description": "验证可以使用Tab键导航主要功能",
+          "steps": [
+            "使用Tab键在页面元素间导航",
+            "使用Enter键激活焦点元素"
+          ],
+          "expectedResult": "所有交互元素可通过键盘访问"
+        },
+        {
+          "id": "A11Y-002",
+          "category": "Accessibility",
+          "priority": "P3",
+          "name": "屏幕阅读器兼容性测试",
+          "description": "验证页面对屏幕阅读器友好",
+          "expectedResult": "正确设置aria标签和alt属性"
+        }
+      ]
+    },
+    {
+      "name": "ErrorHandling",
+      "tasks": [
+        {
+          "id": "ERROR-001",
+          "category": "ErrorHandling",
+          "priority": "P1",
+          "name": "网络错误处理测试",
+          "description": "模拟网络断开时的行为",
+          "steps": [
+            "断开网络连接",
+            "执行需要API的操作"
+          ],
+          "expectedResult": "显示友好的错误提示"
+        },
+        {
+          "id": "ERROR-002",
+          "category": "ErrorHandling",
+          "priority": "P1",
+          "name": "服务器错误处理测试",
+          "description": "模拟服务器500错误",
+          "steps": [
+            "使API返回500错误",
+            "观察错误处理"
+          ],
+          "expectedResult": "正确处理并显示错误信息"
+        }
+      ]
+    }
+  ]
+}

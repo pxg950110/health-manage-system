@@ -1,0 +1,425 @@
+[
+  {
+    "timestamp": "2026-03-04T15:44:46.251Z",
+    "page": "http://localhost:3004/login",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:44:55.242Z",
+    "page": "http://localhost:3004/",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:44:57.978Z",
+    "page": "http://localhost:3004/",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:44:59.071Z",
+    "page": "Login-登录页",
+    "severity": "critical",
+    "category": "network",
+    "description": "HTTP 304: Not Modified",
+    "url": "http://localhost:3004/login"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:00.128Z",
+    "page": "Login-登录页",
+    "severity": "critical",
+    "category": "navigation",
+    "description": "访问失败: page.waitForTimeout is not a function",
+    "url": "http://localhost:3004/login"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:02.139Z",
+    "page": "http://localhost:3004/",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:04.310Z",
+    "page": "Register-注册页",
+    "severity": "critical",
+    "category": "navigation",
+    "description": "访问失败: page.waitForTimeout is not a function",
+    "url": "http://localhost:3004/register"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:06.821Z",
+    "page": "http://localhost:3004/",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:10.732Z",
+    "page": "http://localhost:3004/patient",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:10.735Z",
+    "page": "http://localhost:3004/patient",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: [TRACE 03fe3af17cc21000] Error: GET /management/patients/search [object Object]"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:10.741Z",
+    "page": "http://localhost:3004/patient",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load patients: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:10.952Z",
+    "page": "http://localhost:3004/patient",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:10.955Z",
+    "page": "http://localhost:3004/patient",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: [TRACE 03fe3af17d021000] Error: GET /management/patients/statistics [object Object]"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:10.958Z",
+    "page": "http://localhost:3004/patient",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load statistics: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:12.369Z",
+    "page": "Patient-患者管理",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: Unable to find instance for health-management-service"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:12.374Z",
+    "page": "Patient-患者管理",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: Unable to find instance for health-management-service"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.121Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.123Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load chronic diseases: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.338Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.339Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load statistics: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.339Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.340Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load categories: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.341Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:14.341Z",
+    "page": "http://localhost:3004/chronic",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load disease types: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:17.594Z",
+    "page": "http://localhost:3004/followup",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:17.598Z",
+    "page": "http://localhost:3004/followup",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load follow-ups: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:17.817Z",
+    "page": "http://localhost:3004/followup",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:17.818Z",
+    "page": "http://localhost:3004/followup",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load statistics: AxiosError: Request failed with status code 503"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.056Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load disease types: [object Object]"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.280Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.287Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load fills: AxiosError: Request failed with status code 404"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.306Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.307Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load categories: AxiosError: Request failed with status code 500"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.307Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.310Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load templates: AxiosError: Request failed with status code 500"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.340Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:21.340Z",
+    "page": "http://localhost:3004/questionnaire",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load statistics: AxiosError: Request failed with status code 500"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:24.349Z",
+    "page": "http://localhost:3004/gamification",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:24.352Z",
+    "page": "http://localhost:3004/gamification",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: [TRACE 03fe3afed8421000] Error: GET /gamification/points [object Object]"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:24.361Z",
+    "page": "http://localhost:3004/gamification",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load user data: AxiosError: Request failed with status code 404"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:25.933Z",
+    "page": "Gamification-激励系统",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: 请求的资源不存在"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:27.134Z",
+    "page": "http://localhost:3004/cdr",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:29.993Z",
+    "page": "http://localhost:3004/settings/terminology",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:30.287Z",
+    "page": "http://localhost:3004/settings/terminology",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:32.336Z",
+    "page": "http://localhost:3004/settings/tag-management",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:32.578Z",
+    "page": "http://localhost:3004/settings/tag-management",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:34.125Z",
+    "page": "Settings-TagManagement",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: common.loadFailed"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:35.212Z",
+    "page": "http://localhost:3004/settings/department-management",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:37.206Z",
+    "page": "Settings-Department",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: common.loadFailed"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:39.070Z",
+    "page": "http://localhost:3004/settings/staff-management",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:39.277Z",
+    "page": "http://localhost:3004/settings/staff-management",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:41.359Z",
+    "page": "Settings-Staff",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: common.loadFailed"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:43.024Z",
+    "page": "http://localhost:3004/settings/diagnosis-dictionary",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:45.156Z",
+    "page": "Settings-Diagnosis",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: common.loadFailed"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:46.845Z",
+    "page": "http://localhost:3004/settings/operation-dictionary",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:48.514Z",
+    "page": "Settings-Operation",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: common.loadFailed"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:49.976Z",
+    "page": "http://localhost:3004/settings/empi-management",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:51.620Z",
+    "page": "Settings-EMPI",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: common.loadFailed"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:53.484Z",
+    "page": "http://localhost:3004/settings/statistics",
+    "severity": "high",
+    "category": "console",
+    "description": "Console error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "timestamp": "2026-03-04T15:45:55.025Z",
+    "page": "Settings-Statistics",
+    "severity": "medium",
+    "category": "ui",
+    "description": "错误提示: common.loadFailed"
+  }
+]
