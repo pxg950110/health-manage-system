@@ -5,6 +5,7 @@ import com.health.health.quality.QualityReportService;
 import com.health.health.service.CdrSyncLogService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.quartz.QuartzJobBean;
 import org.springframework.stereotype.Component;
 
@@ -21,7 +22,9 @@ public class SyncMonitorJob extends QuartzJobBean {
 
     private final CdrSyncLogService syncLogService;
     private final QualityReportService qualityReportService;
-    private final QualityAlertService qualityAlertService;
+
+    @Autowired(required = false)
+    private QualityAlertService qualityAlertService;
 
     @Override
     protected void executeInternal(org.quartz.JobExecutionContext context) throws org.quartz.JobExecutionException {
@@ -136,7 +139,9 @@ public class SyncMonitorJob extends QuartzJobBean {
                     report.getOverallScore(), report.getOverallLevel());
 
             // 检查并发送告警
-            qualityAlertService.checkAndSendAlert(report);
+            if (qualityAlertService != null) {
+                qualityAlertService.checkAndSendAlert(report);
+            }
 
         } catch (Exception e) {
             log.error("生成数据质量报告失败", e);

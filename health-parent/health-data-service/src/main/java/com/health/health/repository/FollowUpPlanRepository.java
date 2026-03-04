@@ -12,9 +12,13 @@ import java.util.List;
 @Repository
 public interface FollowUpPlanRepository extends JpaRepository<FollowUpPlan, Long> {
 
-    List<FollowUpPlan> findByPatientIdOrderByCreatedAtDesc(Long patientId);
+    List<FollowUpPlan> findByPatientIdOrderByCreatedTimeDesc(Long patientId);
 
     List<FollowUpPlan> findByChronicRecordId(Long chronicRecordId);
 
     List<FollowUpPlan> findByStatus(String status);
+
+    List<FollowUpPlan> findByDiseaseId(Long diseaseId);
+
+    List<FollowUpPlan> findByUserId(Long userId);
 }

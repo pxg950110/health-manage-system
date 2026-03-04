@@ -7,6 +7,7 @@ import com.health.health.quality.QualityAlertService;
 import com.health.health.quality.QualityReportService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -24,7 +25,9 @@ public class DataQualityController {
 
     private final DataQualityChecker dataQualityChecker;
     private final QualityReportService qualityReportService;
-    private final QualityAlertService qualityAlertService;
+
+    @Autowired(required = false)
+    private QualityAlertService qualityAlertService;
 
     /**
      * 执行完整的数据质量检查
@@ -91,6 +94,9 @@ public class DataQualityController {
      */
     @GetMapping("/alert/threshold")
     public Result<Map<String, Object>> getAlertThreshold() {
+        if (qualityAlertService == null) {
+            return Result.error("告警服务未配置");
+        }
         Map<String, Object> config = new HashMap<>();
         config.put("threshold", qualityAlertService.getAlertThreshold());
         return Result.success(config);
@@ -101,6 +107,9 @@ public class DataQualityController {
      */
     @PostMapping("/alert/threshold")
     public Result<Void> setAlertThreshold(@RequestParam double threshold) {
+        if (qualityAlertService == null) {
+            return Result.error("告警服务未配置");
+        }
         try {
             if (threshold < 0 || threshold > 100) {
                 return Result.error("阈值必须在0-100之间");
