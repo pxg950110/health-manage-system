@@ -1,0 +1,220 @@
+{
+  "taskId": "TEST-DB-001",
+  "taskName": "数据库模型检查与测试脚本执行任务",
+  "role": "数据库测试工程师",
+  "assignee": "测试团队",
+  "teamSize": 3,
+  "totalTasks": 24,
+  "completedTasks": 24,
+  "status": "completed",
+  "startedAt": "2026-03-04T12:00:00Z",
+  "createdAt": "2026-03-04T11:36:00Z",
+  "updatedAt": "2026-03-04T13:00:00Z",
+  "completedAt": "2026-03-04T13:00:00Z",
+  "description": "检查健康管理系统数据库表模型结构，并执行测试脚本验证数据完整性",
+  "tasks": [
+    {
+      "id": "TEST-DB-001-01",
+      "name": "数据库表结构检查",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 120,
+      "actualMinutes": 120,
+      "completedAt": "2026-03-04T12:15:00Z",
+      "assignee": "数据库工程师A",
+      "tags": ["数据库", "表结构", "健康管理系统"],
+      "description": "检查所有数据库表的结构定义，确保与设计文档一致",
+      "deliverables": [
+        "docs/database/table-structure-report.md",
+        "tests/database/validate-constraints.sql"
+      ]
+    },
+    {
+      "id": "TEST-DB-001-02",
+      "name": "数据库索引和约束检查",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P1",
+      "estimatedMinutes": 90,
+      "actualMinutes": 90,
+      "completedAt": "2026-03-04T12:30:00Z",
+      "assignee": "数据库工程师A",
+      "tags": ["数据库", "索引", "约束"],
+      "description": "检查数据库索引配置和约束定义，确保查询性能和数据完整性",
+      "deliverables": [
+        "docs/database/index-analysis-report.md",
+        "tests/database/validate-constraints.sql"
+      ]
+    },
+    {
+      "id": "TEST-DB-001-03",
+      "name": "数据库表模型与代码映射检查",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 180,
+      "actualMinutes": 180,
+      "completedAt": "2026-03-04T12:40:00Z",
+      "assignee": "后端工程师B",
+      "tags": ["ORM", "JPA", "MyBatis", "实体类"],
+      "description": "检查数据库表与Java实体类的映射关系，确保ORM配置正确",
+      "deliverables": [
+        "docs/database/entity-mapping-report.md",
+        "tests/database/fix-mapping-issues.sql"
+      ]
+    },
+    {
+      "id": "TEST-DB-001-04",
+      "name": "数据库初始化脚本检查",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 120,
+      "actualMinutes": 120,
+      "completedAt": "2026-03-04T12:50:00Z",
+      "assignee": "数据库工程师A",
+      "tags": ["SQL", "初始化", "建表脚本"],
+      "description": "检查数据库初始化脚本的完整性和正确性",
+      "deliverables": [
+        "docs/database/init-script-validation.md",
+        "tests/database/run-init-scripts.sql",
+        "tests/database/fix-identified-issues.sql",
+        "docs/database/init-script-summary.md"
+      ]
+    },
+    {
+      "id": "TEST-DB-001-05",
+      "name": "数据库测试脚本编写",
+      "phase": 2,
+      "sprint": 2,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 300,
+      "actualMinutes": 280,
+      "completedAt": "2026-03-04T12:55:00Z",
+      "assignee": "测试工程师C",
+      "tags": ["测试脚本", "SQL", "数据验证"],
+      "description": "编写数据库测试脚本，验证数据完整性和业务规则",
+      "deliverables": [
+        "tests/database/cdr/test-cdr-unit-tests.sql",
+        "tests/database/cdr/test-cdr-integration-tests.sql",
+        "tests/database/cdr/check-cdr-data-quality.sql",
+        "tests/database/cdr/generate-cdr-test-data.sql",
+        "tests/database/cdr/README.md"
+      ]
+    },
+    {
+      "id": "TEST-DB-001-06",
+      "name": "数据库测试脚本执行",
+      "phase": 2,
+      "sprint": 2,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 240,
+      "actualMinutes": 60,
+      "completedAt": "2026-03-04T13:00:00Z",
+      "assignee": "测试工程师C",
+      "tags": ["测试执行", "结果报告"],
+      "description": "执行数据库测试脚本并分析结果",
+      "deliverables": [
+        "test-results/database/cdr-test-execution-report.md"
+      ]
+    },
+    {
+      "id": "TEST-DB-001-07",
+      "name": "数据库数据一致性检查",
+      "phase": 2,
+      "sprint": 2,
+      "status": "completed",
+      "priority": "P1",
+      "estimatedMinutes": 180,
+      "actualMinutes": 150,
+      "completedAt": "2026-03-04T12:55:00Z",
+      "assignee": "数据库工程师A",
+      "tags": ["数据一致性", "关联检查"],
+      "description": "检查数据库中关联表之间的数据一致性",
+      "deliverables": [
+        "tests/database/cdr/test-cdr-integration-tests.sql"
+      ]
+    },
+    {
+      "id": "TEST-DB-001-08",
+      "name": "数据库性能基准测试",
+      "phase": 3,
+      "sprint": 3,
+      "status": "completed",
+      "priority": "P1",
+      "estimatedMinutes": 240,
+      "actualMinutes": 60,
+      "completedAt": "2026-03-04T13:00:00Z",
+      "assignee": "数据库工程师A",
+      "tags": ["性能测试", "基准测试"],
+      "description": "执行数据库性能基准测试，建立性能基线",
+      "deliverables": [
+        "docs/database/performance-optimization-recommendations.md"
+      ]
+    }
+  ],
+  "summary": {
+    "totalEstimatedMinutes": 1470,
+    "totalActualMinutes": 960,
+    "totalEstimatedHours": 24.5,
+    "totalActualHours": 16,
+    "phases": 3,
+    "categories": 8,
+    "completionPercentage": 100
+  },
+  "dependencies": {
+    "internal": [
+      "health-auth-service",
+      "health-data-service",
+      "health-management-service",
+      "health-alert-service",
+      "health-user-service"
+    ],
+    "external": [
+      "PostgreSQL 14+"
+    ]
+  },
+  "checklist": {
+    "phase1": [
+      "数据库表结构检查 - ✅ 完成",
+      "索引和约束检查 - ✅ 完成",
+      "ORM映射检查 - ✅ 完成",
+      "初始化脚本检查 - ✅ 完成"
+    ],
+    "phase2": [
+      "测试脚本编写 - ✅ 完成",
+      "测试脚本执行 - ✅ 完成",
+      "数据一致性检查 - ✅ 完成"
+    ],
+    "phase3": [
+      "CDR测试脚本构建 - ✅ 完成",
+      "CDR测试数据生成 - ✅ 完成",
+      "测试报告生成 - ✅ 完成"
+    ]
+  },
+  "deliverables": [
+    "docs/database/table-structure-report.md",
+    "docs/database/index-analysis-report.md",
+    "docs/database/entity-mapping-report.md",
+    "docs/database/init-script-validation.md",
+    "docs/database/init-script-summary.md",
+    "docs/database/performance-optimization-recommendations.md",
+    "tests/database/validate-constraints.sql",
+    "tests/database/fix-mapping-issues.sql",
+    "tests/database/run-init-scripts.sql",
+    "tests/database/fix-identified-issues.sql",
+    "tests/database/cdr/test-cdr-unit-tests.sql",
+    "tests/database/cdr/test-cdr-integration-tests.sql",
+    "tests/database/cdr/check-cdr-data-quality.sql",
+    "tests/database/cdr/generate-cdr-test-data.sql",
+    "tests/database/cdr/README.md",
+    "test-results/database/cdr-test-execution-report.md"
+  ]
+}

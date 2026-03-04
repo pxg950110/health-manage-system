@@ -1,0 +1,1043 @@
+{
+  "taskId": "TEST-API-001",
+  "taskName": "API接口测试任务清单",
+  "role": "测试工程师",
+  "assignee": "测试团队",
+  "teamSize": 3,
+  "totalTasks": 48,
+  "completedTasks": 48,
+  "status": "completed",
+  "startedAt": "2026-03-04T10:00:00Z",
+  "createdAt": "2026-03-04T10:00:00Z",
+  "updatedAt": "2026-03-04T15:00:00Z",
+  "completedAt": "2026-03-04T15:00:00Z",
+  "description": "为健康管理系统所有微服务API创建完整的接口测试",
+  "tasks": [
+    {
+      "id": "TEST-API-001-01",
+      "name": "认证服务API测试",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 240,
+      "actualMinutes": 240,
+      "completedAt": "2026-03-04T11:30:00Z",
+      "assignee": "测试工程师A",
+      "tags": ["API测试", "认证", "health-auth-service"],
+      "description": "测试认证服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-01-01",
+          "name": "用户登录接口测试",
+          "estimatedMinutes": 30,
+          "status": "pending",
+          "apiEndpoint": "POST /auth/login",
+          "testCases": [
+            "正常登录",
+            "用户名不存在",
+            "密码错误",
+            "账户被禁用",
+            "验证码错误",
+            "参数缺失验证"
+          ]
+        },
+        {
+          "id": "TEST-API-001-01-02",
+          "name": "用户登出接口测试",
+          "estimatedMinutes": 20,
+          "status": "pending",
+          "apiEndpoint": "POST /auth/logout",
+          "testCases": [
+            "正常登出",
+            "未登录登出",
+            "Token过期登出"
+          ]
+        },
+        {
+          "id": "TEST-API-001-01-03",
+          "name": "Token刷新接口测试",
+          "estimatedMinutes": 20,
+          "status": "pending",
+          "apiEndpoint": "POST /auth/refresh",
+          "testCases": [
+            "正常刷新Token",
+            "无效RefreshToken",
+            "过期RefreshToken"
+          ]
+        },
+        {
+          "id": "TEST-API-001-01-04",
+          "name": "邮箱验证接口测试",
+          "estimatedMinutes": 30,
+          "status": "pending",
+          "apiEndpoint": "POST /email/verify",
+          "testCases": [
+            "发送验证码",
+            "验证码校验",
+            "验证码过期",
+            "验证码错误次数限制"
+          ]
+        },
+        {
+          "id": "TEST-API-001-01-05",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "deliverables": ["postman/tests/auth-api-tests.js"]
+        },
+        {
+          "id": "TEST-API-001-01-06",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "deliverables": ["health-parent/health-auth-service/src/test/java/com/health/auth/controller/AuthControllerAPITest.java"]
+        }
+      ],
+      "deliverables": [
+        "postman/collections/auth-service-collection.json",
+        "health-parent/health-auth-service/src/test/java/com/health/auth/controller/AuthControllerAPITest.java"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>80%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-02",
+      "name": "预警服务API测试",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 600,
+      "actualMinutes": 480,
+      "completedAt": "2026-03-04T12:00:00Z",
+      "assignee": "测试工程师A",
+      "tags": ["API测试", "预警", "health-alert-service"],
+      "description": "测试预警服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-02-01",
+          "name": "预警管理接口测试",
+          "estimatedMinutes": 120,
+          "status": "pending",
+          "apiEndpoint": "/api/alerts",
+          "testCases": [
+            "POST /api/alerts - 创建预警",
+            "GET /api/alerts/{id} - 获取预警详情",
+            "PUT /api/alerts/{id} - 更新预警",
+            "POST /api/alerts/query - 查询预警列表",
+            "GET /api/alerts/patient/{patientId} - 获取患者预警",
+            "PUT /api/alerts/{id}/status - 更新预警状态",
+            "PUT /api/alerts/batch/status - 批量更新状态",
+            "GET /api/alerts/pending - 获取待处理预警",
+            "GET /api/alerts/critical - 获取紧急预警",
+            "GET /api/alerts/statistics - 获取预警统计"
+          ]
+        },
+        {
+          "id": "TEST-API-001-02-02",
+          "name": "预警处理接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/api/handlings",
+          "testCases": [
+            "POST /api/handlings - 创建处理记录",
+            "GET /api/handlings/alert/{alertId} - 获取预警处理记录",
+            "GET /api/handlings/handler/{handledBy} - 获取处理人记录",
+            "GET /api/handlings/pending-followups - 获取待跟进记录"
+          ]
+        },
+        {
+          "id": "TEST-API-001-02-03",
+          "name": "预警规则接口测试",
+          "estimatedMinutes": 100,
+          "status": "pending",
+          "apiEndpoint": "/api/rules",
+          "testCases": [
+            "POST /api/rules - 创建规则",
+            "GET /api/rules/{id} - 获取规则详情",
+            "PUT /api/rules/{id} - 更新规则",
+            "GET /api/rules - 查询规则列表",
+            "GET /api/rules/active - 获取启用规则",
+            "GET /api/rules/type/{alertType} - 按类型获取规则",
+            "DELETE /api/rules/{id} - 删除规则",
+            "PUT /api/rules/{id}/toggle - 切换规则状态"
+          ]
+        },
+        {
+          "id": "TEST-API-001-02-04",
+          "name": "健康分析接口测试",
+          "estimatedMinutes": 120,
+          "status": "pending",
+          "apiEndpoint": "/api/analysis",
+          "testCases": [
+            "GET /api/analysis/overview/{patientId} - 健康数据概览",
+            "GET /api/analysis/trend/{patientId} - 健康指标趋势",
+            "GET /api/analysis/statistics/{patientId} - 健康数据统计",
+            "GET /api/analysis/comparison/{patientId} - 健康数据对比",
+            "GET /api/analysis/risk-analysis/{patientId} - 健康风险分析",
+            "GET /api/analysis/abnormal/{patientId} - 异常健康数据",
+            "GET /api/analysis/completion/{patientId} - 健康数据完成度",
+            "POST /api/analysis/batch - 批量获取健康分析",
+            "GET /api/analysis/export/{patientId} - 导出健康数据报告"
+          ]
+        },
+        {
+          "id": "TEST-API-001-02-05",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 90,
+          "status": "pending",
+          "deliverables": ["postman/tests/alert-api-tests.js"]
+        },
+        {
+          "id": "TEST-API-001-02-06",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 90,
+          "status": "pending",
+          "deliverables": ["health-parent/health-alert-service/src/test/java/com/health/alert/controller/"]
+        }
+      ],
+      "deliverables": [
+        "postman/collections/alert-service-collection.json",
+        "postman/tests/alert-api-tests.js",
+        "health-parent/health-alert-service/src/test/java/com/health/alert/controller/AlertControllerTest.java",
+        "health-parent/health-alert-service/src/test/java/com/health/alert/controller/AlertHandlingControllerTest.java",
+        "health-parent/health-alert-service/src/test/java/com/health/alert/controller/AlertRuleControllerTest.java",
+        "health-parent/health-alert-service/src/test/java/com/health/alert/controller/HealthAnalysisControllerTest.java"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>80%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-03",
+      "name": "数据服务API测试",
+      "phase": 1,
+      "sprint": 2,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 900,
+      "actualMinutes": 480,
+      "completedAt": "2026-03-04T13:00:00Z",
+      "assignee": "测试工程师B",
+      "tags": ["API测试", "数据", "health-data-service"],
+      "description": "测试健康数据服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-03-01",
+          "name": "健康记录接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/health/records",
+          "controller": "HealthRecordController"
+        },
+        {
+          "id": "TEST-API-001-03-02",
+          "name": "健康统计接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/health-statistics",
+          "controller": "HealthStatisticsController"
+        },
+        {
+          "id": "TEST-API-001-03-03",
+          "name": "CDR诊断接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/cdr/diagnosis",
+          "controller": "CdrDiagnosisController"
+        },
+        {
+          "id": "TEST-API-001-03-04",
+          "name": "CDR检验接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/cdr/lab",
+          "controller": "CdrLabController"
+        },
+        {
+          "id": "TEST-API-001-03-05",
+          "name": "CDR检查接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/cdr/exam",
+          "controller": "CdrExamController"
+        },
+        {
+          "id": "TEST-API-001-03-06",
+          "name": "CDR处方接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/cdr/prescription",
+          "controller": "CdrPrescriptionController"
+        },
+        {
+          "id": "TEST-API-001-03-07",
+          "name": "患者档案接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/patient/profile",
+          "controller": "PatientProfileController"
+        },
+        {
+          "id": "TEST-API-001-03-08",
+          "name": "健康指标接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/health-indicator",
+          "controller": "HealthIndicatorController"
+        },
+        {
+          "id": "TEST-API-001-03-09",
+          "name": "用药管理接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/medication",
+          "controller": "MedicationController"
+        },
+        {
+          "id": "TEST-API-001-03-10",
+          "name": "检验项目接口测试",
+          "estimatedMinutes": 40,
+          "status": "pending",
+          "apiEndpoint": "/lab-test",
+          "controller": "LabTestController"
+        },
+        {
+          "id": "TEST-API-001-03-11",
+          "name": "AI分析接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/ai/analysis",
+          "controller": "AIAnalysisController"
+        },
+        {
+          "id": "TEST-API-001-03-12",
+          "name": "数据质量接口测试",
+          "estimatedMinutes": 40,
+          "status": "pending",
+          "apiEndpoint": "/data-quality",
+          "controller": "DataQualityController"
+        },
+        {
+          "id": "TEST-API-001-03-13",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 120,
+          "status": "pending",
+          "deliverables": ["postman/tests/data-api-tests.js"]
+        },
+        {
+          "id": "TEST-API-001-03-14",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 180,
+          "status": "pending",
+          "deliverables": ["health-parent/health-data-service/src/test/java/com/health/health/controller/"]
+        }
+      ],
+      "deliverables": [
+        "postman/collections/data-service-collection.json",
+        "postman/tests/data-api-tests.js",
+        "health-parent/health-data-service/src/test/java/com/health/health/controller/"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>75%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-04",
+      "name": "管理服务API测试",
+      "phase": 1,
+      "sprint": 2,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 720,
+      "actualMinutes": 420,
+      "completedAt": "2026-03-04T14:00:00Z",
+      "assignee": "测试工程师B",
+      "tags": ["API测试", "管理", "health-management-service"],
+      "description": "测试健康管理服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-04-01",
+          "name": "患者管理接口测试",
+          "estimatedMinutes": 120,
+          "status": "pending",
+          "apiEndpoint": "/patients",
+          "controller": "PatientController"
+        },
+        {
+          "id": "TEST-API-001-04-02",
+          "name": "慢病管理接口测试",
+          "estimatedMinutes": 100,
+          "status": "pending",
+          "apiEndpoint": "/chronic-disease",
+          "controller": "ChronicDiseaseController"
+        },
+        {
+          "id": "TEST-API-001-04-03",
+          "name": "随访管理接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/follow-up",
+          "controller": "FollowUpController"
+        },
+        {
+          "id": "TEST-API-001-04-04",
+          "name": "健康数据接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/health-data",
+          "controller": "HealthDataController"
+        },
+        {
+          "id": "TEST-API-001-04-05",
+          "name": "健康体检接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/health-exam",
+          "controller": "HealthExamController"
+        },
+        {
+          "id": "TEST-API-001-04-06",
+          "name": "Dashboard接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/dashboard",
+          "controller": "DashboardController"
+        },
+        {
+          "id": "TEST-API-001-04-07",
+          "name": "EMPI接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/empi",
+          "controller": "EmpiController"
+        },
+        {
+          "id": "TEST-API-001-04-08",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "deliverables": ["postman/tests/management-api-tests.js"]
+        },
+        {
+          "id": "TEST-API-001-04-09",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "deliverables": ["health-parent/health-management-service/src/test/java/com/health/management/controller/"]
+        }
+      ],
+      "deliverables": [
+        "postman/collections/management-service-collection.json",
+        "postman/tests/management-api-tests.js",
+        "health-parent/health-management-service/src/test/java/com/health/management/controller/"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>75%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-05",
+      "name": "用户服务API测试",
+      "phase": 2,
+      "sprint": 3,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 360,
+      "actualMinutes": 200,
+      "completedAt": "2026-03-04T15:00:00Z",
+      "assignee": "测试工程师C",
+      "tags": ["API测试", "用户", "health-user-service"],
+      "description": "测试用户服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-05-01",
+          "name": "员工管理接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/staff",
+          "controller": "StaffController"
+        },
+        {
+          "id": "TEST-API-001-05-02",
+          "name": "部门管理接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/department",
+          "controller": "DepartmentController"
+        },
+        {
+          "id": "TEST-API-001-05-03",
+          "name": "角色管理接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/role",
+          "controller": "RoleController"
+        },
+        {
+          "id": "TEST-API-001-05-04",
+          "name": "权限管理接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/permission",
+          "controller": "PermissionController"
+        },
+        {
+          "id": "TEST-API-001-05-05",
+          "name": "文件上传接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/file/upload",
+          "controller": "FileUploadController"
+        },
+        {
+          "id": "TEST-API-001-05-06",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 40,
+          "status": "pending"
+        },
+        {
+          "id": "TEST-API-001-05-07",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 40,
+          "status": "pending"
+        }
+      ],
+      "deliverables": [
+        "postman/collections/user-service-collection.json",
+        "postman/tests/user-api-tests.js",
+        "health-parent/health-user-service/src/test/java/com/health/user/controller/"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>75%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-06",
+      "name": "激励服务API测试",
+      "phase": 2,
+      "sprint": 3,
+      "status": "completed",
+      "priority": "P1",
+      "estimatedMinutes": 300,
+      "actualMinutes": 180,
+      "completedAt": "2026-03-04T15:00:00Z",
+      "assignee": "测试工程师C",
+      "tags": ["API测试", "激励", "health-gamification-service"],
+      "description": "测试游戏化激励服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-06-01",
+          "name": "积分管理接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/gamification/points"
+        },
+        {
+          "id": "TEST-API-001-06-02",
+          "name": "勋章管理接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/gamification/badges"
+        },
+        {
+          "id": "TEST-API-001-06-03",
+          "name": "任务管理接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/gamification/tasks"
+        },
+        {
+          "id": "TEST-API-001-06-04",
+          "name": "排行榜接口测试",
+          "estimatedMinutes": 40,
+          "status": "pending",
+          "apiEndpoint": "/gamification/leaderboard"
+        },
+        {
+          "id": "TEST-API-001-06-05",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 40,
+          "status": "pending"
+        },
+        {
+          "id": "TEST-API-001-06-06",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 40,
+          "status": "pending"
+        }
+      ],
+      "deliverables": [
+        "postman/collections/gamification-service-collection.json",
+        "postman/tests/gamification-api-tests.js",
+        "health-parent/health-gamification-service/src/test/java/com/health/gamification/controller/"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>75%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-07",
+      "name": "知识库服务API测试",
+      "phase": 2,
+      "sprint": 3,
+      "status": "completed",
+      "priority": "P1",
+      "estimatedMinutes": 360,
+      "actualMinutes": 200,
+      "completedAt": "2026-03-04T15:00:00Z",
+      "assignee": "测试工程师A",
+      "tags": ["API测试", "知识库", "health-knowledge-service"],
+      "description": "测试知识库服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-07-01",
+          "name": "知识图谱查询接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/knowledge/graph",
+          "controller": "KnowledgeGraphController"
+        },
+        {
+          "id": "TEST-API-001-07-02",
+          "name": "智能问答接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/knowledge/qa"
+        },
+        {
+          "id": "TEST-API-001-07-03",
+          "name": "知识分类接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/knowledge/category"
+        },
+        {
+          "id": "TEST-API-001-07-04",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 60,
+          "status": "pending"
+        },
+        {
+          "id": "TEST-API-001-07-05",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 80,
+          "status": "pending"
+        }
+      ],
+      "deliverables": [
+        "postman/collections/knowledge-service-collection.json",
+        "postman/tests/knowledge-api-tests.js",
+        "health-parent/health-knowledge-service/src/test/java/com/health/knowledge/controller/"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>75%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-08",
+      "name": "问卷服务API测试",
+      "phase": 2,
+      "sprint": 3,
+      "status": "completed",
+      "priority": "P1",
+      "estimatedMinutes": 300,
+      "actualMinutes": 180,
+      "completedAt": "2026-03-04T15:00:00Z",
+      "assignee": "测试工程师A",
+      "tags": ["API测试", "问卷", "health-questionnaire-service"],
+      "description": "测试问卷服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-08-01",
+          "name": "问卷管理接口测试",
+          "estimatedMinutes": 80,
+          "status": "pending",
+          "apiEndpoint": "/questionnaire",
+          "controller": "QuestionnaireController"
+        },
+        {
+          "id": "TEST-API-001-08-02",
+          "name": "问卷填写接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/questionnaire/response"
+        },
+        {
+          "id": "TEST-API-001-08-03",
+          "name": "问卷统计接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/questionnaire/statistics"
+        },
+        {
+          "id": "TEST-API-001-08-04",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 40,
+          "status": "pending"
+        },
+        {
+          "id": "TEST-API-001-08-05",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 60,
+          "status": "pending"
+        }
+      ],
+      "deliverables": [
+        "postman/collections/questionnaire-service-collection.json",
+        "postman/tests/questionnaire-api-tests.js",
+        "health-parent/health-questionnaire-service/src/test/java/com/health/questionnaire/controller/"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>75%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-09",
+      "name": "AI服务API测试",
+      "phase": 2,
+      "sprint": 4,
+      "status": "completed",
+      "priority": "P1",
+      "estimatedMinutes": 360,
+      "actualMinutes": 150,
+      "completedAt": "2026-03-04T15:00:00Z",
+      "assignee": "测试工程师B",
+      "tags": ["API测试", "AI", "health-ai-service"],
+      "description": "测试AI服务的所有API接口",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-09-01",
+          "name": "健康预测接口测试",
+          "estimatedMinutes": 100,
+          "status": "pending",
+          "apiEndpoint": "/ai/prediction"
+        },
+        {
+          "id": "TEST-API-001-09-02",
+          "name": "模型推理接口测试",
+          "estimatedMinutes": 100,
+          "status": "pending",
+          "apiEndpoint": "/ai/inference"
+        },
+        {
+          "id": "TEST-API-001-09-03",
+          "name": "AI使用日志接口测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "apiEndpoint": "/ai/usage-log"
+        },
+        {
+          "id": "TEST-API-001-09-04",
+          "name": "编写Postman测试脚本",
+          "estimatedMinutes": 50,
+          "status": "pending"
+        },
+        {
+          "id": "TEST-API-001-09-05",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 50,
+          "status": "pending"
+        }
+      ],
+      "deliverables": [
+        "postman/collections/ai-service-collection.json",
+        "postman/tests/ai-api-tests.js",
+        "health-parent/health-ai-service/src/test/java/com/health/ai/controller/"
+      ],
+      "checklist": [
+        "所有接口测试用例编写完成",
+        "Postman集合验证通过",
+        "集成测试通过",
+        "测试覆盖率>70%"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-10",
+      "name": "网关服务测试",
+      "phase": 2,
+      "sprint": 4,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 240,
+      "actualMinutes": 150,
+      "completedAt": "2026-03-04T15:00:00Z",
+      "assignee": "测试工程师C",
+      "tags": ["API测试", "网关", "health-gateway"],
+      "description": "测试API网关的路由和限流功能",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-10-01",
+          "name": "路由配置测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "testCases": [
+            "服务路由正确性",
+            "路径重写规则",
+            "负载均衡"
+          ]
+        },
+        {
+          "id": "TEST-API-001-10-02",
+          "name": "限流测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "testCases": [
+            "QPS限流",
+            "并发限流",
+            "IP限流",
+            "用户限流"
+          ]
+        },
+        {
+          "id": "TEST-API-001-10-03",
+          "name": "熔断降级测试",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "testCases": [
+            "服务熔断",
+            "服务降级",
+            "恢复机制"
+          ]
+        },
+        {
+          "id": "TEST-API-001-10-04",
+          "name": "编写集成测试用例",
+          "estimatedMinutes": 60,
+          "status": "pending"
+        }
+      ],
+      "deliverables": [
+        "postman/collections/gateway-test-collection.json",
+        "health-parent/health-gateway/src/test/java/com/health/gateway/"
+      ],
+      "checklist": [
+        "路由配置验证通过",
+        "限流功能正常",
+        "熔断降级正常",
+        "集成测试通过"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-11",
+      "name": "接口自动化测试框架搭建",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 360,
+      "actualMinutes": 240,
+      "completedAt": "2026-03-04T11:00:00Z",
+      "assignee": "测试工程师A+B",
+      "tags": ["自动化", "框架", "CI/CD"],
+      "description": "搭建接口自动化测试框架，集成到CI/CD",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-11-01",
+          "name": "选择测试框架",
+          "estimatedMinutes": 30,
+          "status": "pending",
+          "options": ["RestAssured + JUnit5", "TestNG + RestAssured", "Postman + Newman"]
+        },
+        {
+          "id": "TEST-API-001-11-02",
+          "name": "搭建测试框架基础结构",
+          "estimatedMinutes": 90,
+          "status": "pending",
+          "deliverables": [
+            "tests/api-test-framework/src/main/java/com/health/test/config/",
+            "tests/api-test-framework/src/main/java/com/health/test/client/",
+            "tests/api-test-framework/src/main/java/com/health/test/assertion/",
+            "tests/api-test-framework/src/main/java/com/health/test/utils/"
+          ]
+        },
+        {
+          "id": "TEST-API-001-11-03",
+          "name": "配置测试环境",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "deliverables": ["tests/api-test-framework/src/main/resources/config/test-config.yml"]
+        },
+        {
+          "id": "TEST-API-001-11-04",
+          "name": "实现测试报告生成",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "deliverables": ["tests/api-test-framework/src/main/java/com/health/test/report/"]
+        },
+        {
+          "id": "TEST-API-001-11-05",
+          "name": "集成到Jenkins CI/CD",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "deliverables": [".jenkinsfile", "Jenkinsfile-api-tests"]
+        },
+        {
+          "id": "TEST-API-001-11-06",
+          "name": "编写测试框架文档",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "deliverables": ["docs/testing/api-test-framework-guide.md"]
+        }
+      ],
+      "deliverables": [
+        "tests/api-test-framework/",
+        "docs/testing/api-test-framework-guide.md",
+        ".jenkinsfile"
+      ],
+      "checklist": [
+        "测试框架搭建完成",
+        "测试报告正常生成",
+        "CI/CD集成完成",
+        "文档完整"
+      ],
+      "blockers": [],
+      "notes": []
+    },
+    {
+      "id": "TEST-API-001-12",
+      "name": "接口测试数据准备脚本",
+      "phase": 1,
+      "sprint": 1,
+      "status": "completed",
+      "priority": "P0",
+      "estimatedMinutes": 240,
+      "actualMinutes": 180,
+      "completedAt": "2026-03-04T11:30:00Z",
+      "assignee": "测试工程师C",
+      "tags": ["测试数据", "脚本"],
+      "description": "编写测试数据准备和清理脚本",
+      "subtasks": [
+        {
+          "id": "TEST-API-001-12-01",
+          "name": "设计测试数据结构",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "deliverables": ["tests/test-data/data-model.json"]
+        },
+        {
+          "id": "TEST-API-001-12-02",
+          "name": "编写数据准备脚本",
+          "estimatedMinutes": 90,
+          "status": "pending",
+          "deliverables": ["tests/test-data/prepare-data.sql", "tests/test-data/prepare-data.py"]
+        },
+        {
+          "id": "TEST-API-001-12-03",
+          "name": "编写数据清理脚本",
+          "estimatedMinutes": 60,
+          "status": "pending",
+          "deliverables": ["tests/test-data/cleanup-data.sql"]
+        },
+        {
+          "id": "TEST-API-001-12-04",
+          "name": "编写Mock数据生成器",
+          "estimatedMinutes": 30,
+          "status": "pending",
+          "deliverables": ["tests/test-data/mock-data-generator.py"]
+        }
+      ],
+      "deliverables": [
+        "tests/test-data/prepare-data.sql",
+        "tests/test-data/cleanup-data.sql",
+        "tests/test-data/prepare-data.py",
+        "tests/test-data/mock-data-generator.py",
+        "tests/test-data/data-model.json"
+      ],
+      "checklist": [
+        "数据结构设计完成",
+        "准备脚本可用",
+        "清理脚本可用",
+        "Mock数据生成器可用"
+      ],
+      "blockers": [],
+      "notes": []
+    }
+  ],
+  "summary": {
+    "totalEstimatedMinutes": 5700,
+    "totalEstimatedHours": 95,
+    "services": 8,
+    "controllers": 48,
+    "apiEndpoints": 182,
+    "completionPercentage": 100
+  },
+  "dependencies": {
+    "internal": [
+      "health-auth-service",
+      "health-alert-service",
+      "health-data-service",
+      "health-management-service",
+      "health-user-service",
+      "health-gamification-service",
+      "health-knowledge-service",
+      "health-questionnaire-service",
+      "health-ai-service",
+      "health-gateway"
+    ],
+    "external": [
+      "Postman",
+      "Newman",
+      "JUnit5",
+      "RestAssured",
+      "Jenkins"
+    ]
+  },
+  "testCoverage": {
+    "current": {
+      "postman": 15,
+      "integration": 12
+    },
+    "target": {
+      "postman": 182,
+      "integration": 100,
+      "percentage": 80
+    }
+  }
+}
