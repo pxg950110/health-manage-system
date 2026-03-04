@@ -119,7 +119,11 @@
       "Bash(copy phase1docker-compose.ai.yml . /Y)",
       "Bash(copy phase1docker-compose.skywalking.yml . /Y)",
       "Bash(kill:*)",
-      "Bash(fuser:*)"
+      "Bash(fuser:*)",
+      "Bash(start \"Auth-Service\" cmd /c \"mvn spring-boot:run -pl health-auth-service -Dspring-boot.run.jvmArguments=''-Dspring.profiles.active=docker -Dserver.port=8081'' > logs/auth.log 2>&1\")",
+      "Bash(if:*)",
+      "Bash(then mkdir -p \"F:/python/health-management-system/test-results\")",
+      "Bash(fi)"
     ]
   }
 }

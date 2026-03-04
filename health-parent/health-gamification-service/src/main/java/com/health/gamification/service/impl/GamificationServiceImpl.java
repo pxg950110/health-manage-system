@@ -346,7 +346,7 @@ public class GamificationServiceImpl implements GamificationService {
     // ========== 排行榜相关 ==========
 
     @Override
-    public List<LeaderboardEntry> getLeaderboard(BoardType type, PeriodType period, Integer limit) {
+    public List<LeaderboardEntry> getLeaderboard(Leaderboard.BoardType type, Leaderboard.PeriodType period, Integer limit) {
         LocalDate date = getDateForPeriod(period);
 
         List<Leaderboard> leaderboards = leaderboardRepository
@@ -365,7 +365,7 @@ public class GamificationServiceImpl implements GamificationService {
     }
 
     @Override
-    public Integer getUserRank(Long patientId, BoardType type, PeriodType period) {
+    public Integer getUserRank(Long patientId, Leaderboard.BoardType type, Leaderboard.PeriodType period) {
         LocalDate date = getDateForPeriod(period);
         List<Leaderboard> leaderboards = leaderboardRepository
                 .findByBoardTypeAndPeriodAndBoardDateOrderByRankAsc(type, period, date);
