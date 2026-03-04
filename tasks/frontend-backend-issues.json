@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-03-04",
+  "test_session": "chrome-devtools-mcp 自动化测试",
+  "summary": {
+    "total_tasks": 11,
+    "high_priority": 2,
+    "medium_priority": 6,
+    "low_priority": 3
+  },
+  "tasks": [
+    {
+      "id": 21,
+      "title": "后端: 添加测试数据以支持前端功能测试",
+      "priority": "high",
+      "type": "backend",
+      "description": "测试中发现患者列表为空，导致查看患者详情等功能无法测试",
+      "steps": [
+        "检查数据库初始化脚本是否正确执行",
+        "添加测试患者数据到数据库",
+        "添加测试慢病记录数据",
+        "添加测试随访记录数据"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "前端: 修复标签页切换功能不显示问题",
+      "priority": "medium",
+      "type": "frontend",
+      "description": "测试发现标签页数量始终为0，与预期行为不符",
+      "files": [
+        "health-web-admin/src/views/Layout.vue",
+        "health-web-admin/src/stores/tabs.ts",
+        "health-web-admin/src/router/index.ts"
+      ]
+    },
+    {
+      "id": 23,
+      "title": "后端: 检查患者列表 API 返回空数据的原因",
+      "priority": "high",
+      "type": "backend",
+      "description": "患者列表页面显示为空，需要确认是前端还是后端问题",
+      "api": "GET /api/patient?page=0&size=10"
+    },
+    {
+      "id": 24,
+      "title": "前端: 验证登录成功后的路由跳转",
+      "priority": "low",
+      "type": "frontend",
+      "description": "登录成功后跳转到 Dashboard，需要确认路由配置正确"
+    },
+    {
+      "id": 25,
+      "title": "后端: 验证对话式检索 AI 服务接口",
+      "priority": "medium",
+      "type": "backend",
+      "description": "对话式检索功能界面正常显示，但需要验证后端 AI 服务连接",
+      "apis": [
+        "POST /api/patient/chat/session",
+        "POST /api/patient/chat/message",
+        "POST /api/patient/chat/confirm"
+      ]
+    },
+    {
+      "id": 26,
+      "title": "前后端: 验证慢病管理页面数据加载",
+      "priority": "medium",
+      "type": "both",
+      "description": "慢病管理页面可以正常访问，需要确认数据加载功能",
+      "api": "GET /api/chronic"
+    },
+    {
+      "id": 27,
+      "title": "前后端: 验证随访管理页面数据加载",
+      "priority": "medium",
+      "type": "both",
+      "description": "随访管理页面可以正常访问，需要确认数据加载功能",
+      "api": "GET /api/followup"
+    },
+    {
+      "id": 28,
+      "title": "前端: 添加移动端侧边栏菜单按钮",
+      "priority": "low",
+      "type": "frontend",
+      "description": "移动端视图下侧边栏自适应隐藏，但缺少打开侧边栏的入口"
+    },
+    {
+      "id": 29,
+      "title": "前后端: 验证激励中心功能模块",
+      "priority": "medium",
+      "type": "both",
+      "description": "激励中心页面可以访问，需要验证成就、积分、商城等功能"
+    },
+    {
+      "id": 30,
+      "title": "前后端: 验证 CDR 中心数据展示",
+      "priority": "medium",
+      "type": "both",
+      "description": "CDR 中心页面可以访问，需要验证各类医疗记录的数据展示"
+    },
+    {
+      "id": 31,
+      "title": "前端: 实现 token 自动刷新机制",
+      "priority": "low",
+      "type": "frontend",
+      "description": "登录返回了 accessToken 和 refreshToken，需要验证自动刷新机制"
+    }
+  ]
+}

@@ -1,4 +1,8 @@
 {
+  "env": {
+    "TASKS_DIR": "E:\\appData\\health-manager-system\\tasks",
+    "TASK_FILES": "README.md,SCHEDULE_CONFIG.md,task-infra-001.json,tasks-architect.json,tasks-backend.json,tasks-cdr-integration.json,tasks-frontend.json,tasks-phase1.json,tasks-business-analyst.json,tasks-ui-designer.json,tasks-qa.json,tasks-api-testing.json,tasks-database-testing.json,tasks-test-data.json,frontend-backend-issues.json"
+  },
   "permissions": {
     "allow": [
       "Bash(dir:*)",
@@ -123,7 +127,17 @@
       "Bash(start \"Auth-Service\" cmd /c \"mvn spring-boot:run -pl health-auth-service -Dspring-boot.run.jvmArguments=''-Dspring.profiles.active=docker -Dserver.port=8081'' > logs/auth.log 2>&1\")",
       "Bash(if:*)",
       "Bash(then mkdir -p \"F:/python/health-management-system/test-results\")",
-      "Bash(fi)"
+      "Bash(fi)",
+      "Bash(mcp list-tools:*)",
+      "Bash(node:*)",
+      "Bash(/e/appData/health-manager-system/tasks/frontend-backend-issues.json << 'EOF'\n{\n  \"created_at\": \"2026-03-04\",\n  \"test_session\": \"chrome-devtools-mcp 自动化测试\",\n  \"summary\": {\n    \"total_tasks\": 11,\n    \"high_priority\": 2,\n    \"medium_priority\": 6,\n    \"low_priority\": 3\n  },\n  \"tasks\": [\n    {\n      \"id\": 21,\n      \"title\": \"后端: 添加测试数据以支持前端功能测试\",\n      \"priority\": \"high\",\n      \"type\": \"backend\",\n      \"description\": \"测试中发现患者列表为空，导致查看患者详情等功能无法测试\",\n      \"steps\": [\n        \"检查数据库初始化脚本是否正确执行\",\n        \"添加测试患者数据到数据库\",\n        \"添加测试慢病记录数据\",\n        \"添加测试随访记录数据\"\n      ]\n    },\n    {\n      \"id\": 22,\n      \"title\": \"前端: 修复标签页切换功能不显示问题\",\n      \"priority\": \"medium\",\n      \"type\": \"frontend\",\n      \"description\": \"测试发现标签页数量始终为0，与预期行为不符\",\n      \"files\": [\n        \"health-web-admin/src/views/Layout.vue\",\n        \"health-web-admin/src/stores/tabs.ts\",\n        \"health-web-admin/src/router/index.ts\"\n      ]\n    },\n    {\n      \"id\": 23,\n      \"title\": \"后端: 检查患者列表 API 返回空数据的原因\",\n      \"priority\": \"high\",\n      \"type\": \"backend\",\n      \"description\": \"患者列表页面显示为空，需要确认是前端还是后端问题\",\n      \"api\": \"GET /api/patient?page=0&size=10\"\n    },\n    {\n      \"id\": 24,\n      \"title\": \"前端: 验证登录成功后的路由跳转\",\n      \"priority\": \"low\",\n      \"type\": \"frontend\",\n      \"description\": \"登录成功后跳转到 Dashboard，需要确认路由配置正确\"\n    },\n    {\n      \"id\": 25,\n      \"title\": \"后端: 验证对话式检索 AI 服务接口\",\n      \"priority\": \"medium\",\n      \"type\": \"backend\",\n      \"description\": \"对话式检索功能界面正常显示，但需要验证后端 AI 服务连接\",\n      \"apis\": [\n        \"POST /api/patient/chat/session\",\n        \"POST /api/patient/chat/message\",\n        \"POST /api/patient/chat/confirm\"\n      ]\n    },\n    {\n      \"id\": 26,\n      \"title\": \"前后端: 验证慢病管理页面数据加载\",\n      \"priority\": \"medium\",\n      \"type\": \"both\",\n      \"description\": \"慢病管理页面可以正常访问，需要确认数据加载功能\",\n      \"api\": \"GET /api/chronic\"\n    },\n    {\n      \"id\": 27,\n      \"title\": \"前后端: 验证随访管理页面数据加载\",\n      \"priority\": \"medium\",\n      \"type\": \"both\",\n      \"description\": \"随访管理页面可以正常访问，需要确认数据加载功能\",\n      \"api\": \"GET /api/followup\"\n    },\n    {\n      \"id\": 28,\n      \"title\": \"前端: 添加移动端侧边栏菜单按钮\",\n      \"priority\": \"low\",\n      \"type\": \"frontend\",\n      \"description\": \"移动端视图下侧边栏自适应隐藏，但缺少打开侧边栏的入口\"\n    },\n    {\n      \"id\": 29,\n      \"title\": \"前后端: 验证激励中心功能模块\",\n      \"priority\": \"medium\",\n      \"type\": \"both\",\n      \"description\": \"激励中心页面可以访问，需要验证成就、积分、商城等功能\"\n    },\n    {\n      \"id\": 30,\n      \"title\": \"前后端: 验证 CDR 中心数据展示\",\n      \"priority\": \"medium\",\n      \"type\": \"both\",\n      \"description\": \"CDR 中心页面可以访问，需要验证各类医疗记录的数据展示\"\n    },\n    {\n      \"id\": 31,\n      \"title\": \"前端: 实现 token 自动刷新机制\",\n      \"priority\": \"low\",\n      \"type\": \"frontend\",\n      \"description\": \"登录返回了 accessToken 和 refreshToken，需要验证自动刷新机制\"\n    }\n  ]\n}\nEOF)",
+      "Bash(# 检查 Docker 容器状态 docker ps --format \"\"table {{.Names}}\\\\t{{.Status}}\\\\t{{.Ports}}\"\")",
+      "Bash(# 检查 Gateway 服务配置 cat /e/appData/health-manager-system/health-parent/health-gateway/src/main/resources/application.yml)",
+      "Bash(# 检查进程详情 tasklist /FI \"\"PID eq 24936\"\" /FO LIST)",
+      "Bash(# 检查 Nacos 是否运行 curl:*)",
+      "Bash(__NEW_LINE_91a8a918255e4cb5__ echo \"\")",
+      "Bash(__NEW_LINE_09c089793927f392__ echo \"\")",
+      "Bash(# 查找 management-service 的日志文件 find /e/appData/health-manager-system -name \"\"*.log\"\" -mmin -10 -type f)"
     ]
   }
 }
