@@ -286,6 +286,44 @@ const routes: MenuRoute[] = [
               showInMenu: true,
               order: 9
             }
+          },
+          {
+            path: 'table-structure',
+            name: 'TableStructure',
+            component: () => import('@/views/TableStructureManagement.vue'),
+            meta: {
+              title: 'nav.tableStructure',
+              icon: 'Grid',
+              showInMenu: true,
+              order: 10
+            }
+          },
+          {
+            path: 'table-structure/create',
+            name: 'TableStructureCreate',
+            component: () => import('@/views/table-structure/create.vue'),
+            meta: {
+              title: 'tableStructure.createTable',
+              showInMenu: false
+            }
+          },
+          {
+            path: 'table-structure/edit/:id',
+            name: 'TableStructureEdit',
+            component: () => import('@/views/table-structure/create.vue'),
+            meta: {
+              title: 'tableStructure.editTable',
+              showInMenu: false
+            }
+          },
+          {
+            path: 'table-structure/detail/:id',
+            name: 'TableStructureDetail',
+            component: () => import('@/views/table-structure/detail.vue'),
+            meta: {
+              title: 'tableStructure.viewDetail',
+              showInMenu: false
+            }
           }
         ]
       },
