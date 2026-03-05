@@ -161,43 +161,43 @@ export interface LabTrend {
 export const cdrApi = {
   // CDR 总览数据
   getDashboard: () =>
-    client.get<CdrDashboard>('/cdr/dashboard'),
+    client.get<CdrDashboard>('/api/cdr/dashboard'),
 
   // 同步状态
   getSyncStatus: () =>
-    client.get<CdrSyncStatus[]>('/cdr/sync-status'),
+    client.get<CdrSyncStatus[]>('/api/cdr/sync-status'),
 
   // 诊断历史
   getDiagnoses: (params: { empi?: string; patientId?: number; page?: number; pageSize?: number }) =>
-    client.get<{ list: CdrDiagnosis[]; total: number }>('/cdr/diagnoses', { params }),
+    client.get<{ list: CdrDiagnosis[]; total: number }>('/api/cdr/diagnoses', { params }),
 
   // 检验报告列表
   getLabReports: (params: { empi?: string; patientId?: number; page?: number; pageSize?: number }) =>
-    client.get<{ list: CdrLabReport[]; total: number }>('/cdr/lab-reports', { params }),
+    client.get<{ list: CdrLabReport[]; total: number }>('/api/cdr/lab-reports', { params }),
 
   // 检验报告详情
   getLabReport: (id: number) =>
-    client.get<CdrLabReport>(`/cdr/lab-reports/${id}`),
+    client.get<CdrLabReport>(`/api/cdr/lab-reports/${id}`),
 
   // 检验趋势
   getLabTrend: (params: { empi: string; itemCodes?: string[]; startDate?: string; endDate?: string }) =>
-    client.get<LabTrend[]>('/cdr/lab-trend', { params }),
+    client.get<LabTrend[]>('/api/cdr/lab-trend', { params }),
 
   // 处方列表
   getPrescriptions: (params: { empi?: string; patientId?: number; page?: number; pageSize?: number }) =>
-    client.get<{ list: CdrPrescription[]; total: number }>('/cdr/prescriptions', { params }),
+    client.get<{ list: CdrPrescription[]; total: number }>('/api/cdr/prescriptions', { params }),
 
   // 检查报告列表
   getExamReports: (params: { empi?: string; patientId?: number; page?: number; pageSize?: number }) =>
-    client.get<{ list: CdrExamReport[]; total: number }>('/cdr/exam-reports', { params }),
+    client.get<{ list: CdrExamReport[]; total: number }>('/api/cdr/exam-reports', { params }),
 
   // 检查报告详情
   getExamReport: (id: number) =>
-    client.get<CdrExamReport>(`/cdr/exam-reports/${id}`),
+    client.get<CdrExamReport>(`/api/cdr/exam-reports/${id}`),
 
   // 住院记录
   getInpatientRecords: (params: { empi?: string; patientId?: number; page?: number; pageSize?: number }) =>
-    client.get<{ list: CdrInpatientRecord[]; total: number }>('/cdr/inpatient', { params }),
+    client.get<{ list: CdrInpatientRecord[]; total: number }>('/api/cdr/inpatient', { params }),
 }
 
 export default cdrApi

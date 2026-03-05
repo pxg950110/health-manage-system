@@ -1,22 +1,27 @@
 <template>
   <div class="followup-detail-page" v-loading="loading">
-    <PageHeader :title="$t('followup.detailTitle')" :subtitle="followUp?.patientName">
-      <template #actions>
-        <el-button @click="handleBack">
-          <el-icon><ArrowLeft /></el-icon>
-          {{ $t('common.back') }}
-        </el-button>
-        <el-button v-if="followUp?.status === 'scheduled'" type="primary" @click="handleComplete">
-          <el-icon><CircleCheck /></el-icon>
-          {{ $t('followup.complete') }}
-        </el-button>
-        <el-button v-if="followUp?.status === 'completed'" type="primary" @click="handleEdit">
-          <el-icon><Edit /></el-icon>
-          {{ $t('common.edit') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
+    <PageActions class="page-actions-top">
+      <el-button @click="handleBack">
+        <el-icon><ArrowLeft /></el-icon>
+        {{ $t('common.back') }}
+      </el-button>
+      <el-button
+        v-if="followUp?.status === 'scheduled'"
+        type="primary"
+        @click="handleComplete"
+      >
+        <el-icon><CircleCheck /></el-icon>
+        {{ $t('followup.complete') }}
+      </el-button>
+      <el-button
+        v-if="followUp?.status === 'completed'"
+        type="primary"
+        @click="handleEdit"
+      >
+        <el-icon><Edit /></el-icon>
+        {{ $t('common.edit') }}
+      </el-button>
+    </PageActions>
     <template v-if="followUp">
       <!-- 基本信息 -->
       <el-card shadow="never" class="info-card">
@@ -234,9 +239,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { ArrowLeft, Edit, CircleCheck, User, FirstAidKit, Phone, House, ChatDotRound, VideoCamera, More, Odometer, Promotion, Sugar } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
 import { followUpApi, type FollowUpRecord } from '@/api/followup'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -562,5 +567,9 @@ onMounted(() => {
   font-weight: 400;
   color: #909399;
   margin-left: 4px;
+}
+
+.page-actions-top {
+  margin-bottom: 16px;
 }
 </style>

@@ -140,7 +140,7 @@
           <LanguageSwitcher />
           <el-dropdown trigger="click" @command="handleUserCommand">
             <button class="user-dropdown-btn">
-              <el-avatar :size="28">
+              <el-avatar :size="24">
                 {{ authStore.user?.username?.[0]?.toUpperCase() }}
               </el-avatar>
               <el-icon class="dropdown-arrow"><ArrowDown /></el-icon>
@@ -279,7 +279,7 @@ const authStore = useAuthStore()
 const tabsStore = useTabsStore()
 const { t } = useI18n()
 
-const sidebarCollapsed = ref(false)
+const sidebarCollapsed = ref(true)
 const cachedViews = ref<string[]>([])
 const contextMenuVisible = ref(false)
 const contextMenuStyle = ref<Record<string, string>>({})
@@ -310,7 +310,7 @@ function isGroupActive(item: MenuItem) {
 
 function toggleSubMenu(item: MenuItem) {
   if (sidebarCollapsed.value) return
-  
+
   const index = expandedMenus.value.indexOf(item.path)
   if (index > -1) {
     expandedMenus.value.splice(index, 1)
@@ -418,12 +418,10 @@ async function handleUserCommand(command: string) {
           confirmButtonText: t('common.confirm'),
           cancelButtonText: t('common.cancel')
         })
-        // 用户确认退出
         await authStore.logout()
         ElMessage.success(t('auth.logoutSuccess'))
         router.push('/login')
       } catch (error: any) {
-        // 用户取消操作 (action === 'cancel')
         if (error !== 'cancel' && error?.action !== 'cancel') {
           console.error('Logout error:', error)
         }
@@ -442,7 +440,7 @@ function addRouteTab(currentRoute: RouteLocationNormalized) {
 watch(route, (newRoute) => {
   cancelAllRequests()
   addRouteTab(newRoute)
-  
+
   for (const item of menuItems) {
     if (item.children) {
       const hasActiveChild = item.children.some(child => newRoute.path.startsWith(child.path))
@@ -486,7 +484,7 @@ onUnmounted(() => {
 }
 
 .sidebar.collapsed {
-  width: 72px;
+  width: 56px;
 }
 
 .sidebar-header {
@@ -707,7 +705,7 @@ onUnmounted(() => {
 }
 
 .app-header {
-  height: 48px;
+  height: 56px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
@@ -727,8 +725,8 @@ onUnmounted(() => {
 
 .mobile-menu-btn {
   display: none;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: none;
   background: transparent;
   color: #606266;
@@ -748,14 +746,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
   color: #1a1f36;
 }
 
 .breadcrumb-icon {
   color: #00d4aa;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .header-right {
@@ -794,7 +792,7 @@ onUnmounted(() => {
   align-items: center;
   background: #fff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  padding: 0 16px 4px;
+  padding: 0 12px 4px;
   gap: 6px;
   flex-shrink: 0;
 }
@@ -821,14 +819,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 5px 10px;
   background: #f5f7fa;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
   border: 1px solid transparent;
-  height: 32px;
+  height: 28px;
 }
 
 .tab-item:hover {
@@ -880,8 +878,8 @@ onUnmounted(() => {
 }
 
 .tabs-more-btn {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border: none;
   background: transparent;
   border-radius: 6px;
@@ -900,7 +898,7 @@ onUnmounted(() => {
 
 .app-main {
   flex: 1;
-  padding: 20px;
+  padding: 12px;
   overflow-y: auto;
   background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
 }

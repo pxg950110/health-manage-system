@@ -1,7 +1,5 @@
 <template>
   <div class="inpatient-list">
-    <PageHeader :title="$t('cdr.inpatientRecords')" :subtitle="$t('cdr.inpatientRecordsDesc')" />
-
     <!-- 搜索栏 -->
     <el-card class="search-card">
       <el-form :inline="true" :model="searchForm">
@@ -129,9 +127,9 @@ import { ref, reactive, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { cdrApi, type CdrInpatientRecord } from '@/api/cdr'
-import PageHeader from '@/components/common/PageHeader.vue'
 
 const { t } = useI18n()
+// Page title is handled by Layout via route meta
 
 const loading = ref(false)
 const tableData = ref<CdrInpatientRecord[]>([])

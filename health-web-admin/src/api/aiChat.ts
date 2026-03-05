@@ -77,37 +77,59 @@ export const aiChatApi = {
   // 聊天相关
   async sendMessage(data: ChatRequest): Promise<ChatResponse> {
     return request({
-      url: '/ai/chat/send',
+      url: '/management/patients/chat/send',
       method: 'POST',
       data
     })
   },
 
+  async createSession(): Promise<ChatSession> {
+    return request({
+      url: '/management/patients/chat/create',
+      method: 'POST'
+    })
+  },
+
+  async sendMessage(sessionId: string, message: string): Promise<ChatSession> {
+    return request({
+      url: `/management/patients/chat/${encodeURIComponent(sessionId)}/message`,
+      method: 'POST',
+      params: { message }
+    })
+  },
+
+  async confirmSearch(sessionId: string): Promise<ChatSession> {
+    return request({
+      url: `/management/patients/chat/${encodeURIComponent(sessionId)}/confirm`,
+      method: 'POST'
+    })
+  },
+
+  async resetSession(sessionId: string): Promise<ChatSession> {
+    return request({
+      url: `/management/patients/chat/${encodeURIComponent(sessionId)}/reset`,
+      method: 'POST'
+    })
+  },
+
   async getSessions(): Promise<ChatSession[]> {
     return request({
-      url: '/ai/chat/sessions',
+      url: '/management/patients/chat/sessions',
       method: 'GET'
     })
   },
 
   async getSession(sessionId: string): Promise<ChatSession> {
     return request({
-      url: `/ai/chat/sessions/${sessionId}`,
+      url: `/management/patients/chat/sessions/${encodeURIComponent(sessionId)}`,
       method: 'GET'
     })
   },
 
   async deleteSession(sessionId: string): Promise<void> {
     return request({
-      url: `/ai/chat/sessions/${sessionId}`,
+      url: `/management/patients/chat/sessions/${encodeURIComponent(sessionId)}`,
       method: 'DELETE'
-    })
-  },
-
-  async clearSession(sessionId: string): Promise<void> {
-    return request({
-      url: `/ai/chat/sessions/${sessionId}/clear`,
-      method: 'POST'
     })
   },
 

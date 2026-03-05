@@ -23,6 +23,11 @@ export default defineConfig({
       ignored: ['**/node_modules/**', '**/.git/**', '**/dist/**']
     },
     proxy: {
+      '/api/metadata': {
+        target: 'http://localhost:8089',
+        changeOrigin: true,
+        rewrite: (path) => path
+      },
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,

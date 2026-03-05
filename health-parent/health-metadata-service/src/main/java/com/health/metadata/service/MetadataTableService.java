@@ -2,6 +2,7 @@ package com.health.metadata.service;
 
 import com.health.metadata.dto.*;
 import com.health.metadata.entity.MetadataField;
+import com.health.metadata.entity.MetadataField;
 import com.health.metadata.entity.MetadataTable;
 import com.health.metadata.repository.MetadataFieldRepository;
 import com.health.metadata.repository.MetadataTableRepository;
@@ -242,6 +243,200 @@ public class MetadataTableService {
 
         table.setIsDeleted(true);
         tableRepository.save(table);
+    }
+
+    /**
+     * 克隆元数据表
+     */
+    @Transactional
+    public MetadataTableDTO cloneTable(Long id, String newVersion) {
+        MetadataTable original = tableRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("元数据表不存在: " + id));
+
+        // 创建新表
+        MetadataTable cloned = new MetadataTable();
+        cloned.setTableName(original.getTableName() + " (副本)");
+        cloned.setTableCode(original.getTableCode() + "_clone_" + System.currentTimeMillis());
+        cloned.setTableComment(original.getTableComment());
+        cloned.setModuleCode(original.getModuleCode());
+        cloned.setDbTableName(original.getDbTableName());
+        cloned.setStatus("draft");
+        cloned.setVersion(newVersion != null ? newVersion : "1.0.0");
+        cloned.setIsLogical(original.getIsLogical());
+        cloned.setExtendsConfig(original.getExtendsConfig());
+        cloned.setDisplayConfig(original.getDisplayConfig());
+        cloned.setPermissionConfig(original.getPermissionConfig());
+        cloned = tableRepository.save(cloned);
+
+        // 复制字段
+        List<MetadataField> originalFields = fieldRepository.findByTableIdOrderBySortOrder(id);
+        for (MetadataField originalField : originalFields) {
+            MetadataField clonedField = new MetadataField();
+            clonedField.setTableId(cloned.getId());
+            clonedField.setFieldName(originalField.getFieldName());
+            clonedField.setFieldCode(originalField.getFieldCode());
+            clonedField.setFieldType(originalField.getFieldType());
+            clonedField.setDbType(originalField.getDbType());
+            clonedField.setDbLength(originalField.getDbLength());
+            clonedField.setDecimalScale(originalField.getDecimalScale());
+            clonedField.setIsNullable(originalField.getIsNullable());
+            clonedField.setIsPrimaryKey(originalField.getIsPrimaryKey());
+            clonedField.setIsUnique(originalField.getIsUnique());
+            clonedField.setDefaultValue(originalField.getDefaultValue());
+            clonedField.setValidationRule(originalField.getValidationRule());
+            clonedField.setDisplayConfig(originalField.getDisplayConfig());
+            clonedField.setInputType(originalField.getInputType());
+            clonedField.setDictType(originalField.getDictType());
+            clonedField.setSortOrder(originalField.getSortOrder());
+            clonedField.setIsSystem(originalField.getIsSystem());
+            fieldRepository.save(clonedField);
+        }
+
+        return getTableById(cloned.getId());
+    }
+
+    /**
+     * 获取表的版本历史
+     */
+    public List<MetadataTableDTO> getTableVersions(Long id) {
+        // 目前简化实现：返回当前表的版本信息
+        // 后续可扩展为支持多版本历史的完整实现
+        MetadataTable current = tableRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("元数据表不存在: " + id));
+
+        List<MetadataTableDTO> versions = new java.util.ArrayList<>();
+        versions.add(getTableById(id));
+        return versions;
+    }
+
+    /**
+     * 同步表结构到数据库（生成DDL语句）
+     */
+    public SyncResult syncToDatabase(Long id) {
+        MetadataTable table = tableRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("元数据表不存在: " + id));
+
+        List<MetadataField> fields = fieldRepository.findByTableIdOrderBySortOrder(id);
+
+        // 生成 CREATE TABLE 语句
+        StringBuilder ddl = new StringBuilder();
+        ddl.append("-- DDL for table: ").append(table.getTableName()).append("\n");
+        ddl.append("CREATE TABLE IF NOT EXISTS ").append(table.getDbTableName()).append(" (\n");
+
+        List<String> columnDefs = new java.util.ArrayList<>();
+        List<String> primaryKeys = new java.util.ArrayList<>();
+
+        for (MetadataField field : fields) {
+            StringBuilder columnDef = new StringBuilder();
+            columnDef.append("    ").append(field.getFieldCode()).append(" ");
+
+            // 映射字段类型到数据库类型
+            String dbType = field.getDbType();
+            if (dbType == null || dbType.isEmpty()) {
+                dbType = mapFieldTypeToDbType(field.getFieldType());
+            }
+
+            columnDef.append(dbType);
+
+            // 添加长度
+            if (field.getDbLength() != null && field.getDbLength() > 0) {
+                if ("VARCHAR".equalsIgnoreCase(dbType) || "CHAR".equalsIgnoreCase(dbType)) {
+                    columnDef.append("(").append(field.getDbLength()).append(")");
+                } else if ("DECIMAL".equalsIgnoreCase(dbType) && field.getDecimalScale() != null) {
+                    columnDef.append("(").append(field.getDbLength()).append(", ").append(field.getDecimalScale()).append(")");
+                }
+            }
+
+            // 添加约束
+            if (field.getIsPrimaryKey() != null && field.getIsPrimaryKey()) {
+                primaryKeys.add(field.getFieldCode());
+            } else if (field.getIsNullable() != null && !field.getIsNullable()) {
+                columnDef.append(" NOT NULL");
+            } else if (field.getIsUnique() != null && field.getIsUnique()) {
+                columnDef.append(" UNIQUE");
+            }
+
+            // 添加默认值
+            if (field.getDefaultValue() != null && !field.getDefaultValue().isEmpty()) {
+                columnDef.append(" DEFAULT '").append(field.getDefaultValue()).append("'");
+            }
+
+            // 添加注释
+            if (field.getFieldName() != null && !field.getFieldName().isEmpty()) {
+                columnDef.append(" -- ").append(field.getFieldName());
+            }
+
+            columnDefs.add(columnDef.toString());
+        }
+
+        ddl.append(String.join(",\n", columnDefs));
+
+        // 添加主键约束
+        if (!primaryKeys.isEmpty()) {
+            ddl.append(",\n    PRIMARY KEY (").append(String.join(", ", primaryKeys)).append(")");
+        }
+
+        ddl.append("\n);");
+
+        // 添加表注释
+        if (table.getTableComment() != null && !table.getTableComment().isEmpty()) {
+            ddl.append("\n\nCOMMENT ON TABLE ").append(table.getDbTableName())
+                .append(" IS '").append(table.getTableComment()).append("';");
+        }
+
+        return new SyncResult(ddl.toString(), "DDL生成成功");
+    }
+
+    /**
+     * 映射字段类型到数据库类型
+     */
+    private String mapFieldTypeToDbType(String fieldType) {
+        return switch (fieldType) {
+            case "String" -> "VARCHAR(255)";
+            case "Integer" -> "INT";
+            case "Long" -> "BIGINT";
+            case "Decimal" -> "DECIMAL(10,2)";
+            case "DateTime" -> "TIMESTAMP";
+            case "Date" -> "DATE";
+            case "Time" -> "TIME";
+            case "Boolean" -> "BOOLEAN";
+            case "Text" -> "TEXT";
+            case "JSON" -> "JSONB";
+            default -> "VARCHAR(255)";
+        };
+    }
+
+    /**
+     * 获取表统计信息
+     */
+    public TableStatisticsDTO getStatistics() {
+        List<MetadataTable> allTables = tableRepository.findAll();
+
+        long total = allTables.stream()
+                .filter(t -> !t.getIsDeleted())
+                .count();
+
+        long draft = allTables.stream()
+                .filter(t -> !t.getIsDeleted() && "draft".equals(t.getStatus()))
+                .count();
+
+        long published = allTables.stream()
+                .filter(t -> !t.getIsDeleted() && "published".equals(t.getStatus()))
+                .count();
+
+        long archived = allTables.stream()
+                .filter(t -> !t.getIsDeleted() && "archived".equals(t.getStatus()))
+                .count();
+
+        // 按模块分组统计
+        java.util.Map<String, Long> byModule = allTables.stream()
+                .filter(t -> !t.getIsDeleted())
+                .collect(java.util.stream.Collectors.groupingBy(
+                        t -> t.getModuleCode() != null ? t.getModuleCode() : "unknown",
+                        java.util.stream.Collectors.counting()
+                ));
+
+        return new TableStatisticsDTO(total, draft, published, archived, byModule);
     }
 
     /**

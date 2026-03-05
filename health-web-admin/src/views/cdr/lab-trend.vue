@@ -1,7 +1,5 @@
 <template>
   <div class="lab-trend">
-    <PageHeader :title="$t('cdr.labTrend')" :subtitle="$t('cdr.labTrendDesc')" />
-
     <el-card class="filter-card">
       <el-form :inline="true" :model="searchForm">
         <el-form-item :label="$t('cdr.empi')">
@@ -87,7 +85,6 @@ import { CanvasRenderer } from 'echarts/renderers'
 import { LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent, MarkLineComponent } from 'echarts/components'
 import { cdrApi, type LabTrend } from '@/api/cdr'
-import PageHeader from '@/components/common/PageHeader.vue'
 
 use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, LegendComponent, MarkLineComponent])
 

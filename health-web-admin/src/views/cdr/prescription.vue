@@ -1,7 +1,5 @@
 <template>
   <div class="prescription-list">
-    <PageHeader :title="$t('cdr.prescriptions')" :subtitle="$t('cdr.prescriptionsDesc')" />
-
     <!-- 搜索栏 -->
     <el-card class="search-card">
       <el-form :inline="true" :model="searchForm">
@@ -138,7 +136,6 @@ import { ref, reactive, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { cdrApi, type CdrPrescription } from '@/api/cdr'
-import PageHeader from '@/components/common/PageHeader.vue'
 
 const { t } = useI18n()
 

@@ -74,6 +74,8 @@ export default {
     loadError: 'Failed to load, please try again later',
     copy: 'Copy',
     close: 'Close',
+    collapse: 'Collapse',
+    expand: 'Expand',
   },
   nav: {
     mainMenu: 'Main Menu',
@@ -1113,6 +1115,12 @@ export default {
   tableStructure: {
     title: 'Table Structure Management',
     subtitle: 'Manage database table definitions and generate code',
+    addTable: 'Add Table',
+    createTable: 'Create Table',
+    editTable: 'Edit Table',
+    importTable: 'Import Table',
+    exportTable: 'Export DDL',
+    generateCode: 'Generate Code',
     // Statistics
     totalTables: 'Total Tables',
     publishedTables: 'Published',
@@ -1298,6 +1306,19 @@ export default {
     deleteRelationConfirm: 'Are you sure to delete this relation?',
     relationNameRequired: 'Please enter relation name',
     relatedTableRequired: 'Please select related table',
-    foreignKeyRequired: 'Please enter foreign key field'
+    foreignKeyRequired: 'Please enter foreign key field',
+    // Database table import
+    importDatabaseTable: 'Import Database Table',
+    searchTablePlaceholder: 'Search table name or comment',
+    columns: 'Columns',
+    columnName: 'Column Name',
+    columnComment: 'Column Comment',
+    selectTableToImport: 'Please select tables to import',
+    selectAll: 'Select All',
+    noTablesFound: 'No matching tables found',
+    importSelected: 'Import Selected',
+    importSuccess: 'Successfully imported {count} table(s)',
+    importFailed: 'Import failed',
+    selectExpand: 'Select/Expand'
   }
 }

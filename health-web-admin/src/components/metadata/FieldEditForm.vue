@@ -4,7 +4,9 @@ import { useI18n } from 'vue-i18n'
 import { type MetadataField, type FieldType } from '@/api/metadata'
 
 const props = defineProps<{
-  modelValue: MetadataField | null
+  modelValue?: MetadataField | null
+  field?: MetadataField | null
+  tableId?: number
 }>()
 
 const emit = defineEmits<{
@@ -93,7 +95,7 @@ const handleFieldTypeChange = () => {
 }
 
 // Watch for external changes
-watch(() => props.modelValue, (newValue) => {
+watch(() => props.modelValue || props.field, (newValue) => {
   localField.value = newValue ? { ...newValue } : null
 }, { immediate: true })
 

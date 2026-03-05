@@ -1,7 +1,5 @@
 <template>
   <div class="cdr-dashboard">
-    <PageHeader :title="$t('cdr.dashboard')" :subtitle="$t('cdr.dashboardDesc')" />
-
     <!-- 同步状态卡片 -->
     <el-row :gutter="20" class="sync-cards">
       <el-col :xs="24" :sm="12" :md="6">
@@ -161,10 +159,10 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { Document, TrendCharts, FirstAidKit, Memo, Picture, Bell, House, Refresh } from '@element-plus/icons-vue'
 import { cdrApi, type CdrDashboard } from '@/api/cdr'
-import PageHeader from '@/components/common/PageHeader.vue'
 import StatCard from '@/components/common/StatCard.vue'
 
 const { t } = useI18n()
+// Page title is handled by Layout via route meta
 
 const dashboard = ref<CdrDashboard>({
   syncStatus: [],

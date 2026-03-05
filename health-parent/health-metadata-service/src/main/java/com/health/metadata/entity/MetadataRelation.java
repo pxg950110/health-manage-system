@@ -66,11 +66,11 @@ public class MetadataRelation {
     private LocalDateTime updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "source_table_id")
+    @JoinColumn(name = "source_table_id", insertable = false, updatable = false)
     private MetadataTable sourceTable;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "target_table_id")
+    @JoinColumn(name = "target_table_id", insertable = false, updatable = false)
     private MetadataTable targetTable;
 
     @PrePersist

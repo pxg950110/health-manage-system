@@ -267,7 +267,13 @@ export const metadataApi = {
    * 获取表统计
    */
   getStatistics: () =>
-    apiClient.get<TableStatistics>('/metadata/tables/statistics'),
+    apiClient.get<TableStatistics>('/metadata/stats'),
+
+  /**
+   * 同步到数据库
+   */
+  syncToDatabase: (id: number) =>
+    apiClient.post<{ sql: string; message: string }>(`/metadata/tables/${id}/sync`),
 
   /**
    * 克隆表版本
@@ -443,7 +449,42 @@ export const metadataApi = {
    * 获取字段类型映射配置
    */
   getFieldTypeMappings: () =>
-    apiClient.get<Array<{ fieldType: FieldType; dbType: string; javaType: string; tsType: string }>>('/metadata/field-type-mappings')
+    apiClient.get<Array<{ fieldType: FieldType; dbType: string; javaType: string; tsType: string }>>('/metadata/field-type-mappings'),
+
+  // ==================== 数据库表导入 ====================
+
+  /**
+   * 获取数据库中的所有表
+   */
+  getDatabaseTables: () =>
+    apiClient.get<Array<{ tableName: string; tableComment: string; columnCount: number }>>('/metadata/database/tables'),
+
+  /**
+   * 获取表的列信息
+   */
+  getTableColumns: (tableName: string) =>
+    apiClient.get<Array<{
+      columnName: string
+      dataType: string
+      columnType: string
+      isNullable: string
+      columnKey: string
+      columnDefault: string | null
+      extra: string
+      columnComment: string
+    }>>(`/metadata/database/tables/${tableName}/columns`),
+
+  /**
+   * 导入数据库表到元数据管理
+   */
+  importDatabaseTable: (tableName: string) =>
+    apiClient.post<MetadataTable>('/metadata/database/import', { tableName }),
+
+  /**
+   * 批量导入数据库表
+   */
+  batchImportTables: (tableNames: string[]) =>
+    apiClient.post<MetadataTable[]>('/metadata/database/batch-import', { tableNames })
 }
 
 export default metadataApi

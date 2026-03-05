@@ -1,22 +1,19 @@
 <template>
   <div class="chronic-detail-page" v-loading="loading">
-    <PageHeader :title="chronic?.diseaseName || $t('chronic.detailTitle')" :subtitle="chronic?.patientName">
-      <template #actions>
-        <el-button @click="handleBack">
-          <el-icon><ArrowLeft /></el-icon>
-          {{ $t('common.back') }}
-        </el-button>
-        <el-button type="primary" @click="handleEdit">
-          <el-icon><Edit /></el-icon>
-          {{ $t('common.edit') }}
-        </el-button>
-        <el-button type="success" @click="handleAddFollowUp">
-          <el-icon><Calendar /></el-icon>
-          {{ $t('chronic.addFollowUp') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
+    <PageActions class="page-actions-top">
+      <el-button @click="handleBack">
+        <el-icon><ArrowLeft /></el-icon>
+        {{ $t('common.back') }}
+      </el-button>
+      <el-button type="primary" @click="handleEdit">
+        <el-icon><Edit /></el-icon>
+        {{ $t('common.edit') }}
+      </el-button>
+      <el-button type="success" @click="handleAddFollowUp">
+        <el-icon><Calendar /></el-icon>
+        {{ $t('chronic.addFollowUp') }}
+      </el-button>
+    </PageActions>
     <template v-if="chronic">
       <!-- 慢病基本信息 -->
       <el-card shadow="never" class="info-card">
@@ -149,9 +146,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { ArrowLeft, Edit, Calendar, FirstAidKit, User, Plus } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
 import { chronicApi, type ChronicDisease } from '@/api/chronic'
 import { followUpApi, type FollowUpRecord } from '@/api/followup'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -400,5 +397,9 @@ onMounted(async () => {
 
 .mr-1 {
   margin-right: 4px;
+}
+
+.page-actions-top {
+  margin-bottom: 16px;
 }
 </style>

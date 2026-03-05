@@ -1,7 +1,5 @@
 <template>
   <div class="diagnosis-history">
-    <PageHeader :title="$t('cdr.diagnosisHistory')" :subtitle="$t('cdr.diagnosisHistoryDesc')" />
-
     <!-- 搜索栏 -->
     <el-card class="search-card">
       <el-form :inline="true" :model="searchForm">
@@ -181,7 +179,6 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { OfficeBuilding, User, Document } from '@element-plus/icons-vue'
 import { cdrApi, type CdrDiagnosis } from '@/api/cdr'
-import PageHeader from '@/components/common/PageHeader.vue'
 
 const router = useRouter()
 const { t } = useI18n()

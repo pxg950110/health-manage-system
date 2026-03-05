@@ -1,8 +1,13 @@
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError, InternalAxiosRequestConfig } from 'axios'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import router from '@/router'
 import { generateSnowflakeTraceId } from './snowflake'
+
+// 正在刷新token的标志
+let isRefreshing = false
+// 等待队列
+let requests: Array<(token: string) => void> = []
 
 // 创建axios实例
 const service: AxiosInstance = axios.create({
@@ -161,11 +166,54 @@ const errorInterceptor = (error: AxiosError<any>) => {
         ElMessage.error(data.message || '请求参数错误')
         break
       case 401:
-        ElMessage.error('登录已过期，请重新登录')
+        // Token过期，尝试刷新
         const authStore = useAuthStore()
-        authStore.logout()
-        router.push('/login')
-        break
+        if (!authStore.refreshToken) {
+          // 没有refreshToken，直接退出登录
+          authStore.logout()
+          router.push('/login')
+          break
+        }
+
+        // 如果正在刷新token，将请求加入队列
+        if (isRefreshing) {
+          return new Promise((resolve) => {
+            requests.push((newToken: string) => {
+              config.headers['Authorization'] = `Bearer ${newToken}`
+              resolve(service(config))
+            })
+          })
+        }
+
+        // 开始刷新token
+        isRefreshing = true
+        return new Promise((resolve, reject) => {
+          authStore.refreshAccessToken()
+            .then((success) => {
+              if (success) {
+                // 刷新成功，处理队列中的请求
+                requests.forEach(cb => cb(authStore.token))
+                requests = []
+                // 重试当前请求
+                config.headers['Authorization'] = `Bearer ${authStore.token}`
+                resolve(service(config))
+              } else {
+                // 刷新失败，退出登录
+                authStore.logout()
+                router.push('/login')
+                reject(new Error('Token refresh failed'))
+              }
+            })
+            .catch((error) => {
+              // 刷新过程中出错
+              authStore.logout()
+              router.push('/login')
+              reject(error)
+            })
+            .finally(() => {
+              isRefreshing = false
+            })
+        })
       case 403:
         ElMessage.error('权限不足')
         break

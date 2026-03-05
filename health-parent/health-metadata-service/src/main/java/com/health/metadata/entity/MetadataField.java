@@ -2,6 +2,8 @@ package com.health.metadata.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
@@ -52,11 +54,11 @@ public class MetadataField {
     @Column(name = "default_value", length = 500)
     private String defaultValue;
 
-    @Column(columnDefinition = "jsonb")
-    private String validationRule;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private String validationRule = "{}";
 
-    @Column(columnDefinition = "jsonb")
-    private String displayConfig;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private String displayConfig = "{}";
 
     @Column(name = "input_type", length = 50)
     private String inputType; // input, select, checkbox, radio, date, upload
@@ -84,6 +86,13 @@ public class MetadataField {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
+        // Set default JSONB values if null
+        if (validationRule == null) {
+            validationRule = "{}";
+        }
+        if (displayConfig == null) {
+            displayConfig = "{}";
+        }
     }
 
     @PreUpdate

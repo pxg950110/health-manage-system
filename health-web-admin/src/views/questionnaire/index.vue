@@ -1,13 +1,11 @@
 <template>
   <div class="questionnaire-list-page">
-    <PageHeader :title="$t('questionnaire.title')" :subtitle="$t('questionnaire.subtitle')">
-      <template #actions>
-        <el-button type="primary" @click="handleCreate">
-          <el-icon><Plus /></el-icon>
-          {{ $t('questionnaire.addQuestionnaire') }}
-        </el-button>
-      </template>
-    </PageHeader>
+    <PageActions class="page-actions-top">
+      <el-button type="primary" @click="handleCreate">
+        <el-icon><Plus /></el-icon>
+        {{ $t('questionnaire.addQuestionnaire') }}
+      </el-button>
+    </PageActions>
 
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
@@ -287,8 +285,8 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Search, View, Edit, ArrowDown, CopyDocument, Switch, Delete, MagicStick, DataAnalysis, Document, CircleCheck, Warning, Timer } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
 import { questionnaireApi, type Questionnaire, type QuestionnaireFill, type QuestionnaireStatistics } from '@/api/questionnaire'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -691,5 +689,9 @@ onMounted(() => {
 
 .question-options {
   padding-left: 24px;
+}
+
+.page-actions-top {
+  margin-bottom: 16px;
 }
 </style>

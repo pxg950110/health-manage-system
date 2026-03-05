@@ -1,7 +1,22 @@
 <template>
   <div class="lab-report-detail">
-    <PageHeader :title="$t('cdr.labReportDetail')" show-back @back="$router.back()" />
-
+    <PageActions class="page-actions-top">
+      <el-button @click="() => router.back()">
+        {{ $t('common.back') }}
+      </el-button>
+      <el-button type="primary" @click="viewTrend">
+        <el-icon><TrendCharts /></el-icon>
+        {{ $t('cdr.viewTrend') }}
+      </el-button>
+      <el-button @click="printReport">
+        <el-icon><Printer /></el-icon>
+        {{ $t('common.print') }}
+      </el-button>
+      <el-button @click="exportReport">
+        <el-icon><Download /></el-icon>
+        {{ $t('common.export') }}
+      </el-button>
+    </PageActions>
     <el-card v-loading="loading">
       <!-- 报告基本信息 -->
       <template #header>
@@ -74,22 +89,6 @@
           <el-descriptions-item :label="$t('cdr.createdAt')">{{ formatTime(report.createdAt) }}</el-descriptions-item>
         </el-descriptions>
       </div>
-
-      <!-- 操作按钮 -->
-      <div class="actions">
-        <el-button type="primary" @click="viewTrend">
-          <el-icon><TrendCharts /></el-icon>
-          {{ $t('cdr.viewTrend') }}
-        </el-button>
-        <el-button @click="printReport">
-          <el-icon><Printer /></el-icon>
-          {{ $t('common.print') }}
-        </el-button>
-        <el-button @click="exportReport">
-          <el-icon><Download /></el-icon>
-          {{ $t('common.export') }}
-        </el-button>
-      </div>
     </el-card>
   </div>
 </template>
@@ -101,7 +100,7 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { TrendCharts, Printer, Download } from '@element-plus/icons-vue'
 import { cdrApi, type CdrLabReport } from '@/api/cdr'
-import PageHeader from '@/components/common/PageHeader.vue'
+import PageActions from '@/components/common/PageActions.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -253,17 +252,7 @@ function formatTime(time: string): string {
   border-top: 1px solid #EBEEF5;
 }
 
-.actions {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #EBEEF5;
-  display: flex;
-  gap: 12px;
-}
-
-@media print {
-  .actions {
-    display: none;
-  }
+.page-actions-top {
+  margin-bottom: 16px;
 }
 </style>

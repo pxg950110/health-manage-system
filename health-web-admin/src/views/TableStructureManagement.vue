@@ -8,6 +8,7 @@ import {
   Document, CircleCheck, Warning, FolderOpened
 } from '@element-plus/icons-vue'
 import { metadataApi, type MetadataTable, type TableQuery, type TableStatistics } from '@/api/metadata'
+import TableImportDialog from '@/components/metadata/TableImportDialog.vue'
 
 const router = useRouter()
 const { t } = useI18n()
@@ -69,6 +70,14 @@ const loadStatistics = async () => {
     statistics.value = data
   } catch (error) {
     console.error('Failed to load statistics:', error)
+    // Calculate statistics from table list
+    statistics.value = {
+      total: tableList.value.length,
+      draft: tableList.value.filter(table => table.status === 'draft').length,
+      published: tableList.value.filter(table => table.status === 'published').length,
+      archived: tableList.value.filter(table => table.status === 'archived').length,
+      byModule: {}
+    }
   } finally {
     statisticsLoading.value = false
   }
@@ -79,8 +88,14 @@ const loadTableList = async () => {
   loading.value = true
   try {
     const data = await metadataApi.getTables(queryParams.value)
-    tableList.value = data.records || data.list || []
-    total.value = data.total || 0
+    // Handle both array response and paginated response
+    if (Array.isArray(data)) {
+      tableList.value = data
+      total.value = data.length
+    } else {
+      tableList.value = data.records || data.list || []
+      total.value = data.total || 0
+    }
   } catch (error) {
     console.error('Failed to load table list:', error)
     ElMessage.error(t('messages.loadFailed'))
@@ -229,6 +244,18 @@ const handleRefresh = () => {
   loadStatistics()
 }
 
+// Import dialog
+const importDialogVisible = ref(false)
+
+const handleOpenImport = () => {
+  importDialogVisible.value = true
+}
+
+const handleImportSuccess = () => {
+  loadTableList()
+  loadStatistics()
+}
+
 onMounted(() => {
   loadStatistics()
   loadTableList()
@@ -347,6 +374,10 @@ onMounted(() => {
             <el-button @click="handleRefresh">
               <el-icon><Refresh /></el-icon>
             </el-button>
+            <el-button @click="handleOpenImport">
+              <el-icon><Upload /></el-icon>
+              {{ t('tableStructure.importDatabaseTable') }}
+            </el-button>
             <el-button type="primary" @click="handleCreate">
               <el-icon><Plus /></el-icon>
               {{ t('tableStructure.createTable') }}
@@ -430,6 +461,12 @@ onMounted(() => {
         </div>
       </div>
     </div>
+
+    <!-- Import Dialog -->
+    <TableImportDialog
+      v-model="importDialogVisible"
+      @imported="handleImportSuccess"
+    />
   </div>
 </template>
 

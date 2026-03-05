@@ -1,14 +1,11 @@
 <template>
   <div class="questionnaire-fill-page" v-loading="loading">
-    <PageHeader :title="questionnaire?.title || $t('questionnaire.fillQuestionnaire')">
-      <template #actions>
-        <el-button @click="handleCancel">
-          <el-icon><Close /></el-icon>
-          {{ $t('common.cancel') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
+    <PageActions class="page-actions-top">
+      <el-button @click="handleCancel">
+        <el-icon><Close /></el-icon>
+        {{ $t('common.cancel') }}
+      </el-button>
+    </PageActions>
     <template v-if="questionnaire">
       <!-- 进度条 -->
       <el-card shadow="never" class="progress-card">
@@ -174,8 +171,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Close, ArrowLeft, ArrowRight, Check, Document } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
 import { questionnaireApi, type Questionnaire, type Answer } from '@/api/questionnaire'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -517,5 +514,9 @@ onMounted(() => {
 .center-actions {
   display: flex;
   gap: 12px;
+}
+
+.page-actions-top {
+  margin-bottom: 16px;
 }
 </style>

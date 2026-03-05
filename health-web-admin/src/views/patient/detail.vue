@@ -1,18 +1,15 @@
 <template>
   <div class="patient-detail-page" v-loading="loading">
-    <PageHeader :title="patient?.name || $t('patient.patientDetail')" :subtitle="patient?.patientNo">
-      <template #actions>
-        <el-button @click="handleBack">
-          <el-icon><ArrowLeft /></el-icon>
-          {{ $t('common.back') }}
-        </el-button>
-        <el-button type="primary" @click="handleEdit">
-          <el-icon><Edit /></el-icon>
-          {{ $t('common.edit') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
+    <PageActions class="page-actions-top">
+      <el-button @click="handleBack">
+        <el-icon><ArrowLeft /></el-icon>
+        {{ $t('common.back') }}
+      </el-button>
+      <el-button type="primary" @click="handleEdit">
+        <el-icon><Edit /></el-icon>
+        {{ $t('common.edit') }}
+      </el-button>
+    </PageActions>
     <template v-if="patient">
       <!-- 患者基本信息卡片 -->
       <el-card shadow="never" class="info-card">
@@ -347,11 +344,11 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { ArrowLeft, Edit, User, Calendar, FirstAidKit, Plus, TrendCharts } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
 import { patientApi, type Patient } from '@/api/patient'
 import { chronicApi, type ChronicDisease } from '@/api/chronic'
 import { followUpApi, type FollowUpRecord } from '@/api/followup'
 import { cdrApi, type CdrDiagnosis, type CdrLabReport, type CdrPrescription, type CdrInpatientRecord, type CdrLabResult } from '@/api/cdr'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -838,5 +835,9 @@ onMounted(async () => {
 
 .normal-text {
   color: #67C23A;
+}
+
+.page-actions-top {
+  margin-bottom: 16px;
 }
 </style>

@@ -1,18 +1,15 @@
 <template>
   <div class="questionnaire-create-page">
-    <PageHeader :title="isEdit ? $t('questionnaire.editQuestionnaire') : $t('questionnaire.createQuestionnaire')" :subtitle="isEdit ? $t('questionnaire.editQuestionnaireDesc') : $t('questionnaire.createQuestionnaireDesc')">
-      <template #actions>
-        <el-button @click="handleBack">
-          <el-icon><ArrowLeft /></el-icon>
-          {{ $t('common.back') }}
-        </el-button>
-        <el-button type="primary" @click="handleSave" :loading="saving">
-          <el-icon><Check /></el-icon>
-          {{ $t('common.save') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
+    <PageActions class="page-actions-top">
+      <el-button @click="handleBack">
+        <el-icon><ArrowLeft /></el-icon>
+        {{ $t('common.back') }}
+      </el-button>
+      <el-button type="primary" :loading="saving" @click="handleSave">
+        <el-icon><Check /></el-icon>
+        {{ $t('common.save') }}
+      </el-button>
+    </PageActions>
     <el-form ref="formRef" :model="form" :rules="rules" label-position="top" class="questionnaire-form">
       <el-row :gutter="24">
         <!-- 左侧：基本信息 -->
@@ -222,8 +219,8 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { ArrowLeft, Check, Setting, List, Plus, Edit, Delete, Rank } from '@element-plus/icons-vue'
 import draggable from 'vuedraggable'
-import PageHeader from '@/components/common/PageHeader.vue'
 import { questionnaireApi } from '@/api/questionnaire'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -604,5 +601,9 @@ onMounted(() => {
 
 .option-row .el-input {
   flex: 1;
+}
+
+.page-actions-top {
+  margin-bottom: 16px;
 }
 </style>

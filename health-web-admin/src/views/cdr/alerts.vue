@@ -1,7 +1,5 @@
 <template>
   <div class="cdr-alerts">
-    <PageHeader :title="$t('cdr.alerts')" :subtitle="$t('cdr.alertsDesc')" />
-
     <!-- 统计卡片 -->
     <el-row :gutter="20" class="stat-cards">
       <el-col :xs="12" :sm="6">
@@ -182,7 +180,6 @@
 import { ref, reactive, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import PageHeader from '@/components/common/PageHeader.vue'
 import StatCard from '@/components/common/StatCard.vue'
 
 const { t } = useI18n()

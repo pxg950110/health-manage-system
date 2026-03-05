@@ -2,6 +2,8 @@ package com.health.metadata.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -50,14 +52,14 @@ public class MetadataTable {
     @Column(name = "parent_table_id")
     private Long parentTableId;
 
-    @Column(columnDefinition = "jsonb")
-    private String extendsConfig;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private String extendsConfig = "{}";
 
-    @Column(columnDefinition = "jsonb")
-    private String displayConfig;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private String displayConfig = "{}";
 
-    @Column(columnDefinition = "jsonb")
-    private String permissionConfig;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private String permissionConfig = "{}";
 
     @Column(name = "created_by", length = 50)
     private String createdBy;
@@ -91,6 +93,16 @@ public class MetadataTable {
             createdAt = LocalDateTime.now();
         }
         updatedAt = LocalDateTime.now();
+        // Set default JSONB values if null
+        if (extendsConfig == null) {
+            extendsConfig = "{}";
+        }
+        if (displayConfig == null) {
+            displayConfig = "{}";
+        }
+        if (permissionConfig == null) {
+            permissionConfig = "{}";
+        }
     }
 
     @PreUpdate

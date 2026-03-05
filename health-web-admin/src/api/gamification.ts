@@ -87,99 +87,133 @@ export interface RedeemRecord {
 
 export const gamificationApi = {
   // 积分相关
-  async getUserPoints(userId?: number): Promise<UserPoints> {
+  async getUserPoints(patientId?: number): Promise<UserPoints> {
     return request({
-      url: '/gamification/points',
-      method: 'GET',
-      params: { userId }
+      url: `/api/gamification/points/${patientId}`,
+      method: 'GET'
     })
   },
 
-  async getPointsHistory(params?: { page?: number; size?: number; type?: string }): Promise<any> {
+  async getPointsHistory(patientId: number, params?: { page?: number; size?: number }): Promise<any> {
     return request({
-      url: '/gamification/points/history',
+      url: `/api/gamification/points/${patientId}/transactions`,
       method: 'GET',
       params
+    })
+  },
+
+  // 签到相关
+  async checkIn(patientId: number): Promise<any> {
+    return request({
+      url: `/api/gamification/check-in/${patientId}`,
+      method: 'POST'
+    })
+  },
+
+  async getCheckInStatus(patientId: number): Promise<any> {
+    return request({
+      url: `/api/gamification/check-in/${patientId}/status`,
+      method: 'GET'
     })
   },
 
   // 勋章相关
   async getBadges(category?: string): Promise<Badge[]> {
     return request({
-      url: '/gamification/badges',
-      method: 'GET',
-      params: { category }
+      url: '/api/gamification/badges',
+      method: 'GET'
+    })
+  },
+
+  async getUserBadges(patientId: number): Promise<any> {
+    return request({
+      url: `/api/gamification/badges/${patientId}`,
+      method: 'GET'
     })
   },
 
   async getBadgeDetail(badgeId: string): Promise<Badge> {
     return request({
-      url: `/gamification/badges/${badgeId}`,
+      url: `/api/gamification/badges/${badgeId}`,
       method: 'GET'
     })
   },
 
-  // 任务相关
-  async getTasks(status?: string): Promise<Task[]> {
+  async awardBadge(patientId: number, badgeId: number): Promise<boolean> {
     return request({
-      url: '/gamification/tasks',
-      method: 'GET',
-      params: { status }
-    })
-  },
-
-  async acceptTask(taskId: string): Promise<void> {
-    return request({
-      url: `/gamification/tasks/${taskId}/accept`,
+      url: `/api/gamification/badges/${patientId}/award/${badgeId}`,
       method: 'POST'
     })
   },
 
-  async claimTask(taskId: string): Promise<{ points: number; exp: number; badge?: string }> {
+  // 任务相关
+  async getDailyTasks(): Promise<Task[]> {
     return request({
-      url: `/gamification/tasks/${taskId}/claim`,
+      url: '/api/gamification/tasks/daily',
+      method: 'GET'
+    })
+  },
+
+  async getUserTasks(patientId: number, date?: string): Promise<Task[]> {
+    return request({
+      url: `/api/gamification/tasks/${patientId}`,
+      method: 'GET',
+      params: { date }
+    })
+  },
+
+  async updateTaskProgress(patientId: number, taskId: number, currentValue: number): Promise<Task> {
+    return request({
+      url: `/api/gamification/tasks/${patientId}/${taskId}/progress`,
+      method: 'PUT',
+      data: { currentValue }
+    })
+  },
+
+  async claimTaskReward(patientId: number, userTaskId: number): Promise<boolean> {
+    return request({
+      url: `/api/gamification/tasks/${patientId}/${userTaskId}/claim`,
       method: 'POST'
     })
   },
 
   // 排行榜相关
-  async getLeaderboard(type: 'points' | 'badges' | 'streak' = 'points', limit = 100): Promise<LeaderboardEntry[]> {
+  async getLeaderboard(type: 'POINTS' | 'BADGES' | 'STREAK' = 'POINTS', period: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME' = 'ALL_TIME', limit = 100): Promise<LeaderboardEntry[]> {
     return request({
-      url: '/gamification/leaderboard',
+      url: '/api/gamification/leaderboard',
       method: 'GET',
-      params: { type, limit }
+      params: { type, period, limit }
     })
   },
 
-  async getMyRank(type: 'points' | 'badges' | 'streak' = 'points'): Promise<{ rank: number; stats: any }> {
+  async getUserRank(patientId: number, type: 'POINTS' | 'BADGES' | 'STREAK' = 'POINTS', period: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME' = 'ALL_TIME'): Promise<number> {
     return request({
-      url: '/gamification/leaderboard/my-rank',
+      url: `/api/gamification/leaderboard/${patientId}/rank`,
       method: 'GET',
-      params: { type }
+      params: { type, period }
     })
   },
 
   // 商城相关
-  async getProducts(category?: string): Promise<Product[]> {
+  async getRewards(): Promise<Product[]> {
     return request({
-      url: '/gamification/mall/products',
-      method: 'GET',
-      params: { category }
+      url: '/api/gamification/rewards',
+      method: 'GET'
     })
   },
 
-  async redeemProduct(productId: string): Promise<void> {
+  async redeemReward(patientId: number, rewardId: number, quantity = 1): Promise<any> {
     return request({
-      url: `/gamification/mall/redeem/${productId}`,
-      method: 'POST'
+      url: `/api/gamification/rewards/${patientId}/redeem/${rewardId}`,
+      method: 'POST',
+      data: { quantity }
     })
   },
 
-  async getRedeemHistory(params?: { page?: number; size?: number }): Promise<any> {
+  async getRedemptionHistory(patientId: number): Promise<any> {
     return request({
-      url: '/gamification/mall/orders',
-      method: 'GET',
-      params
+      url: `/api/gamification/rewards/${patientId}/history`,
+      method: 'GET'
     })
   }
 }

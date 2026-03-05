@@ -72,6 +72,8 @@ export default {
     loadError: '加载失败，请稍后重试',
     copy: '复制',
     close: '关闭',
+    collapse: '收起',
+    expand: '展开',
   },
   nav: {
     mainMenu: '主菜单',
@@ -1303,6 +1305,7 @@ export default {
     title: '表结构管理',
     subtitle: '管理数据库表定义、字段和关系',
     addTable: '新建表',
+    createTable: '新建表',
     editTable: '编辑表',
     importTable: '导入表',
     exportTable: '导出DDL',
@@ -1464,6 +1467,20 @@ export default {
     deleteRelationConfirm: '确定要删除此关系吗？',
     relationNameRequired: '请输入关系名称',
     relatedTableRequired: '请选择关联表',
-    foreignKeyRequired: '请输入外键字段'
+    foreignKeyRequired: '请输入外键字段',
+    // 数据库表导入
+    importDatabaseTable: '导入数据库表',
+    searchTablePlaceholder: '搜索表名称或注释',
+    columns: '列',
+    columnName: '列名',
+    dataType: '数据类型',
+    columnComment: '列注释',
+    selectTableToImport: '请选择要导入的表',
+    selectAll: '全选',
+    noTablesFound: '未找到匹配的表',
+    importSelected: '导入选中',
+    importSuccess: '成功导入 {count} 个表',
+    importFailed: '导入失败',
+    selectExpand: '选择/展开'
   }
 }
