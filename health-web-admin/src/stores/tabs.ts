@@ -28,9 +28,16 @@ export const useTabsStore = defineStore('tabs', () => {
   })
 
   function initTabs() {
+    // 确保状态一致性：如果tabs为空但activeTabPath有值，或tabs不为空但activeTabPath无效
     if (tabs.value.length === 0) {
       tabs.value = [homeTab]
       activeTabPath.value = '/'
+    } else {
+      // 检查activeTabPath是否指向有效的tab
+      const activeExists = tabs.value.find(t => t.path === activeTabPath.value)
+      if (!activeExists) {
+        activeTabPath.value = tabs.value[0]?.path || '/'
+      }
     }
   }
 

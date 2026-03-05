@@ -415,9 +415,9 @@ async function loadData() {
       size: pagination.size
     }
     const response = await chronicApi.getChronicDiseases(params)
-    // Page 对象使用 content 和 totalElements
-    tableData.value = response.data?.content || []
-    pagination.total = response.data?.totalElements || 0
+    // Spring Data Page 对象使用 content 和 totalElements
+    tableData.value = response?.content || []
+    pagination.total = response?.totalElements || 0
   } catch (error) {
     console.error('Failed to load chronic diseases:', error)
     ElMessage.error(t('messages.loadFailed'))
@@ -430,7 +430,7 @@ async function loadData() {
 async function loadStatistics() {
   try {
     const response = await chronicApi.getStatistics()
-    statistics.value = response.data
+    statistics.value = response || statistics.value
   } catch (error) {
     console.error('Failed to load statistics:', error)
   }

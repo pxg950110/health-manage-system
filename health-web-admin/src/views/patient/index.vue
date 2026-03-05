@@ -519,8 +519,8 @@ async function loadData() {
     }
     const response = await patientApi.getPatients(params)
     // PageResult 直接返回 {page, size, total, records, ...} 结构
-    tableData.value = response.data?.records || []
-    pagination.total = response.data?.total || 0
+    tableData.value = response?.records || []
+    pagination.total = response?.total || 0
   } catch (error) {
     console.error('Failed to load patients:', error)
     ElMessage.error(t('messages.loadFailed'))
@@ -533,7 +533,7 @@ async function loadData() {
 async function loadStatistics() {
   try {
     const response = await patientApi.getStatistics()
-    statistics.value = response.data
+    statistics.value = response || statistics
   } catch (error) {
     console.error('Failed to load statistics:', error)
   }

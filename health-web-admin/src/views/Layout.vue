@@ -128,6 +128,9 @@
     <div class="main-container">
       <header class="app-header">
         <div class="header-left">
+          <button class="mobile-menu-btn" @click="sidebarCollapsed = !sidebarCollapsed">
+            <el-icon :size="20"><Menu /></el-icon>
+          </button>
           <div class="breadcrumb">
             <el-icon class="breadcrumb-icon"><Location /></el-icon>
             <span>{{ $t(pageTitle) }}</span>
@@ -162,7 +165,7 @@
         </div>
       </header>
 
-      <div class="tabs-container" v-if="tabsStore.tabs.length > 0">
+      <div class="tabs-container">
         <div class="tabs-wrapper">
           <div
             v-for="tab in tabsStore.tabs"
@@ -252,6 +255,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { Menu } from '@element-plus/icons-vue'
 import { useRouter, useRoute, RouteLocationNormalized } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -721,6 +725,25 @@ onUnmounted(() => {
   gap: 16px;
 }
 
+.mobile-menu-btn {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #606266;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.mobile-menu-btn:hover {
+  background: #f5f7fa;
+  color: #00d4aa;
+}
+
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -962,6 +985,32 @@ onUnmounted(() => {
 
 :deep(.el-dropdown-menu__item .el-icon) {
   font-size: 16px;
+}
+
+/* 移动端响应式样式 */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .breadcrumb {
+    font-size: 14px;
+  }
+
+  .breadcrumb span {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-header {
+    padding: 0 16px;
+  }
+
+  .header-right {
+    gap: 8px;
+  }
 }
 </style>
 

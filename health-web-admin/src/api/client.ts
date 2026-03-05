@@ -54,16 +54,18 @@ apiClient.interceptors.response.use(
     // 请求完成后移除pending request
     const requestKey = generateRequestKey(response.config)
     pendingRequests.delete(requestKey)
-    
+
     // 后端返回 Result<T> 结构，自动提取 data 字段
     if (response.data && typeof response.data === 'object' && 'code' in response.data) {
       const result = response.data as { code: number; message: string; data: any; timestamp: number }
       if (result.code === 200) {
-        response.data = result.data
+        // 直接返回 data，使 API 调用更简洁
+        return result.data
       }
     }
-    
-    return response
+
+    // 对于没有 code 字段的响应（如 blob），直接返回 data
+    return response.data
   },
   async (error) => {
     // 如果是取消请求，直接返回
