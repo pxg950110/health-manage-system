@@ -23,7 +23,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/staff")
+@RequestMapping("/api/staff")
 @RequiredArgsConstructor
 @Tag(name = "员工管理接口", description = "员工字典管理相关接口")
 public class StaffController {

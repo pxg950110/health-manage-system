@@ -185,6 +185,29 @@ public class QuestionnaireController {
         return Result.success(statistics);
     }
 
+    // ==================== 问卷分类接口 ====================
+
+    @GetMapping("/categories")
+    @Operation(summary = "获取问卷分类", description = "获取所有问卷分类")
+    public Result<List<CategoryDTO>> getCategories() {
+        List<CategoryDTO> categories = questionnaireService.getCategories();
+        return Result.success(categories);
+    }
+
+    @PostMapping("/categories")
+    @Operation(summary = "创建问卷分类", description = "创建新的问卷分类")
+    public Result<CategoryDTO> createCategory(@Valid @RequestBody CreateCategoryRequest request) {
+        CategoryDTO category = questionnaireService.createCategory(request);
+        return Result.success("分类创建成功", category);
+    }
+
+    @GetMapping("/disease-types")
+    @Operation(summary = "获取疾病类型", description = "获取系统支持的疾病类型列表")
+    public Result<List<DiseaseTypeDTO>> getDiseaseTypes() {
+        List<DiseaseTypeDTO> diseaseTypes = questionnaireService.getDiseaseTypes();
+        return Result.success(diseaseTypes);
+    }
+
     // ==================== 健康检查 ====================
 
     @GetMapping("/health")

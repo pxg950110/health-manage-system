@@ -18,7 +18,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping("/health-statistics")
+@RequestMapping("/api/statistics")
 @RequiredArgsConstructor
 @Tag(name = "健康数据统计接口", description = "健康数据统计和趋势分析相关接口")
 public class HealthStatisticsController {

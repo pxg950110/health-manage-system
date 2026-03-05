@@ -25,7 +25,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/departments")
+@RequestMapping("/api/departments")
 @RequiredArgsConstructor
 @Tag(name = "科室管理接口", description = "科室字典管理相关接口")
 public class DepartmentController {

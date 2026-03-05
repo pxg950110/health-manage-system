@@ -535,6 +535,54 @@ public class QuestionnaireService {
                 .collect(Collectors.toList());
     }
 
+    // ==================== 分类和疾病类型接口 ====================
+
+    public List<CategoryDTO> getCategories() {
+        List<CategoryDTO> categories = new ArrayList<>();
+
+        categories.add(new CategoryDTO(1L, "健康评估", "health_assessment", "评估用户整体健康状况", 1));
+        categories.add(new CategoryDTO(2L, "慢病管理", "chronic_disease", "针对慢性病患者的专项问卷", 2));
+        categories.add(new CategoryDTO(3L, "生活质量", "quality_of_life", "评估患者生活质量", 3));
+        categories.add(new CategoryDTO(4L, "心理健康", "mental_health", "心理健康评估问卷", 4));
+        categories.add(new CategoryDTO(5L, "生活方式", "lifestyle", "生活方式和习惯评估", 5));
+        categories.add(new CategoryDTO(6L, "营养评估", "nutrition", "营养状况评估", 6));
+        categories.add(new CategoryDTO(7L, "运动评估", "exercise", "运动能力评估", 7));
+        categories.add(new CategoryDTO(8L, "睡眠评估", "sleep", "睡眠质量评估", 8));
+
+        return categories;
+    }
+
+    @Transactional
+    public CategoryDTO createCategory(CreateCategoryRequest request) {
+        CategoryDTO category = new CategoryDTO();
+        category.setId(System.currentTimeMillis());
+        category.setName(request.getName());
+        category.setCode(request.getCode());
+        category.setDescription(request.getDescription());
+        category.setSortOrder(request.getSortOrder() != null ? request.getSortOrder() : 99);
+
+        log.info("问卷分类创建成功: name={}, code={}", category.getName(), category.getCode());
+
+        return category;
+    }
+
+    public List<DiseaseTypeDTO> getDiseaseTypes() {
+        List<DiseaseTypeDTO> diseaseTypes = new ArrayList<>();
+
+        diseaseTypes.add(new DiseaseTypeDTO(1L, "高血压", "hypertension", "I10"));
+        diseaseTypes.add(new DiseaseTypeDTO(2L, "糖尿病", "diabetes", "E11"));
+        diseaseTypes.add(new DiseaseTypeDTO(3L, "冠心病", "coronary_heart_disease", "I25"));
+        diseaseTypes.add(new DiseaseTypeDTO(4L, "脑卒中", "stroke", "I64"));
+        diseaseTypes.add(new DiseaseTypeDTO(5L, "慢性阻塞性肺疾病", "copd", "J44"));
+        diseaseTypes.add(new DiseaseTypeDTO(6L, "慢性肾病", "chronic_kidney_disease", "N18"));
+        diseaseTypes.add(new DiseaseTypeDTO(7L, "骨质疏松", "osteoporosis", "M80"));
+        diseaseTypes.add(new DiseaseTypeDTO(8L, "类风湿关节炎", "rheumatoid_arthritis", "M05"));
+        diseaseTypes.add(new DiseaseTypeDTO(9L, "抑郁症", "depression", "F32"));
+        diseaseTypes.add(new DiseaseTypeDTO(10L, "焦虑症", "anxiety", "F41"));
+
+        return diseaseTypes;
+    }
+
     private QuestionnaireTemplateDTO convertTemplateToDTO(QuestionnaireTemplate template) {
         QuestionnaireTemplateDTO dto = new QuestionnaireTemplateDTO();
         BeanUtils.copyProperties(template, dto);

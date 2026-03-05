@@ -68,6 +68,8 @@ export default {
     custom: '自定义',
     collapse: '收起菜单',
     expand: '展开菜单',
+    loadFailed: '加载失败',
+    loadError: '加载失败，请稍后重试',
   },
   nav: {
     mainMenu: '主菜单',

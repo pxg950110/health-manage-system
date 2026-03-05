@@ -69,7 +69,9 @@ export default {
     print: 'Print',
     comingSoon: 'Coming Soon',
     collapse: 'Collapse Menu',
-    expand: 'Expand Menu'
+    expand: 'Expand Menu',
+    loadFailed: 'Failed to load',
+    loadError: 'Failed to load, please try again later'
   },
   nav: {
     mainMenu: 'Main Menu',

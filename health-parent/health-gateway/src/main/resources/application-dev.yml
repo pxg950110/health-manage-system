@@ -58,6 +58,99 @@ spring:
           filters:
             - StripPrefix=2
 
+        # 标签管理路由
+        - id: health-management-service-tags
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/tags/**
+          filters:
+            - StripPrefix=0
+
+        # 字典管理路由
+        - id: health-management-service-dict
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/dict/**
+          filters:
+            - StripPrefix=0
+
+        # EMPI管理路由
+        - id: health-management-service-empi
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/empi/**
+          filters:
+            - StripPrefix=0
+
+        # 部门管理路由
+        - id: health-user-service-departments
+          uri: lb://health-user-service
+          predicates:
+            - Path=/api/departments/**
+          filters:
+            - StripPrefix=0
+
+        # 员工管理路由
+        - id: health-user-service-staff
+          uri: lb://health-user-service
+          predicates:
+            - Path=/api/staff/**
+          filters:
+            - StripPrefix=0
+
+        # 统计数据路由
+        - id: health-data-service-statistics
+          uri: lb://health-data-service
+          predicates:
+            - Path=/api/statistics/**
+          filters:
+            - StripPrefix=0
+
+        # CDR中心路由
+        - id: health-data-service-cdr
+          uri: lb://health-data-service
+          predicates:
+            - Path=/api/cdr/**
+          filters:
+            - StripPrefix=0
+
+        # Settings模块路由
+        - id: settings-terminology
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/settings/terminology/**
+          filters:
+            - RewritePath=/api/settings/terminology/?(?<segment>.*), /management/terminologies/$\{segment}
+
+        - id: settings-diagnosis
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/settings/diagnosis-dictionary/**
+          filters:
+            - RewritePath=/api/settings/diagnosis-dictionary/?(?<segment>.*), /api/dict/diagnosis/$\{segment}
+
+        - id: settings-operation
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/settings/operation-dictionary/**
+          filters:
+            - RewritePath=/api/settings/operation-dictionary/?(?<segment>.*), /api/dict/operation/$\{segment}
+
+        - id: settings-empi
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/settings/empi-management/**
+          filters:
+            - RewritePath=/api/settings/empi-management/?(?<segment>.*), /api/empi/$\{segment}
+
+        # Gamification激励系统路由
+        - id: health-gamification-service
+          uri: lb://health-gamification-service
+          predicates:
+            - Path=/api/gamification/**
+          filters:
+            - StripPrefix=0
+
       globalcors:
         cors-configurations:
           '[/**]':
