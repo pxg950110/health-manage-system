@@ -1,22 +1,5 @@
 <template>
   <div class="patient-list-page">
-    <PageHeader :title="$t('patient.title')" :subtitle="$t('patient.subtitle')">
-      <template #actions>
-        <el-button @click="showChatDrawer = true" class="btn-chat">
-          <el-icon><ChatDotRound /></el-icon>
-          {{ $t('patient.chatSearch') }}
-        </el-button>
-        <el-button @click="handleImport">
-          <el-icon><Upload /></el-icon>
-          {{ $t('common.import') }}
-        </el-button>
-        <el-button type="primary" @click="handleCreate">
-          <el-icon><Plus /></el-icon>
-          {{ $t('patient.addPatient') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
       <el-col :span="6" v-for="stat in statisticsCards" :key="stat.key">
@@ -74,6 +57,21 @@
 
     <!-- 数据表格 -->
     <el-card shadow="never" class="table-card">
+      <PageActions class="table-actions">
+        <el-button @click="showChatDrawer = true" class="btn-chat">
+          <el-icon><ChatDotRound /></el-icon>
+          {{ $t('patient.chatSearch') }}
+        </el-button>
+        <el-button @click="handleImport">
+          <el-icon><Upload /></el-icon>
+          {{ $t('common.import') }}
+        </el-button>
+        <el-button type="primary" @click="handleCreate">
+          <el-icon><Plus /></el-icon>
+          {{ $t('patient.addPatient') }}
+        </el-button>
+      </PageActions>
+
       <DataTable
         :data="tableData"
         :loading="loading"
@@ -381,7 +379,7 @@ import {
   User, CircleCheck, Warning, Timer, ChatDotRound,
   Service, Promotion, Refresh
 } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
+import PageActions from '@/components/common/PageActions.vue'
 import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
 import { patientApi, type Patient, type PatientFormData, type PatientStatistics, type ChatSession, type ChatMessage } from '@/api/patient'
@@ -842,6 +840,10 @@ onMounted(() => {
 <style scoped>
 .patient-list-page {
   padding: 0;
+}
+
+.table-actions {
+  margin-bottom: 16px;
 }
 
 .stat-cards {

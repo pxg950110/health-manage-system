@@ -1,14 +1,5 @@
 <template>
   <div class="followup-list-page">
-    <PageHeader :title="$t('followup.title')" :subtitle="$t('followup.subtitle')">
-      <template #actions>
-        <el-button type="primary" @click="handleCreate">
-          <el-icon><Plus /></el-icon>
-          {{ $t('followup.addFollowUp') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
       <el-col :span="6" v-for="stat in statisticsCards" :key="stat.key">
@@ -82,6 +73,13 @@
 
     <!-- 数据表格 -->
     <el-card shadow="never" class="table-card">
+      <PageActions class="table-actions">
+        <el-button type="primary" @click="handleCreate">
+          <el-icon><Plus /></el-icon>
+          {{ $t('followup.addFollowUp') }}
+        </el-button>
+      </PageActions>
+
       <DataTable
         :data="tableData"
         :loading="loading"
@@ -314,12 +312,12 @@ import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { Plus, Search, View, Edit, Calendar, Timer, CircleCheck, Warning } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
 import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
 import { followUpApi, type FollowUpRecord, type FollowUpFormData, type FollowUpStatistics } from '@/api/followup'
 import { patientApi, type Patient } from '@/api/patient'
 import { chronicApi, type ChronicDisease } from '@/api/chronic'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -644,7 +642,7 @@ async function handleSubmit() {
 onMounted(() => {
   loadData()
   loadStatistics()
-  
+
   // 如果有 action=create 参数，自动打开新增弹窗
   if (route.query.action === 'create') {
     handleCreate()
@@ -728,5 +726,9 @@ onMounted(() => {
 
 .followup-form :deep(.el-form-item) {
   margin-bottom: 18px;
+}
+
+.table-actions {
+  margin-bottom: 16px;
 }
 </style>

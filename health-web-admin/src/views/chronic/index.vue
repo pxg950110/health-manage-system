@@ -1,14 +1,5 @@
 <template>
   <div class="chronic-list-page">
-    <PageHeader :title="$t('chronic.title')" :subtitle="$t('chronic.subtitle')">
-      <template #actions>
-        <el-button type="primary" @click="handleCreate">
-          <el-icon><Plus /></el-icon>
-          {{ $t('chronic.addChronic') }}
-        </el-button>
-      </template>
-    </PageHeader>
-
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
       <el-col :span="6" v-for="stat in statisticsCards" :key="stat.key">
@@ -73,6 +64,13 @@
 
     <!-- 数据表格 -->
     <el-card shadow="never" class="table-card">
+      <PageActions class="table-actions">
+        <el-button type="primary" @click="handleCreate">
+          <el-icon><Plus /></el-icon>
+          {{ $t('chronic.addChronic') }}
+        </el-button>
+      </PageActions>
+
       <DataTable
         :data="tableData"
         :loading="loading"
@@ -277,11 +275,11 @@ import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { Plus, Search, View, Edit, Calendar, FirstAidKit, CircleCheck, Warning, Timer } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
 import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
 import { chronicApi, type ChronicDisease, type ChronicDiseaseFormData, type DiseaseType } from '@/api/chronic'
 import { patientApi, type Patient } from '@/api/patient'
+import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -599,7 +597,7 @@ onMounted(() => {
   loadStatistics()
   loadDiseaseTypes()
   loadCategories()
-  
+
   // 如果有 patientId 参数，自动打开新增弹窗
   if (route.query.patientId && route.query.action === 'create') {
     handleCreate()
@@ -692,5 +690,9 @@ onMounted(() => {
 .unit {
   margin-left: 8px;
   color: #909399;
+}
+
+.table-actions {
+  margin-bottom: 16px;
 }
 </style>
