@@ -707,14 +707,14 @@ onUnmounted(() => {
 }
 
 .app-header {
-  height: 60px;
+  height: 48px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  padding: 0 20px;
   flex-shrink: 0;
   z-index: 50;
 }
@@ -794,8 +794,8 @@ onUnmounted(() => {
   align-items: center;
   background: #fff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  padding: 0 16px;
-  gap: 8px;
+  padding: 0 16px 4px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -805,7 +805,7 @@ onUnmounted(() => {
   gap: 4px;
   flex: 1;
   overflow-x: auto;
-  padding: 8px 0;
+  padding: 4px 0;
 }
 
 .tabs-wrapper::-webkit-scrollbar {
@@ -821,13 +821,14 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 6px 12px;
   background: #f5f7fa;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
   border: 1px solid transparent;
+  height: 32px;
 }
 
 .tab-item:hover {
@@ -899,7 +900,7 @@ onUnmounted(() => {
 
 .app-main {
   flex: 1;
-  padding: 24px;
+  padding: 20px;
   overflow-y: auto;
   background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
 }
@@ -1005,6 +1006,7 @@ onUnmounted(() => {
   }
 
   .app-header {
+    height: 52px;
     padding: 0 16px;
   }
 

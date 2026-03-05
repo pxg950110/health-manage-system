@@ -22,10 +22,12 @@
       </div>
     </div>
 
-    <!-- 核心统计卡片 -->
-    <el-row :gutter="16" class="stat-cards">
-      <el-col :xs="12" :sm="6" v-for="(stat, index) in statsCards" :key="stat.key">
+    <!-- 核心统计卡片 - 横向滚动布局 -->
+    <div class="stat-cards-wrapper">
+      <div class="stat-cards-scroll">
         <div
+          v-for="(stat, index) in statsCards"
+          :key="stat.key"
           class="stat-card"
           :class="[stat.class, { 'animate-in': cardAnimated[index] }]"
           :style="{ 'animation-delay': `${index * 0.1}s` }"
@@ -33,7 +35,7 @@
         >
           <div class="stat-content">
             <div class="stat-icon">
-              <el-icon :size="32"><component :is="getIcon(stat.icon)" /></el-icon>
+              <el-icon :size="24"><component :is="getIcon(stat.icon)" /></el-icon>
             </div>
             <div class="stat-info">
               <div class="stat-value">
@@ -49,11 +51,11 @@
             </div>
           </div>
         </div>
-      </el-col>
-    </el-row>
+      </div>
+    </div>
 
     <!-- 主内容区 -->
-    <el-row :gutter="16" class="main-content">
+    <el-row :gutter="12" class="main-content">
       <!-- 左侧 -->
       <el-col :xs="24" :lg="16">
         <!-- 患者分布图表 -->
@@ -113,85 +115,106 @@
 
       <!-- 右侧 -->
       <el-col :xs="24" :lg="8">
-        <!-- 今日待办 -->
-        <el-card shadow="never" class="todo-card">
-          <template #header>
-            <div class="card-header">
-              <span class="card-title">{{ $t('dashboard.todayTodo') }}</span>
-              <el-badge :value="todoCount" type="danger" />
-            </div>
-          </template>
-          <transition-group name="todo" tag="div" class="todo-list">
-            <div
-              v-for="todo in todoList"
-              :key="todo.id"
-              class="todo-item"
-              :class="{ urgent: todo.urgent }"
-              @click="handleTodoClick(todo)"
-            >
-              <div class="todo-icon">
-                <el-icon :size="20"><component :is="getIcon(todo.icon)" /></el-icon>
-              </div>
-              <div class="todo-info">
-                <div class="todo-title">{{ todo.title }}</div>
-                <div class="todo-desc">{{ todo.description }}</div>
-              </div>
-              <div class="todo-count" v-if="todo.count">
-                <count-up :end-val="todo.count" :duration="1000" />
-              </div>
-            </div>
-          </transition-group>
-          <el-empty v-if="todoList.length === 0 && !loading" :description="$t('dashboard.noTodo')" />
-        </el-card>
-
-        <!-- 健康预警 -->
-        <el-card shadow="never" class="alert-card">
-          <template #header>
-            <div class="card-header">
-              <span class="card-title">{{ $t('dashboard.healthAlerts') }}</span>
-              <el-badge :value="alertCount" type="warning" />
-            </div>
-          </template>
-          <transition-group name="alert" tag="div" class="alert-list">
-            <div
-              v-for="alert in healthAlerts"
-              :key="alert.id"
-              class="alert-item"
-              :class="[alert.level, 'clickable']"
-              @click="handleAlertClick(alert)"
-            >
-              <div class="alert-icon">
-                <el-icon><Warning /></el-icon>
-              </div>
-              <div class="alert-info">
-                <div class="alert-title">{{ alert.patient_name }}</div>
-                <div class="alert-desc">{{ alert.message }}</div>
-              </div>
-              <div class="alert-time">{{ alert.time }}</div>
-            </div>
-          </transition-group>
-          <el-empty v-if="healthAlerts.length === 0 && !loading" :description="$t('dashboard.noAlerts')" />
-        </el-card>
-
-        <!-- 快捷入口 -->
-        <el-card shadow="never" class="shortcut-card">
-          <template #header>
-            <span class="card-title">{{ $t('dashboard.shortcuts') }}</span>
-          </template>
-          <div class="shortcut-grid">
-            <div
-              v-for="shortcut in shortcuts"
-              :key="shortcut.path"
-              class="shortcut-item"
-              @click="$router.push(shortcut.path)"
-            >
-              <div class="shortcut-icon" :style="{ background: shortcut.color }">
-                <el-icon :size="24"><component :is="getIcon(shortcut.icon)" /></el-icon>
-              </div>
-              <div class="shortcut-label">{{ $t(shortcut.label) }}</div>
+        <!-- 今日待办 - 手风琴折叠 -->
+        <div class="accordion-card todo-card" :class="{ collapsed: collapsedSections.todo }">
+          <div class="accordion-header" @click="toggleSection('todo')">
+            <span class="card-title">{{ $t('dashboard.todayTodo') }}</span>
+            <div class="accordion-actions">
+              <el-badge v-if="!collapsedSections.todo" :value="todoCount" type="danger" />
+              <el-icon class="accordion-icon" :class="{ rotated: collapsedSections.todo }">
+                <ArrowRight />
+              </el-icon>
             </div>
           </div>
-        </el-card>
+          <transition name="accordion">
+            <div v-show="!collapsedSections.todo" class="accordion-content">
+              <transition-group name="todo" tag="div" class="todo-list">
+                <div
+                  v-for="todo in todoList"
+                  :key="todo.id"
+                  class="todo-item"
+                  :class="{ urgent: todo.urgent }"
+                  @click="handleTodoClick(todo)"
+                >
+                  <div class="todo-icon">
+                    <el-icon :size="18"><component :is="getIcon(todo.icon)" /></el-icon>
+                  </div>
+                  <div class="todo-info">
+                    <div class="todo-title">{{ todo.title }}</div>
+                    <div class="todo-desc">{{ todo.description }}</div>
+                  </div>
+                  <div class="todo-count" v-if="todo.count">
+                    <count-up :end-val="todo.count" :duration="1000" />
+                  </div>
+                </div>
+              </transition-group>
+              <el-empty v-if="todoList.length === 0 && !loading" :description="$t('dashboard.noTodo')" />
+            </div>
+          </transition>
+        </div>
+
+        <!-- 健康预警 - 手风琴折叠 -->
+        <div class="accordion-card alert-card" :class="{ collapsed: collapsedSections.alerts }">
+          <div class="accordion-header" @click="toggleSection('alerts')">
+            <span class="card-title">{{ $t('dashboard.healthAlerts') }}</span>
+            <div class="accordion-actions">
+              <el-badge v-if="!collapsedSections.alerts" :value="alertCount" type="warning" />
+              <el-icon class="accordion-icon" :class="{ rotated: collapsedSections.alerts }">
+                <ArrowRight />
+              </el-icon>
+            </div>
+          </div>
+          <transition name="accordion">
+            <div v-show="!collapsedSections.alerts" class="accordion-content">
+              <transition-group name="alert" tag="div" class="alert-list">
+                <div
+                  v-for="alert in healthAlerts"
+                  :key="alert.id"
+                  class="alert-item"
+                  :class="[alert.level, 'clickable']"
+                  @click="handleAlertClick(alert)"
+                >
+                  <div class="alert-icon">
+                    <el-icon><Warning /></el-icon>
+                  </div>
+                  <div class="alert-info">
+                    <div class="alert-title">{{ alert.patient_name }}</div>
+                    <div class="alert-desc">{{ alert.message }}</div>
+                  </div>
+                  <div class="alert-time">{{ alert.time }}</div>
+                </div>
+              </transition-group>
+              <el-empty v-if="healthAlerts.length === 0 && !loading" :description="$t('dashboard.noAlerts')" />
+            </div>
+          </transition>
+        </div>
+
+        <!-- 快捷入口 - 手风琴折叠 -->
+        <div class="accordion-card shortcut-card" :class="{ collapsed: collapsedSections.shortcuts }">
+          <div class="accordion-header" @click="toggleSection('shortcuts')">
+            <span class="card-title">{{ $t('dashboard.shortcuts') }}</span>
+            <el-icon class="accordion-icon" :class="{ rotated: collapsedSections.shortcuts }">
+              <ArrowRight />
+            </el-icon>
+          </div>
+          <transition name="accordion">
+            <div v-show="!collapsedSections.shortcuts" class="accordion-content">
+              <div class="shortcut-grid">
+                <div
+                  v-for="shortcut in shortcuts"
+                  :key="shortcut.path"
+                  class="shortcut-item"
+                  @click="$router.push(shortcut.path)"
+                >
+                  <div class="shortcut-icon" :style="{ background: shortcut.color }">
+                    <el-icon :size="20"><component :is="getIcon(shortcut.icon)" /></el-icon>
+                  </div>
+                  <div class="shortcut-label">{{ $t(shortcut.label) }}</div>
+                </div>
+              </div>
+            </div>
+          </transition>
+        </div>
       </el-col>
     </el-row>
   </div>
@@ -206,13 +229,13 @@ import * as echarts from 'echarts'
 import type { ECharts } from 'echarts'
 import { dashboardApi, type TodoItem, type HealthAlert, type RecentActivity } from '@/api/dashboard'
 import {
-  User, Calendar, Document, Plus, Top, Bottom, Warning,
+  User, Calendar, Document, Plus, Top, Bottom, Warning, ArrowRight,
   FirstAidKit, Bell, Timer, TrendCharts, PieChart, Grid, Monitor, ChatLineRound
 } from '@element-plus/icons-vue'
 
 // 图标映射
 const iconMap: Record<string, any> = {
-  User, Calendar, Document, Plus, Top, Bottom, Warning,
+  User, Calendar, Document, Plus, Top, Bottom, Warning, ArrowRight,
   FirstAidKit, DataAnalysis: TrendCharts, MagicStick: ChatLineRound, Bell, Timer,
   DataBoard: TrendCharts, TrendCharts, PieChart, Grid, Monitor
 }
@@ -263,6 +286,13 @@ const welcomeAnimated = ref(false)
 const cardAnimated = ref([false, false, false, false])
 const chartAnimated = ref(false)
 const loading = ref(true)
+
+// 右侧边栏手风琴状态
+const collapsedSections = ref({
+  todo: false,
+  alerts: false,
+  shortcuts: false
+})
 
 // 统计数据
 const stats = ref({
@@ -371,6 +401,11 @@ function handleAlertClick(alert: HealthAlert) {
   if (alert.patient_id) {
     router.push(`/patient/${alert.patient_id}`)
   }
+}
+
+// 切换右侧边栏折叠状态
+function toggleSection(section: 'todo' | 'alerts' | 'shortcuts') {
+  collapsedSections.value[section] = !collapsedSections.value[section]
 }
 
 // 初始化饼图
@@ -623,19 +658,20 @@ onMounted(() => {
   padding: 0;
 }
 
-/* 欢迎区域 */
+/* 欢迎区域 - 紧凑型布局 */
 .welcome-section {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 32px;
+  padding: 16px 20px;
   background: linear-gradient(135deg, #1a1f36 0%, #252d4a 100%);
-  border-radius: 20px;
-  margin-bottom: 20px;
+  border-radius: 16px;
+  margin-bottom: 16px;
   color: #fff;
   opacity: 0;
   transform: translateY(-20px);
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 60px;
 }
 
 .welcome-section.animate-in {
@@ -644,28 +680,53 @@ onMounted(() => {
 }
 
 .welcome-title {
-  font-size: 28px;
+  font-size: 18px;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
 
 .welcome-subtitle {
-  font-size: 15px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
 }
 
 .quick-actions {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
-/* 统计卡片 */
-.stat-cards {
-  margin-bottom: 20px;
+/* 统计卡片 - 横向滚动布局 */
+.stat-cards-wrapper {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.stat-cards-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stat-cards-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.stat-cards-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+.stat-cards-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .stat-card {
-  border-radius: 16px;
+  min-width: 240px;
+  flex-shrink: 0;
+  border-radius: 12px;
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -674,6 +735,7 @@ onMounted(() => {
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  scroll-snap-align: start;
 }
 
 .stat-card.animate-in {
@@ -705,19 +767,21 @@ onMounted(() => {
 .stat-content {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 20px;
+  gap: 12px;
+  padding: 12px 16px;
+  min-height: 80px;
 }
 
 .stat-icon {
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(0, 0, 0, 0.05);
-  border-radius: 12px;
+  border-radius: 10px;
   transition: transform 0.3s;
+  flex-shrink: 0;
 }
 
 .stat-card:hover .stat-icon {
@@ -734,24 +798,25 @@ onMounted(() => {
 }
 
 .stat-value {
-  font-size: 32px;
+  font-size: 22px;
   font-weight: 700;
   color: #1a1f36;
   line-height: 1.2;
 }
 
 .stat-label {
-  font-size: 13px;
+  font-size: 12px;
   color: #6b7280;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .stat-trend {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: 2px;
+  font-size: 11px;
   font-weight: 600;
+  margin-left: auto;
 }
 
 .stat-trend .up { color: #00d4aa; }
@@ -776,8 +841,8 @@ onMounted(() => {
 
 /* 图表卡片 */
 .chart-card {
-  border-radius: 16px;
-  margin-bottom: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -795,13 +860,13 @@ onMounted(() => {
 }
 
 .card-title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: #1a1f36;
 }
 
 .chart-container {
-  height: 280px;
+  height: 380px;
   width: 100%;
   min-width: 0;
   position: relative;
@@ -817,12 +882,12 @@ onMounted(() => {
 }
 
 .bar-chart-wrapper {
-  min-height: 280px;
+  min-height: 380px;
 }
 
 /* 活动卡片 */
 .activity-card {
-  border-radius: 16px;
+  border-radius: 12px;
 }
 
 .activity-content {
@@ -859,10 +924,74 @@ onMounted(() => {
   transform: translateX(20px);
 }
 
-/* 待办卡片 */
-.todo-card {
-  border-radius: 16px;
-  margin-bottom: 16px;
+/* 手风琴卡片 */
+.accordion-card {
+  background: #fff;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.accordion-header:hover {
+  background: #f5f7fa;
+}
+
+.accordion-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.accordion-icon {
+  font-size: 14px;
+  color: #909399;
+  transition: transform 0.3s;
+}
+
+.accordion-icon.rotated {
+  transform: rotate(-90deg);
+}
+
+.accordion-content {
+  overflow: hidden;
+}
+
+.accordion-enter-active,
+.accordion-leave-active {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.accordion-enter-from,
+.accordion-leave-to {
+  opacity: 0;
+  max-height: 0;
+}
+
+.accordion-enter-to,
+.accordion-leave-from {
+  opacity: 1;
+  max-height: 500px;
+}
+
+.accordion-card.collapsed .accordion-header {
+  padding: 10px 16px;
+}
+
+/* 待办卡片 - 内嵌在手风琴中 */
+.todo-card .accordion-content {
+  padding: 0 12px 12px;
 }
 
 .todo-list {
@@ -874,10 +1003,10 @@ onMounted(() => {
 .todo-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: 10px;
+  padding: 10px;
   background: #f5f7fa;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -902,15 +1031,16 @@ onMounted(() => {
 }
 
 .todo-icon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #fff;
-  border-radius: 10px;
+  border-radius: 8px;
   color: #409eff;
   transition: transform 0.3s;
+  flex-shrink: 0;
 }
 
 .todo-item:hover .todo-icon {
@@ -955,25 +1085,24 @@ onMounted(() => {
   background: #f56c6c;
 }
 
-/* 预警卡片 */
-.alert-card {
-  border-radius: 16px;
-  margin-bottom: 16px;
+/* 预警卡片 - 内嵌在手风琴中 */
+.alert-card .accordion-content {
+  padding: 0 12px 12px;
 }
 
 .alert-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .alert-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: 10px;
+  padding: 10px;
   background: #f5f7fa;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .alert-enter-active {
@@ -1008,12 +1137,13 @@ onMounted(() => {
 }
 
 .alert-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 8px;
+  flex-shrink: 0;
 }
 
 .alert-item.high .alert-icon {
@@ -1037,73 +1167,109 @@ onMounted(() => {
 
 .alert-title {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
   color: #1a1f36;
 }
 
 .alert-desc {
-  font-size: 12px;
+  font-size: 11px;
   color: #6b7280;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .alert-time {
-  font-size: 11px;
+  font-size: 10px;
   color: #9ca3af;
 }
 
-/* 快捷入口 */
-.shortcut-card {
-  border-radius: 16px;
+/* 快捷入口 - 内嵌在手风琴中 */
+.shortcut-card .accordion-content {
+  padding: 12px;
 }
 
 .shortcut-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 8px;
 }
 
 .shortcut-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 16px 8px;
-  border-radius: 12px;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s;
 }
 
 .shortcut-item:hover {
   background: #f5f7fa;
-  transform: translateY(-4px);
+  transform: translateY(-2px);
 }
 
 .shortcut-item:hover .shortcut-icon {
-  transform: scale(1.1) rotate(-5deg);
+  transform: scale(1.05) rotate(-5deg);
 }
 
 .shortcut-icon {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
+  border-radius: 12px;
   color: #fff;
   transition: transform 0.3s;
 }
 
 .shortcut-label {
-  font-size: 12px;
+  font-size: 11px;
   color: #1a1f36;
   text-align: center;
 }
 
 /* 响应式 */
 @media (max-width: 1200px) {
-  .stat-cards :deep(.el-col) {
-    margin-bottom: 12px;
+  .stat-card {
+    min-width: 200px;
+  }
+
+  .chart-container {
+    height: 320px;
+  }
+
+  .bar-chart-wrapper {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    min-width: 160px;
+  }
+
+  .stat-content {
+    padding: 10px 12px;
+    min-height: 70px;
+  }
+
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  .chart-container {
+    height: 260px;
+  }
+
+  .bar-chart-wrapper {
+    min-height: 260px;
   }
 }
 
@@ -1111,7 +1277,8 @@ onMounted(() => {
   .welcome-section {
     flex-direction: column;
     text-align: center;
-    gap: 20px;
+    gap: 12px;
+    padding: 16px;
   }
 
   .quick-actions {
