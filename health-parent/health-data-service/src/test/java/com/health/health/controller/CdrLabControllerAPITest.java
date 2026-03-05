@@ -109,7 +109,7 @@ class CdrLabControllerAPITest {
 
         CdrLabSyncService.BatchLabReportSyncResult batchResult =
                 new CdrLabSyncService.BatchLabReportSyncResult(
-                        1, 1, 0, Collections.emptyList(), Collections.emptyList());
+                        1, 1, 0, Collections.emptyList());
 
         when(cdrLabSyncService.batchSyncLabReport(any())).thenReturn(batchResult);
 

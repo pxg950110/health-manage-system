@@ -1,12 +1,8 @@
 package com.health.questionnaire.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class DiseaseTypeDTO {
 
     private Long id;
@@ -16,6 +12,9 @@ public class DiseaseTypeDTO {
     private String code;
 
     private String icdCode;
+
+    public DiseaseTypeDTO() {
+    }
 
     public DiseaseTypeDTO(Long id, String name, String code, String icdCode) {
         this.id = id;

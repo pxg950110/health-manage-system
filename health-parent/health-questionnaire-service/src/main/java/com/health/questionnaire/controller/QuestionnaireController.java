@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @RestController
@@ -134,6 +135,75 @@ public class QuestionnaireController {
     }
 
     // ==================== 用户问卷接口 ====================
+
+    @GetMapping("/fills")
+    @Operation(summary = "获取问卷填写记录列表", description = "分页获取问卷填写记录，与/user端点功能相同")
+    public Result<PageResult<UserQuestionnaireDTO>> getFills(
+            @Parameter(description = "当前页") @RequestParam(defaultValue = "1") Integer current,
+            @Parameter(description = "每页大小") @RequestParam(defaultValue = "10") Integer size,
+            @Parameter(description = "状态") @RequestParam(required = false) String status) {
+        return getUserQuestionnaires(current, size, status);
+    }
+
+    @GetMapping("/fills/{id}")
+    @Operation(summary = "获取问卷填写记录详情", description = "根据ID获取问卷填写详细信息")
+    public Result<UserQuestionnaireDTO> getFill(
+            @Parameter(description = "填写记录ID") @PathVariable Long id) {
+        UserQuestionnaireDTO dto = questionnaireService.getUserQuestionnaireById(id);
+        return Result.success(dto);
+    }
+
+    @PostMapping("/fills/{id}/draft")
+    @Operation(summary = "保存问卷草稿", description = "保存问卷答案为草稿状态")
+    public Result<UserQuestionnaireDTO> saveDraft(
+            @Parameter(description = "填写记录ID") @PathVariable Long id,
+            @RequestBody Map<String, Object> request) {
+        SubmitQuestionnaireRequest submitRequest = new SubmitQuestionnaireRequest();
+        submitRequest.setAnswers((String) request.get("answers"));
+        submitRequest.setStatus("pending");
+        // 需要获取templateId
+        UserQuestionnaireDTO existing = questionnaireService.getUserQuestionnaireById(id);
+        submitRequest.setTemplateId(existing.getTemplateId());
+        UserQuestionnaireDTO result = questionnaireService.submitQuestionnaire(submitRequest);
+        return Result.success("草稿保存成功", result);
+    }
+
+    @PostMapping("/fills/{id}/submit")
+    @Operation(summary = "提交问卷", description = "提交问卷答案")
+    public Result<UserQuestionnaireDTO> submitFill(
+            @Parameter(description = "填写记录ID") @PathVariable Long id,
+            @RequestBody Map<String, Object> request) {
+        SubmitQuestionnaireRequest submitRequest = new SubmitQuestionnaireRequest();
+        submitRequest.setAnswers((String) request.get("answers"));
+        submitRequest.setStatus("completed");
+        UserQuestionnaireDTO existing = questionnaireService.getUserQuestionnaireById(id);
+        submitRequest.setTemplateId(existing.getTemplateId());
+        UserQuestionnaireDTO result = questionnaireService.submitQuestionnaire(submitRequest);
+        return Result.success("问卷提交成功", result);
+    }
+
+    @PostMapping("/fills/{id}/analyze")
+    @Operation(summary = "AI分析问卷", description = "调用AI服务对问卷答案进行分析")
+    public Result<UserQuestionnaireDTO> analyzeFill(
+            @Parameter(description = "填写记录ID") @PathVariable Long id) {
+        return analyzeQuestionnaire(id);
+    }
+
+    @GetMapping("/fills/patient/{patientId}")
+    @Operation(summary = "获取患者的填写记录", description = "获取指定患者的问卷填写列表")
+    public Result<List<UserQuestionnaireDTO>> getPatientFills(
+            @Parameter(description = "患者ID") @PathVariable Long patientId) {
+        // 简化实现：返回该用户的所有问卷
+        return Result.success(questionnaireService.getPatientFills(patientId));
+    }
+
+    @DeleteMapping("/fills/{id}")
+    @Operation(summary = "删除问卷填写记录", description = "删除指定的问卷填写记录")
+    public Result<Void> deleteFill(
+            @Parameter(description = "填写记录ID") @PathVariable Long id) {
+        questionnaireService.deleteFill(id);
+        return Result.success("删除成功", null);
+    }
 
     @PostMapping("/submit")
     @Operation(summary = "提交问卷答案", description = "提交或更新用户问卷答案")

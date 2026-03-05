@@ -59,8 +59,8 @@ public class CdrIntegrationTest {
 
         // 4. 验证慢病建档
         assertThat(result.chronicDiseaseResult()).isNotNull();
-        if (result.chronicDiseaseResult().isTriggered()) {
-            assertThat(result.chronicDiseaseResult().getChronicType()).isNotNull();
+        if (result.chronicDiseaseResult().getTriggered()) {
+            assertThat(result.chronicDiseaseResult().getChronicDiseaseType()).isNotNull();
         }
     }
 

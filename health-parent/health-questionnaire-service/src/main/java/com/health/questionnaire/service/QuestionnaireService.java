@@ -537,6 +537,28 @@ public class QuestionnaireService {
 
     // ==================== 分类和疾病类型接口 ====================
 
+    public List<UserQuestionnaireDTO> getPatientFills(Long patientId) {
+        List<UserQuestionnaire> userQuestionnaires = userQuestionnaireRepository.findByUserId(patientId);
+        return userQuestionnaires.stream()
+                .map(uq -> {
+                    String templateTitle = templateRepository.findById(uq.getTemplateId())
+                            .map(QuestionnaireTemplate::getTitle)
+                            .orElse("未知模板");
+                    return convertUserQuestionnaireToDTO(uq, templateTitle);
+                })
+                .collect(Collectors.toList());
+    }
+
+    @Transactional
+    public void deleteFill(Long id) {
+        Long userId = UserContext.getUserId();
+        if (userId == null) {
+            throw new BusinessException("用户未登录");
+        }
+        userQuestionnaireRepository.deleteById(id);
+        log.info("问卷填写记录删除成功: userId={}, fillId={}", userId, id);
+    }
+
     public List<CategoryDTO> getCategories() {
         List<CategoryDTO> categories = new ArrayList<>();
 
