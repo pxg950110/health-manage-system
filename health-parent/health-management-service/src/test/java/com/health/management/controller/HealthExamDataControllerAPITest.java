@@ -100,7 +100,7 @@ class HealthExamDataControllerAPITest {
 
         mockMvc.perform(post("/management/health-exam/data/generate-batch")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))))
+                        .content(objectMapper.writeValueAsString(request))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200))
                 .andExpect(jsonPath("$.data.totalCount").value(3));

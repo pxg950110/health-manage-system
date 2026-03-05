@@ -120,7 +120,7 @@ class PatientControllerAPITest {
         mockMvc.perform(get("/management/patients/search")
                         .param("name", "张三")
                         .param("page", "0")
-                        .param("size", "10"))))
+                        .param("size", "10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200));
 
@@ -176,7 +176,7 @@ class PatientControllerAPITest {
 
         mockMvc.perform(post("/management/patients/1/tags")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(tagIds)))))
+                        .content(objectMapper.writeValueAsString(tagIds)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200));
 
@@ -221,7 +221,7 @@ class PatientControllerAPITest {
 
         mockMvc.perform(post("/management/patients/ai-search")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))))
+                        .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200));
 
@@ -250,7 +250,7 @@ class PatientControllerAPITest {
         when(patientService.processChatSession(eq("session-123"), any())).thenReturn(session);
 
         mockMvc.perform(post("/management/patients/chat/session-123/message")
-                        .param("message", "高血压患者"))))
+                        .param("message", "高血压患者"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200));
 

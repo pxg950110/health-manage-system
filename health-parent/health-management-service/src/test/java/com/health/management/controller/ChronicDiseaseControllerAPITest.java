@@ -145,7 +145,7 @@ class ChronicDiseaseControllerAPITest {
 
         mockMvc.perform(get("/management/chronic/search")
                         .param("page", "0")
-                        .param("size", "10")))))
+                        .param("size", "10")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200));
 
