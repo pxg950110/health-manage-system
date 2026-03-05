@@ -24,6 +24,7 @@
         <module>health-alert-service</module>
         <module>health-knowledge-service</module>
         <module>health-gamification-service</module>
+        <module>health-metadata-service</module>
     </modules>
 
     <properties>

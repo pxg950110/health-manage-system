@@ -83,6 +83,14 @@ spring:
           filters:
             - RewritePath=/v3/api-docs/health-management-service/?(?<segment>.*), /v3/api-docs/$\{segment}
 
+        # Swagger API 文档路由 - 元数据服务
+        - id: health-metadata-service-swagger
+          uri: lb://health-metadata-service
+          predicates:
+            - Path=/v3/api-docs/health-metadata-service/**
+          filters:
+            - RewritePath=/v3/api-docs/health-metadata-service/?(?<segment>.*), /v3/api-docs/$\{segment}
+
         # 认证服务路由
         - id: health-auth-service
           uri: lb://health-auth-service
@@ -259,6 +267,14 @@ spring:
           filters:
             - RewritePath=/api/patients/?(?<segment>.*), /management/patients/$\{segment}
 
+        # 元数据服务路由
+        - id: health-metadata-service
+          uri: lb://health-metadata-service
+          predicates:
+            - Path=/api/metadata/**
+          filters:
+            - StripPrefix=0
+
       globalcors:
         cors-configurations:
           '[/**]':
@@ -323,6 +339,8 @@ springdoc:
         url: /v3/api-docs/health-ai-service
       - name: 医疗管理服务
         url: /v3/api-docs/health-management-service
+      - name: 元数据服务
+        url: /v3/api-docs/health-metadata-service
   api-docs:
     enabled: true
     path: /v3/api-docs
