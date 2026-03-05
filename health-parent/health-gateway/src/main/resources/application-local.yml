@@ -227,6 +227,38 @@ spring:
           filters:
             - StripPrefix=0
 
+        # Dashboard仪表盘路由
+        - id: health-management-service-dashboard
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/dashboard/**
+          filters:
+            - RewritePath=/api/dashboard/?(?<segment>.*), /dashboard/$\{segment}
+
+        # Chronic慢病管理路由
+        - id: health-management-service-chronic
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/chronic-disease/**
+          filters:
+            - RewritePath=/api/chronic-disease/?(?<segment>.*), /management/chronic/$\{segment}
+
+        # FollowUp随访管理路由
+        - id: health-management-service-followup
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/followup/**
+          filters:
+            - RewritePath=/api/followup/?(?<segment>.*), /management/follow-ups/$\{segment}
+
+        # Patient患者管理路由
+        - id: health-management-service-patients
+          uri: lb://health-management-service
+          predicates:
+            - Path=/api/patients/**
+          filters:
+            - RewritePath=/api/patients/?(?<segment>.*), /management/patients/$\{segment}
+
       globalcors:
         cors-configurations:
           '[/**]':
