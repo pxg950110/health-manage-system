@@ -19,10 +19,18 @@ export const useAuthStore = defineStore('auth', () => {
   // 登录
   async function login(credentials: { username: string; password: string }) {
     try {
+      console.log('[Auth Store] Starting login with:', credentials.username)
       const response = await authApi.login(credentials) as any
+      console.log('[Auth Store] Login response:', response)
 
       // request.ts 响应拦截器已返回 data.data，即实际的业务数据
       // response 直接就是 { accessToken, refreshToken, userId, username, email }
+      if (!response || !response.accessToken) {
+        console.error('[Auth Store] Invalid response - missing accessToken:', response)
+        ElMessage.error('登录响应格式错误')
+        return false
+      }
+
       token.value = response.accessToken
       refreshToken.value = response.refreshToken
       user.value = {
@@ -30,6 +38,7 @@ export const useAuthStore = defineStore('auth', () => {
         username: response.username,
         email: response.email
       }
+      console.log('[Auth Store] Login successful, token set:', token.value ? 'YES' : 'NO')
 
       // 持久化
       localStorage.setItem('token', token.value)
@@ -39,9 +48,11 @@ export const useAuthStore = defineStore('auth', () => {
       // 设置默认角色
       roles.value = ['user']
 
+      console.log('[Auth Store] Login completed successfully')
       return true
     } catch (error: any) {
-      ElMessage.error(error.response?.data?.detail || error.message || '登录失败')
+      console.error('[Auth Store] Login error:', error)
+      // 只在控制台记录错误，不显示错误消息（因为响应拦截器已经显示了）
       return false
     }
   }
@@ -87,6 +98,7 @@ export const useAuthStore = defineStore('auth', () => {
       permissions.value = response.permissions || []
       return true
     } catch (error) {
+      console.log('[Auth Store] getUserInfo API not available, using login data')
       // 如果接口不存在，使用登录时返回的信息
       if (user.value) {
         roles.value = ['user']

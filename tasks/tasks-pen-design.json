@@ -1,0 +1,192 @@
+{
+  "taskId": "PEN-DESIGN-001",
+  "taskName": "健康管理系统Pencil设计文件创建",
+  "role": "UI设计师",
+  "assignee": "Claude AI",
+  "teamSize": 1,
+  "totalTasks": 18,
+  "completedTasks": 4,
+  "status": "in_progress",
+  "startedAt": "2026-03-06T00:00:00Z",
+  "completedAt": null,
+  "description": "创建全面的健康管理系统Pencil设计文件，包含12个模块，支持中英双语和三种主题",
+  "designFile": {
+    "path": "F:\\python\\health-management-system\\design\\health-system-designs.pen",
+    "currentScreens": 4,
+    "totalScreens": 100,
+    "themes": ["Light", "Dark", "Grayscale"],
+    "languages": ["zh-CN", "en-US"]
+  },
+  "colorPalette": {
+    "primary": "#10B981",
+    "primaryLight": "#34D399",
+    "primaryDark": "#059669",
+    "bgPage": "#F8FAFC",
+    "bgCard": "#FFFFFF",
+    "textPrimary": "#0F172A",
+    "textSecondary": "#475569"
+  },
+  "completedScreens": [
+    {
+      "id": "KRjV5",
+      "name": "Design System Foundation",
+      "status": "completed",
+      "description": "设计系统基础，包含色彩规范、状态徽章、排版示例"
+    },
+    {
+      "id": "kgARx",
+      "name": "Login - CN Light",
+      "status": "completed",
+      "description": "中文登录页面（亮色主题），包含品牌展示区和登录表单"
+    },
+    {
+      "id": "f2H3s",
+      "name": "Dashboard - CN Light",
+      "status": "completed",
+      "description": "中文主仪表板（亮色主题），包含统计卡片、患者列表、快捷操作"
+    },
+    {
+      "id": "ZyjYc",
+      "name": "Patient Management - CN Light",
+      "status": "completed",
+      "description": "中文患者管理页面（亮色主题），包含筛选、搜索、患者表格"
+    }
+  ],
+  "pendingModules": [
+    {
+      "id": "PEN-001-05",
+      "name": "慢病管理 - Chronic Disease",
+      "status": "pending",
+      "pages": ["List", "Detail", "Statistics", "Auto-create"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"],
+      "note": "上次创建时遇到语法错误，需要修复"
+    },
+    {
+      "id": "PEN-001-06",
+      "name": "随访管理 - Follow-up",
+      "status": "pending",
+      "pages": ["List", "Schedule", "Record", "Reminder"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-07",
+      "name": "健康体检 - Health Exam",
+      "status": "pending",
+      "pages": ["List", "Result", "Trends", "Report"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-08",
+      "name": "问卷管理 - Questionnaire",
+      "status": "pending",
+      "pages": ["List", "Template Editor", "Fill", "Result"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-09",
+      "name": "元数据管理 - Metadata",
+      "status": "pending",
+      "pages": ["Tables", "Relations", "Import", "Export"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-10",
+      "name": "AI功能 - AI Features",
+      "status": "pending",
+      "pages": ["Chat", "Knowledge Base", "Search"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-11",
+      "name": "游戏化激励 - Gamification",
+      "status": "pending",
+      "pages": ["Achievements", "Mall", "Rank", "Tasks"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-12",
+      "name": "预警系统 - Alert System",
+      "status": "pending",
+      "pages": ["List", "Detail", "Handle", "Config"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-13",
+      "name": "系统设置 - System Settings",
+      "status": "pending",
+      "pages": ["Profile", "Security", "Preferences"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    },
+    {
+      "id": "PEN-001-14",
+      "name": "认证模块 - Authentication",
+      "status": "pending",
+      "pages": ["Register", "Forgot Password"],
+      "themes": ["Light"],
+      "languages": ["zh-CN"]
+    }
+  ],
+  "translationTasks": [
+    {
+      "id": "PEN-002-01",
+      "name": "创建英文版本 - All Modules",
+      "status": "pending",
+      "description": "将所有已完成的中文页面翻译为英文版本",
+      "screens": 100
+    }
+  ],
+  "themeTasks": [
+    {
+      "id": "PEN-003-01",
+      "name": "创建暗色主题 - Dark Theme",
+      "status": "pending",
+      "description": "为关键页面创建暗色主题版本",
+      "screens": 20
+    },
+    {
+      "id": "PEN-003-02",
+      "name": "创建灰度主题 - Grayscale Theme",
+      "status": "pending",
+      "description": "为关键页面创建灰度主题版本",
+      "screens": 20
+    }
+  ],
+  "knownIssues": [
+    {
+      "id": "ISSUE-001",
+      "type": "syntax_error",
+      "location": "Chronic Disease Management screen creation",
+      "error": "SyntaxError: Unexpected token (102:87)",
+      "description": "在创建慢病管理页面时，batch_design操作字符串中存在JavaScript语法错误",
+      "fix": "需要检查操作字符串中是否有未闭合的引号或缺失的逗号，建议将操作拆分为较小的批次"
+    }
+  ],
+  "referenceFiles": {
+    "theme": "F:\\python\\health-management-system\\health-web-admin\\src\\stores\\theme.ts",
+    "zhCN": "F:\\python\\health-management-system\\health-web-admin\\src\\locales\\zh-CN.ts",
+    "enUS": "F:\\python\\health-management-system\\health-web-admin\\src\\locales\\en-US.ts",
+    "themeCSS": "F:\\python\\health-management-system\\health-web-admin\\src\\styles\\theme.css"
+  },
+  "estimatedWork": {
+    "remainingScreens": 96,
+    "estimatedMinutes": 960
+  },
+  "nextSteps": [
+    "1. 修复慢病管理页面的语法错误",
+    "2. 完成剩余8个模块的中文页面创建",
+    "3. 创建所有页面的英文版本",
+    "4. 为关键页面创建暗色主题版本",
+    "5. 为关键页面创建灰度主题版本",
+    "6. 在Pencil编辑器中验证所有页面",
+    "7. 移除已完成页面中的占位符标记"
+  ]
+}

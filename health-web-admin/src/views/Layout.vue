@@ -137,6 +137,7 @@
           </div>
         </div>
         <div class="header-right">
+          <ThemeToggle />
           <LanguageSwitcher />
           <el-dropdown trigger="click" @command="handleUserCommand">
             <button class="user-dropdown-btn">
@@ -263,6 +264,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useTabsStore, TabItem } from '@/stores/tabs'
 import { cancelAllRequests } from '@/api/client'
 import { getMenuRoutes, getRouteMetaMaps } from '@/router'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 interface MenuItem {
@@ -467,13 +469,13 @@ onUnmounted(() => {
 .app-layout {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+  background: var(--color-bg-page);
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .sidebar {
   width: 260px;
-  background: linear-gradient(180deg, #1a1f36 0%, #252d4a 100%);
+  background: var(--sidebar-bg, linear-gradient(180deg, #1a1f36 0%, #252d4a 100%));
   display: flex;
   flex-direction: column;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -504,7 +506,7 @@ onUnmounted(() => {
 .logo-icon {
   width: 36px;
   height: 36px;
-  color: #00d4aa;
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 
@@ -607,9 +609,9 @@ onUnmounted(() => {
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  background: var(--color-primary);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 212, 170, 0.3);
+  box-shadow: 0 4px 12px var(--color-primary-bg);
 }
 
 .nav-item.active::before {
@@ -706,9 +708,9 @@ onUnmounted(() => {
 
 .app-header {
   height: 56px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--header-bg, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--color-border-light);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -738,8 +740,8 @@ onUnmounted(() => {
 }
 
 .mobile-menu-btn:hover {
-  background: #f5f7fa;
-  color: #00d4aa;
+  background: var(--color-bg-secondary);
+  color: var(--color-primary);
 }
 
 .breadcrumb {
@@ -748,11 +750,11 @@ onUnmounted(() => {
   gap: 8px;
   font-size: 16px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .breadcrumb-icon {
-  color: #00d4aa;
+  color: var(--color-primary);
   font-size: 20px;
 }
 
@@ -790,8 +792,8 @@ onUnmounted(() => {
 .tabs-container {
   display: flex;
   align-items: center;
-  background: #fff;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border-light);
   padding: 0 12px 4px;
   gap: 6px;
   flex-shrink: 0;
@@ -820,23 +822,24 @@ onUnmounted(() => {
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  background: #f5f7fa;
+  background: var(--color-bg-secondary);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
   border: 1px solid transparent;
   height: 28px;
+  color: var(--color-text-secondary);
 }
 
 .tab-item:hover {
-  background: #e8f5f1;
+  background: var(--color-bg-tertiary);
 }
 
 .tab-item.active {
-  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  background: var(--color-primary);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 212, 170, 0.25);
+  box-shadow: 0 2px 8px var(--color-primary-bg);
 }
 
 .tab-icon {
@@ -892,22 +895,23 @@ onUnmounted(() => {
 }
 
 .tabs-more-btn:hover {
-  background: #f5f7fa;
-  color: #1a1f36;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
 }
 
 .app-main {
   flex: 1;
   padding: 12px;
   overflow-y: auto;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+  background: var(--color-bg-page);
 }
 
 .context-menu {
   position: fixed;
-  background: #fff;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
   border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lg);
   padding: 6px;
   z-index: 9999;
   min-width: 140px;
@@ -921,13 +925,13 @@ onUnmounted(() => {
   border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   transition: all 0.15s;
 }
 
 .context-menu-item:hover {
-  background: #f5f7fa;
-  color: #00d4aa;
+  background: var(--color-bg-secondary);
+  color: var(--color-primary);
 }
 
 .fade-enter-active,
@@ -1017,8 +1021,8 @@ onUnmounted(() => {
 <!-- 全局样式：折叠后的子菜单弹出层 -->
 <style>
 .submenu-popover {
-  background: #252d4a !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: var(--popover-bg, #252d4a) !important;
+  border: 1px solid var(--popover-border, rgba(255, 255, 255, 0.1)) !important;
   border-radius: 12px !important;
   padding: 8px !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
@@ -1031,11 +1035,11 @@ onUnmounted(() => {
 .submenu-popover .popover-submenu-title {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--popover-title-color, rgba(255, 255, 255, 0.5));
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 8px 12px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--popover-border, rgba(255, 255, 255, 0.1));
   margin-bottom: 8px;
 }
 
@@ -1046,18 +1050,18 @@ onUnmounted(() => {
   padding: 10px 12px;
   border-radius: 8px;
   cursor: pointer;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--popover-item-color, rgba(255, 255, 255, 0.75));
   transition: all 0.2s;
   font-size: 14px;
 }
 
 .submenu-popover .popover-submenu-item:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--popover-hover-bg, rgba(255, 255, 255, 0.1));
   color: #fff;
 }
 
 .submenu-popover .popover-submenu-item.active {
-  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  background: var(--color-primary);
   color: #fff;
 }
 

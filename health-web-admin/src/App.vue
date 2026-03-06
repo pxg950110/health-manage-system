@@ -34,10 +34,16 @@ html {
 
 body {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+  background-color: var(--color-bg-page);
+  background-image: var(--bg-gradient, linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%));
   min-height: 100vh;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   line-height: 1.6;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+[data-theme='dark'] body {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
 }
 
 #app {
@@ -50,32 +56,32 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--color-bg-secondary);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: var(--color-border-medium);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
+  background: var(--color-text-tertiary);
 }
 
 ::selection {
-  background: #00d4aa;
+  background: var(--color-primary);
   color: #fff;
 }
 
 a {
-  color: #00d4aa;
+  color: var(--color-primary);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 a:hover {
-  color: #00b894;
+  color: var(--color-primary-dark);
 }
 
 button {
@@ -87,22 +93,22 @@ input, textarea, select {
 }
 
 .el-button--primary {
-  --el-button-bg-color: #00d4aa;
-  --el-button-border-color: #00d4aa;
-  --el-button-hover-bg-color: #00e6b8;
-  --el-button-hover-border-color: #00e6b8;
-  --el-button-active-bg-color: #00c9a2;
-  --el-button-active-border-color: #00c9a2;
-  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  --el-button-bg-color: var(--color-primary);
+  --el-button-border-color: var(--color-primary);
+  --el-button-hover-bg-color: var(--color-primary-light);
+  --el-button-hover-border-color: var(--color-primary-light);
+  --el-button-active-bg-color: var(--color-primary-dark);
+  --el-button-active-border-color: var(--color-primary-dark);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   border: none;
 }
 
 .el-button--primary:hover {
-  background: linear-gradient(135deg, #00e6b8 0%, #00c9a2 100%);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
 }
 
 .el-button--primary:active {
-  background: linear-gradient(135deg, #00c9a2 0%, #00a88a 100%);
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary-dark) 100%);
 }
 
 .el-card {
@@ -171,13 +177,13 @@ input, textarea, select {
 }
 
 .el-table th.el-table__cell {
-  background-color: #f8f9fa !important;
+  background-color: var(--color-bg-tertiary) !important;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
-  background: #fafbfc;
+  background: var(--color-bg-secondary);
 }
 
 .el-dialog {
@@ -187,7 +193,7 @@ input, textarea, select {
 
 .el-dialog__header {
   padding: 20px 24px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .el-dialog__body {
@@ -196,7 +202,7 @@ input, textarea, select {
 
 .el-dialog__footer {
   padding: 16px 24px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-border-light);
 }
 
 .el-message-box {

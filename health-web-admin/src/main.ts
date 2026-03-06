@@ -7,6 +7,10 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import App from './App.vue'
 import router from './router'
 import i18n from './locales'
+import { useThemeStore } from './stores/theme'
+
+// Import theme styles
+import './styles/theme.css'
 
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
@@ -23,4 +27,9 @@ app.use(router)
 app.use(ElementPlus)
 app.use(i18n)
 
+// Initialize theme
 app.mount('#app')
+
+// After mounting, initialize theme store
+const themeStore = useThemeStore()
+themeStore.init()

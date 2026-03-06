@@ -94,12 +94,12 @@ const responseInterceptor = (response: AxiosResponse) => {
   const { data, config } = response
   const traceId = config.headers['X-Trace-Id']
   const duration = Date.now() - (config.metadata?.startTime || 0)
-  
+
   // 如果是文件下载，直接返回
   if (response.config.responseType === 'blob') {
     return response
   }
-  
+
   // 记录响应日志
   if (import.meta.env.DEV) {
     console.log(`[TRACE ${traceId}] Response: ${config.method?.toUpperCase()} ${config.url}`, {
@@ -108,7 +108,7 @@ const responseInterceptor = (response: AxiosResponse) => {
       data
     })
   }
-  
+
   // 记录慢请求（超过1秒）
   if (duration > 1000) {
     console.warn(`[TRACE ${traceId}] Slow request: ${duration}ms`, {
@@ -116,11 +116,13 @@ const responseInterceptor = (response: AxiosResponse) => {
       method: config.method
     })
   }
-  
+
   // 业务状态码判断
-  if (data.code === 200 || data.code === 0) {
+  if (data && (data.code === 200 || data.code === 0)) {
     // 返回实际的业务数据（data字段）
-    return data.data !== undefined ? data.data : data
+    const result = data.data !== undefined ? data.data : data
+    console.log('[Response Interceptor] Success, returning:', result)
+    return result
   }
 
   // 处理未包装在 Result 中的响应（如 PageResult 直接返回的情况）
@@ -130,13 +132,20 @@ const responseInterceptor = (response: AxiosResponse) => {
   }
 
   // 检查是否是直接返回的 PageResult (有 records 和 total 字段)
-  if (data.records !== undefined || data.total !== undefined) {
+  if (data && (data.records !== undefined || data.total !== undefined)) {
     return data
   }
 
+  // 检查是否是登录相关的响应（由调用方处理错误消息）
+  const isLoginRequest = config.url?.includes('/auth/login')
+
   // 业务错误
-  ElMessage.error(data.message || '请求失败')
-  return Promise.reject(new Error(data.message || '请求失败'))
+  console.error('[Response Interceptor] Business error:', data)
+  if (!isLoginRequest) {
+    // 非登录请求才显示错误消息
+    ElMessage.error(data?.message || '请求失败')
+  }
+  return Promise.reject(new Error(data?.message || '请求失败'))
 }
 
 // 错误拦截器

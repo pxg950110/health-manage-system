@@ -1,219 +1,236 @@
 <template>
-  <div class="dashboard">
-    <!-- 欢迎区域 -->
-    <div class="welcome-section" :class="{ 'animate-in': welcomeAnimated }">
-      <div class="welcome-content">
-        <h1 class="welcome-title">{{ getGreeting() }}，{{ authStore.user?.username || '用户' }}</h1>
-        <p class="welcome-subtitle">{{ $t('dashboard.overview') }}</p>
-      </div>
-      <div class="quick-actions">
-        <el-button type="primary" @click="$router.push('/patient')">
-          <el-icon><User /></el-icon>
-          {{ $t('patient.addPatient') }}
-        </el-button>
-        <el-button @click="$router.push('/followup')">
-          <el-icon><Calendar /></el-icon>
-          {{ $t('nav.followUpManagement') }}
-        </el-button>
-        <el-button @click="$router.push('/questionnaire')">
-          <el-icon><Document /></el-icon>
-          {{ $t('nav.questionnaireManagement') }}
-        </el-button>
+  <div class="health-dashboard">
+    <!-- Welcome Header -->
+    <div class="dashboard-header">
+      <div class="header-content">
+        <div class="greeting-section">
+          <h1 class="greeting-title">{{ getGreeting() }}，{{ authStore.user?.username || '用户' }}</h1>
+          <p class="greeting-subtitle">{{ formatDate(new Date()) }}</p>
+        </div>
+        <div class="header-actions">
+          <el-input
+            v-model="searchText"
+            placeholder="搜索患者、病历、随访..."
+            prefix-icon="Search"
+            class="search-input"
+            clearable
+          />
+          <el-button class="notification-btn" :badge="notificationCount">
+            <el-icon><Bell /></el-icon>
+          </el-button>
+          <el-dropdown trigger="click" @command="handleUserCommand">
+            <div class="user-profile">
+              <el-avatar :size="36" :src="userAvatar">
+                {{ authStore.user?.username?.[0]?.toUpperCase() }}
+              </el-avatar>
+              <span class="username">{{ authStore.user?.username || '用户' }}</span>
+              <el-icon class="dropdown-icon"><ArrowDown /></el-icon>
+            </div>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="profile">
+                  <el-icon><User /></el-icon>
+                  个人资料
+                </el-dropdown-item>
+                <el-dropdown-item command="settings">
+                  <el-icon><Setting /></el-icon>
+                  设置
+                </el-dropdown-item>
+                <el-dropdown-item divided command="logout">
+                  <el-icon><SwitchButton /></el-icon>
+                  退出登录
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
       </div>
     </div>
 
-    <!-- 核心统计卡片 - 横向滚动布局 -->
-    <div class="stat-cards-wrapper">
-      <div class="stat-cards-scroll">
-        <div
-          v-for="(stat, index) in statsCards"
-          :key="stat.key"
-          class="stat-card"
-          :class="[stat.class, { 'animate-in': cardAnimated[index] }]"
-          :style="{ 'animation-delay': `${index * 0.1}s` }"
-          @click="handleStatClick(stat)"
-        >
+    <!-- Main Statistics Cards -->
+    <el-row :gutter="24" class="stats-row">
+      <el-col :xs="24" :sm="12" :lg="6" v-for="(stat, index) in mainStats" :key="index">
+        <div class="stat-card" :class="`stat-${stat.color}`" @click="handleStatClick(stat)">
+          <div class="stat-icon-wrapper" :style="{ background: stat.iconBg }">
+            <el-icon :size="24" :color="stat.iconColor">
+              <component :is="stat.icon" />
+            </el-icon>
+          </div>
           <div class="stat-content">
-            <div class="stat-icon">
-              <el-icon :size="24"><component :is="getIcon(stat.icon)" /></el-icon>
+            <div class="stat-value">
+              <count-up :end-val="stat.value" :duration="1500" />
+              <span class="stat-unit">{{ stat.unit }}</span>
             </div>
-            <div class="stat-info">
-              <div class="stat-value">
-                <count-up :end-val="stat.value" :duration="1500" />
-              </div>
-              <div class="stat-label">{{ $t(stat.label) }}</div>
-            </div>
-            <div class="stat-trend" v-if="stat.trend !== undefined">
-              <el-icon :class="stat.trend >= 0 ? 'up' : 'down'">
-                <component :is="stat.trend >= 0 ? Top : Bottom" />
-              </el-icon>
+            <div class="stat-label">{{ stat.label }}</div>
+            <div class="stat-trend" :class="stat.trend > 0 ? 'trend-up' : 'trend-down'">
+              <el-icon><component :is="stat.trend > 0 ? TrendCharts : ArrowDown" /></el-icon>
               <span>{{ Math.abs(stat.trend) }}%</span>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- 主内容区 -->
-    <el-row :gutter="12" class="main-content">
-      <!-- 左侧 -->
-      <el-col :xs="24" :lg="16">
-        <!-- 患者分布图表 -->
-        <el-card shadow="never" class="chart-card" :class="{ 'animate-fade': chartAnimated }">
-          <template #header>
-            <div class="card-header">
-              <span class="card-title">{{ $t('dashboard.patientDistribution') }}</span>
-              <el-radio-group v-model="chartType" size="small">
-                <el-radio-button value="status">{{ $t('patient.status') }}</el-radio-button>
-                <el-radio-button value="risk">{{ $t('patient.riskLevel') }}</el-radio-button>
-              </el-radio-group>
-            </div>
-          </template>
-          <div class="chart-container" ref="pieChartRef" v-loading="loading"></div>
-        </el-card>
-
-        <!-- 慢病类型统计 -->
-        <el-card shadow="never" class="chart-card" :class="{ 'animate-fade': chartAnimated }">
-          <template #header>
-            <div class="card-header">
-              <span class="card-title">{{ $t('dashboard.chronicDistribution') }}</span>
-            </div>
-          </template>
-          <div class="chart-container bar-chart-wrapper" ref="barChartRef" v-loading="loading">
-            <div v-if="!barChartInitialized && !loading" class="chart-placeholder">慢病图表加载中...</div>
-          </div>
-        </el-card>
-
-        <!-- 最近活动 -->
-        <el-card shadow="never" class="activity-card">
-          <template #header>
-            <div class="card-header">
-              <span class="card-title">{{ $t('dashboard.recentActivities') }}</span>
-              <el-button link type="primary">{{ $t('common.more') }}</el-button>
-            </div>
-          </template>
-          <el-timeline>
-            <transition-group name="timeline">
-              <el-timeline-item
-                v-for="activity in recentActivities"
-                :key="activity.id"
-                :timestamp="activity.time"
-                placement="top"
-                :type="activity.type"
-              >
-                <div class="activity-content">
-                  <span class="activity-user">{{ activity.user }}</span>
-                  <span class="activity-action">{{ activity.action }}</span>
-                  <span class="activity-target" v-if="activity.target">{{ activity.target }}</span>
-                </div>
-              </el-timeline-item>
-            </transition-group>
-          </el-timeline>
-          <el-empty v-if="recentActivities.length === 0 && !loading" :description="$t('common.noData')" />
-        </el-card>
       </el-col>
+    </el-row>
 
-      <!-- 右侧 -->
+    <!-- Charts Section -->
+    <el-row :gutter="24" class="charts-row">
+      <el-col :xs="24" :lg="16">
+        <div class="chart-card">
+          <div class="card-header">
+            <h3 class="card-title">患者增长趋势</h3>
+            <el-radio-group v-model="trendPeriod" size="small">
+              <el-radio-button value="week">本周</el-radio-button>
+              <el-radio-button value="month">本月</el-radio-button>
+              <el-radio-button value="year">全年</el-radio-button>
+            </el-radio-group>
+          </div>
+          <div class="chart-container" ref="trendChartRef" v-loading="loading"></div>
+        </div>
+      </el-col>
       <el-col :xs="24" :lg="8">
-        <!-- 今日待办 - 手风琴折叠 -->
-        <div class="accordion-card todo-card" :class="{ collapsed: collapsedSections.todo }">
-          <div class="accordion-header" @click="toggleSection('todo')">
-            <span class="card-title">{{ $t('dashboard.todayTodo') }}</span>
-            <div class="accordion-actions">
-              <el-badge v-if="!collapsedSections.todo" :value="todoCount" type="danger" />
-              <el-icon class="accordion-icon" :class="{ rotated: collapsedSections.todo }">
-                <ArrowRight />
-              </el-icon>
-            </div>
+        <div class="chart-card">
+          <div class="card-header">
+            <h3 class="card-title">慢病分布</h3>
+            <el-button link type="primary">查看详情</el-button>
           </div>
-          <transition name="accordion">
-            <div v-show="!collapsedSections.todo" class="accordion-content">
-              <transition-group name="todo" tag="div" class="todo-list">
-                <div
-                  v-for="todo in todoList"
-                  :key="todo.id"
-                  class="todo-item"
-                  :class="{ urgent: todo.urgent }"
-                  @click="handleTodoClick(todo)"
-                >
-                  <div class="todo-icon">
-                    <el-icon :size="18"><component :is="getIcon(todo.icon)" /></el-icon>
-                  </div>
-                  <div class="todo-info">
-                    <div class="todo-title">{{ todo.title }}</div>
-                    <div class="todo-desc">{{ todo.description }}</div>
-                  </div>
-                  <div class="todo-count" v-if="todo.count">
-                    <count-up :end-val="todo.count" :duration="1000" />
-                  </div>
-                </div>
-              </transition-group>
-              <el-empty v-if="todoList.length === 0 && !loading" :description="$t('dashboard.noTodo')" />
-            </div>
-          </transition>
+          <div class="chart-container" ref="pieChartRef" v-loading="loading"></div>
         </div>
+      </el-col>
+    </el-row>
 
-        <!-- 健康预警 - 手风琴折叠 -->
-        <div class="accordion-card alert-card" :class="{ collapsed: collapsedSections.alerts }">
-          <div class="accordion-header" @click="toggleSection('alerts')">
-            <span class="card-title">{{ $t('dashboard.healthAlerts') }}</span>
-            <div class="accordion-actions">
-              <el-badge v-if="!collapsedSections.alerts" :value="alertCount" type="warning" />
-              <el-icon class="accordion-icon" :class="{ rotated: collapsedSections.alerts }">
-                <ArrowRight />
-              </el-icon>
-            </div>
+    <!-- Specialty Disease Statistics Section -->
+    <el-row :gutter="24" class="specialty-row">
+      <el-col :span="24">
+        <div class="specialty-section">
+          <div class="section-header">
+            <h2 class="section-title">专病库统计</h2>
+            <el-button type="primary" @click="$router.push('/specialty-disease')">
+              管理专病库
+              <el-icon class="el-icon--right"><ArrowRight /></el-icon>
+            </el-button>
           </div>
-          <transition name="accordion">
-            <div v-show="!collapsedSections.alerts" class="accordion-content">
-              <transition-group name="alert" tag="div" class="alert-list">
-                <div
-                  v-for="alert in healthAlerts"
-                  :key="alert.id"
-                  class="alert-item"
-                  :class="[alert.level, 'clickable']"
-                  @click="handleAlertClick(alert)"
-                >
-                  <div class="alert-icon">
-                    <el-icon><Warning /></el-icon>
-                  </div>
-                  <div class="alert-info">
-                    <div class="alert-title">{{ alert.patient_name }}</div>
-                    <div class="alert-desc">{{ alert.message }}</div>
-                  </div>
-                  <div class="alert-time">{{ alert.time }}</div>
+
+          <!-- Specialty Stats Cards -->
+          <el-row :gutter="16" class="specialty-stats">
+            <el-col :xs="12" :sm="8" :md="6" :lg="6" v-for="(spec, index) in specialtyStats" :key="index">
+              <div class="specialty-card" :class="`specialty-${spec.color}`">
+                <div class="specialty-icon">
+                  <el-icon :size="20">
+                    <component :is="spec.icon" />
+                  </el-icon>
                 </div>
-              </transition-group>
-              <el-empty v-if="healthAlerts.length === 0 && !loading" :description="$t('dashboard.noAlerts')" />
-            </div>
-          </transition>
-        </div>
-
-        <!-- 快捷入口 - 手风琴折叠 -->
-        <div class="accordion-card shortcut-card" :class="{ collapsed: collapsedSections.shortcuts }">
-          <div class="accordion-header" @click="toggleSection('shortcuts')">
-            <span class="card-title">{{ $t('dashboard.shortcuts') }}</span>
-            <el-icon class="accordion-icon" :class="{ rotated: collapsedSections.shortcuts }">
-              <ArrowRight />
-            </el-icon>
-          </div>
-          <transition name="accordion">
-            <div v-show="!collapsedSections.shortcuts" class="accordion-content">
-              <div class="shortcut-grid">
-                <div
-                  v-for="shortcut in shortcuts"
-                  :key="shortcut.path"
-                  class="shortcut-item"
-                  @click="$router.push(shortcut.path)"
-                >
-                  <div class="shortcut-icon" :style="{ background: shortcut.color }">
-                    <el-icon :size="20"><component :is="getIcon(shortcut.icon)" /></el-icon>
-                  </div>
-                  <div class="shortcut-label">{{ $t(shortcut.label) }}</div>
+                <div class="specialty-info">
+                  <div class="specialty-value">{{ spec.value }}</div>
+                  <div class="specialty-label">{{ spec.label }}</div>
                 </div>
               </div>
+            </el-col>
+          </el-row>
+
+          <!-- Specialty Detailed Charts -->
+          <el-row :gutter="24" class="specialty-charts">
+            <el-col :xs="24" :lg="12">
+              <div class="chart-card specialty-chart">
+                <div class="card-header">
+                  <h3 class="card-title">专病患者排名</h3>
+                </div>
+                <div class="ranking-list" v-loading="loading">
+                  <div
+                    v-for="(item, index) in diseaseRanking"
+                    :key="index"
+                    class="ranking-item"
+                  >
+                    <div class="ranking-badge" :class="`rank-${index + 1}`">{{ index + 1 }}</div>
+                    <div class="ranking-info">
+                      <div class="disease-name">{{ item.diseaseName }}</div>
+                      <el-progress
+                        :percentage="item.percentage"
+                        :color="getRankingColor(index)"
+                        :show-text="false"
+                        :stroke-width="6"
+                      />
+                    </div>
+                    <div class="ranking-value">{{ item.patientCount }}人</div>
+                  </div>
+                </div>
+              </div>
+            </el-col>
+            <el-col :xs="24" :lg="12">
+              <div class="chart-card specialty-chart">
+                <div class="card-header">
+                  <h3 class="card-title">风险等级分布</h3>
+                </div>
+                <div class="risk-distribution" ref="riskChartRef" v-loading="loading"></div>
+                <div class="severity-breakdown">
+                  <div class="severity-item" v-for="(item, index) in severityData" :key="index">
+                    <div class="severity-label">
+                      <span class="severity-dot" :style="{ background: item.color }"></span>
+                      {{ item.label }}
+                    </div>
+                    <div class="severity-value">{{ item.value }}</div>
+                  </div>
+                </div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+      </el-col>
+    </el-row>
+
+    <!-- Tasks and Activity Section -->
+    <el-row :gutter="24" class="tasks-row">
+      <el-col :xs="24" :lg="14">
+        <div class="task-section">
+          <div class="card-header">
+            <h3 class="card-title">今日待办</h3>
+            <el-badge :value="pendingTaskCount" :max="99" class="task-badge">
+              <el-button circle>
+                <el-icon><List /></el-icon>
+              </el-button>
+            </el-badge>
+          </div>
+          <div class="task-list">
+            <div
+              v-for="task in todayTasks"
+              :key="task.id"
+              class="task-item"
+              :class="{ completed: task.completed }"
+            >
+              <el-checkbox v-model="task.completed" @change="handleTaskToggle(task)">
+                <span class="task-text">{{ task.title }}</span>
+              </el-checkbox>
+              <div class="task-meta">
+                <span class="task-time">{{ task.time }}</span>
+                <el-tag :type="task.priority === 'high' ? 'danger' : task.priority === 'medium' ? 'warning' : 'info'" size="small">
+                  {{ task.priority === 'high' ? '紧急' : task.priority === 'medium' ? '中等' : '普通' }}
+                </el-tag>
+              </div>
             </div>
-          </transition>
+          </div>
+        </div>
+      </el-col>
+      <el-col :xs="24" :lg="10">
+        <div class="activity-section">
+          <div class="card-header">
+            <h3 class="card-title">最近活动</h3>
+            <el-button link type="primary">查看全部</el-button>
+          </div>
+          <div class="activity-list">
+            <div v-for="activity in recentActivities" :key="activity.id" class="activity-item">
+              <div class="activity-icon" :class="`activity-${activity.type}`">
+                <el-icon>
+                  <component :is="activity.icon" />
+                </el-icon>
+              </div>
+              <div class="activity-content">
+                <div class="activity-text">
+                  <span class="activity-user">{{ activity.user }}</span>
+                  <span class="activity-action">{{ activity.action }}</span>
+                  <span v-if="activity.target" class="activity-target">{{ activity.target }}</span>
+                </div>
+                <div class="activity-time">{{ activity.time }}</div>
+              </div>
+            </div>
+          </div>
         </div>
       </el-col>
     </el-row>
@@ -221,24 +238,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import * as echarts from 'echarts'
 import type { ECharts } from 'echarts'
-import { dashboardApi, type TodoItem, type HealthAlert, type RecentActivity } from '@/api/dashboard'
 import {
-  User, Calendar, Document, Plus, Top, Bottom, Warning, ArrowRight,
-  FirstAidKit, Bell, Timer, TrendCharts, PieChart, Grid, Monitor, ChatLineRound
+  Search, Bell, ArrowDown, ArrowUp, User, Setting, SwitchButton,
+  Users, Calendar, Document, TrendCharts, Warning, DataAnalysis,
+  Monitor, List, Check, Plus, Edit, View, ChatDotRound
 } from '@element-plus/icons-vue'
-
-// 图标映射
-const iconMap: Record<string, any> = {
-  User, Calendar, Document, Plus, Top, Bottom, Warning, ArrowRight,
-  FirstAidKit, DataAnalysis: TrendCharts, MagicStick: ChatLineRound, Bell, Timer,
-  DataBoard: TrendCharts, TrendCharts, PieChart, Grid, Monitor
-}
 
 // CountUp 组件
 const CountUp = {
@@ -269,103 +279,131 @@ const CountUp = {
   template: '<span>{{ displayValue }}</span>'
 }
 
-const { t } = useI18n()
 const router = useRouter()
 const authStore = useAuthStore()
 
-// 图表引用
+// 获取图表颜色（根据主题）
+const getChartColors = () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+  return {
+    text: isDark ? '#F1F5F9' : '#0F172A',
+    textSecondary: isDark ? '#94A3B8' : '#64748B',
+    border: isDark ? 'rgba(255, 255, 255, 0.1)' : '#E2E8F0',
+    splitLine: isDark ? 'rgba(255, 255, 255, 0.05)' : '#F1F5F9',
+    tooltipBg: isDark ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+    tooltipBorder: isDark ? 'rgba(255, 255, 255, 0.1)' : '#E2E8F0',
+    tooltipText: isDark ? '#F1F5F9' : '#0F172A',
+  }
+}
+
+// Refs
+const trendChartRef = ref<HTMLElement>()
 const pieChartRef = ref<HTMLElement>()
-const barChartRef = ref<HTMLElement>()
+const riskChartRef = ref<HTMLElement>()
+let trendChart: ECharts | null = null
 let pieChart: ECharts | null = null
-let barChart: ECharts | null = null
-const chartType = ref('status')
-const barChartInitialized = ref(false)
+let riskChart: ECharts | null = null
 
-// 动画状态
-const welcomeAnimated = ref(false)
-const cardAnimated = ref([false, false, false, false])
-const chartAnimated = ref(false)
-const loading = ref(true)
+// State
+const loading = ref(false)
+const searchText = ref('')
+const notificationCount = ref(5)
+const userAvatar = ref('')
+const trendPeriod = ref('month')
 
-// 右侧边栏手风琴状态
-const collapsedSections = ref({
-  todo: false,
-  alerts: false,
-  shortcuts: false
-})
-
-// 统计数据
-const stats = ref({
-  totalPatients: 0,
-  todayNew: 0,
-  pendingFollowUp: 0,
-  highRisk: 0
-})
-
-// 统计卡片
-const statsCards = computed(() => [
+// Main Stats
+const mainStats = ref([
   {
-    key: 'total',
-    icon: 'User',
-    value: stats.value.totalPatients,
-    label: 'dashboard.totalPatients',
-    class: 'card-blue',
-    trend: 12,
+    icon: 'Users',
+    label: '在管患者',
+    value: 2847,
+    unit: '人',
+    trend: 12.5,
+    color: 'green',
+    iconBg: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
+    iconColor: '#10B981',
     path: '/patient'
   },
   {
-    key: 'today',
-    icon: 'Plus',
-    value: stats.value.todayNew,
-    label: 'dashboard.todayNew',
-    class: 'card-green',
-    trend: 8,
-    path: '/patient'
-  },
-  {
-    key: 'followup',
     icon: 'Calendar',
-    value: stats.value.pendingFollowUp,
-    label: 'dashboard.pendingFollowUp',
-    class: 'card-orange',
-    trend: -5,
+    label: '慢病患者',
+    value: 862,
+    unit: '人',
+    trend: 8.2,
+    color: 'blue',
+    iconBg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
+    iconColor: '#3B82F6',
+    path: '/chronic'
+  },
+  {
+    icon: 'List',
+    label: '待随访',
+    value: 156,
+    unit: '人',
+    trend: -5.3,
+    color: 'orange',
+    iconBg: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)',
+    iconColor: '#F59E0B',
     path: '/followup'
   },
   {
-    key: 'risk',
-    icon: 'Warning',
-    value: stats.value.highRisk,
-    label: 'dashboard.highRisk',
-    class: 'card-red',
-    trend: 3,
-    path: '/patient?riskLevel=high'
+    icon: 'Calendar',
+    label: '今日预约',
+    value: 48,
+    unit: '人',
+    trend: 15.8,
+    color: 'purple',
+    iconBg: 'linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%)',
+    iconColor: '#8B5CF6',
+    path: '/appointment'
   }
 ])
 
-// 待办列表
-const todoList = ref<TodoItem[]>([])
-
-const todoCount = computed(() => todoList.value.reduce((sum, item) => sum + (item.count || 0), 0))
-
-// 健康预警
-const healthAlerts = ref<HealthAlert[]>([])
-
-const alertCount = computed(() => healthAlerts.value.length)
-
-// 最近活动
-const recentActivities = ref<RecentActivity[]>([])
-
-// 快捷入口
-const shortcuts = ref([
-  { icon: 'User', label: 'nav.patientManagement', path: '/patient', color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-  { icon: 'FirstAidKit', label: 'nav.chronicManagement', path: '/chronic', color: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
-  { icon: 'Calendar', label: 'nav.followUpManagement', path: '/followup', color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
-  { icon: 'Document', label: 'nav.questionnaireManagement', path: '/questionnaire', color: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' },
-  { icon: 'DataBoard', label: 'nav.cdrCenter', path: '/cdr', color: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' },
-  { icon: 'Monitor', label: 'ai.aiAnalysis', path: '/ai-analysis', color: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)' }
+// Specialty Disease Stats
+const specialtyStats = ref([
+  { icon: 'Document', label: '专病种类', value: 12, color: 'green' },
+  { icon: 'Users', label: '专病患者', value: 3842, color: 'blue' },
+  { icon: 'DataAnalysis', label: '监测指标', value: 156, color: 'purple' },
+  { icon: 'Warning', label: '高危患者', value: 286, color: 'red' }
 ])
 
-// 获取问候语
+// Disease Ranking
+const diseaseRanking = ref([
+  { diseaseName: '高血压', patientCount: 1245, percentage: 85 },
+  { diseaseName: '2型糖尿病', patientCount: 892, percentage: 72 },
+  { diseaseName: '冠心病', patientCount: 567, percentage: 58 },
+  { diseaseName: '慢性肾病', patientCount: 423, percentage: 45 },
+  { diseaseName: '脑卒中后遗症', patientCount: 315, percentage: 35 }
+])
+
+// Severity Data
+const severityData = ref([
+  { label: '高危', value: 286, color: '#EF4444' },
+  { label: '中危', value: 892, color: '#F59E0B' },
+  { label: '低危', value: 2664, color: '#10B981' }
+])
+
+// Today Tasks
+const todayTasks = ref([
+  { id: 1, title: '完成5位患者随访', time: '09:00', priority: 'high', completed: false },
+  { id: 2, title: '审核3份新增病历', time: '10:30', priority: 'medium', completed: false },
+  { id: 3, title: '更新慢病管理方案', time: '14:00', priority: 'high', completed: true },
+  { id: 4, title: '回复患者在线咨询', time: '15:30', priority: 'low', completed: false },
+  { id: 5, title: '准备下周健康讲座', time: '16:00', priority: 'medium', completed: false }
+])
+
+const pendingTaskCount = computed(() => todayTasks.value.filter(t => !t.completed).length)
+
+// Recent Activities
+const recentActivities = ref([
+  { id: 1, user: '李医生', action: '完成随访', target: '张三（高血压）', time: '5分钟前', type: 'success', icon: 'Check' },
+  { id: 2, user: '王护士', action: '新增患者', target: '李四', time: '15分钟前', type: 'primary', icon: 'Plus' },
+  { id: 3, user: '系统', action: '生成报告', target: '血压分析报告', time: '1小时前', type: 'info', icon: 'Document' },
+  { id: 4, user: '陈医生', action: '更新方案', target: '糖尿病管理', time: '2小时前', type: 'warning', icon: 'Edit' },
+  { id: 5, user: '刘医生', action: '查看详情', target: '患者档案', time: '3小时前', type: 'info', icon: 'View' }
+])
+
+// Methods
 function getGreeting() {
   const hour = new Date().getHours()
   if (hour < 6) return '夜深了'
@@ -377,38 +415,118 @@ function getGreeting() {
   return '夜深了'
 }
 
-// 获取图标组件
-function getIcon(iconName: string) {
-  return iconMap[iconName] || Document
+function formatDate(date: Date): string {
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }
+  return date.toLocaleDateString('zh-CN', options)
 }
 
-// 统计卡片点击
 function handleStatClick(stat: any) {
   if (stat.path) {
     router.push(stat.path)
   }
 }
 
-// 待办点击
-function handleTodoClick(todo: TodoItem) {
-  if (todo.path) {
-    router.push(todo.path)
+function handleTaskToggle(task: any) {
+  console.log('Task toggled:', task)
+}
+
+function handleUserCommand(command: string) {
+  switch (command) {
+    case 'profile':
+      router.push('/profile')
+      break
+    case 'settings':
+      router.push('/settings')
+      break
+    case 'logout':
+      ElMessageBox.confirm('确定要退出登录吗？', '提示', {
+        type: 'warning',
+        confirmButtonText: '确定',
+        cancelButtonText: '取消'
+      }).then(async () => {
+        await authStore.logout()
+        ElMessage.success('退出成功')
+        router.push('/login')
+      }).catch(() => {})
+      break
   }
 }
 
-// 预警点击 - 跳转到患者详情
-function handleAlertClick(alert: HealthAlert) {
-  if (alert.patient_id) {
-    router.push(`/patient/${alert.patient_id}`)
+function getRankingColor(index: number): string {
+  const colors = ['#10B981', '#3B82F6', '#F59E0B', '#8B5CF6', '#EC4899']
+  return colors[index] || '#64748B'
+}
+
+// Initialize Charts
+function initTrendChart() {
+  if (!trendChartRef.value) return
+
+  if (trendChart) {
+    trendChart.dispose()
   }
+
+  trendChart = echarts.init(trendChartRef.value)
+
+  const c = getChartColors()
+
+  const option = {
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: c.tooltipBg,
+      borderColor: c.tooltipBorder,
+      borderWidth: 1,
+      textStyle: { color: c.tooltipText },
+      padding: [12, 16],
+      axisPointer: {
+        lineStyle: { color: c.border }
+      }
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      top: '10%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+      axisLine: { lineStyle: { color: c.border } },
+      axisLabel: { color: c.textSecondary, fontSize: 12 }
+    },
+    yAxis: {
+      type: 'value',
+      axisLine: { show: false },
+      axisLabel: { color: c.textSecondary, fontSize: 12 },
+      splitLine: { lineStyle: { color: c.splitLine, type: 'dashed' } }
+    },
+    series: [{
+      name: '新增患者',
+      type: 'line',
+      smooth: true,
+      data: [12, 18, 15, 22, 28, 20, 25],
+      lineStyle: {
+        color: '#10B981',
+        width: 3
+      },
+      areaStyle: {
+        color: {
+          type: 'linear',
+          x: 0, y: 0, x2: 0, y2: 1,
+          colorStops: [
+            { offset: 0, color: 'rgba(16, 185, 129, 0.3)' },
+            { offset: 1, color: 'rgba(16, 185, 129, 0)' }
+          ]
+        }
+      },
+      itemStyle: { color: '#10B981' },
+      itemSize: 8
+    }]
+  }
+
+  trendChart.setOption(option)
 }
 
-// 切换右侧边栏折叠状态
-function toggleSection(section: 'todo' | 'alerts' | 'shortcuts') {
-  collapsedSections.value[section] = !collapsedSections.value[section]
-}
-
-// 初始化饼图
 function initPieChart() {
   if (!pieChartRef.value) return
 
@@ -418,876 +536,746 @@ function initPieChart() {
 
   pieChart = echarts.init(pieChartRef.value)
 
-  const data = chartType.value === 'status'
-    ? [
-        { name: t('patient.statusActive'), value: stats.value.totalPatients * 0.5 || 156, itemStyle: { color: '#00d4aa' } },
-        { name: t('patient.statusHospitalized'), value: stats.value.totalPatients * 0.07 || 23, itemStyle: { color: '#409eff' } },
-        { name: t('patient.statusDischarged'), value: stats.value.totalPatients * 0.28 || 89, itemStyle: { color: '#909399' } },
-        { name: t('patient.statusArchived'), value: stats.value.totalPatients * 0.15 || 45, itemStyle: { color: '#c0c4cc' } }
-      ]
-    : [
-        { name: t('patient.riskLow'), value: stats.value.totalPatients * 0.57 || 180, itemStyle: { color: '#67c23a' } },
-        { name: t('patient.riskMedium'), value: stats.value.totalPatients * 0.27 || 85, itemStyle: { color: '#e6a23c' } },
-        { name: t('patient.riskHigh'), value: stats.value.totalPatients * 0.11 || 35, itemStyle: { color: '#f56c6c' } },
-        { name: t('patient.riskCritical'), value: stats.value.totalPatients * 0.05 || 13, itemStyle: { color: '#c45656' } }
-      ]
+  const c = getChartColors()
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
 
   const option = {
     tooltip: {
       trigger: 'item',
+      backgroundColor: c.tooltipBg,
+      borderColor: c.tooltipBorder,
+      borderWidth: 1,
+      textStyle: { color: c.tooltipText },
       formatter: '{b}: {c} ({d}%)'
     },
     legend: {
       orient: 'vertical',
-      right: 20,
+      right: 10,
       top: 'center',
       itemWidth: 12,
       itemHeight: 12,
-      textStyle: { fontSize: 13 }
+      textStyle: { fontSize: 13, color: c.textSecondary }
     },
     series: [{
       type: 'pie',
-      radius: ['45%', '70%'],
+      radius: ['55%', '75%'],
       center: ['35%', '50%'],
       avoidLabelOverlap: false,
       itemStyle: {
         borderRadius: 8,
-        borderColor: '#fff',
+        borderColor: isDark ? '#1E293B' : '#fff',
         borderWidth: 2
       },
       label: { show: false },
       emphasis: {
         label: { show: true, fontSize: 14, fontWeight: 'bold' }
       },
-      labelLine: { show: false },
-      data,
-      animationType: 'expansion',
-      animationEasing: 'bounceOut',
-      animationDelay: (idx: number) => idx * 100
+      data: [
+        { name: '高血压', value: 1245, itemStyle: { color: '#10B981' } },
+        { name: '糖尿病', value: 892, itemStyle: { color: '#3B82F6' } },
+        { name: '冠心病', value: 567, itemStyle: { color: '#F59E0B' } },
+        { name: '脑卒中', value: 315, itemStyle: { color: '#EF4444' } },
+        { name: '其他', value: 823, itemStyle: { color: '#8B5CF6' } }
+      ]
     }]
   }
 
-  pieChart.setOption(option, true)
+  pieChart.setOption(option)
 }
 
-// 初始化柱状图
-function initBarChart(chronicData?: any[]) {
-  // 确保在下一个tick初始化，DOM已更新
-  nextTick(() => {
-    const container = barChartRef.value
-    if (!container) {
-      console.warn('barChartRef 容器未找到')
-      return
-    }
+function initRiskChart() {
+  if (!riskChartRef.value) return
 
-    // 检查容器尺寸
-    const rect = container.getBoundingClientRect()
-    if (rect.width === 0 || rect.height === 0) {
-      console.warn('barChartRef 容器尺寸为0', rect)
-      // 延迟重试
-      setTimeout(() => initBarChart(chronicData), 100)
-      return
-    }
+  if (riskChart) {
+    riskChart.dispose()
+  }
 
-    if (barChart) {
-      barChart.dispose()
-    }
+  riskChart = echarts.init(riskChartRef.value)
 
-    barChart = echarts.init(container)
+  const c = getChartColors()
 
-    const defaultData = [
-      { name: '高血压', value: 86, color: '#00d4aa' },
-      { name: '糖尿病', value: 72, color: '#409eff' },
-      { name: '冠心病', value: 45, color: '#e6a23c' },
-      { name: '脑卒中', value: 38, color: '#f56c6c' },
-      { name: '慢阻肺', value: 29, color: '#909399' },
-      { name: '肿瘤', value: 18, color: '#a855f7' }
-    ]
-
-    const data = chronicData?.map(d => ({
-      name: d.disease_name,
-      value: d.patient_count,
-      color: d.color
-    })) || defaultData
-
-    const option = {
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' }
+  const option = {
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: c.tooltipBg,
+      borderColor: c.tooltipBorder,
+      borderWidth: 1,
+      textStyle: { color: c.tooltipText },
+      axisPointer: { type: 'shadow' }
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      top: '5%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'value',
+      axisLine: { show: false },
+      axisLabel: { show: false },
+      splitLine: { show: false }
+    },
+    yAxis: {
+      type: 'category',
+      data: ['高危', '中危', '低危'],
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: c.textSecondary, fontSize: 13 }
+    },
+    series: [{
+      type: 'bar',
+      data: [
+        { value: 286, itemStyle: { color: '#EF4444' } },
+        { value: 892, itemStyle: { color: '#F59E0B' } },
+        { value: 2664, itemStyle: { color: '#10B981' } }
+      ],
+      barWidth: '60%',
+      itemStyle: {
+        borderRadius: [0, 8, 8, 0]
       },
-      grid: {
-        left: '3%',
-        right: '4%',
-        bottom: '3%',
-        top: '10%',
-        containLabel: true
-      },
-      xAxis: {
-        type: 'category',
-        data: data.map(d => d.name),
-        axisLabel: { fontSize: 12 }
-      },
-      yAxis: {
-        type: 'value',
-        axisLabel: { fontSize: 12 }
-      },
-      series: [{
-        type: 'bar',
-        barWidth: '50%',
-        data: data.map(d => ({
-          value: d.value,
-          itemStyle: { color: d.color }
-        })),
-        itemStyle: {
-          borderRadius: [6, 6, 0, 0]
-        },
-        animationDelay: (idx: number) => idx * 100
-      }]
-    }
+      label: {
+        show: true,
+        position: 'right',
+        color: c.text,
+        fontSize: 13,
+        fontWeight: 600
+      }
+    }]
+  }
 
-    barChart.setOption(option)
-    barChartInitialized.value = true
-    console.log('慢病图表初始化完成，数据:', data)
-  })
+  riskChart.setOption(option)
 }
 
-// 加载数据
-async function loadDashboardData() {
+function handleResize() {
+  trendChart?.resize()
+  pieChart?.resize()
+  riskChart?.resize()
+}
+
+onMounted(async () => {
   loading.value = true
-  try {
-    const data = await dashboardApi.getDashboardData()
-
-    stats.value = {
-      totalPatients: data.overview_stats.total_patients || 0,
-      todayNew: data.overview_stats.today_new || 0,
-      pendingFollowUp: data.overview_stats.pending_follow_up || 0,
-      highRisk: data.overview_stats.high_risk || 0
-    }
-
-    todoList.value = (data.todo_list || []).map((item: any) => ({
-      ...item,
-      icon: getTodoIcon(item.type)
-    }))
-
-    healthAlerts.value = data.health_alerts || []
-    recentActivities.value = data.recent_activities || []
-
-    // 触发动画
-    await triggerAnimations()
-
-    await nextTick()
-    initPieChart()
-    initBarChart(data.chronic_disease_stats)
-  } catch (error: any) {
-    // API 失败时使用模拟数据，静默处理
-    console.warn('Dashboard API 不可用，使用模拟数据')
-
-    // 使用模拟数据
-    stats.value = {
-      totalPatients: 313,
-      todayNew: 12,
-      pendingFollowUp: 28,
-      highRisk: 48
-    }
-    todoList.value = [
-      { id: 1, type: 'followup', title: '待完成随访', description: '今日需完成随访任务', count: 5, path: '/followup', urgent: false },
-      { id: 2, type: 'questionnaire', title: '待处理问卷', description: '患者提交的待审核问卷', count: 3, path: '/questionnaire', urgent: false },
-      { id: 3, type: 'chronic', title: '慢病评估', description: '需要更新评估的慢病患者', count: 8, path: '/chronic', urgent: true },
-      { id: 4, type: 'review', title: '复查提醒', description: '需提醒患者复查的项目', count: 12, path: '/patient', urgent: false }
-    ].map(item => ({ ...item, icon: getTodoIcon(item.type) }))
-    healthAlerts.value = [
-      { id: 1, patient_id: 1, patient_name: '张三', message: '血压持续偏高，建议随访', level: 'high', time: '10分钟前' },
-      { id: 2, patient_id: 2, patient_name: '李四', message: '血糖检测值异常', level: 'medium', time: '30分钟前' },
-      { id: 3, patient_id: 3, patient_name: '王五', message: '逾期未完成随访', level: 'low', time: '1小时前' }
-    ]
-    recentActivities.value = [
-      { id: 1, user: '管理员', action: '新增患者', target: '张三', time: '2024-01-15 10:30', type: 'primary' },
-      { id: 2, user: '医生A', action: '完成随访', target: '李四', time: '2024-01-15 09:20', type: 'success' },
-      { id: 3, user: '护士B', action: '更新健康档案', target: '王五', time: '2024-01-15 08:45', type: 'info' },
-      { id: 4, user: '系统', action: '生成AI分析报告', target: '体检报告#1024', time: '2024-01-14 18:00', type: 'warning' }
-    ]
-
-    await triggerAnimations()
-    await nextTick()
-    initPieChart()
-    initBarChart()
-  } finally {
-    loading.value = false
-  }
-}
-
-// 触发动画
-async function triggerAnimations() {
-  welcomeAnimated.value = true
-  await new Promise(resolve => setTimeout(resolve, 200))
-  cardAnimated.value = [true, true, true, true]
-  await new Promise(resolve => setTimeout(resolve, 300))
-  chartAnimated.value = true
-}
-
-// 获取待办图标名称
-function getTodoIcon(type: string): string {
-  const iconMap: Record<string, string> = {
-    followup: 'Calendar',
-    questionnaire: 'Document',
-    chronic: 'FirstAidKit',
-    review: 'Bell'
-  }
-  return iconMap[type] || 'Document'
-}
-
-// 监听图表类型变化
-watch(chartType, () => {
+  await nextTick()
+  initTrendChart()
   initPieChart()
+  initRiskChart()
+  loading.value = false
+  window.addEventListener('resize', handleResize)
 })
 
-// 窗口大小变化时重新渲染图表
-function handleResize() {
-  pieChart?.resize()
-  barChart?.resize()
-}
-
-onMounted(() => {
-  loadDashboardData()
-  window.addEventListener('resize', handleResize)
+onUnmounted(() => {
+  trendChart?.dispose()
+  pieChart?.dispose()
+  riskChart?.dispose()
+  window.removeEventListener('resize', handleResize)
 })
 </script>
 
 <style scoped>
-.dashboard {
-  padding: 0;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.health-dashboard {
+  min-height: 100vh;
+  background: #F8FAFC;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 32px;
 }
 
-/* 欢迎区域 - 紧凑型布局 */
-.welcome-section {
+/* Dashboard Header */
+.dashboard-header {
+  margin-bottom: 32px;
+}
+
+.header-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
-  background: linear-gradient(135deg, #1a1f36 0%, #252d4a 100%);
-  border-radius: 16px;
-  margin-bottom: 16px;
-  color: #fff;
-  opacity: 0;
-  transform: translateY(-20px);
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  min-height: 60px;
+  gap: 24px;
 }
 
-.welcome-section.animate-in {
-  opacity: 1;
-  transform: translateY(0);
+.greeting-section .greeting-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
 }
 
-.welcome-title {
+.greeting-section .greeting-subtitle {
+  font-size: 14px;
+  color: #64748B;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search-input {
+  width: 320px;
+}
+
+:deep(.search-input .el-input__wrapper) {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #E2E8F0;
+  padding: 8px 16px;
+}
+
+.notification-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  color: #64748B;
   font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 2px;
 }
 
-.welcome-subtitle {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.7);
+.notification-btn:hover {
+  background: #F8FAFC;
+  color: #10B981;
 }
 
-.quick-actions {
+.user-profile {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-/* 统计卡片 - 横向滚动布局 */
-.stat-cards-wrapper {
-  margin-bottom: 16px;
-  position: relative;
+.user-profile:hover {
+  background: #F8FAFC;
+  border-color: #10B981;
 }
 
-.stat-cards-scroll {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 4px 4px 12px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0F172A;
 }
 
-.stat-cards-scroll::-webkit-scrollbar {
-  height: 4px;
+.dropdown-icon {
+  font-size: 14px;
+  color: #64748B;
 }
 
-.stat-cards-scroll::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 2px;
-}
-
-.stat-cards-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
+/* Stats Row */
+.stats-row {
+  margin-bottom: 24px;
 }
 
 .stat-card {
-  min-width: 240px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
   background: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  scroll-snap-align: start;
-}
-
-.stat-card.animate-in {
-  opacity: 1;
-  transform: translateY(0);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #F1F5F9;
+  height: 100%;
 }
 
 .stat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  border-color: #10B981;
 }
 
-.stat-card.card-blue {
-  border-top: 4px solid #409eff;
-}
-
-.stat-card.card-green {
-  border-top: 4px solid #00d4aa;
-}
-
-.stat-card.card-orange {
-  border-top: 4px solid #e6a23c;
-}
-
-.stat-card.card-red {
-  border-top: 4px solid #f56c6c;
-}
-
-.stat-content {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  min-height: 80px;
-}
-
-.stat-icon {
-  width: 44px;
-  height: 44px;
+.stat-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 10px;
-  transition: transform 0.3s;
   flex-shrink: 0;
 }
 
-.stat-card:hover .stat-icon {
-  transform: scale(1.1) rotate(5deg);
-}
-
-.stat-card.card-blue .stat-icon { color: #409eff; background: rgba(64, 158, 255, 0.1); }
-.stat-card.card-green .stat-icon { color: #00d4aa; background: rgba(0, 212, 170, 0.1); }
-.stat-card.card-orange .stat-icon { color: #e6a23c; background: rgba(230, 162, 60, 0.1); }
-.stat-card.card-red .stat-icon { color: #f56c6c; background: rgba(245, 108, 108, 0.1); }
-
-.stat-info {
+.stat-content {
   flex: 1;
 }
 
 .stat-value {
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 700;
-  color: #1a1f36;
-  line-height: 1.2;
+  color: #0F172A;
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.stat-unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748B;
+  margin-left: 4px;
 }
 
 .stat-label {
-  font-size: 12px;
-  color: #6b7280;
-  margin-top: 2px;
+  font-size: 14px;
+  color: #64748B;
+  margin-bottom: 8px;
 }
 
 .stat-trend {
   display: flex;
   align-items: center;
-  gap: 2px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 13px;
   font-weight: 600;
-  margin-left: auto;
 }
 
-.stat-trend .up { color: #00d4aa; }
-.stat-trend .down { color: #f56c6c; }
-
-.stat-skeleton {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-  border-radius: 16px;
+.stat-trend.trend-up {
+  color: #10B981;
 }
 
-@keyframes loading {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+.stat-trend.trend-down {
+  color: #EF4444;
 }
 
-/* 图表卡片 */
+/* Charts Section */
+.charts-row {
+  margin-bottom: 24px;
+}
+
 .chart-card {
-  border-radius: 12px;
-  margin-bottom: 12px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.chart-card.animate-fade {
-  opacity: 1;
-  transform: translateY(0);
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #F1F5F9;
+  height: 100%;
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 20px;
 }
 
-.card-title {
-  font-size: 14px;
+.card-header .card-title {
+  font-size: 18px;
   font-weight: 600;
-  color: #1a1f36;
+  color: #0F172A;
+  margin: 0;
 }
 
 .chart-container {
-  height: 380px;
-  width: 100%;
-  min-width: 0;
-  position: relative;
+  height: 320px;
 }
 
-.chart-placeholder {
+/* Specialty Section */
+.specialty-row {
+  margin-bottom: 24px;
+}
+
+.specialty-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #F1F5F9;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0F172A;
+  margin: 0;
+}
+
+.specialty-stats {
+  margin-bottom: 24px;
+}
+
+.specialty-card {
+  background: #F8FAFC;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.specialty-card:hover {
+  background: #F1F5F9;
+  transform: translateX(4px);
+}
+
+.specialty-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  color: #999;
+  font-size: 20px;
+}
+
+.specialty-card.specialty-green .specialty-icon {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #10B981;
+}
+
+.specialty-card.specialty-blue .specialty-icon {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #3B82F6;
+}
+
+.specialty-card.specialty-purple .specialty-icon {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  color: #8B5CF6;
+}
+
+.specialty-card.specialty-red .specialty-icon {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #EF4444;
+}
+
+.specialty-info {
+  flex: 1;
+}
+
+.specialty-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1;
+}
+
+.specialty-label {
+  font-size: 13px;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.specialty-charts {
+  margin-top: 24px;
+}
+
+.specialty-chart {
+  border: 1px solid #F1F5F9;
+}
+
+/* Ranking List */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #F8FAFC;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.ranking-item:hover {
+  background: #F1F5F9;
+}
+
+.ranking-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ranking-badge.rank-1 {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #fff;
+}
+
+.ranking-badge.rank-2 {
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  color: #fff;
+}
+
+.ranking-badge.rank-3 {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fff;
+}
+
+.ranking-badge:not(.rank-1):not(.rank-2):not(.rank-3) {
+  background: #E2E8F0;
+  color: #64748B;
+}
+
+.ranking-info {
+  flex: 1;
+}
+
+.disease-name {
   font-size: 14px;
+  font-weight: 500;
+  color: #0F172A;
+  margin-bottom: 6px;
 }
 
-.bar-chart-wrapper {
-  min-height: 380px;
+.ranking-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #10B981;
 }
 
-/* 活动卡片 */
-.activity-card {
-  border-radius: 12px;
+/* Risk Distribution */
+.risk-distribution {
+  height: 180px;
+  margin-bottom: 16px;
+}
+
+.severity-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.severity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #F8FAFC;
+  border-radius: 10px;
+}
+
+.severity-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #64748B;
+}
+
+.severity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.severity-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+/* Tasks Section */
+.tasks-row {
+  margin-bottom: 24px;
+}
+
+.task-section,
+.activity-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #F1F5F9;
+  height: 100%;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #F8FAFC;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.task-item:hover {
+  background: #F1F5F9;
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+}
+
+.task-text {
+  font-size: 14px;
+  color: #0F172A;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-time {
+  font-size: 12px;
+  color: #64748B;
+}
+
+/* Activity Section */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #F8FAFC;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.activity-item:hover {
+  background: #F1F5F9;
+}
+
+.activity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.activity-icon.activity-success {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #10B981;
+}
+
+.activity-icon.activity-primary {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #3B82F6;
+}
+
+.activity-icon.activity-warning {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #F59E0B;
+}
+
+.activity-icon.activity-info {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+  color: #8B5CF6;
 }
 
 .activity-content {
+  flex: 1;
+}
+
+.activity-text {
   font-size: 14px;
+  color: #0F172A;
+  margin-bottom: 4px;
 }
 
 .activity-user {
   font-weight: 600;
-  color: #409eff;
+  color: #10B981;
 }
 
 .activity-action {
-  margin: 0 8px;
-  color: #1a1f36;
+  margin: 0 4px;
 }
 
 .activity-target {
-  color: #6b7280;
+  color: #64748B;
 }
 
-/* 时间线动画 */
-.timeline-enter-active,
-.timeline-leave-active {
-  transition: all 0.4s ease;
-}
-
-.timeline-enter-from {
-  opacity: 0;
-  transform: translateX(-20px);
-}
-
-.timeline-leave-to {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
-/* 手风琴卡片 */
-.accordion-card {
-  background: #fff;
-  border-radius: 12px;
-  margin-bottom: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-  overflow: hidden;
-}
-
-.accordion-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.2s;
-}
-
-.accordion-header:hover {
-  background: #f5f7fa;
-}
-
-.accordion-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.accordion-icon {
-  font-size: 14px;
-  color: #909399;
-  transition: transform 0.3s;
-}
-
-.accordion-icon.rotated {
-  transform: rotate(-90deg);
-}
-
-.accordion-content {
-  overflow: hidden;
-}
-
-.accordion-enter-active,
-.accordion-leave-active {
-  transition: all 0.3s ease;
-  overflow: hidden;
-}
-
-.accordion-enter-from,
-.accordion-leave-to {
-  opacity: 0;
-  max-height: 0;
-}
-
-.accordion-enter-to,
-.accordion-leave-from {
-  opacity: 1;
-  max-height: 500px;
-}
-
-.accordion-card.collapsed .accordion-header {
-  padding: 10px 16px;
-}
-
-/* 待办卡片 - 内嵌在手风琴中 */
-.todo-card .accordion-content {
-  padding: 0 12px 12px;
-}
-
-.todo-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.todo-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  background: #f5f7fa;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.todo-enter-active {
-  transition: all 0.4s ease;
-}
-
-.todo-enter-from {
-  opacity: 0;
-  transform: translateX(-30px);
-}
-
-.todo-item:hover {
-  background: #e8f5f1;
-  transform: translateX(4px);
-}
-
-.todo-item.urgent {
-  background: #fef0f0;
-  border-left: 3px solid #f56c6c;
-}
-
-.todo-icon {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fff;
-  border-radius: 8px;
-  color: #409eff;
-  transition: transform 0.3s;
-  flex-shrink: 0;
-}
-
-.todo-item:hover .todo-icon {
-  transform: rotate(10deg) scale(1.1);
-}
-
-.todo-item.urgent .todo-icon {
-  color: #f56c6c;
-}
-
-.todo-info {
-  flex: 1;
-}
-
-.todo-title {
-  font-weight: 600;
-  font-size: 14px;
-  color: #1a1f36;
-}
-
-.todo-desc {
+.activity-time {
   font-size: 12px;
-  color: #6b7280;
-  margin-top: 2px;
+  color: #94A3B8;
 }
 
-.todo-count {
-  min-width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #409eff;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 12px;
-  padding: 0 8px;
-}
-
-.todo-item.urgent .todo-count {
-  background: #f56c6c;
-}
-
-/* 预警卡片 - 内嵌在手风琴中 */
-.alert-card .accordion-content {
-  padding: 0 12px 12px;
-}
-
-.alert-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.alert-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px;
-  background: #f5f7fa;
-  border-radius: 8px;
-}
-
-.alert-enter-active {
-  transition: all 0.4s ease;
-}
-
-.alert-enter-from {
-  opacity: 0;
-  transform: translateX(30px);
-}
-
-.alert-item.high {
-  background: #fef0f0;
-}
-
-.alert-item.medium {
-  background: #fdf6ec;
-}
-
-.alert-item.low {
-  background: #f0f9eb;
-}
-
-.alert-item.clickable {
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.alert-item.clickable:hover {
-  transform: translateX(4px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.alert-icon {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-.alert-item.high .alert-icon {
-  background: rgba(245, 108, 108, 0.2);
-  color: #f56c6c;
-}
-
-.alert-item.medium .alert-icon {
-  background: rgba(230, 162, 60, 0.2);
-  color: #e6a23c;
-}
-
-.alert-item.low .alert-icon {
-  background: rgba(103, 194, 58, 0.2);
-  color: #67c23a;
-}
-
-.alert-info {
-  flex: 1;
-}
-
-.alert-title {
-  font-weight: 600;
-  font-size: 13px;
-  color: #1a1f36;
-}
-
-.alert-desc {
-  font-size: 11px;
-  color: #6b7280;
-  margin-top: 1px;
-}
-
-.alert-time {
-  font-size: 10px;
-  color: #9ca3af;
-}
-
-/* 快捷入口 - 内嵌在手风琴中 */
-.shortcut-card .accordion-content {
-  padding: 12px;
-}
-
-.shortcut-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.shortcut-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 6px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.shortcut-item:hover {
-  background: #f5f7fa;
-  transform: translateY(-2px);
-}
-
-.shortcut-item:hover .shortcut-icon {
-  transform: scale(1.05) rotate(-5deg);
-}
-
-.shortcut-icon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  color: #fff;
-  transition: transform 0.3s;
-}
-
-.shortcut-label {
-  font-size: 11px;
-  color: #1a1f36;
-  text-align: center;
-}
-
-/* 响应式 */
+/* Responsive */
 @media (max-width: 1200px) {
-  .stat-card {
-    min-width: 200px;
+  .health-dashboard {
+    padding: 20px;
   }
 
-  .chart-container {
-    height: 320px;
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .bar-chart-wrapper {
-    min-height: 320px;
+  .search-input {
+    width: 100%;
   }
 }
 
 @media (max-width: 768px) {
-  .stat-card {
-    min-width: 160px;
+  .health-dashboard {
+    padding: 16px;
   }
 
-  .stat-content {
-    padding: 10px 12px;
-    min-height: 70px;
+  .greeting-section .greeting-title {
+    font-size: 22px;
   }
 
-  .stat-icon {
-    width: 38px;
-    height: 38px;
+  .header-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .search-input {
+    order: 3;
+    width: 100%;
   }
 
   .stat-value {
-    font-size: 18px;
+    font-size: 24px;
   }
 
   .chart-container {
     height: 260px;
   }
 
-  .bar-chart-wrapper {
-    min-height: 260px;
-  }
-}
-
-@media (max-width: 768px) {
-  .welcome-section {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .quick-actions {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .shortcut-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .task-list,
+  .activity-list {
+    max-height: 300px;
   }
 }
 </style>
