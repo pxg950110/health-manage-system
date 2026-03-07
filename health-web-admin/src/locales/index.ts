@@ -3,7 +3,14 @@
  */
 import { createI18n } from 'vue-i18n'
 import zhCN from './zh-CN'
+import zhCNPatch from './zh-CN-patch'
 import enUS from './en-US'
+
+// 合并中文语言包和补丁
+const zhCNMerged = {
+  ...zhCN,
+  ...zhCNPatch
+}
 
 // 支持的语言列表
 export const supportLanguages = [
@@ -31,7 +38,7 @@ const i18n = createI18n({
   locale: getBrowserLanguage(),
   fallbackLocale: 'en-US',
   messages: {
-    'zh-CN': zhCN,
+    'zh-CN': zhCNMerged,
     'en-US': enUS,
   },
 })

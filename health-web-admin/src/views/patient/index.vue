@@ -58,6 +58,10 @@
     <!-- 数据表格 -->
     <el-card shadow="never" class="table-card">
       <PageActions class="table-actions">
+        <el-button @click="showTestDataDialog = true" type="warning" plain>
+          <el-icon><MagicStick /></el-icon>
+          生成测试数据
+        </el-button>
         <el-button @click="showChatDrawer = true" class="btn-chat">
           <el-icon><ChatDotRound /></el-icon>
           {{ $t('patient.chatSearch') }}
@@ -365,6 +369,54 @@
         </div>
       </div>
     </el-drawer>
+
+    <!-- 测试数据生成对话框 -->
+    <el-dialog
+      v-model="showTestDataDialog"
+      title="生成测试数据"
+      width="500px"
+    >
+      <el-alert type="warning" :closable="false" style="margin-bottom: 20px">
+        此功能仅用于开发测试环境，生成的数据为模拟数据
+      </el-alert>
+
+      <el-form label-width="100px">
+        <el-form-item label="生成数量">
+          <el-input-number
+            v-model="testDataCount"
+            :min="1"
+            :max="100"
+            :step="10"
+          />
+          <span style="margin-left: 10px; color: var(--color-text-secondary)">条记录</span>
+        </el-form-item>
+
+        <el-form-item label="数据选项">
+          <el-checkbox-group v-model="testDataOptions">
+            <el-checkbox label="randomAge">随机年龄</el-checkbox>
+            <el-checkbox label="randomRisk">随机风险等级</el-checkbox>
+            <el-checkbox label="randomStatus">随机状态</el-checkbox>
+            <el-checkbox label="withAllergies">包含过敏史</el-checkbox>
+          </el-checkbox-group>
+        </el-form-item>
+
+        <el-form-item label="风险分布">
+          <el-radio-group v-model="testRiskDistribution">
+            <el-radio value="normal">正常分布</el-radio>
+            <el-radio value="high">高风险偏多</el-radio>
+            <el-radio value="low">低风险偏多</el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <el-button @click="showTestDataDialog = false">取消</el-button>
+        <el-button type="primary" @click="generateTestData" :loading="testDataGenerating">
+          <el-icon><MagicStick /></el-icon>
+          生成数据
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -377,7 +429,7 @@ import {
   Plus, Upload, Search, View, Edit, ArrowDown,
   FirstAidKit, Calendar, PriceTag, Download, FolderOpened,
   User, CircleCheck, Warning, Timer, ChatDotRound,
-  Service, Promotion, Refresh
+  Service, Promotion, Refresh, MagicStick
 } from '@element-plus/icons-vue'
 import PageActions from '@/components/common/PageActions.vue'
 import DataTable from '@/components/common/DataTable.vue'
@@ -424,6 +476,13 @@ const quickQueries = ref([
   '女性患者',
   'A型血患者'
 ])
+
+// 测试数据生成状态
+const showTestDataDialog = ref(false)
+const testDataCount = ref(10)
+const testDataOptions = ref(['randomAge', 'randomRisk', 'randomStatus'])
+const testRiskDistribution = ref('normal')
+const testDataGenerating = ref(false)
 
 // 搜索表单
 const searchForm = reactive({
@@ -553,6 +612,33 @@ function handleReset() {
     riskLevel: ''
   })
   handleSearch()
+}
+
+// 生成测试数据
+async function generateTestData() {
+  testDataGenerating.value = true
+  try {
+    const response = await patientApi.generateTestData(testDataCount.value, {
+      riskDistribution: testRiskDistribution.value as any,
+      withAllergies: testDataOptions.value.includes('withAllergies')
+    })
+
+    ElMessage.success(`成功创建 ${response?.data?.created || testDataCount.value} 条测试数据`)
+    showTestDataDialog.value = false
+
+    // 刷新数据
+    await loadData()
+    await loadStatistics()
+  } catch (error: any) {
+    console.error('Failed to generate test data:', error)
+    if (error?.response?.status === 404) {
+      ElMessage.warning('后台测试数据接口未实现，请联系后端开发人员')
+    } else {
+      ElMessage.error('生成测试数据失败: ' + (error?.message || '未知错误'))
+    }
+  } finally {
+    testDataGenerating.value = false
+  }
 }
 
 // 分页

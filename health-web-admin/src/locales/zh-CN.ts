@@ -108,7 +108,9 @@ export default {
     cdrAlerts: '危急值预警',
     cdrPrescription: '处方用药',
     cdrExamReport: '检查报告',
-    cdrInpatient: '住院记录'
+    cdrInpatient: '住院记录',
+    templateGenerate: '生成模板',
+    templateManagement: '模板管理'
   },
   tabs: {
     refresh: '刷新',
@@ -1104,7 +1106,16 @@ export default {
     scheduledRecords: '已安排',
     overdueRecords: '已逾期',
     complete: '完成',
-    followUpContent: '随访内容'
+    followUpContent: '随访内容',
+    // 粒度
+    granDay: '按日',
+    granWeek: '按周',
+    granMonth: '按月',
+    to: '至',
+    startDate: '开始日期',
+    endDate: '结束日期',
+    generate: '生成统计',
+    exporting: '导出中...'
   },
   cdr: {
     dashboard: 'CDR数据总览',

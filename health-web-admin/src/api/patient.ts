@@ -245,5 +245,17 @@ export const patientApi = {
    */
   resetChatSession: async (sessionId: string): Promise<{ data: ChatSession }> => {
     return request.post(`/management/patients/chat/${sessionId}/reset`)
+  },
+
+  /**
+   * 生成测试数据（仅开发环境）
+   */
+  generateTestData: async (count: number, options?: {
+    riskDistribution?: 'normal' | 'high' | 'low'
+    withAllergies?: boolean
+  }): Promise<{ data: { created: number } }> => {
+    return request.post('/management/patients/test-data/generate', null, {
+      params: { count, ...options }
+    })
   }
 }

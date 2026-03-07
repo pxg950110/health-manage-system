@@ -286,6 +286,31 @@ export const useThemeStore = defineStore('theme', () => {
       // 组件特定 - 对话框
       root.style.setProperty('--el-dialog-bg-color', '#1E293B')
 
+      // 组件特定 - Tag 标签
+      // Success 标签 - 绿色
+      root.style.setProperty('--el-tag-bg-color', 'rgba(16, 185, 129, 0.15)')
+      root.style.setProperty('--el-tag-border-color', 'rgba(16, 185, 129, 0.3)')
+      root.style.setProperty('--el-tag-text-color', '#34D399')
+      root.style.setProperty('--el-tag-success-bg-color', 'rgba(16, 185, 129, 0.15)')
+      root.style.setProperty('--el-tag-success-border-color', 'rgba(16, 185, 129, 0.3)')
+      root.style.setProperty('--el-tag-success-text-color', '#34D399')
+      // Warning 标签 - 橙色
+      root.style.setProperty('--el-tag-warning-bg-color', 'rgba(245, 158, 11, 0.15)')
+      root.style.setProperty('--el-tag-warning-border-color', 'rgba(245, 158, 11, 0.3)')
+      root.style.setProperty('--el-tag-warning-text-color', '#FBBF24')
+      // Danger 标签 - 红色
+      root.style.setProperty('--el-tag-danger-bg-color', 'rgba(239, 68, 68, 0.15)')
+      root.style.setProperty('--el-tag-danger-border-color', 'rgba(239, 68, 68, 0.3)')
+      root.style.setProperty('--el-tag-danger-text-color', '#F87171')
+      // Info 标签 - 蓝色
+      root.style.setProperty('--el-tag-info-bg-color', 'rgba(59, 130, 246, 0.15)')
+      root.style.setProperty('--el-tag-info-border-color', 'rgba(59, 130, 246, 0.3)')
+      root.style.setProperty('--el-tag-info-text-color', '#60A5FA')
+      // Primary 标签
+      root.style.setProperty('--el-tag-primary-bg-color', 'rgba(16, 185, 129, 0.15)')
+      root.style.setProperty('--el-tag-primary-border-color', 'rgba(16, 185, 129, 0.3)')
+      root.style.setProperty('--el-tag-primary-text-color', '#34D399')
+
     } else {
       // 基础颜色
       root.style.setProperty('--el-bg-color', '#FFFFFF')
@@ -386,6 +411,31 @@ export const useThemeStore = defineStore('theme', () => {
 
       // 组件特定 - 对话框
       root.style.setProperty('--el-dialog-bg-color', '#FFFFFF')
+
+      // 组件特定 - Tag 标签
+      // Success 标签 - 绿色
+      root.style.setProperty('--el-tag-bg-color', '#F0FDF4')
+      root.style.setProperty('--el-tag-border-color', '#BBF7D0')
+      root.style.setProperty('--el-tag-text-color', '#059669')
+      root.style.setProperty('--el-tag-success-bg-color', '#F0FDF4')
+      root.style.setProperty('--el-tag-success-border-color', '#BBF7D0')
+      root.style.setProperty('--el-tag-success-text-color', '#059669')
+      // Warning 标签 - 橙色
+      root.style.setProperty('--el-tag-warning-bg-color', '#FEF3C7')
+      root.style.setProperty('--el-tag-warning-border-color', '#FDE68A')
+      root.style.setProperty('--el-tag-warning-text-color', '#D97706')
+      // Danger 标签 - 红色
+      root.style.setProperty('--el-tag-danger-bg-color', '#FEE2E2')
+      root.style.setProperty('--el-tag-danger-border-color', '#FECACA')
+      root.style.setProperty('--el-tag-danger-text-color', '#DC2626')
+      // Info 标签 - 蓝色
+      root.style.setProperty('--el-tag-info-bg-color', '#DBEAFE')
+      root.style.setProperty('--el-tag-info-border-color', '#BFDBFE')
+      root.style.setProperty('--el-tag-info-text-color', '#2563EB')
+      // Primary 标签
+      root.style.setProperty('--el-tag-primary-bg-color', '#F0FDF4')
+      root.style.setProperty('--el-tag-primary-border-color', '#BBF7D0')
+      root.style.setProperty('--el-tag-primary-text-color', '#059669')
     }
   }
 
