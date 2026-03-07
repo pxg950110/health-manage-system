@@ -278,9 +278,10 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .diagnosis-dictionary {
   padding: 24px;
+  background: var(--color-bg-page);
 }
 
 .page-header {
@@ -290,12 +291,12 @@ onMounted(() => {
 .page-header h1 {
   font-size: 24px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 8px 0;
 }
 
 .subtitle {
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
 }
@@ -308,13 +309,13 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 20px;
   display: flex;
   align-items: center;
   gap: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .stat-icon {
@@ -354,20 +355,20 @@ onMounted(() => {
 .stat-value {
   font-size: 28px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .stat-label {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin-top: 4px;
 }
 
 .content-card {
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .toolbar {

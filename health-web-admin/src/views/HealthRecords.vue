@@ -169,7 +169,7 @@ function analyzeRecord(record: HealthRecord) {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .health-records {
   padding: 0;
 }
@@ -182,7 +182,7 @@ function analyzeRecord(record: HealthRecord) {
 }
 
 pre {
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   padding: 16px;
   border-radius: 4px;
   overflow-x: auto;

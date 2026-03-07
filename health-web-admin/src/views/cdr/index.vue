@@ -233,7 +233,7 @@ function formatTime(time: string): string {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .cdr-dashboard {
   padding: 0;
 }
@@ -264,16 +264,16 @@ function formatTime(time: string): string {
   display: flex;
   align-items: center;
   gap: 12px;
-}
 
-.sync-item .type {
-  flex: 1;
-  font-weight: 500;
-}
+  .type {
+    flex: 1;
+    font-weight: 500;
+  }
 
-.sync-item .count {
-  color: #67C23A;
-  font-weight: bold;
+  .count {
+    color: #67C23A;
+    font-weight: bold;
+  }
 }
 
 .quick-actions {
@@ -289,15 +289,15 @@ function formatTime(time: string): string {
   cursor: pointer;
   border-radius: 8px;
   transition: all 0.3s;
-}
 
-.action-item:hover {
-  background: #f5f7fa;
-  transform: translateY(-2px);
-}
+  &:hover {
+    background: var(--color-bg-page);
+    transform: translateY(-2px);
+  }
 
-.action-item span {
-  font-size: 14px;
-  color: #606266;
+  span {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
 }
 </style>

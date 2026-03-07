@@ -740,7 +740,7 @@ onMounted(async () => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .patient-detail-page {
   padding: 0;
 }
@@ -756,7 +756,7 @@ onMounted(async () => {
   gap: 24px;
   margin-bottom: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .avatar {
@@ -780,13 +780,14 @@ onMounted(async () => {
   margin: 0 0 8px;
   font-size: 24px;
   font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .info-row {
   display: flex;
   gap: 16px;
   margin-bottom: 8px;
-  color: #606266;
+  color: var(--color-text-secondary);
 }
 
 .info-item {

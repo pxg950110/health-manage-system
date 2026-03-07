@@ -190,10 +190,10 @@ const viewDetail = (record: any) => {
   .header-card {
     margin-bottom: 20px;
     background: linear-gradient(135deg, #409eff 0%, #66b1ff 100%);
-    
+
     .header-content {
       color: white;
-      
+
       .title {
         display: flex;
         align-items: center;
@@ -202,7 +202,7 @@ const viewDetail = (record: any) => {
         font-weight: 600;
         margin-bottom: 8px;
       }
-      
+
       .desc {
         font-size: 14px;
         opacity: 0.9;
@@ -216,7 +216,7 @@ const viewDetail = (record: any) => {
 
   .record-list {
     .record-card {
-      background: white;
+      background: var(--color-bg-elevated);
       border-radius: 8px;
       padding: 20px;
       margin-bottom: 15px;
@@ -224,42 +224,42 @@ const viewDetail = (record: any) => {
       cursor: pointer;
       position: relative;
       transition: all 0.3s;
-      
+
       &:hover {
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
         transform: translateY(-2px);
       }
-      
+
       .record-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-bottom: 15px;
-        
+
         .date {
           display: flex;
           align-items: center;
           gap: 8px;
           font-size: 16px;
           font-weight: 600;
-          color: #303133;
+          color: var(--color-text-primary);
         }
       }
-      
+
       .record-body {
         .info-row {
           display: flex;
           margin-bottom: 8px;
-          
+
           .label {
             width: 60px;
-            color: #909399;
+            color: var(--color-text-tertiary);
           }
-          
+
           .value {
             flex: 1;
-            color: #606266;
-            
+            color: var(--color-text-secondary);
+
             &.diagnosis {
               color: #409eff;
               font-weight: 500;
@@ -267,24 +267,24 @@ const viewDetail = (record: any) => {
           }
         }
       }
-      
+
       .record-footer {
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-top: 15px;
         padding-top: 15px;
-        border-top: 1px solid #ebeef5;
-        
+        border-top: 1px solid var(--color-border-light);
+
         .tags {
           display: flex;
           gap: 8px;
         }
-        
+
         .cost {
           font-size: 14px;
-          color: #909399;
-          
+          color: var(--color-text-tertiary);
+
           .amount {
             font-size: 18px;
             font-weight: 600;
@@ -292,7 +292,7 @@ const viewDetail = (record: any) => {
           }
         }
       }
-      
+
       .record-action {
         position: absolute;
         right: 20px;

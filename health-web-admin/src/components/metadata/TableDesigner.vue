@@ -1,27 +1,23 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { ref, watch, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Grid, Plus, Delete, Edit, Check, Close, Refresh, Document, Setting,
   Connection, Clock, Download
 } from '@element-plus/icons-vue'
-import { metadataApi, type MetadataTable, type MetadataField } from '@/api/metadata'
+import { useTableForm, useFieldManagement, type TableFormMode } from '@/composables'
+import { type MetadataTable } from '@/api/metadata'
 import FieldList from './FieldList.vue'
 import FieldEditForm from './FieldEditForm.vue'
 import RelationList from './RelationList.vue'
 import VersionHistory from './VersionHistory.vue'
 import CodePreview from './CodePreview.vue'
 
-const router = useRouter()
-const route = useRoute()
-const { t } = useI18n()
-
 // Props
 const props = defineProps<{
   tableId?: string | number
-  mode?: 'create' | 'edit' | 'view'
+  mode?: TableFormMode
 }>()
 
 // Emits
@@ -30,322 +26,98 @@ const emit = defineEmits<{
   (e: 'cancelled'): void
 }>()
 
+const router = useRouter()
+const { t } = useI18n()
+
 // Active tab
 const activeTab = ref('basic')
 
-// Loading state
-const loading = ref(false)
-const saving = ref(false)
-
-// Table data
-const tableData = ref<MetadataTable>({
-  id: 0,
-  tableName: '',
-  tableCode: '',
-  tableComment: '',
-  moduleCode: 'cdr',
-  dbTableName: '',
-  status: 'draft',
-  version: '1.0.0',
-  isLogical: true,
-  parentTableId: null,
-  extendsConfig: '{}',
-  displayConfig: '{}',
-  permissionConfig: '{}',
-  fieldCount: 0,
-  fields: []
+// Use form composable
+const {
+  loading,
+  saving,
+  tableData,
+  fields,
+  tableFormRef,
+  mode,
+  tableId,
+  tableRules,
+  statusOptions,
+  moduleOptions,
+  hasChanges,
+  loadTableData,
+  saveTable,
+  handleCancel,
+  handlePublish,
+  handleArchive,
+  handleClone,
+  handleSyncToDatabase
+} = useTableForm({
+  tableId: props.tableId,
+  mode: props.mode || 'create',
+  onSave: (data) => emit('saved', data),
+  onCancel: () => emit('cancelled')
 })
 
-// Original data for comparison
-const originalData = ref<MetadataTable | null>(null)
-
-// Field list
-const fields = ref<MetadataField[]>([])
-
-// Editing field
-const editingField = ref<MetadataField | null>(null)
-const fieldDialogVisible = ref(false)
-
-// Relations
-const relations = ref([])
-
-// Form ref
-const tableFormRef = ref()
-
-// Form rules
-const tableRules = computed(() => ({
-  tableName: [
-    { required: true, message: t('tableStructure.tableNameRequired'), trigger: 'blur' }
-  ],
-  tableCode: [
-    { required: true, message: t('tableStructure.tableCodeRequired'), trigger: 'blur' },
-    { pattern: /^[a-z][a-z0-9]*$/, message: t('tableStructure.tableCodePattern'), trigger: 'blur' }
-  ],
-  moduleCode: [
-    { required: true, message: t('tableStructure.moduleRequired'), trigger: 'change' }
-  ]
-}))
-
-// Module options
-const moduleOptions = [
-  { label: 'CDR (临床数据仓库)', value: 'cdr' },
-  { label: 'EMR (电子病历)', value: 'emr' },
-  { label: 'LIS (检验系统)', value: 'lis' },
-  { label: 'PACS (影像系统)', value: 'pacs' },
-  { label: 'Patient (患者管理)', value: 'patient' },
-  { label: 'Dashboard (仪表盘)', value: 'dashboard' },
-  { label: 'Chronic (慢病管理)', value: 'chronic' },
-  { label: 'FollowUp (随访管理)', value: 'followup' },
-  { label: 'System (系统管理)', value: 'system' }
-]
-
-// Status options
-const statusOptions = computed(() => [
-  { label: t('tableStructure.statusDraft'), value: 'draft' },
-  { label: t('tableStructure.statusPublished'), value: 'published' },
-  { label: t('tableStructure.statusArchived'), value: 'archived' }
-])
-
-// Check if has changes
-const hasChanges = computed(() => {
-  if (!originalData.value) return false
-  return JSON.stringify(tableData.value) !== JSON.stringify(originalData.value)
-})
-
-// Load table data
-const loadTableData = async () => {
-  if (!props.tableId || props.mode === 'create') return
-
-  loading.value = true
-  try {
-    const data = await metadataApi.getTable(Number(props.tableId))
-    tableData.value = data
-    originalData.value = JSON.parse(JSON.stringify(data))
-
-    // Load fields
-    if (data.id) {
-      const fieldData = await metadataApi.getFields(data.id)
-      fields.value = fieldData
-      tableData.value.fields = fieldData
-    }
-  } catch (error) {
-    console.error('Failed to load table data:', error)
-    ElMessage.error(t('messages.loadFailed'))
-  } finally {
-    loading.value = false
-  }
-}
-
-// Save table
-const saveTable = async () => {
-  try {
-    await tableFormRef.value?.validate()
-  } catch {
-    return
-  }
-
-  saving.value = true
-  try {
-    const isEdit = props.mode === 'edit' || !!tableData.value.id
-    const data = {
-      ...tableData.value,
-      fields: fields.value
-    }
-
-    let result: MetadataTable
-    if (isEdit) {
-      result = await metadataApi.updateTable(tableData.value.id, data)
-      ElMessage.success(t('messages.updateSuccess'))
-    } else {
-      result = await metadataApi.createTable(data)
-      ElMessage.success(t('messages.createSuccess'))
-    }
-
-    originalData.value = JSON.parse(JSON.stringify(result))
-    emit('saved', result)
-  } catch (error) {
-    console.error('Failed to save table:', error)
-    ElMessage.error(t('messages.saveFailed'))
-  } finally {
-    saving.value = false
-  }
-}
-
-// Cancel
-const handleCancel = () => {
-  if (hasChanges.value) {
-    ElMessageBox.confirm(
-      t('messages.unsavedChangesWarning'),
-      t('common.warning'),
-      {
-        confirmButtonText: t('common.confirm'),
-        cancelButtonText: t('common.cancel'),
-        type: 'warning'
-      }
-    ).then(() => {
-      emit('cancelled')
-    }).catch(() => {})
-  } else {
-    emit('cancelled')
-  }
-}
+// Use field management composable
+const fieldManagement = useFieldManagement(tableData.value.id || 0)
 
 // Field operations
 const handleAddField = () => {
-  editingField.value = {
-    id: 0,
-    tableId: tableData.value.id || 0,
-    fieldName: '',
-    fieldCode: '',
-    fieldType: 'String',
-    dbType: 'VARCHAR',
-    dbLength: 255,
-    isNullable: true,
-    isPrimaryKey: false,
-    isUnique: false,
-    defaultValue: '',
-    validationRule: '{}',
-    displayConfig: '{}',
-    inputType: 'input',
-    dictType: '',
-    sortOrder: fields.value.length + 1,
-    isSystem: false
-  }
-  fieldDialogVisible.value = true
+  fieldManagement.handleAddField()
 }
 
-const handleEditField = (field: MetadataField) => {
-  editingField.value = JSON.parse(JSON.stringify(field))
-  fieldDialogVisible.value = true
+const handleEditField = (field: any) => {
+  fieldManagement.handleEditField(field)
 }
 
-const handleDeleteField = async (field: MetadataField) => {
-  try {
-    await ElMessageBox.confirm(
-      t('tableStructure.deleteFieldConfirm', { name: field.fieldName }),
-      t('common.warning'),
-      {
-        confirmButtonText: t('common.confirm'),
-        cancelButtonText: t('common.cancel'),
-        type: 'warning'
-      }
-    )
-
-    if (field.id) {
-      await metadataApi.deleteField(field.id)
-    }
-
-    fields.value = fields.value.filter(f => f.id !== field.id)
-    ElMessage.success(t('messages.deleteSuccess'))
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to delete field:', error)
-      ElMessage.error(t('messages.deleteFailed'))
-    }
-  }
+const handleDeleteField = (field: any) => {
+  fieldManagement.handleDeleteField(field)
 }
 
-const handleFieldSaved = (field: MetadataField) => {
+const handleFieldSaved = (field: any) => {
+  // Update local fields list
   const index = fields.value.findIndex(f => f.id === field.id || f.fieldCode === field.fieldCode)
   if (index >= 0) {
     fields.value[index] = field
   } else {
     fields.value.push(field)
   }
-  fieldDialogVisible.value = false
+  // Update table field count
+  tableData.value.fieldCount = fields.value.length
+  fieldManagement.closeFieldDialog()
 }
 
 const handleFieldCancel = () => {
-  fieldDialogVisible.value = false
+  fieldManagement.closeFieldDialog()
 }
 
-// Handle fields reordered
-const handleFieldsReordered = (reorderedFields: MetadataField[]) => {
+const handleFieldsReordered = (reorderedFields: any[]) => {
+  fieldManagement.handleFieldsReordered(reorderedFields)
   fields.value = reorderedFields
 }
 
-// Publish table
-const handlePublish = async () => {
-  try {
-    await ElMessageBox.confirm(
-      t('tableStructure.publishConfirm'),
-      t('common.confirm'),
-      {
-        confirmButtonText: t('common.confirm'),
-        cancelButtonText: t('common.cancel'),
-        type: 'warning'
-      }
-    )
-
-    await metadataApi.publishTable(tableData.value.id)
-    tableData.value.status = 'published'
-    ElMessage.success(t('tableStructure.publishSuccess'))
-    loadTableData()
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to publish table:', error)
+// Override local methods with composable methods
+const handleSaveClick = async () => {
+  const result = await saveTable()
+  if (result) {
+    // Update field management with new table ID if creating new table
+    if (result.id && !tableId.value) {
+      tableId.value = result.id
+      // Reload fields for the new table
+      await loadTableData()
     }
   }
 }
 
-// Archive table
-const handleArchive = async () => {
-  try {
-    await ElMessageBox.confirm(
-      t('tableStructure.archiveConfirm'),
-      t('common.confirm'),
-      {
-        confirmButtonText: t('common.confirm'),
-        cancelButtonText: t('common.cancel'),
-        type: 'warning'
-      }
-    )
+// Sync fields between form and field management
+watch(() => fields.value, (newFields) => {
+  fieldManagement.fields = newFields
+}, { deep: true })
 
-    await metadataApi.archiveTable(tableData.value.id)
-    tableData.value.status = 'archived'
-    ElMessage.success(t('tableStructure.archiveSuccess'))
-    loadTableData()
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to archive table:', error)
-    }
-  }
-}
-
-// Clone table
-const handleClone = async () => {
-  try {
-    const data = await metadataApi.cloneTable(tableData.value.id)
-    ElMessage.success(t('tableStructure.cloneSuccess'))
-    router.push(`/settings/table-structure/edit/${data.id}`)
-  } catch (error) {
-    console.error('Failed to clone table:', error)
-    ElMessage.error(t('messages.operationFailed'))
-  }
-}
-
-// Sync to database
-const handleSyncToDatabase = async () => {
-  try {
-    await ElMessageBox.confirm(
-      t('tableStructure.syncToDatabaseConfirm'),
-      t('common.warning'),
-      {
-        confirmButtonText: t('common.confirm'),
-        cancelButtonText: t('common.cancel'),
-        type: 'warning'
-      }
-    )
-
-    await metadataApi.syncToDatabase(tableData.value.id)
-    ElMessage.success(t('tableStructure.syncSuccess'))
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to sync to database:', error)
-      ElMessage.error(t('messages.operationFailed'))
-    }
-  }
-}
+watch(() => fieldManagement.fields, (newFields) => {
+  fields.value = newFields
+}, { deep: true })
 
 // Initialize
 onMounted(() => {
@@ -353,8 +125,18 @@ onMounted(() => {
 })
 
 // Watch for tableId changes
-watch(() => props.tableId, () => {
-  loadTableData()
+watch(() => props.tableId, (newId) => {
+  if (newId !== tableId.value) {
+    tableId.value = newId
+    loadTableData()
+  }
+})
+
+// Watch for mode changes
+watch(() => props.mode, (newMode) => {
+  if (newMode && newMode !== mode.value) {
+    mode.value = newMode
+  }
 })
 </script>
 
@@ -364,35 +146,35 @@ watch(() => props.tableId, () => {
     <div class="designer-header">
       <div class="header-left">
         <el-icon :size="20"><Grid /></el-icon>
-        <h3>{{ mode === 'create' ? t('tableStructure.createTable') : (mode === 'edit' ? t('tableStructure.editTable') : t('tableStructure.viewTable')) }}</h3>
+        <h3>{{ mode === 'create' ? $t('tableStructure.createTable') : (mode === 'edit' ? $t('tableStructure.editTable') : $t('tableStructure.viewTable')) }}</h3>
       </div>
       <div class="header-right">
         <template v-if="mode !== 'view'">
           <el-button v-if="tableData.status === 'draft'" @click="handlePublish" type="success" :icon="Check">
-            {{ t('tableStructure.publish') }}
+            {{ $t('tableStructure.publish') }}
           </el-button>
           <el-button v-if="tableData.status === 'published'" @click="handleArchive" type="warning" :icon="Download">
-            {{ t('tableStructure.archive') }}
+            {{ $t('tableStructure.archive') }}
           </el-button>
           <el-button @click="handleSyncToDatabase" :icon="Refresh">
-            {{ t('tableStructure.syncToDatabase') }}
+            {{ $t('tableStructure.syncToDatabase') }}
           </el-button>
           <el-button @click="handleClone" :icon="Document">
-            {{ t('tableStructure.clone') }}
+            {{ $t('tableStructure.clone') }}
           </el-button>
           <el-button @click="handleCancel">
-            {{ t('common.cancel') }}
+            {{ $t('common.cancel') }}
           </el-button>
-          <el-button type="primary" @click="saveTable" :loading="saving" :icon="Check">
-            {{ t('common.save') }}
+          <el-button type="primary" @click="handleSaveClick" :loading="saving" :icon="Check">
+            {{ $t('common.save') }}
           </el-button>
         </template>
         <template v-else>
           <el-button @click="router.back()">
-            {{ t('common.back') }}
+            {{ $t('common.back') }}
           </el-button>
           <el-button type="primary" @click="router.push(`/settings/table-structure/edit/${tableId}`)">
-            {{ t('common.edit') }}
+            {{ $t('common.edit') }}
           </el-button>
         </template>
       </div>
@@ -406,7 +188,7 @@ watch(() => props.tableId, () => {
           <template #label>
             <span class="tab-label">
               <el-icon><Setting /></el-icon>
-              {{ t('tableStructure.basicInfo') }}
+              {{ $t('tableStructure.basicInfo') }}
             </span>
           </template>
           <el-card class="tab-card">
@@ -419,24 +201,24 @@ watch(() => props.tableId, () => {
             >
               <el-row :gutter="24">
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.tableName')" prop="tableName">
-                    <el-input v-model="tableData.tableName" :placeholder="t('tableStructure.tableNamePlaceholder')" />
+                  <el-form-item :label="$t('tableStructure.tableName')" prop="tableName">
+                    <el-input v-model="tableData.tableName" :placeholder="$t('tableStructure.tableNamePlaceholder')" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.tableCode')" prop="tableCode">
-                    <el-input v-model="tableData.tableCode" :placeholder="t('tableStructure.tableCodePlaceholder')" />
+                  <el-form-item :label="$t('tableStructure.tableCode')" prop="tableCode">
+                    <el-input v-model="tableData.tableCode" :placeholder="$t('tableStructure.tableCodePlaceholder')" />
                   </el-form-item>
                 </el-col>
               </el-row>
               <el-row :gutter="24">
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.tableComment')" prop="tableComment">
+                  <el-form-item :label="$t('tableStructure.tableComment')" prop="tableComment">
                     <el-input v-model="tableData.tableComment" type="textarea" :rows="2" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.module')" prop="moduleCode">
+                  <el-form-item :label="$t('tableStructure.module')" prop="moduleCode">
                     <el-select v-model="tableData.moduleCode" style="width: 100%">
                       <el-option
                         v-for="item in moduleOptions"
@@ -450,28 +232,28 @@ watch(() => props.tableId, () => {
               </el-row>
               <el-row :gutter="24">
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.dbTableName')" prop="dbTableName">
-                    <el-input v-model="tableData.dbTableName" :placeholder="t('tableStructure.dbTableNamePlaceholder')" />
+                  <el-form-item :label="$t('tableStructure.dbTableName')" prop="dbTableName">
+                    <el-input v-model="tableData.dbTableName" :placeholder="$t('tableStructure.dbTableNamePlaceholder')" />
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.version')" prop="version">
+                  <el-form-item :label="$t('tableStructure.version')" prop="version">
                     <el-input v-model="tableData.version" disabled />
                   </el-form-item>
                 </el-col>
               </el-row>
               <el-row :gutter="24">
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.isLogical')">
+                  <el-form-item :label="$t('tableStructure.isLogical')">
                     <el-switch v-model="tableData.isLogical" />
-                    <span class="form-tip">{{ t('tableStructure.isLogicalTip') }}</span>
+                    <span class="form-tip">{{ $t('tableStructure.isLogicalTip') }}</span>
                   </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                  <el-form-item :label="t('tableStructure.status')">
-                    <el-tag v-if="tableData.status === 'draft'" type="info">{{ t('tableStructure.statusDraft') }}</el-tag>
-                    <el-tag v-else-if="tableData.status === 'published'" type="success">{{ t('tableStructure.statusPublished') }}</el-tag>
-                    <el-tag v-else type="warning">{{ t('tableStructure.statusArchived') }}</el-tag>
+                  <el-form-item :label="$t('tableStructure.status')">
+                    <el-tag v-if="tableData.status === 'draft'" type="info">{{ $t('tableStructure.statusDraft') }}</el-tag>
+                    <el-tag v-else-if="tableData.status === 'published'" type="success">{{ $t('tableStructure.statusPublished') }}</el-tag>
+                    <el-tag v-else type="warning">{{ $t('tableStructure.statusArchived') }}</el-tag>
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -484,14 +266,14 @@ watch(() => props.tableId, () => {
           <template #label>
             <span class="tab-label">
               <el-icon><Document /></el-icon>
-              {{ t('tableStructure.fields') }}
+              {{ $t('tableStructure.fields') }}
               <el-badge v-if="fields.length > 0" :value="fields.length" class="tab-badge" />
             </span>
           </template>
           <el-card class="tab-card fields-card">
             <template #header>
               <div class="card-header">
-                <span>{{ t('tableStructure.fieldList') }}</span>
+                <span>{{ $t('tableStructure.fieldList') }}</span>
                 <el-button
                   v-if="mode !== 'view'"
                   type="primary"
@@ -499,7 +281,7 @@ watch(() => props.tableId, () => {
                   @click="handleAddField"
                   :icon="Plus"
                 >
-                  {{ t('tableStructure.addField') }}
+                  {{ $t('tableStructure.addField') }}
                 </el-button>
               </div>
             </template>
@@ -518,7 +300,7 @@ watch(() => props.tableId, () => {
           <template #label>
             <span class="tab-label">
               <el-icon><Connection /></el-icon>
-              {{ t('tableStructure.relations') }}
+              {{ $t('tableStructure.relations') }}
             </span>
           </template>
           <el-card class="tab-card">
@@ -531,7 +313,7 @@ watch(() => props.tableId, () => {
           <template #label>
             <span class="tab-label">
               <el-icon><Clock /></el-icon>
-              {{ t('tableStructure.versionHistory') }}
+              {{ $t('tableStructure.versionHistory') }}
             </span>
           </template>
           <el-card class="tab-card">
@@ -544,7 +326,7 @@ watch(() => props.tableId, () => {
           <template #label>
             <span class="tab-label">
               <el-icon><Download /></el-icon>
-              {{ t('tableStructure.codePreview') }}
+              {{ $t('tableStructure.codePreview') }}
             </span>
           </template>
           <el-card class="tab-card">
@@ -556,14 +338,14 @@ watch(() => props.tableId, () => {
 
     <!-- Field Edit Dialog -->
     <el-dialog
-      v-model="fieldDialogVisible"
-      :title="editingField?.id ? t('tableStructure.editField') : t('tableStructure.addField')"
+      v-model="fieldManagement.fieldDialogVisible"
+      :title="fieldManagement.editingField?.id ? $t('tableStructure.editField') : $t('tableStructure.addField')"
       width="800px"
       :close-on-click-modal="false"
     >
       <FieldEditForm
-        v-if="editingField"
-        :field="editingField"
+        v-if="fieldManagement.editingField"
+        :field="fieldManagement.editingField"
         :table-id="tableData.id"
         @save="handleFieldSaved"
         @cancel="handleFieldCancel"
@@ -577,7 +359,7 @@ watch(() => props.tableId, () => {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
 }
 
 .designer-header {
@@ -585,8 +367,8 @@ watch(() => props.tableId, () => {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  background: white;
-  border-bottom: 1px solid #ebeef5;
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border-light);
 
   .header-left {
     display: flex;
@@ -597,7 +379,7 @@ watch(() => props.tableId, () => {
       margin: 0;
       font-size: 18px;
       font-weight: 600;
-      color: #303133;
+      color: var(--color-text-primary);
     }
   }
 
@@ -615,7 +397,7 @@ watch(() => props.tableId, () => {
 
 .designer-tabs {
   :deep(.el-tabs__header) {
-    background: white;
+    background: var(--color-bg-elevated);
     border-radius: 8px 8px 0 0;
     padding: 0 20px;
   }
@@ -641,7 +423,7 @@ watch(() => props.tableId, () => {
 
   :deep(.el-card__header) {
     padding: 16px 20px;
-    border-bottom: 1px solid #ebeef5;
+    border-bottom: 1px solid var(--color-border-light);
   }
 
   :deep(.el-card__body) {
@@ -663,6 +445,6 @@ watch(() => props.tableId, () => {
 .form-tip {
   margin-left: 12px;
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-secondary);
 }
 </style>

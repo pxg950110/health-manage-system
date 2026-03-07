@@ -463,7 +463,7 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700&display=swap');
 
 .app-layout {
@@ -475,10 +475,10 @@ onUnmounted(() => {
 
 .sidebar {
   width: 260px;
-  background: var(--sidebar-bg, linear-gradient(180deg, #1a1f36 0%, #252d4a 100%));
+  background: var(--sidebar-bg);
   display: flex;
   flex-direction: column;
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
   position: relative;
   z-index: 100;
   height: 100vh;
@@ -493,7 +493,7 @@ onUnmounted(() => {
   padding: 20px 16px;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--sidebar-border);
 }
 
 .logo {
@@ -519,7 +519,7 @@ onUnmounted(() => {
   font-family: 'Outfit', sans-serif;
   font-size: 18px;
   font-weight: 600;
-  color: #fff;
+  color: var(--sidebar-text);
   white-space: nowrap;
 }
 
@@ -527,8 +527,8 @@ onUnmounted(() => {
   width: 100%;
   height: 44px;
   border: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.7);
+  background: var(--sidebar-item-hover);
+  color: var(--sidebar-text-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -539,8 +539,9 @@ onUnmounted(() => {
 }
 
 .collapse-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: var(--sidebar-item-hover);
+  color: var(--sidebar-text);
+  opacity: 0.8;
 }
 
 .collapse-text {
@@ -560,18 +561,18 @@ onUnmounted(() => {
 }
 
 .sidebar-nav::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--sidebar-scrollbar-thumb);
   border-radius: 2px;
 }
 
 .sidebar-nav::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--sidebar-scrollbar-thumb-hover);
 }
 
 .nav-section-title {
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--sidebar-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 0 12px;
@@ -594,7 +595,7 @@ onUnmounted(() => {
   cursor: pointer;
   transition: all 0.2s;
   margin-bottom: 4px;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--sidebar-text);
   position: relative;
 }
 
@@ -604,8 +605,8 @@ onUnmounted(() => {
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.9);
+  background: var(--sidebar-item-hover);
+  color: var(--sidebar-text);
 }
 
 .nav-item.active {
@@ -659,6 +660,7 @@ onUnmounted(() => {
   margin-left: auto;
   font-size: 14px;
   transition: transform 0.3s;
+  color: var(--sidebar-text-muted);
 }
 
 .nav-group.expanded .nav-arrow {
@@ -669,7 +671,7 @@ onUnmounted(() => {
   list-style: none;
   padding: 4px 0 4px 20px;
   margin: 0;
-  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  border-left: 2px solid var(--sidebar-submenu-border);
   margin-left: 26px;
 }
 
@@ -685,7 +687,7 @@ onUnmounted(() => {
 /* 底部折叠按钮区域 */
 .sidebar-footer {
   padding: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--sidebar-border);
 }
 
 .sidebar.collapsed .sidebar-footer {
@@ -708,7 +710,7 @@ onUnmounted(() => {
 
 .app-header {
   height: 56px;
-  background: var(--header-bg, rgba(255, 255, 255, 0.95));
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border-light);
   display: flex;
@@ -717,6 +719,7 @@ onUnmounted(() => {
   padding: 0 20px;
   flex-shrink: 0;
   z-index: 50;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .header-left {
@@ -731,7 +734,7 @@ onUnmounted(() => {
   height: 40px;
   border: none;
   background: transparent;
-  color: #606266;
+  color: var(--color-text-secondary);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -777,12 +780,12 @@ onUnmounted(() => {
 }
 
 .user-dropdown-btn:hover {
-  background: rgba(0, 0, 0, 0.04);
+  background: var(--hover-overlay);
 }
 
 .dropdown-arrow {
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .logout-icon {
@@ -813,7 +816,7 @@ onUnmounted(() => {
 }
 
 .tabs-wrapper::-webkit-scrollbar-thumb {
-  background: #dcdfe6;
+  background: var(--color-border-light);
   border-radius: 2px;
 }
 
@@ -868,7 +871,7 @@ onUnmounted(() => {
 
 .tab-close:hover {
   opacity: 1;
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--hover-overlay);
 }
 
 .tab-item.active .tab-close:hover {
@@ -890,7 +893,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #606266;
+  color: var(--color-text-secondary);
   transition: all 0.2s;
 }
 
@@ -1021,11 +1024,11 @@ onUnmounted(() => {
 <!-- 全局样式：折叠后的子菜单弹出层 -->
 <style>
 .submenu-popover {
-  background: var(--popover-bg, #252d4a) !important;
-  border: 1px solid var(--popover-border, rgba(255, 255, 255, 0.1)) !important;
+  background: var(--popover-bg) !important;
+  border: 1px solid var(--color-border-light) !important;
   border-radius: 12px !important;
   padding: 8px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
 }
 
 .submenu-popover .popover-submenu {
@@ -1035,11 +1038,11 @@ onUnmounted(() => {
 .submenu-popover .popover-submenu-title {
   font-size: 12px;
   font-weight: 600;
-  color: var(--popover-title-color, rgba(255, 255, 255, 0.5));
+  color: var(--sidebar-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 8px 12px 12px;
-  border-bottom: 1px solid var(--popover-border, rgba(255, 255, 255, 0.1));
+  border-bottom: 1px solid var(--color-border-light);
   margin-bottom: 8px;
 }
 
@@ -1050,14 +1053,14 @@ onUnmounted(() => {
   padding: 10px 12px;
   border-radius: 8px;
   cursor: pointer;
-  color: var(--popover-item-color, rgba(255, 255, 255, 0.75));
+  color: var(--sidebar-text);
   transition: all 0.2s;
   font-size: 14px;
 }
 
 .submenu-popover .popover-submenu-item:hover {
-  background: var(--popover-hover-bg, rgba(255, 255, 255, 0.1));
-  color: #fff;
+  background: var(--sidebar-item-hover);
+  color: var(--sidebar-text);
 }
 
 .submenu-popover .popover-submenu-item.active {

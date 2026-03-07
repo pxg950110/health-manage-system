@@ -837,7 +837,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .patient-list-page {
   padding: 0;
 }
@@ -971,7 +971,7 @@ onMounted(() => {
   flex: 1;
   overflow-y: auto;
   padding: 16px;
-  background: #f8fafc;
+  background: var(--color-bg-page);
   border-radius: 12px;
   margin-bottom: 16px;
 }
@@ -1014,8 +1014,8 @@ onMounted(() => {
 }
 
 .chat-message.user .message-avatar {
-  background: #e2e8f0;
-  color: #64748b;
+  background: var(--color-bg-page);
+  color: var(--color-text-secondary);
 }
 
 .message-content {
@@ -1023,7 +1023,7 @@ onMounted(() => {
 }
 
 .chat-message.assistant .message-content {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 4px 16px 16px 16px;
   padding: 12px 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -1053,7 +1053,7 @@ onMounted(() => {
 }
 
 .chat-message.assistant .extracted-conditions {
-  border-top-color: #e2e8f0;
+  border-top-color: var(--color-border-light);
 }
 
 .condition-title {
@@ -1088,7 +1088,7 @@ onMounted(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background: var(--color-text-tertiary);
   animation: typing 1.4s infinite;
 }
 
@@ -1112,7 +1112,7 @@ onMounted(() => {
 }
 
 .search-results {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 16px;
@@ -1125,7 +1125,7 @@ onMounted(() => {
   align-items: center;
   margin-bottom: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .results-list {
@@ -1141,24 +1141,24 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px;
-  background: #f8fafc;
+  background: var(--color-bg-page);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .result-item:hover {
-  background: #ede9fe;
+  background: var(--color-bg-hover);
 }
 
 .result-name {
   font-weight: 500;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .result-info {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-text-secondary);
 }
 
 .chat-input-area {
@@ -1174,7 +1174,7 @@ onMounted(() => {
 
 .quick-label {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-text-secondary);
 }
 
 .quick-tag {
@@ -1183,7 +1183,7 @@ onMounted(() => {
 }
 
 .quick-tag:hover {
-  background: #ede9fe;
+  background: var(--color-bg-hover);
   color: #7c3aed;
 }
 </style>

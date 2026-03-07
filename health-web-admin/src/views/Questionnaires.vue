@@ -583,13 +583,13 @@ function parseAnswers(answers?: string): Record<string, any> {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .questionnaires {
   padding: 0;
 }
 
 .tabs-container {
-  background: #fff;
+  background: var(--color-bg-elevated);
   padding: 20px;
   border-radius: 4px;
 }
@@ -646,6 +646,6 @@ function parseAnswers(answers?: string): Record<string, any> {
 
 .distribution-item {
   font-size: 12px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 </style>

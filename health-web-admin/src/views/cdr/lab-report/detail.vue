@@ -195,7 +195,7 @@ function formatTime(time: string): string {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .lab-report-detail {
   padding: 0;
 }
@@ -204,16 +204,16 @@ function formatTime(time: string): string {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
 
-.report-info h3 {
-  margin: 0 0 4px;
-  font-size: 18px;
+  h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
 }
 
 .report-no {
   margin: 0;
-  color: #909399;
+  color: var(--color-text-tertiary);
   font-size: 13px;
 }
 
@@ -223,12 +223,12 @@ function formatTime(time: string): string {
 
 .results-section {
   margin: 20px 0;
-}
 
-.results-section h4 {
-  margin-bottom: 12px;
-  font-size: 15px;
-  font-weight: 600;
+  h4 {
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+  }
 }
 
 .abnormal-value {
@@ -249,7 +249,7 @@ function formatTime(time: string): string {
 .report-meta {
   margin-top: 20px;
   padding-top: 20px;
-  border-top: 1px solid #EBEEF5;
+  border-top: 1px solid var(--color-border-light);
 }
 
 .page-actions-top {

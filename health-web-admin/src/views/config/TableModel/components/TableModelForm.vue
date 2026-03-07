@@ -389,7 +389,7 @@ onMounted(() => {
   .form-actions {
     margin-top: 24px;
     padding-top: 24px;
-    border-top: 1px solid #ebeef5;
+    border-top: 1px solid var(--color-border-light);
     text-align: right;
   }
 }

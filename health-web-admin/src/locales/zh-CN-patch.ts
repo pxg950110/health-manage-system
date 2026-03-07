@@ -128,6 +128,7 @@ export const followupLocale = {
     patientNo: '病历号',
     patientRequired: '请选择患者',
     relatedDisease: '相关疾病',
+    diseaseName: '疾病名称',
     relatedChronic: '关联慢病',
     followUpType: '随访方式',
     typeOutpatient: '门诊随访',
@@ -152,9 +153,9 @@ export const followupLocale = {
     heartRate: '心率',
     bloodSugar: '血糖',
     bloodSugarType: '血糖类型',
-    sugarFasting: '空腹血糖',
-    sugarPostprandial: '餐后血糖',
-    sugarRandom: '随机血糖',
+    sugarFasting: '空腹',
+    sugarPostprandial: '餐后',
+    sugarRandom: '随机',
     weight: '体重',
     temperature: '体温',
     spo2: '血氧饱和度',
@@ -188,7 +189,16 @@ export const followupLocale = {
     scheduledRecords: '已安排',
     overdueRecords: '已逾期',
     complete: '完成',
-    followUpContent: '随访内容'
+    followUpContent: '随访内容',
+    // Granularity
+    granDay: '按日',
+    granWeek: '按周',
+    granMonth: '按月',
+    to: '至',
+    startDate: '开始日期',
+    endDate: '结束日期',
+    generate: '生成统计',
+    exporting: '导出中...'
   }
 }
 
@@ -254,10 +264,81 @@ export const questionnaireLocale = {
   }
 }
 
+// 模板管理相关翻译
+export const templateLocale = {
+  template: {
+    title: '模板管理',
+    subtitle: 'AI智能生成的随访模板管理',
+    templateName: '模板名称',
+    description: '模板描述',
+    diseaseCategory: '疾病分类',
+    duration: '预计时长',
+    minutes: '分钟',
+    questionCount: '问题数量',
+    allCategories: '全部分类',
+    searchPlaceholder: '搜索模板名称',
+    aiGenerate: 'AI生成模板',
+    generateDesc: '输入疾病信息，AI自动生成专业随访模板',
+    fillInfo: '填写信息',
+    diseaseInfo: '疾病信息',
+    diseaseName: '疾病名称',
+    diseaseNamePlaceholder: '请输入疾病名称',
+    selectDiseaseCategory: '请选择疾病分类',
+    patientGroup: '患者群体',
+    selectPatientGroup: '请选择患者群体',
+    followUpSettings: '随访设置',
+    followUpPurpose: '随访目的',
+    followUpFrequency: '随访频率',
+    selectFrequency: '请选择随访频率',
+    followUpMethod: '随访方式',
+    selectMethod: '请选择随访方式',
+    specialRequirements: '特殊要求',
+    specialRequirementsPlaceholder: '请输入特殊要求（可选）',
+    generateTemplate: '生成模板',
+    reset: '重置',
+    templatePreview: '模板预览',
+    saveTemplate: '保存模板',
+    import: '导入模板',
+    required: '必答',
+    questionList: '问题列表',
+    scoringRule: '评分规则',
+    useTemplate: '使用模板',
+    importTemplate: '导入模板',
+    uploadText: '将文件拖到此处，或',
+    clickUpload: '点击上传',
+    uploadTip: '只能上传 JSON 格式的模板文件',
+    fileExceed: '只能上传一个文件',
+    selectFile: '请选择文件',
+    importSuccess: '导入成功',
+    importFailed: '导入失败',
+    exportSuccess: '导出成功',
+    deleteConfirm: '确定要删除此模板吗？',
+    comingSoon: '功能即将上线',
+    typeSingle: '单选',
+    typeMultiple: '多选',
+    typeText: '文本',
+    typeScale: '评分',
+    typeNumber: '数字',
+    generateSuccess: '模板生成成功',
+    generateFailed: '生成失败',
+    saveSuccess: '模板保存成功'
+  }
+}
+
+// 导航相关翻译
+export const navLocale = {
+  nav: {
+    templateGenerate: '生成模板',
+    templateManagement: '模板管理'
+  }
+}
+
 // 导出合并的语言包
 export default {
   ...patientLocale,
   ...chronicLocale,
   ...followupLocale,
-  ...questionnaireLocale
+  ...questionnaireLocale,
+  ...templateLocale,
+  ...navLocale
 }

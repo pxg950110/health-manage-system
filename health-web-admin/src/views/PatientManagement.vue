@@ -634,7 +634,7 @@ function getScoreColor(score: number): string {
   if (score >= 0.8) return '#67c23a'
   if (score >= 0.6) return '#e6a23c'
   if (score >= 0.4) return '#f56c6c'
-  return '#909399'
+  return 'var(--color-text-tertiary)'
 }
 
 function clearAISearch() {
@@ -858,7 +858,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 .patient-management {
@@ -875,13 +875,13 @@ onMounted(() => {
 .page-header h1 {
   font-size: 24px;
   font-weight: 700;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
 .subtitle {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin: 4px 0 0;
 }
 
@@ -919,7 +919,7 @@ onMounted(() => {
 }
 
 .stat-card {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 14px;
   padding: 20px;
   display: flex;
@@ -947,17 +947,17 @@ onMounted(() => {
 .stat-value {
   font-size: 28px;
   font-weight: 700;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   display: block;
 }
 
 .stat-label {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .search-section {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 14px;
   padding: 20px;
   margin-bottom: 20px;
@@ -981,7 +981,7 @@ onMounted(() => {
   align-items: center;
   gap: 6px;
   padding: 10px 20px;
-  background: #1a1f36;
+  background: var(--color-text-primary);
   border: none;
   border-radius: 8px;
   color: #fff;
@@ -991,10 +991,10 @@ onMounted(() => {
 
 .btn-reset {
   padding: 10px 20px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border: none;
   border-radius: 8px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-size: 14px;
   cursor: pointer;
 }
@@ -1023,7 +1023,7 @@ onMounted(() => {
 .ai-search-header span {
   font-size: 15px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .help-icon {
@@ -1062,7 +1062,7 @@ onMounted(() => {
 
 .ai-search-results {
   margin-top: 20px;
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 16px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -1080,7 +1080,7 @@ onMounted(() => {
 .result-count {
   font-size: 14px;
   font-weight: 500;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .search-duration {
@@ -1098,7 +1098,7 @@ onMounted(() => {
 
 .intent-label {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .intent-tag {
@@ -1137,7 +1137,7 @@ onMounted(() => {
 .result-name {
   font-size: 16px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   margin-bottom: 6px;
 }
 
@@ -1146,7 +1146,7 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .patient-no {
@@ -1183,7 +1183,7 @@ onMounted(() => {
 
 .match-reason {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin-bottom: 6px;
 }
 
@@ -1211,7 +1211,7 @@ onMounted(() => {
 }
 
 .table-section {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 14px;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -1240,7 +1240,7 @@ onMounted(() => {
 
 .status-tag.active { background: rgba(0, 212, 170, 0.1); color: #00d4aa; }
 .status-tag.hospitalized { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-.status-tag.discharged { background: rgba(107, 114, 128, 0.1); color: #6b7280; }
+.status-tag.discharged { background: rgba(107, 114, 128, 0.1); color: var(--color-text-tertiary); }
 
 .risk-tag {
   padding: 4px 10px;
@@ -1269,10 +1269,10 @@ onMounted(() => {
 
 .tag-more {
   padding: 2px 6px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 4px;
   font-size: 11px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .action-buttons {
@@ -1295,7 +1295,7 @@ onMounted(() => {
 .action-btn.view { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
 .action-btn.edit { background: rgba(0, 212, 170, 0.1); color: #00d4aa; }
 .action-btn.chronic { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
-.action-btn.more { background: #f5f7fa; color: #6b7280; }
+.action-btn.more { background: var(--color-bg-page); color: var(--color-text-secondary); }
 
 .action-btn:hover {
   transform: scale(1.1);
@@ -1336,12 +1336,12 @@ onMounted(() => {
 .detail-header .info h2 {
   margin: 0;
   font-size: 20px;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .detail-header .info p {
   margin: 4px 0 0;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
@@ -1358,7 +1358,7 @@ onMounted(() => {
 .detail-section h3 {
   font-size: 16px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   margin: 0 0 16px;
 }
 
@@ -1373,13 +1373,13 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 10px;
 }
 
 .disease-name {
   font-weight: 500;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .disease-status {
@@ -1500,7 +1500,7 @@ onMounted(() => {
 
 .chat-message.user .message-avatar {
   background: #e2e8f0;
-  color: #64748b;
+  color: var(--color-text-secondary);
 }
 
 .message-content {
@@ -1508,7 +1508,7 @@ onMounted(() => {
 }
 
 .chat-message.assistant .message-content {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 4px 16px 16px 16px;
   padding: 12px 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -1535,7 +1535,7 @@ onMounted(() => {
 
 .condition-title {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-text-secondary);
   margin-bottom: 8px;
 }
 
@@ -1551,7 +1551,7 @@ onMounted(() => {
 
 .message-time {
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--color-text-tertiary);
   margin-top: 6px;
 }
 
@@ -1589,7 +1589,7 @@ onMounted(() => {
 }
 
 .search-results {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 16px;
@@ -1630,12 +1630,12 @@ onMounted(() => {
 
 .result-name {
   font-weight: 500;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .result-info {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-text-secondary);
 }
 
 .chat-input-area {
@@ -1651,7 +1651,7 @@ onMounted(() => {
 
 .quick-label {
   font-size: 12px;
-  color: #64748b;
+  color: var(--color-text-secondary);
 }
 
 .quick-tag {

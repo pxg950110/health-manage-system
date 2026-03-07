@@ -238,10 +238,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
 import * as echarts from 'echarts'
 import type { ECharts } from 'echarts'
 import {
@@ -281,6 +282,7 @@ const CountUp = {
 
 const router = useRouter()
 const authStore = useAuthStore()
+const themeStore = useThemeStore()
 
 // 获取图表颜色（根据主题）
 const getChartColors = () => {
@@ -663,6 +665,15 @@ onMounted(async () => {
   window.addEventListener('resize', handleResize)
 })
 
+// 监听主题变化，重新渲染图表
+watch(() => themeStore.currentTheme, () => {
+  nextTick(() => {
+    initTrendChart()
+    initPieChart()
+    initRiskChart()
+  })
+})
+
 onUnmounted(() => {
   trendChart?.dispose()
   pieChart?.dispose()
@@ -676,7 +687,7 @@ onUnmounted(() => {
 
 .health-dashboard {
   min-height: 100vh;
-  background: #F8FAFC;
+  background: var(--color-bg-page);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   padding: 32px;
 }
@@ -696,14 +707,14 @@ onUnmounted(() => {
 .greeting-section .greeting-title {
   font-size: 28px;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--color-text-primary);
   margin: 0 0 4px 0;
   letter-spacing: -0.5px;
 }
 
 .greeting-section .greeting-subtitle {
   font-size: 14px;
-  color: #64748B;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
@@ -720,23 +731,34 @@ onUnmounted(() => {
 :deep(.search-input .el-input__wrapper) {
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--color-border-light);
   padding: 8px 16px;
+  background: var(--color-bg-elevated);
+}
+
+:deep(.search-input .el-input__wrapper:hover),
+:deep(.search-input .el-input__wrapper.is-focus) {
+  border-color: var(--color-primary);
+}
+
+:deep(.search-input .el-input__inner) {
+  color: var(--color-text-primary);
 }
 
 .notification-btn {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #fff;
-  border: 1px solid #E2E8F0;
-  color: #64748B;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  color: var(--color-text-secondary);
   font-size: 18px;
+  transition: all 0.2s;
 }
 
 .notification-btn:hover {
-  background: #F8FAFC;
-  color: #10B981;
+  background: var(--color-bg-tertiary);
+  color: var(--color-primary);
 }
 
 .user-profile {
@@ -744,27 +766,27 @@ onUnmounted(() => {
   align-items: center;
   gap: 10px;
   padding: 6px 12px 6px 6px;
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--color-border-light);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .user-profile:hover {
-  background: #F8FAFC;
-  border-color: #10B981;
+  background: var(--color-bg-secondary);
+  border-color: var(--color-primary);
 }
 
 .username {
   font-size: 14px;
   font-weight: 500;
-  color: #0F172A;
+  color: var(--color-text-primary);
 }
 
 .dropdown-icon {
   font-size: 14px;
-  color: #64748B;
+  color: var(--color-text-secondary);
 }
 
 /* Stats Row */
@@ -773,7 +795,7 @@ onUnmounted(() => {
 }
 
 .stat-card {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 16px;
   padding: 24px;
   display: flex;
@@ -781,14 +803,14 @@ onUnmounted(() => {
   gap: 16px;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid #F1F5F9;
+  border: 1px solid var(--color-border-light);
   height: 100%;
 }
 
 .stat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-  border-color: #10B981;
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
 }
 
 .stat-icon-wrapper {
@@ -808,7 +830,7 @@ onUnmounted(() => {
 .stat-value {
   font-size: 28px;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--color-text-primary);
   line-height: 1;
   margin-bottom: 4px;
   letter-spacing: -0.5px;
@@ -817,13 +839,13 @@ onUnmounted(() => {
 .stat-unit {
   font-size: 14px;
   font-weight: 500;
-  color: #64748B;
+  color: var(--color-text-secondary);
   margin-left: 4px;
 }
 
 .stat-label {
   font-size: 14px;
-  color: #64748B;
+  color: var(--color-text-secondary);
   margin-bottom: 8px;
 }
 
@@ -836,11 +858,11 @@ onUnmounted(() => {
 }
 
 .stat-trend.trend-up {
-  color: #10B981;
+  color: var(--color-success);
 }
 
 .stat-trend.trend-down {
-  color: #EF4444;
+  color: var(--color-danger);
 }
 
 /* Charts Section */
@@ -849,10 +871,10 @@ onUnmounted(() => {
 }
 
 .chart-card {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 16px;
   padding: 24px;
-  border: 1px solid #F1F5F9;
+  border: 1px solid var(--color-border-light);
   height: 100%;
 }
 
@@ -866,7 +888,7 @@ onUnmounted(() => {
 .card-header .card-title {
   font-size: 18px;
   font-weight: 600;
-  color: #0F172A;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
@@ -880,10 +902,10 @@ onUnmounted(() => {
 }
 
 .specialty-section {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 16px;
   padding: 24px;
-  border: 1px solid #F1F5F9;
+  border: 1px solid var(--color-border-light);
 }
 
 .section-header {
@@ -896,7 +918,7 @@ onUnmounted(() => {
 .section-title {
   font-size: 20px;
   font-weight: 600;
-  color: #0F172A;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
@@ -905,7 +927,7 @@ onUnmounted(() => {
 }
 
 .specialty-card {
-  background: #F8FAFC;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -917,7 +939,7 @@ onUnmounted(() => {
 }
 
 .specialty-card:hover {
-  background: #F1F5F9;
+  background: var(--color-bg-tertiary);
   transform: translateX(4px);
 }
 
@@ -958,13 +980,13 @@ onUnmounted(() => {
 .specialty-value {
   font-size: 24px;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--color-text-primary);
   line-height: 1;
 }
 
 .specialty-label {
   font-size: 13px;
-  color: #64748B;
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 
@@ -973,7 +995,7 @@ onUnmounted(() => {
 }
 
 .specialty-chart {
-  border: 1px solid #F1F5F9;
+  border: 1px solid var(--color-border-light);
 }
 
 /* Ranking List */
@@ -988,13 +1010,13 @@ onUnmounted(() => {
   align-items: center;
   gap: 12px;
   padding: 12px;
-  background: #F8FAFC;
+  background: var(--color-bg-secondary);
   border-radius: 10px;
   transition: all 0.2s;
 }
 
 .ranking-item:hover {
-  background: #F1F5F9;
+  background: var(--color-bg-tertiary);
 }
 
 .ranking-badge {
@@ -1025,8 +1047,8 @@ onUnmounted(() => {
 }
 
 .ranking-badge:not(.rank-1):not(.rank-2):not(.rank-3) {
-  background: #E2E8F0;
-  color: #64748B;
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
 }
 
 .ranking-info {
@@ -1036,14 +1058,14 @@ onUnmounted(() => {
 .disease-name {
   font-size: 14px;
   font-weight: 500;
-  color: #0F172A;
+  color: var(--color-text-primary);
   margin-bottom: 6px;
 }
 
 .ranking-value {
   font-size: 14px;
   font-weight: 600;
-  color: #10B981;
+  color: var(--color-success);
 }
 
 /* Risk Distribution */
@@ -1064,7 +1086,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   padding: 12px;
-  background: #F8FAFC;
+  background: var(--color-bg-secondary);
   border-radius: 10px;
 }
 
@@ -1073,7 +1095,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #64748B;
+  color: var(--color-text-secondary);
 }
 
 .severity-dot {
@@ -1085,7 +1107,7 @@ onUnmounted(() => {
 .severity-value {
   font-size: 20px;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--color-text-primary);
 }
 
 /* Tasks Section */
@@ -1095,10 +1117,10 @@ onUnmounted(() => {
 
 .task-section,
 .activity-section {
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 16px;
   padding: 24px;
-  border: 1px solid #F1F5F9;
+  border: 1px solid var(--color-border-light);
   height: 100%;
 }
 
@@ -1115,13 +1137,13 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 12px;
-  background: #F8FAFC;
+  background: var(--color-bg-secondary);
   border-radius: 10px;
   transition: all 0.2s;
 }
 
 .task-item:hover {
-  background: #F1F5F9;
+  background: var(--color-bg-tertiary);
 }
 
 .task-item.completed {
@@ -1134,7 +1156,7 @@ onUnmounted(() => {
 
 .task-text {
   font-size: 14px;
-  color: #0F172A;
+  color: var(--color-text-primary);
 }
 
 .task-meta {
@@ -1145,7 +1167,7 @@ onUnmounted(() => {
 
 .task-time {
   font-size: 12px;
-  color: #64748B;
+  color: var(--color-text-secondary);
 }
 
 /* Activity Section */
@@ -1162,13 +1184,13 @@ onUnmounted(() => {
   align-items: flex-start;
   gap: 12px;
   padding: 12px;
-  background: #F8FAFC;
+  background: var(--color-bg-secondary);
   border-radius: 10px;
   transition: all 0.2s;
 }
 
 .activity-item:hover {
-  background: #F1F5F9;
+  background: var(--color-bg-tertiary);
 }
 
 .activity-icon {
@@ -1208,13 +1230,13 @@ onUnmounted(() => {
 
 .activity-text {
   font-size: 14px;
-  color: #0F172A;
+  color: var(--color-text-primary);
   margin-bottom: 4px;
 }
 
 .activity-user {
   font-weight: 600;
-  color: #10B981;
+  color: var(--color-success);
 }
 
 .activity-action {
@@ -1222,12 +1244,12 @@ onUnmounted(() => {
 }
 
 .activity-target {
-  color: #64748B;
+  color: var(--color-text-secondary);
 }
 
 .activity-time {
   font-size: 12px;
-  color: #94A3B8;
+  color: var(--color-text-tertiary);
 }
 
 /* Responsive */
@@ -1277,5 +1299,30 @@ onUnmounted(() => {
   .activity-list {
     max-height: 300px;
   }
+}
+
+/* Dark mode specific adjustments */
+[data-theme='dark'] .ranking-badge:not(.rank-1):not(.rank-2):not(.rank-3) {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+}
+
+[data-theme='dark'] :deep(.el-input__wrapper) {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-light);
+}
+
+[data-theme='dark'] :deep(.el-checkbox__label) {
+  color: var(--color-text-primary);
+}
+
+[data-theme='dark'] :deep(.el-radio-button__inner) {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-light);
+}
+
+[data-theme='dark'] :deep(.el-radio-button__original:checked + .el-radio-button__inner) {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 </style>

@@ -145,13 +145,13 @@ onMounted(() => {
     margin-bottom: 12px;
 
     .version-creator {
-      color: #909399;
+      color: var(--color-text-tertiary);
       font-size: 14px;
     }
   }
 
   .version-content {
-    color: #606266;
+    color: var(--color-text-secondary);
     margin-bottom: 12px;
   }
 

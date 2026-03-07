@@ -485,7 +485,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .questionnaire-create-page {
   padding: 0;
 }
@@ -524,7 +524,7 @@ onMounted(() => {
 
 .question-item {
   padding: 16px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 8px;
   transition: all 0.2s;
 }
@@ -548,7 +548,7 @@ onMounted(() => {
 
 .drag-handle {
   cursor: move;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .question-number {
@@ -566,7 +566,7 @@ onMounted(() => {
 
 .question-content {
   font-size: 14px;
-  color: #303133;
+  color: var(--color-text-primary);
   line-height: 1.5;
 }
 
@@ -578,8 +578,8 @@ onMounted(() => {
 }
 
 .option-tag {
-  background: #fff;
-  border: 1px solid #dcdfe6;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
 }
 
 .ghost {

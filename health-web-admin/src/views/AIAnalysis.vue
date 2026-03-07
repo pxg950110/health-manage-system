@@ -327,7 +327,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 .ai-analysis-page {
@@ -408,14 +408,14 @@ onMounted(() => {
 .page-title {
   font-size: 28px;
   font-weight: 700;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   margin: 0;
   letter-spacing: -0.5px;
 }
 
 .page-subtitle {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin: 4px 0 0;
   max-width: 600px;
 }
@@ -458,12 +458,12 @@ onMounted(() => {
 .section-header h2 {
   font-size: 18px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
 .input-section {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--color-bg-elevated);
   backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 24px;
@@ -483,19 +483,19 @@ onMounted(() => {
   padding: 20px;
   font-size: 15px;
   font-family: 'Space Grotesk', sans-serif;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border-light);
   border-radius: 16px;
   resize: none;
   transition: all 0.3s;
-  background: #fafbfc;
-  color: #1a1f36;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
   line-height: 1.6;
 }
 
 .health-input:focus {
   outline: none;
   border-color: #00d4aa;
-  background: #fff;
+  background: var(--color-bg-elevated);
   box-shadow: 0 0 0 4px rgba(0, 212, 170, 0.1);
 }
 
@@ -629,17 +629,17 @@ onMounted(() => {
 
 .prompts-label {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .prompt-chip {
   padding: 8px 14px;
   font-size: 13px;
   font-family: 'Space Grotesk', sans-serif;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border-light);
   border-radius: 20px;
-  background: #fff;
-  color: #4b5563;
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -651,7 +651,7 @@ onMounted(() => {
 }
 
 .results-section {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--color-bg-elevated);
   backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 24px;
@@ -676,7 +676,7 @@ onMounted(() => {
 
 .confidence-label {
   font-size: 11px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -690,11 +690,11 @@ onMounted(() => {
 .result-card {
   border-radius: 16px;
   padding: 20px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border-light);
 }
 
 .risk-card {
-  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  background: var(--color-bg-page);
 }
 
 .risk-card.low {
@@ -748,13 +748,13 @@ onMounted(() => {
 
 .risk-label {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
 }
 
 .risk-value {
   font-size: 20px;
   font-weight: 700;
-  color: #1a1f36;
+  color: var(--color-text-primary);
 }
 
 .risk-meter {
@@ -763,7 +763,7 @@ onMounted(() => {
 
 .meter-track {
   height: 8px;
-  background: #e5e7eb;
+  background: var(--color-border-light);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -791,14 +791,14 @@ onMounted(() => {
   justify-content: space-between;
   margin-top: 8px;
   font-size: 11px;
-  color: #9ca3af;
+  color: var(--color-text-tertiary);
 }
 
 .result-section {
   padding: 20px;
-  background: #fff;
+  background: var(--color-bg-elevated);
   border-radius: 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border-light);
 }
 
 .result-title {
@@ -807,7 +807,7 @@ onMounted(() => {
   gap: 10px;
   font-size: 16px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   margin: 0 0 16px;
 }
 
@@ -827,7 +827,7 @@ onMounted(() => {
   border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   animation: fadeInUp 0.5s ease forwards;
   opacity: 0;
 }
@@ -854,7 +854,7 @@ onMounted(() => {
   align-items: flex-start;
   gap: 14px;
   padding: 16px;
-  background: #fafbfc;
+  background: var(--color-bg-page);
   border-radius: 12px;
   animation: fadeInUp 0.5s ease forwards;
   opacity: 0;
@@ -891,10 +891,10 @@ onMounted(() => {
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  background: #fafbfc;
+  background: var(--color-bg-page);
   border-radius: 10px;
   font-size: 14px;
-  color: #374151;
+  color: var(--color-text-primary);
 }
 
 .test-item .el-icon {
@@ -925,19 +925,19 @@ onMounted(() => {
 .empty-state h3 {
   font-size: 18px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   margin: 0 0 8px;
 }
 
 .empty-state p {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
 .history-section {
   margin-top: 24px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--color-bg-elevated);
   backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 24px;
@@ -957,7 +957,7 @@ onMounted(() => {
   align-items: center;
   gap: 14px;
   padding: 16px;
-  background: #fafbfc;
+  background: var(--color-bg-page);
   border-radius: 14px;
   cursor: pointer;
   transition: all 0.2s;
@@ -965,7 +965,7 @@ onMounted(() => {
 }
 
 .history-card:hover {
-  background: #f0f1f3;
+  background: var(--color-bg-subtle);
 }
 
 .history-card.active {
@@ -994,7 +994,7 @@ onMounted(() => {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #1a1f36;
+  color: var(--color-text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1003,7 +1003,7 @@ onMounted(() => {
 .history-date {
   display: block;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 

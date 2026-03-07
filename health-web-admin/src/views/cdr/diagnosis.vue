@@ -285,7 +285,7 @@ function createChronicProfile() {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .diagnosis-history {
   padding: 0;
 }
@@ -303,15 +303,15 @@ function createChronicProfile() {
 .diagnosis-card {
   cursor: pointer;
   transition: all 0.3s;
-}
 
-.diagnosis-card:hover {
-  border-color: #409EFF;
-}
+  &:hover {
+    border-color: #409EFF;
+  }
 
-.diagnosis-card.active {
-  border-color: #409EFF;
-  box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
+  &.active {
+    border-color: #409EFF;
+    box-shadow: 0 0 8px rgba(64, 158, 255, 0.3);
+  }
 }
 
 .diagnosis-header {
@@ -323,13 +323,13 @@ function createChronicProfile() {
 .diagnosis-name {
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
+  color: var(--color-text-primary);
   margin-bottom: 4px;
 }
 
 .diagnosis-code {
   font-size: 13px;
-  color: #909399;
+  color: var(--color-text-tertiary);
   margin-bottom: 8px;
 }
 
@@ -337,13 +337,13 @@ function createChronicProfile() {
   display: flex;
   gap: 16px;
   font-size: 12px;
-  color: #909399;
-}
+  color: var(--color-text-tertiary);
 
-.diagnosis-meta span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
 }
 
 .pagination {
@@ -359,10 +359,10 @@ function createChronicProfile() {
 
 .chronic-suggestion {
   margin-top: 20px;
-}
 
-.chronic-suggestion p {
-  margin-bottom: 12px;
+  p {
+    margin-bottom: 12px;
+  }
 }
 
 .actions {

@@ -101,6 +101,25 @@ const routes: MenuRoute[] = [
         }
       },
       {
+        path: 'followup/template/generate',
+        name: 'FollowUpTemplateGenerate',
+        component: () => import('@/views/follow-up/template-generate.vue'),
+        meta: {
+          title: 'nav.templateGenerate',
+          showInMenu: false
+        }
+      },
+      {
+        path: 'followup/templates',
+        name: 'FollowUpTemplates',
+        component: () => import('@/views/follow-up/template-list.vue'),
+        meta: {
+          title: 'nav.templateManagement',
+          icon: 'Tickets',
+          showInMenu: false
+        }
+      },
+      {
         path: 'questionnaire',
         name: 'QuestionnaireList',
         component: () => import('@/views/questionnaire/index.vue'),
@@ -108,7 +127,7 @@ const routes: MenuRoute[] = [
           title: 'nav.questionnaireManagement',
           icon: 'Document',
           showInMenu: true,
-          order: 5
+          order: 6
         }
       },
       {
@@ -301,7 +320,7 @@ const routes: MenuRoute[] = [
           {
             path: 'table-structure/create',
             name: 'TableStructureCreate',
-            component: () => import('@/views/table-structure/create.vue'),
+            component: () => import('@/components/metadata/TableDesigner.vue'),
             meta: {
               title: 'tableStructure.createTable',
               showInMenu: false
@@ -310,7 +329,7 @@ const routes: MenuRoute[] = [
           {
             path: 'table-structure/edit/:id',
             name: 'TableStructureEdit',
-            component: () => import('@/views/table-structure/create.vue'),
+            component: () => import('@/components/metadata/TableDesigner.vue'),
             meta: {
               title: 'tableStructure.editTable',
               showInMenu: false
@@ -322,6 +341,26 @@ const routes: MenuRoute[] = [
             component: () => import('@/views/table-structure/detail.vue'),
             meta: {
               title: 'tableStructure.viewDetail',
+              showInMenu: false
+            }
+          },
+          {
+            path: 'followup-templates',
+            name: 'FollowUpTemplatesManagement',
+            component: () => import('@/views/follow-up/template-list.vue'),
+            meta: {
+              title: 'nav.templateManagement',
+              icon: 'Tickets',
+              showInMenu: true,
+              order: 11
+            }
+          },
+          {
+            path: 'followup-template/generate',
+            name: 'FollowUpTemplateGeneratePage',
+            component: () => import('@/views/follow-up/template-generate.vue'),
+            meta: {
+              title: 'nav.templateGenerate',
               showInMenu: false
             }
           }
@@ -387,7 +426,7 @@ const routes: MenuRoute[] = [
         meta: {
           title: 'nav.achievementCenter',
           icon: 'Trophy',
-          showInMenu: true,
+          showInMenu: false,
           order: 6
         }
       },

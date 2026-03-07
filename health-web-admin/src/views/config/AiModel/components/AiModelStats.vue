@@ -215,7 +215,7 @@ onMounted(() => {
 
     .chart-placeholder {
       text-align: center;
-      color: #909399;
+      color: var(--color-text-tertiary);
     }
   }
 }

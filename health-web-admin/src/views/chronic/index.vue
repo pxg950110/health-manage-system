@@ -414,7 +414,41 @@ async function loadData() {
     }
     const response = await chronicApi.getChronicDiseases(params)
     // Spring Data Page 对象使用 content 和 totalElements
-    tableData.value = response?.content || []
+    let records = response?.content || []
+
+    // 为每条记录获取患者信息
+    if (records.length > 0) {
+      const patientIds = records.map(r => r.patientId).filter(id => id)
+      if (patientIds.length > 0) {
+        try {
+          // 批量获取患者信息
+          const patientPromises = patientIds.map(id => patientApi.getById(id))
+          const patients = await Promise.allSettled(patientPromises)
+
+          // 创建患者信息映射
+          const patientMap = new Map<number, Patient>()
+          patients.forEach(p => {
+            if (p.status === 'fulfilled' && p.value?.data) {
+              patientMap.set(p.value.data.id, p.value.data)
+            }
+          })
+
+          // 填充患者信息到慢病记录中
+          records = records.map(record => {
+            const patient = patientMap.get(record.patientId)
+            return {
+              ...record,
+              patientNo: patient?.patientNo || '',
+              patientName: patient?.name || ''
+            }
+          })
+        } catch (err) {
+          console.error('Failed to load patient info:', err)
+        }
+      }
+    }
+
+    tableData.value = records
     pagination.total = response?.totalElements || 0
   } catch (error) {
     console.error('Failed to load chronic diseases:', error)
@@ -605,7 +639,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .chronic-list-page {
   padding: 0;
 }
@@ -689,7 +723,7 @@ onMounted(() => {
 
 .unit {
   margin-left: 8px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .table-actions {

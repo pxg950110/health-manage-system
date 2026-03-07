@@ -319,9 +319,10 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .statistics-page {
   padding: 24px;
+  background: var(--color-bg-page);
 }
 
 .page-header {
@@ -331,22 +332,22 @@ onMounted(() => {
 .page-header h1 {
   font-size: 24px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 8px 0;
 }
 
 .subtitle {
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
 }
 
 .filter-card {
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .overview-cards {
@@ -357,10 +358,10 @@ onMounted(() => {
 }
 
 .overview-card {
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -403,12 +404,12 @@ onMounted(() => {
 .overview-value {
   font-size: 32px;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .overview-label {
   font-size: 14px;
-  color: #6b7280;
+  color: var(--color-text-secondary);
   margin-top: 4px;
 }
 
@@ -420,16 +421,16 @@ onMounted(() => {
 }
 
 .chart-card {
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .chart-header h3 {
   font-size: 16px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 16px 0;
 }
 
@@ -439,26 +440,26 @@ onMounted(() => {
 
 .metrics-card,
 .summary-card {
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .card-header h3 {
   font-size: 16px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 16px 0;
 }
 
 .summary-content {
   padding: 16px;
-  background: #f9fafb;
+  background: var(--color-bg-tertiary);
   border-radius: 8px;
   line-height: 1.6;
-  color: #4b5563;
+  color: var(--color-text-secondary);
 }
 
 .change-up {

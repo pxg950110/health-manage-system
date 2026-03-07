@@ -224,10 +224,10 @@ const formatMoney = (value: number) => {
   .header-card {
     margin-bottom: 20px;
     background: linear-gradient(135deg, #67c23a 0%, #85ce61 100%);
-    
+
     .header-content {
       color: white;
-      
+
       .title {
         display: flex;
         align-items: center;
@@ -236,7 +236,7 @@ const formatMoney = (value: number) => {
         font-weight: 600;
         margin-bottom: 8px;
       }
-      
+
       .desc {
         font-size: 14px;
         opacity: 0.9;
@@ -250,7 +250,7 @@ const formatMoney = (value: number) => {
 
   .record-list {
     .record-card {
-      background: white;
+      background: var(--color-bg-elevated);
       border-radius: 8px;
       padding: 20px;
       margin-bottom: 15px;
@@ -259,67 +259,73 @@ const formatMoney = (value: number) => {
       position: relative;
       transition: all 0.3s;
       border-left: 4px solid #409eff;
-      
+
       &.active {
         border-left-color: #67c23a;
-        background: linear-gradient(to right, rgba(103, 194, 58, 0.05) 0%, white 30%);
+        background: linear-gradient(to right, rgba(103, 194, 58, 0.05) 0%, var(--color-bg-elevated) 30%);
       }
-      
+
       &:hover {
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
         transform: translateY(-2px);
       }
-      
+
       .record-header {
         margin-bottom: 15px;
-        
+
         .admission-info {
           display: flex;
           align-items: center;
           gap: 15px;
-          
+
           .admission-no {
             font-size: 14px;
-            color: #606266;
+            color: var(--color-text-secondary);
           }
         }
       }
-      
+
       .record-body {
         .main-info {
           display: flex;
           justify-content: space-between;
           margin-bottom: 15px;
           padding-bottom: 15px;
-          border-bottom: 1px dashed #ebeef5;
-          
+          border-bottom: 1px dashed var(--color-border-light);
+
           .dept-info {
             .label {
-              color: #909399;
+              color: var(--color-text-tertiary);
             }
+
             .value {
               font-weight: 600;
-              color: #303133;
+              color: var(--color-text-primary);
               margin-right: 15px;
             }
+
             .bed {
-              color: #909399;
+              color: var(--color-text-tertiary);
               font-size: 13px;
             }
           }
-          
+
           .date-info {
             text-align: right;
             font-size: 13px;
-            
+
             .date-row {
               margin-bottom: 5px;
-              .label { color: #909399; }
+
+              .label {
+                color: var(--color-text-tertiary);
+              }
             }
-            
+
             .days {
               margin-top: 8px;
               font-size: 14px;
+
               .highlight {
                 font-size: 18px;
                 font-weight: 600;
@@ -328,18 +334,21 @@ const formatMoney = (value: number) => {
             }
           }
         }
-        
+
         .diagnosis-info {
           margin-bottom: 15px;
-          
+
           .diagnosis-row {
             margin-bottom: 8px;
+
             .label {
-              color: #909399;
+              color: var(--color-text-tertiary);
               font-size: 13px;
             }
+
             .value {
               margin-left: 8px;
+
               &.highlight {
                 color: #e6a23c;
                 font-weight: 500;
@@ -347,7 +356,7 @@ const formatMoney = (value: number) => {
             }
           }
         }
-        
+
         .surgery-info {
           display: flex;
           align-items: center;
@@ -359,32 +368,32 @@ const formatMoney = (value: number) => {
           font-size: 14px;
         }
       }
-      
+
       .record-footer {
         margin-top: 15px;
         padding-top: 15px;
-        border-top: 1px solid #ebeef5;
-        
+        border-top: 1px solid var(--color-border-light);
+
         .cost {
           .label {
-            color: #909399;
+            color: var(--color-text-tertiary);
           }
-          
+
           .amount {
             font-size: 20px;
             font-weight: 600;
             color: #f56c6c;
             margin-left: 8px;
           }
-          
+
           .cost-detail {
             font-size: 12px;
-            color: #909399;
+            color: var(--color-text-tertiary);
             margin-top: 5px;
           }
         }
       }
-      
+
       .record-action {
         position: absolute;
         right: 20px;

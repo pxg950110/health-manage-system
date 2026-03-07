@@ -459,7 +459,7 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .alert-detail-page {
   padding: 20px;
 }
@@ -471,7 +471,7 @@ onUnmounted(() => {
 }
 
 .alert-id {
-  color: #909399;
+  color: var(--color-text-tertiary);
   font-size: 14px;
 }
 
@@ -518,7 +518,7 @@ onUnmounted(() => {
 
 .handling-content p {
   margin: 8px 0;
-  color: #606266;
+  color: var(--color-text-secondary);
 }
 
 .related-alerts {
@@ -537,7 +537,7 @@ onUnmounted(() => {
 }
 
 .related-alert-item:hover {
-  background: #f5f7fa;
+  background: var(--color-bg-page);
 }
 
 .related-alert-title {
@@ -550,7 +550,7 @@ onUnmounted(() => {
 
 .related-alert-time {
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .quick-actions {
@@ -568,6 +568,6 @@ onUnmounted(() => {
 }
 
 .text-gray {
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 </style>

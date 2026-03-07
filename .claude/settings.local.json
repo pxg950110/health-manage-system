@@ -171,7 +171,11 @@
       "mcp__chrome-devtools__fill_form",
       "mcp__chrome-devtools__press_key",
       "Bash(cd:*)",
-      "Bash(PGPASSWORD=postgres psql:*)"
+      "Bash(PGPASSWORD=postgres psql:*)",
+      "Bash(powershell.exe:*)",
+      "mcp__chrome-devtools__get_console_message",
+      "mcp__chrome-devtools__get_network_request",
+      "Bash(npm run type-check:*)"
     ]
   }
 }

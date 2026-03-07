@@ -29,7 +29,7 @@ export default defineConfig({
         rewrite: (path) => path
       },
       '/api': {
-        target: 'http://localhost:9100',
+        target: 'http://localhost:8080',
         changeOrigin: true,
         rewrite: (path) => path
       }

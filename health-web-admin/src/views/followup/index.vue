@@ -23,7 +23,7 @@
         <el-form-item :label="$t('followup.patientName')">
           <el-input v-model="searchForm.patientName" :placeholder="$t('common.pleaseInput')" clearable />
         </el-form-item>
-        <el-form-item :label="$t('followup.diseaseName')">
+        <el-form-item :label="$t('followup.relatedDisease')">
           <el-input v-model="searchForm.diseaseName" :placeholder="$t('common.pleaseInput')" clearable />
         </el-form-item>
         <el-form-item :label="$t('followup.followUpType')">

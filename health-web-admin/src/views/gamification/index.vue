@@ -308,7 +308,7 @@ onMounted(async () => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .achievement-center-page {
   padding: 20px;
 }
@@ -357,13 +357,13 @@ onMounted(async () => {
 .level-details h3 {
   margin: 0 0 12px;
   font-size: 20px;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .exp-bar {
   width: 300px;
   height: 10px;
-  background: #e4e7ed;
+  background: var(--color-border-light);
   border-radius: 5px;
   overflow: hidden;
   margin-bottom: 8px;
@@ -380,7 +380,7 @@ onMounted(async () => {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .exp-remaining {
@@ -405,7 +405,7 @@ onMounted(async () => {
 
 .points-label {
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .daily-tasks-card,
@@ -428,7 +428,7 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   padding: 16px 0;
-  border-bottom: 1px solid #e4e7ed;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .stat-item:last-child {
@@ -447,12 +447,12 @@ onMounted(async () => {
 .stat-value {
   font-size: 20px;
   font-weight: 600;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .stat-label {
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .leaderboard-card,
@@ -464,7 +464,7 @@ onMounted(async () => {
 .mall-preview h4 {
   margin: 0 0 12px;
   font-size: 16px;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .leaderboard-tabs {
@@ -497,8 +497,8 @@ onMounted(async () => {
   font-size: 12px;
   font-weight: 600;
   border-radius: 50%;
-  background: #e4e7ed;
-  color: #909399;
+  background: var(--color-border-light);
+  color: var(--color-text-tertiary);
 }
 
 .user-rank.rank-1 {
@@ -519,7 +519,7 @@ onMounted(async () => {
 .user-name {
   flex: 1;
   font-size: 14px;
-  color: #606266;
+  color: var(--color-text-secondary);
 }
 
 .user-score {
@@ -536,7 +536,7 @@ onMounted(async () => {
 .mall-preview p {
   margin: 0 0 16px;
   font-size: 13px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .featured-products {
@@ -551,7 +551,7 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   padding: 8px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 8px;
 }
 
@@ -566,7 +566,7 @@ onMounted(async () => {
 
 .product-name {
   font-size: 13px;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .product-points {

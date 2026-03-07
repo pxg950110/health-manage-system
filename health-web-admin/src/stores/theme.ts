@@ -26,9 +26,17 @@ export const useThemeStore = defineStore('theme', () => {
     bgElevated: '#FFFFFF',
 
     // Layout 特定
-    sidebarBg: 'linear-gradient(180deg, #1a1f36 0%, #252d4a 100%)',
+    sidebarBg: '#FFFFFF',
     headerBg: 'rgba(255, 255, 255, 0.95)',
-    popoverBg: '#252d4a',
+    popoverBg: '#FFFFFF',
+    sidebarBorder: '#E2E8F0',
+    sidebarItemHover: '#F1F5F9',
+    sidebarText: '#475569',
+    sidebarTextMuted: '#94A3B8',
+    sidebarSubmenuBorder: 'rgba(0, 0, 0, 0.06)',
+    sidebarScrollbarThumb: 'rgba(0, 0, 0, 0.2)',
+    sidebarScrollbarThumbHover: 'rgba(0, 0, 0, 0.3)',
+    hoverOverlay: 'rgba(0, 0, 0, 0.04)',
 
     // 文字颜色
     textPrimary: '#0F172A',
@@ -66,6 +74,14 @@ export const useThemeStore = defineStore('theme', () => {
     sidebarBg: 'linear-gradient(180deg, #0f172a 0%, #1e293b 100%)',
     headerBg: 'rgba(15, 23, 42, 0.95)',
     popoverBg: '#1e293b',
+    sidebarBorder: 'rgba(255, 255, 255, 0.08)',
+    sidebarItemHover: 'rgba(255, 255, 255, 0.08)',
+    sidebarText: '#F1F5F9',
+    sidebarTextMuted: 'rgba(255, 255, 255, 0.5)',
+    sidebarSubmenuBorder: 'rgba(255, 255, 255, 0.1)',
+    sidebarScrollbarThumb: 'rgba(255, 255, 255, 0.2)',
+    sidebarScrollbarThumbHover: 'rgba(255, 255, 255, 0.3)',
+    hoverOverlay: 'rgba(255, 255, 255, 0.08)',
 
     // 文字颜色
     textPrimary: '#F1F5F9',
@@ -110,6 +126,9 @@ export const useThemeStore = defineStore('theme', () => {
     const root = document.documentElement
     const c = currentTheme.value === 'dark' ? darkColors : lightColors
 
+    // 添加过渡效果以平滑切换主题
+    root.style.transition = 'background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease'
+
     // 设置CSS变量
     root.style.setProperty('--color-primary', c.primary)
     root.style.setProperty('--color-primary-light', c.primaryLight)
@@ -139,12 +158,25 @@ export const useThemeStore = defineStore('theme', () => {
     root.style.setProperty('--sidebar-bg', c.sidebarBg)
     root.style.setProperty('--header-bg', c.headerBg)
     root.style.setProperty('--popover-bg', c.popoverBg)
+    root.style.setProperty('--sidebar-border', c.sidebarBorder)
+    root.style.setProperty('--sidebar-item-hover', c.sidebarItemHover)
+    root.style.setProperty('--sidebar-text', c.sidebarText)
+    root.style.setProperty('--sidebar-text-muted', c.sidebarTextMuted)
+    root.style.setProperty('--sidebar-submenu-border', c.sidebarSubmenuBorder)
+    root.style.setProperty('--sidebar-scrollbar-thumb', c.sidebarScrollbarThumb)
+    root.style.setProperty('--sidebar-scrollbar-thumb-hover', c.sidebarScrollbarThumbHover)
+    root.style.setProperty('--hover-overlay', c.hoverOverlay)
 
     // 设置data-theme属性用于CSS选择器
     root.setAttribute('data-theme', currentTheme.value)
 
     // 更新Element Plus主题
     updateElementPlusTheme()
+
+    // 在过渡完成后移除transition属性以避免影响其他动画
+    setTimeout(() => {
+      root.style.transition = ''
+    }, 300)
   }
 
   // 更新Element Plus主题变量
@@ -154,57 +186,206 @@ export const useThemeStore = defineStore('theme', () => {
     // Element Plus CSS变量
     const root = document.documentElement
     if (isDark) {
+      // 基础颜色
       root.style.setProperty('--el-bg-color', '#1E293B')
       root.style.setProperty('--el-bg-color-page', '#0F172A')
       root.style.setProperty('--el-bg-color-overlay', '#1E293B')
+      root.style.setProperty('--el-bg-color-dark', '#1E293B')
+
+      // 文字颜色
       root.style.setProperty('--el-text-color-primary', '#F1F5F9')
       root.style.setProperty('--el-text-color-regular', '#CBD5E1')
       root.style.setProperty('--el-text-color-secondary', '#94A3B8')
       root.style.setProperty('--el-text-color-placeholder', '#64748B')
       root.style.setProperty('--el-text-color-disabled', '#475569')
+
+      // 边框颜色
       root.style.setProperty('--el-border-color', 'rgba(255, 255, 255, 0.1)')
       root.style.setProperty('--el-border-color-light', 'rgba(255, 255, 255, 0.08)')
       root.style.setProperty('--el-border-color-lighter', 'rgba(255, 255, 255, 0.05)')
       root.style.setProperty('--el-border-color-extra-light', 'rgba(255, 255, 255, 0.03)')
       root.style.setProperty('--el-border-color-dark', 'rgba(255, 255, 255, 0.15)')
       root.style.setProperty('--el-border-color-darker', 'rgba(255, 255, 255, 0.2)')
+
+      // 填充颜色
       root.style.setProperty('--el-fill-color', 'rgba(255, 255, 255, 0.08)')
       root.style.setProperty('--el-fill-color-light', 'rgba(255, 255, 255, 0.05)')
       root.style.setProperty('--el-fill-color-lighter', 'rgba(255, 255, 255, 0.03)')
       root.style.setProperty('--el-fill-color-extra-light', 'rgba(255, 255, 255, 0.01)')
       root.style.setProperty('--el-fill-color-dark', 'rgba(0, 0, 0, 0.2)')
       root.style.setProperty('--el-fill-color-darker', 'rgba(0, 0, 0, 0.3)')
+      root.style.setProperty('--el-fill-color-blank', '#1E293B')
+
+      // 阴影
       root.style.setProperty('--el-box-shadow', '0 12px 32px 4px rgba(0, 0, 0, 0.36)')
       root.style.setProperty('--el-box-shadow-light', '0 0 12px rgba(0, 0, 0, 0.72)')
       root.style.setProperty('--el-box-shadow-lighter', '0 0 6px rgba(0, 0, 0, 0.54)')
       root.style.setProperty('--el-box-shadow-dark', '0 16px 48px 16px rgba(0, 0, 0, 0.72)')
-      root.style.setProperty('--el-bg-color-dark', '#1E293B')
+
+      // 边框圆角
+      root.style.setProperty('--el-border-radius-base', '8px')
+      root.style.setProperty('--el-border-radius-small', '6px')
+      root.style.setProperty('--el-border-radius-round', '20px')
+      root.style.setProperty('--el-border-radius-circle', '100%')
+
+      // 禁用状态
+      root.style.setProperty('--el-disabled-bg-color', 'rgba(255, 255, 255, 0.03)')
+      root.style.setProperty('--el-disabled-border-color', 'rgba(255, 255, 255, 0.05)')
+      root.style.setProperty('--el-disabled-text-color', 'rgba(255, 255, 255, 0.25)')
+
+      // 组件特定 - 输入框
+      root.style.setProperty('--el-input-bg-color', '#1E293B')
+      root.style.setProperty('--el-input-border-color', 'rgba(255, 255, 255, 0.1)')
+      root.style.setProperty('--el-input-hover-border-color', 'rgba(255, 255, 255, 0.2)')
+      root.style.setProperty('--el-input-focus-border-color', '#10B981')
+      root.style.setProperty('--el-input-placeholder-color', '#64748B')
+      root.style.setProperty('--el-input-clear-color', '#94A3B8')
+      root.style.setProperty('--el-input-icon-color', '#94A3B8')
+
+      // 组件特定 - 选择器
+      root.style.setProperty('--el-select-bg-color', '#1E293B')
+      root.style.setProperty('--el-select-border-color', 'rgba(255, 255, 255, 0.1)')
+      root.style.setProperty('--el-select-input-focus-border-color', '#10B981')
+
+      // 组件特定 - 下拉菜单
+      root.style.setProperty('--el-dropdown-bg-color', '#1E293B')
+      root.style.setProperty('--el-dropdown-menu-item-hover-fill', 'rgba(255, 255, 255, 0.08)')
+      root.style.setProperty('--el-dropdown-menu-item-hover-color', '#F1F5F9')
+
+      // 组件特定 - 弹出层
+      root.style.setProperty('--el-popover-bg-color', '#1E293B')
+      root.style.setProperty('--el-popover-border-color', 'rgba(255, 255, 255, 0.1)')
+
+      // 组件特定 - 日期选择器
+      root.style.setProperty('--el-datepicker-border-color', 'rgba(255, 255, 255, 0.1)')
+      root.style.setProperty('--el-datepicker-inner-border-color', 'rgba(255, 255, 255, 0.05)')
+      root.style.setProperty('--el-datepicker-inrange-bg-color', 'rgba(16, 185, 129, 0.2)')
+      root.style.setProperty('--el-datepicker-inrange-hover-bg-color', 'rgba(16, 185, 129, 0.3)')
+      root.style.setProperty('--el-datepicker-active-color', '#10B981')
+      root.style.setProperty('--el-datepicker-hover-text-color', '#F1F5F9')
+      root.style.setProperty('--el-datepicker-header-color', '#94A3B8')
+
+      // 组件特定 - 表格
+      root.style.setProperty('--el-table-border-color', 'rgba(255, 255, 255, 0.08)')
+      root.style.setProperty('--el-table-bg-color', '#1E293B')
+      root.style.setProperty('--el-table-tr-bg-color', 'transparent')
+      root.style.setProperty('--el-table-current-row-bg-color', 'rgba(16, 185, 129, 0.1)')
+      root.style.setProperty('--el-table-header-bg-color', 'rgba(255, 255, 255, 0.03)')
+      root.style.setProperty('--el-table-fixed-box-shadow', '0 0 10px rgba(0, 0, 0, 0.5)')
+      root.style.setProperty('--el-table-row-hover-bg-color', 'rgba(255, 255, 255, 0.05)')
+
+      // 组件特定 - 标签页
+      root.style.setProperty('--el-tabs-active-color', '#10B981')
+
+      // 组件特定 - 按钮
+      root.style.setProperty('--el-button-border-color', 'rgba(255, 255, 255, 0.2)')
+      root.style.setProperty('--el-button-disabled-border-color', 'rgba(255, 255, 255, 0.1)')
+      root.style.setProperty('--el-button-disabled-bg-color', 'rgba(255, 255, 255, 0.03)')
+      root.style.setProperty('--el-button-disabled-text-color', 'rgba(255, 255, 255, 0.25)')
+
+      // 组件特定 - 对话框
+      root.style.setProperty('--el-dialog-bg-color', '#1E293B')
+
     } else {
+      // 基础颜色
       root.style.setProperty('--el-bg-color', '#FFFFFF')
       root.style.setProperty('--el-bg-color-page', '#F8FAFC')
       root.style.setProperty('--el-bg-color-overlay', '#FFFFFF')
+      root.style.setProperty('--el-bg-color-dark', '#F8FAFC')
+
+      // 文字颜色
       root.style.setProperty('--el-text-color-primary', '#0F172A')
       root.style.setProperty('--el-text-color-regular', '#475569')
       root.style.setProperty('--el-text-color-secondary', '#94A3B8')
       root.style.setProperty('--el-text-color-placeholder', '#CBD5E1')
       root.style.setProperty('--el-text-color-disabled', '#E2E8F0')
+
+      // 边框颜色
       root.style.setProperty('--el-border-color', '#E2E8F0')
       root.style.setProperty('--el-border-color-light', '#E2E8F0')
       root.style.setProperty('--el-border-color-lighter', '#EDF2F7')
       root.style.setProperty('--el-border-color-extra-light', '#F1F5F9')
       root.style.setProperty('--el-border-color-dark', '#CBD5E1')
       root.style.setProperty('--el-border-color-darker', '#94A3B8')
+
+      // 填充颜色
       root.style.setProperty('--el-fill-color', '#F8FAFC')
       root.style.setProperty('--el-fill-color-light', '#F1F5F9')
       root.style.setProperty('--el-fill-color-lighter', '#F8FAFC')
       root.style.setProperty('--el-fill-color-extra-light', '#F8FAFC')
       root.style.setProperty('--el-fill-color-dark', '#E2E8F0')
       root.style.setProperty('--el-fill-color-darker', '#CBD5E1')
+      root.style.setProperty('--el-fill-color-blank', '#FFFFFF')
+
+      // 阴影
       root.style.setProperty('--el-box-shadow', '0 12px 32px 4px rgba(0, 0, 0, 0.08)')
       root.style.setProperty('--el-box-shadow-light', '0 0 12px rgba(0, 0, 0, 0.12)')
       root.style.setProperty('--el-box-shadow-lighter', '0 0 6px rgba(0, 0, 0, 0.08)')
       root.style.setProperty('--el-box-shadow-dark', '0 16px 48px 16px rgba(0, 0, 0, 0.16)')
-      root.style.setProperty('--el-bg-color-dark', '#F8FAFC')
+
+      // 边框圆角
+      root.style.setProperty('--el-border-radius-base', '8px')
+      root.style.setProperty('--el-border-radius-small', '6px')
+      root.style.setProperty('--el-border-radius-round', '20px')
+      root.style.setProperty('--el-border-radius-circle', '100%')
+
+      // 禁用状态
+      root.style.setProperty('--el-disabled-bg-color', '#F1F5F9')
+      root.style.setProperty('--el-disabled-border-color', '#E2E8F0')
+      root.style.setProperty('--el-disabled-text-color', '#CBD5E1')
+
+      // 组件特定 - 输入框
+      root.style.setProperty('--el-input-bg-color', '#FFFFFF')
+      root.style.setProperty('--el-input-border-color', '#E2E8F0')
+      root.style.setProperty('--el-input-hover-border-color', '#CBD5E1')
+      root.style.setProperty('--el-input-focus-border-color', '#10B981')
+      root.style.setProperty('--el-input-placeholder-color', '#CBD5E1')
+      root.style.setProperty('--el-input-clear-color', '#94A3B8')
+      root.style.setProperty('--el-input-icon-color', '#94A3B8')
+
+      // 组件特定 - 选择器
+      root.style.setProperty('--el-select-bg-color', '#FFFFFF')
+      root.style.setProperty('--el-select-border-color', '#E2E8F0')
+      root.style.setProperty('--el-select-input-focus-border-color', '#10B981')
+
+      // 组件特定 - 下拉菜单
+      root.style.setProperty('--el-dropdown-bg-color', '#FFFFFF')
+      root.style.setProperty('--el-dropdown-menu-item-hover-fill', '#F1F5F9')
+      root.style.setProperty('--el-dropdown-menu-item-hover-color', '#0F172A')
+
+      // 组件特定 - 弹出层
+      root.style.setProperty('--el-popover-bg-color', '#FFFFFF')
+      root.style.setProperty('--el-popover-border-color', '#E2E8F0')
+
+      // 组件特定 - 日期选择器
+      root.style.setProperty('--el-datepicker-border-color', '#E2E8F0')
+      root.style.setProperty('--el-datepicker-inner-border-color', '#F1F5F9')
+      root.style.setProperty('--el-datepicker-inrange-bg-color', 'rgba(16, 185, 129, 0.1)')
+      root.style.setProperty('--el-datepicker-inrange-hover-bg-color', 'rgba(16, 185, 129, 0.15)')
+      root.style.setProperty('--el-datepicker-active-color', '#10B981')
+      root.style.setProperty('--el-datepicker-hover-text-color', '#0F172A')
+      root.style.setProperty('--el-datepicker-header-color', '#94A3B8')
+
+      // 组件特定 - 表格
+      root.style.setProperty('--el-table-border-color', '#E2E8F0')
+      root.style.setProperty('--el-table-bg-color', '#FFFFFF')
+      root.style.setProperty('--el-table-tr-bg-color', 'transparent')
+      root.style.setProperty('--el-table-current-row-bg-color', 'rgba(16, 185, 129, 0.1)')
+      root.style.setProperty('--el-table-header-bg-color', '#F8FAFC')
+      root.style.setProperty('--el-table-fixed-box-shadow', '0 0 10px rgba(0, 0, 0, 0.15)')
+      root.style.setProperty('--el-table-row-hover-bg-color', '#F1F5F9')
+
+      // 组件特定 - 标签页
+      root.style.setProperty('--el-tabs-active-color', '#10B981')
+
+      // 组件特定 - 按钮
+      root.style.setProperty('--el-button-border-color', '#E2E8F0')
+      root.style.setProperty('--el-button-disabled-border-color', '#E2E8F0')
+      root.style.setProperty('--el-button-disabled-bg-color', '#F8FAFC')
+      root.style.setProperty('--el-button-disabled-text-color', '#CBD5E1')
+
+      // 组件特定 - 对话框
+      root.style.setProperty('--el-dialog-bg-color', '#FFFFFF')
     }
   }
 

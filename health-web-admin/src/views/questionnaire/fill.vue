@@ -375,7 +375,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .questionnaire-fill-page {
   padding: 0;
   max-width: 900px;
@@ -392,7 +392,7 @@ onMounted(() => {
   justify-content: space-between;
   margin-bottom: 8px;
   font-size: 14px;
-  color: #606266;
+  color: var(--color-text-secondary);
 }
 
 .progress-text {
@@ -406,10 +406,10 @@ onMounted(() => {
 
 .question-description {
   padding: 16px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 8px;
   margin-bottom: 24px;
-  color: #606266;
+  color: var(--color-text-secondary);
   line-height: 1.6;
 }
 
@@ -421,8 +421,8 @@ onMounted(() => {
 
 .question-item {
   padding: 24px;
-  background: #fff;
-  border: 1px solid #ebeef5;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
   border-radius: 12px;
   transition: all 0.3s;
 }
@@ -460,7 +460,7 @@ onMounted(() => {
 .question-content {
   font-size: 16px;
   font-weight: 500;
-  color: #303133;
+  color: var(--color-text-primary);
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -469,7 +469,7 @@ onMounted(() => {
   display: block;
   font-size: 13px;
   font-weight: 400;
-  color: #909399;
+  color: var(--color-text-tertiary);
   margin-top: 8px;
 }
 
@@ -481,7 +481,7 @@ onMounted(() => {
   display: block;
   margin-bottom: 12px;
   padding: 12px 16px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 8px;
   transition: all 0.2s;
 }
@@ -498,7 +498,7 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
   margin-top: 8px;
 }
 
@@ -508,7 +508,7 @@ onMounted(() => {
   align-items: center;
   margin-top: 32px;
   padding-top: 24px;
-  border-top: 1px solid #ebeef5;
+  border-top: 1px solid var(--color-border-light);
 }
 
 .center-actions {

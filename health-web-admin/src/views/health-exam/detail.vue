@@ -218,7 +218,7 @@ const getAbnormalText = (flag: string) => {
     }
 
     .suggestions {
-      background: #f5f7fa;
+      background: var(--color-bg-page);
       padding: 15px;
       border-radius: 4px;
 

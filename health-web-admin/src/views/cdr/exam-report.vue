@@ -218,7 +218,7 @@ function formatDate(date: string): string {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .exam-report-list {
   padding: 0;
 }
@@ -228,7 +228,7 @@ function formatDate(date: string): string {
 }
 
 .conclusion-text {
-  color: #606266;
+  color: var(--color-text-secondary);
   line-height: 1.5;
 }
 
@@ -240,19 +240,19 @@ function formatDate(date: string): string {
 
 .report-section {
   margin-top: 20px;
-}
 
-.report-section h4 {
-  margin-bottom: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #303133;
+  h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
 }
 
 .report-text,
 .conclusion {
   padding: 12px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 4px;
   line-height: 1.6;
   white-space: pre-wrap;

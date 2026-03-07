@@ -538,9 +538,10 @@ function handleEditParam(row: SystemParam) {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .system-settings {
   padding: 24px;
+  background: var(--color-bg-page);
 }
 
 .page-header {
@@ -550,21 +551,21 @@ function handleEditParam(row: SystemParam) {
 .page-header h1 {
   font-size: 24px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 8px 0;
 }
 
 .subtitle {
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
 }
 
 .settings-tabs {
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .tab-content {

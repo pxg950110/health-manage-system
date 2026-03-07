@@ -555,7 +555,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .questionnaire-list-page {
   padding: 0;
 }
@@ -654,7 +654,7 @@ onMounted(() => {
 }
 
 .preview-header .description {
-  color: #606266;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
@@ -666,7 +666,7 @@ onMounted(() => {
 
 .question-item {
   padding: 16px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 8px;
 }
 

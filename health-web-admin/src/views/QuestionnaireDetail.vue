@@ -91,7 +91,7 @@ function getRiskTagType(level: string) {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .questionnaire-detail {
   padding: 0;
 }
@@ -104,7 +104,7 @@ function getRiskTagType(level: string) {
 }
 
 .answers-box {
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   padding: 16px;
   border-radius: 4px;
   overflow-x: auto;

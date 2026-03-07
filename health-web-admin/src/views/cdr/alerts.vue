@@ -372,17 +372,17 @@ function formatTime(time: string): string {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .cdr-alerts {
   padding: 0;
 }
 
 .stat-cards {
   margin-bottom: 20px;
-}
 
-.stat-cards .el-col {
-  margin-bottom: 10px;
+  .el-col {
+    margin-bottom: 10px;
+  }
 }
 
 .filter-card {
@@ -406,23 +406,23 @@ function formatTime(time: string): string {
 
 .item-value {
   font-weight: 600;
-}
 
-.value-critical {
-  color: #F56C6C;
-}
+  &.value-critical {
+    color: #F56C6C;
+  }
 
-.value-warning {
-  color: #E6A23C;
+  &.value-warning {
+    color: #E6A23C;
+  }
 }
 
 .reference {
-  color: #909399;
+  color: var(--color-text-tertiary);
   font-size: 12px;
 }
 
 .alert-message {
-  color: #606266;
+  color: var(--color-text-secondary);
   font-size: 13px;
   margin-top: 4px;
 }

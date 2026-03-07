@@ -295,7 +295,7 @@ onMounted(async () => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .chronic-detail-page {
   padding: 0;
 }
@@ -311,7 +311,7 @@ onMounted(async () => {
   gap: 24px;
   margin-bottom: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .disease-icon {
@@ -339,7 +339,7 @@ onMounted(async () => {
   display: flex;
   gap: 16px;
   margin-bottom: 8px;
-  color: #606266;
+  color: var(--color-text-secondary);
 }
 
 .info-item {
@@ -365,14 +365,14 @@ onMounted(async () => {
 .info-block .label {
   display: block;
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
   margin-bottom: 4px;
 }
 
 .info-block .value {
   font-size: 20px;
   font-weight: 600;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .info-block.text-danger .value {

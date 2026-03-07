@@ -256,7 +256,7 @@ function getTrendDirection(trend: LabTrend): { text: string; class: string } {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .lab-trend {
   padding: 0;
 }
@@ -284,7 +284,7 @@ function getTrendDirection(trend: LabTrend): { text: string; class: string } {
   display: flex;
   gap: 24px;
   padding-top: 12px;
-  border-top: 1px solid #EBEEF5;
+  border-top: 1px solid var(--color-border-light);
   margin-top: 12px;
 }
 
@@ -292,31 +292,31 @@ function getTrendDirection(trend: LabTrend): { text: string; class: string } {
   display: flex;
   align-items: center;
   gap: 8px;
-}
 
-.summary-item .label {
-  color: #909399;
-  font-size: 13px;
-}
+  .label {
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+  }
 
-.summary-item .value {
-  font-weight: 500;
-  color: #303133;
-}
+  .value {
+    font-weight: 500;
+    color: var(--color-text-primary);
 
-.summary-item .value.abnormal {
-  color: #E6A23C;
-}
+    &.abnormal {
+      color: #E6A23C;
+    }
 
-.summary-item .value.up {
-  color: #F56C6C;
-}
+    &.up {
+      color: #F56C6C;
+    }
 
-.summary-item .value.down {
-  color: #67C23A;
-}
+    &.down {
+      color: #67C23A;
+    }
 
-.summary-item .value.stable {
-  color: #909399;
+    &.stable {
+      color: var(--color-text-tertiary);
+    }
+  }
 }
 </style>

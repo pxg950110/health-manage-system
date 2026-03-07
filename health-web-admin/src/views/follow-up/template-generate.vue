@@ -4,9 +4,9 @@
       <div class="header-content">
         <div class="title">
           <el-icon :size="24"><MagicStick /></el-icon>
-          <span>AI 生成随访模板</span>
+          <span>{{ t('template.aiGenerate') }}</span>
         </div>
-        <div class="desc">输入疾病信息，GLM5 自动生成专业随访模板</div>
+        <div class="desc">{{ t('template.generateDesc') }}</div>
       </div>
     </el-card>
 
@@ -14,18 +14,18 @@
       <el-col :span="12">
         <el-card class="form-card">
           <template #header>
-            <span>填写信息</span>
+            <span>{{ t('template.fillInfo') }}</span>
           </template>
-          
+
           <el-form :model="form" :rules="rules" ref="formRef" label-width="100px">
-            <el-divider content-position="left">疾病信息</el-divider>
-            
-            <el-form-item label="疾病名称" prop="diseaseName">
-              <el-input v-model="form.diseaseName" placeholder="请输入疾病名称" />
+            <el-divider content-position="left">{{ t('template.diseaseInfo') }}</el-divider>
+
+            <el-form-item :label="t('template.diseaseName')" prop="diseaseName">
+              <el-input v-model="form.diseaseName" :placeholder="t('template.diseaseNamePlaceholder')" />
             </el-form-item>
-            
-            <el-form-item label="疾病分类" prop="diseaseCategory">
-              <el-select v-model="form.diseaseCategory" placeholder="请选择疾病分类" style="width: 100%">
+
+            <el-form-item :label="t('template.diseaseCategory')" prop="diseaseCategory">
+              <el-select v-model="form.diseaseCategory" :placeholder="t('template.selectDiseaseCategory')" style="width: 100%">
                 <el-option
                   v-for="item in categories"
                   :key="item.value"
@@ -184,9 +184,14 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { MagicStick } from '@element-plus/icons-vue'
-import { generateFollowUpTemplate, getOptions } from '@/api/follow-up'
+import { generateFollowUpTemplate, getOptions, saveFollowUpTemplate } from '@/api/follow-up'
+
+const { t } = useI18n()
+const router = useRouter()
 
 const formRef = ref()
 const generating = ref(false)
@@ -208,12 +213,12 @@ const form = reactive({
 })
 
 const rules = {
-  diseaseName: [{ required: true, message: '请输入疾病名称', trigger: 'blur' }],
-  diseaseCategory: [{ required: true, message: '请选择疾病分类', trigger: 'change' }],
-  patientGroup: [{ required: true, message: '请选择患者群体', trigger: 'change' }],
-  followUpPurpose: [{ required: true, message: '请选择随访目的', trigger: 'change', type: 'array' }],
-  followUpFrequency: [{ required: true, message: '请选择随访频率', trigger: 'change' }],
-  followUpMethod: [{ required: true, message: '请选择随访方式', trigger: 'change' }]
+  diseaseName: [{ required: true, message: t('template.diseaseNamePlaceholder'), trigger: 'blur' }],
+  diseaseCategory: [{ required: true, message: t('template.selectDiseaseCategory'), trigger: 'change' }],
+  patientGroup: [{ required: true, message: t('template.selectPatientGroup'), trigger: 'change' }],
+  followUpPurpose: [{ required: true, message: t('template.selectDiseaseCategory'), trigger: 'change', type: 'array' }],
+  followUpFrequency: [{ required: true, message: t('template.selectFrequency'), trigger: 'change' }],
+  followUpMethod: [{ required: true, message: t('template.selectMethod'), trigger: 'change' }]
 }
 
 onMounted(() => {
@@ -254,9 +259,9 @@ const handleGenerate = async () => {
           special_requirements: form.specialRequirements || undefined
         })
         template.value = res
-        ElMessage.success('模板生成成功')
+        ElMessage.success(t('template.generateSuccess'))
       } catch (error: any) {
-        ElMessage.error(error.message || '生成失败')
+        ElMessage.error(error.message || t('template.generateFailed'))
       } finally {
         generating.value = false
       }
@@ -269,23 +274,36 @@ const handleReset = () => {
   template.value = null
 }
 
-const handleSave = () => {
-  // TODO: 保存模板
-  ElMessage.success('模板保存成功')
+const handleSave = async () => {
+  try {
+    await saveFollowUpTemplate(template.value)
+    ElMessage.success(t('template.saveSuccess'))
+  } catch (error: any) {
+    ElMessage.error(error.message || t('common.operationFailed'))
+  }
 }
 
 const handleExport = () => {
-  // TODO: 导出模板
-  ElMessage.success('模板导出成功')
+  if (!template.value) return
+
+  const data = JSON.stringify(template.value, null, 2)
+  const blob = new Blob([data], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `${template.value.template_name || '随访模板'}.json`
+  link.click()
+  URL.revokeObjectURL(url)
+  ElMessage.success(t('template.exportSuccess'))
 }
 
 const getQuestionTypeText = (type: string) => {
-  const map = {
-    single: '单选',
-    multiple: '多选',
-    text: '文本',
-    scale: '评分',
-    number: '数字'
+  const map: Record<string, string> = {
+    single: t('template.typeSingle'),
+    multiple: t('template.typeMultiple'),
+    text: t('template.typeText'),
+    scale: t('template.typeScale'),
+    number: t('template.typeNumber')
   }
   return map[type] || type
 }
@@ -335,14 +353,14 @@ const getQuestionTypeText = (type: string) => {
     .template-info {
       h3 {
         margin: 0 0 10px 0;
-        color: #303133;
+        color: var(--color-text-primary);
       }
-      
+
       p {
-        color: #606266;
+        color: var(--color-text-secondary);
         margin-bottom: 15px;
       }
-      
+
       .el-tag {
         margin-right: 10px;
       }
@@ -351,46 +369,46 @@ const getQuestionTypeText = (type: string) => {
     .questions-preview {
       h4 {
         margin: 0 0 15px 0;
-        color: #303133;
+        color: var(--color-text-primary);
       }
-      
+
       .question-item {
         padding: 15px;
         margin-bottom: 15px;
-        background: #f5f7fa;
+        background: var(--color-bg-page);
         border-radius: 8px;
-        
+
         .question-header {
           display: flex;
           align-items: center;
           gap: 10px;
           margin-bottom: 10px;
-          
+
           .question-type {
             font-size: 12px;
-            color: #909399;
+            color: var(--color-text-tertiary);
           }
-          
+
           .question-score {
             font-size: 12px;
             color: #e6a23c;
           }
         }
-        
+
         .question-text {
           font-size: 15px;
-          color: #303133;
+          color: var(--color-text-primary);
           margin-bottom: 10px;
         }
-        
+
         .question-options {
           .option-item {
             padding: 5px 0;
             font-size: 14px;
-            color: #606266;
-            
+            color: var(--color-text-secondary);
+
             .option-score {
-              color: #909399;
+              color: var(--color-text-tertiary);
               font-size: 12px;
               margin-left: 5px;
             }
@@ -402,41 +420,41 @@ const getQuestionTypeText = (type: string) => {
     .scoring-preview {
       h4 {
         margin: 0 0 15px 0;
-        color: #303133;
+        color: var(--color-text-primary);
       }
-      
+
       .score-levels {
         .level-item {
           padding: 15px;
           margin-bottom: 10px;
-          background: #f5f7fa;
+          background: var(--color-bg-page);
           border-radius: 8px;
           border-left: 4px solid #409eff;
-          
+
           .level-header {
             display: flex;
             justify-content: space-between;
             margin-bottom: 8px;
-            
+
             .level-name {
               font-weight: 600;
-              color: #303133;
+              color: var(--color-text-primary);
             }
-            
+
             .level-range {
               color: #409eff;
             }
           }
-          
+
           .level-desc {
             font-size: 13px;
-            color: #606266;
+            color: var(--color-text-secondary);
             margin-bottom: 5px;
           }
-          
+
           .level-recommendation {
             font-size: 13px;
-            color: #909399;
+            color: var(--color-text-tertiary);
           }
         }
       }

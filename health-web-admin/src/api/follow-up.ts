@@ -13,6 +13,7 @@ export interface FollowUpTemplateInput {
 
 // 随访模板输出
 export interface FollowUpTemplateOutput {
+  id?: number
   template_name: string
   template_description: string
   disease_category: string
@@ -20,6 +21,7 @@ export interface FollowUpTemplateOutput {
   questions: FollowUpQuestion[]
   scoring_rule?: ScoringRule
   follow_up_advices?: FollowUpAdvice[]
+  createdAt?: string
 }
 
 export interface FollowUpQuestion {

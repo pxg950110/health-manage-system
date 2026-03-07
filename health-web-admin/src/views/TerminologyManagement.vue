@@ -524,12 +524,13 @@ function resetTerminologyForm() {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .terminology-management {
   padding: 24px;
   height: 100%;
   display: flex;
   flex-direction: column;
+  background: var(--color-bg-page);
 }
 
 .page-header {
@@ -539,12 +540,12 @@ function resetTerminologyForm() {
 .page-header h1 {
   font-size: 24px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
   margin: 0 0 8px 0;
 }
 
 .subtitle {
-  color: #6b7280;
+  color: var(--color-text-secondary);
   font-size: 14px;
   margin: 0;
 }
@@ -558,18 +559,18 @@ function resetTerminologyForm() {
 
 .category-panel {
   width: 280px;
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
 }
 
 .terminology-panel {
   flex: 1;
-  background: white;
+  background: var(--color-bg-elevated);
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -577,12 +578,12 @@ function resetTerminologyForm() {
 
 .panel-header {
   padding: 16px 20px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border-light);
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-primary);
 }
 
 .header-actions {
@@ -603,7 +604,7 @@ function resetTerminologyForm() {
 
 .node-count {
   font-size: 12px;
-  color: #9ca3af;
+  color: var(--color-text-tertiary);
 }
 
 .el-tree {
@@ -620,6 +621,6 @@ function resetTerminologyForm() {
   padding: 16px 20px;
   display: flex;
   justify-content: flex-end;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-border-light);
 }
 </style>

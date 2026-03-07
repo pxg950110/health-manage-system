@@ -253,7 +253,7 @@ const viewVisitDetail = (visit: OutpatientVisit) => {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .data-tabs {
   padding: 0 20px;
 }
@@ -272,7 +272,7 @@ const viewVisitDetail = (visit: OutpatientVisit) => {
 }
 
 .section-card p {
-  color: #606266;
+  color: var(--color-text-secondary);
   line-height: 1.6;
   margin: 0;
 }

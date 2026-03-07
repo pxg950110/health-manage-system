@@ -423,7 +423,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .followup-detail-page {
   padding: 0;
 }
@@ -442,7 +442,7 @@ onMounted(() => {
   gap: 24px;
   margin-bottom: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .followup-icon {
@@ -476,7 +476,7 @@ onMounted(() => {
   display: flex;
   gap: 16px;
   margin-bottom: 8px;
-  color: #606266;
+  color: var(--color-text-secondary);
 }
 
 .info-item {
@@ -502,14 +502,14 @@ onMounted(() => {
 .meta-item .label {
   display: block;
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
   margin-bottom: 4px;
 }
 
 .meta-item .value {
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .detail-descriptions {
@@ -525,7 +525,7 @@ onMounted(() => {
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: #f5f7fa;
+  background: var(--color-bg-page);
   border-radius: 12px;
 }
 
@@ -552,20 +552,20 @@ onMounted(() => {
 .vital-info .label {
   display: block;
   font-size: 12px;
-  color: #909399;
+  color: var(--color-text-tertiary);
   margin-bottom: 4px;
 }
 
 .vital-info .value {
   font-size: 20px;
   font-weight: 600;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .vital-info .unit {
   font-size: 12px;
   font-weight: 400;
-  color: #909399;
+  color: var(--color-text-tertiary);
   margin-left: 4px;
 }
 

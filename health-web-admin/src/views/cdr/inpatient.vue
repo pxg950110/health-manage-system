@@ -236,7 +236,7 @@ function getDischargeTypeColor(type: string): string {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .inpatient-list {
   padding: 0;
 }
@@ -253,20 +253,20 @@ function getDischargeTypeColor(type: string): string {
 
 .detail-section {
   margin: 20px 0;
-}
 
-.detail-section h4 {
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #303133;
-}
+  h4 {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
 
-.detail-section p {
-  padding: 12px;
-  background: #f5f7fa;
-  border-radius: 4px;
-  line-height: 1.6;
-  margin: 0;
+  p {
+    padding: 12px;
+    background: var(--color-bg-page);
+    border-radius: 4px;
+    line-height: 1.6;
+    margin: 0;
+  }
 }
 </style>

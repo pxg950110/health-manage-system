@@ -241,7 +241,7 @@ const formatMarkdown = (text: string) => {
     .result-content {
       margin-top: 16px;
       padding: 16px;
-      background: #f5f7fa;
+      background: var(--color-bg-page);
       border-radius: 4px;
       line-height: 1.8;
       max-height: 400px;
