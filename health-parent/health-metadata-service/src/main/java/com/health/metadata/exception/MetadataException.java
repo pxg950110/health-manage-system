@@ -31,7 +31,7 @@ public class MetadataException extends RuntimeException {
             ErrorCode errorCode,
             String message,
             HttpStatus httpStatus) {
-        this(errorCode, message, httpStatus, null);
+        this(errorCode, message, httpStatus, (Map<String, Object>) null);
     }
 
     public MetadataException(

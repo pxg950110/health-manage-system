@@ -1,48 +1,48 @@
-# Metadata Management System - Testing Guide
+# 元数据管理系统 - 测试指南
 
-**Date**: 2026-03-08
-**Purpose**: Comprehensive testing strategy and examples for the metadata management system
-
----
-
-## Table of Contents
-
-1. [Testing Strategy](#testing-strategy)
-2. [Backend Tests](#backend-tests)
-3. [Frontend Tests](#frontend-tests)
-4. [Integration Tests](#integration-tests)
-5. [E2E Tests](#e2e-tests)
-6. [Performance Tests](#performance-tests)
-7. [Test Coverage Goals](#test-coverage-goals)
+**日期**: 2026-03-08
+**目的**: 元数据管理系统的全面测试策略和示例
 
 ---
 
-## Testing Strategy
+## 目录
 
-### Pyramid Approach
+1. [测试策略](#测试策略)
+2. [后端测试](#后端测试)
+3. [前端测试](#前端测试)
+4. [集成测试](#集成测试)
+5. [端到端测试](#端到端测试)
+6. [性能测试](#性能测试)
+7. [测试覆盖率目标](#测试覆盖率目标)
+
+---
+
+## 测试策略
+
+### 金字塔方法
 
 ```
-        E2E Tests (5%)
+        E2E测试 (5%)
        /             \
-     Integration (15%)
+     集成测试 (15%)
     /                 \
-  Unit Tests (80%)
+  单元测试 (80%)
 ```
 
-**Rationale**:
-- **Unit tests (80%)**: Fast, isolated, catch bugs early
-- **Integration tests (15%)**: Verify component interactions
-- **E2E tests (5%)**: Critical user flows only
+**原理**:
+- **单元测试 (80%)**: 快速、隔离、早期捕获错误
+- **集成测试 (15%)**: 验证组件交互
+- **E2E测试 (5%)**: 仅关键用户流程
 
 ---
 
-## Backend Tests
+## 后端测试
 
-### Unit Tests
+### 单元测试
 
-#### 1. MetadataTableService Test
+#### 1. MetadataTableService测试
 
-**File**: `src/test/java/com/health/metadata/service/MetadataTableServiceTest.java`
+**文件**: `src/test/java/com/health/metadata/service/MetadataTableServiceTest.java`
 
 ```java
 package com.health.metadata.service;
@@ -71,7 +71,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-@DisplayName("MetadataTableService Tests")
+@DisplayName("MetadataTableService测试")
 class MetadataTableServiceTest {
 
     @Mock
@@ -88,9 +88,9 @@ class MetadataTableServiceTest {
     @BeforeEach
     void setUp() {
         validRequest = CreateMetadataTableRequest.builder()
-                .tableName("Patient Info")
+                .tableName("患者信息")
                 .tableCode("patient_info")
-                .tableComment("Patient demographic information")
+                .tableComment("患者人口统计信息")
                 .moduleCode("patient")
                 .dbTableName("tbl_patient_info")
                 .status("draft")
@@ -111,9 +111,9 @@ class MetadataTableServiceTest {
     }
 
     @Test
-    @DisplayName("Should create table successfully with valid request")
+    @DisplayName("应使用有效请求成功创建表")
     void shouldCreateTableSuccessfully() {
-        // Given
+        // 给定
         MetadataTable savedTable = new MetadataTable();
         savedTable.setId(1L);
         savedTable.setTableCode(validRequest.getTableCode());
@@ -125,10 +125,10 @@ class MetadataTableServiceTest {
         when(fieldRepository.save(any(MetadataField.class)))
                 .thenReturn(new MetadataField());
 
-        // When
+        // 当
         var result = tableService.createTable(validRequest);
 
-        // Then
+        // 则
         assertThat(result).isNotNull();
         assertThat(result.getTableCode()).isEqualTo(validRequest.getTableCode());
         verify(tableRepository).save(any(MetadataTable.class));
@@ -136,13 +136,13 @@ class MetadataTableServiceTest {
     }
 
     @Test
-    @DisplayName("Should throw exception when table code already exists")
+    @DisplayName("当表代码已存在时应抛出异常")
     void shouldThrowException_whenTableCodeExists() {
-        // Given
+        // 给定
         when(tableRepository.existsByTableCode(validRequest.getTableCode()))
                 .thenReturn(true);
 
-        // When & Then
+        // 当和则
         assertThatThrownBy(() -> tableService.createTable(validRequest))
                 .isInstanceOf(DuplicateTableCodeException.class)
                 .hasMessageContaining(validRequest.getTableCode());
@@ -151,9 +151,9 @@ class MetadataTableServiceTest {
     }
 
     @Test
-    @DisplayName("Should get table by id successfully")
+    @DisplayName("应成功通过id获取表")
     void shouldGetTableById() {
-        // Given
+        // 给定
         Long tableId = 1L;
         MetadataTable table = new MetadataTable();
         table.setId(tableId);
@@ -164,41 +164,41 @@ class MetadataTableServiceTest {
         when(fieldRepository.findByTableIdOrderBySortOrder(tableId))
                 .thenReturn(List.of());
 
-        // When
+        // 当
         var result = tableService.getTableById(tableId);
 
-        // Then
+        // 则
         assertThat(result).isNotNull();
         assertThat(result.getId()).isEqualTo(tableId);
         verify(tableRepository).findById(tableId);
     }
 
     @Test
-    @DisplayName("Should throw exception when table not found")
+    @DisplayName("当表未找到时应抛出异常")
     void shouldThrowException_whenTableNotFound() {
-        // Given
+        // 给定
         Long tableId = 999L;
         when(tableRepository.findById(tableId))
                 .thenReturn(Optional.empty());
 
-        // When & Then
+        // 当和则
         assertThatThrownBy(() -> tableService.getTableById(tableId))
                 .isInstanceOf(TableNotFoundException.class)
                 .hasMessageContaining(String.valueOf(tableId));
     }
 
     @Test
-    @DisplayName("Should update table successfully")
+    @DisplayName("应成功更新表")
     void shouldUpdateTable() {
-        // Given
+        // 给定
         Long tableId = 1L;
         MetadataTable existingTable = new MetadataTable();
         existingTable.setId(tableId);
         existingTable.setTableCode("patient_info");
-        existingTable.setTableName("Patient Info");
+        existingTable.setTableName("患者信息");
 
         CreateMetadataTableRequest updateRequest = CreateMetadataTableRequest.builder()
-                .tableName("Updated Patient Info")
+                .tableName("更新的患者信息")
                 .tableCode("patient_info")
                 .build();
 
@@ -209,33 +209,33 @@ class MetadataTableServiceTest {
         when(tableRepository.save(any(MetadataTable.class)))
                 .thenReturn(existingTable);
 
-        // When
+        // 当
         var result = tableService.updateTable(tableId, updateRequest);
 
-        // Then
+        // 则
         assertThat(result).isNotNull();
         verify(tableRepository).save(any(MetadataTable.class));
     }
 
     @Test
-    @DisplayName("Should delete table successfully")
+    @DisplayName("应成功删除表")
     void shouldDeleteTable() {
-        // Given
+        // 给定
         Long tableId = 1L;
         when(tableRepository.existsById(tableId)).thenReturn(true);
         doNothing().when(tableRepository).deleteById(tableId);
 
-        // When
+        // 当
         tableService.deleteTable(tableId);
 
-        // Then
+        // 则
         verify(tableRepository).deleteById(tableId);
     }
 
     @Test
-    @DisplayName("Should get statistics correctly")
+    @DisplayName("应正确获取统计信息")
     void shouldGetStatistics() {
-        // Given
+        // 给定
         List<MetadataTable> tables = List.of(
                 createTableWithStatus("draft"),
                 createTableWithStatus("published"),
@@ -245,10 +245,10 @@ class MetadataTableServiceTest {
 
         when(tableRepository.findAll()).thenReturn(tables);
 
-        // When
+        // 当
         var stats = tableService.getStatistics();
 
-        // Then
+        // 则
         assertThat(stats.getTotal()).isEqualTo(4);
         assertThat(stats.getDraft()).isEqualTo(1);
         assertThat(stats.getPublished()).isEqualTo(2);
@@ -263,9 +263,9 @@ class MetadataTableServiceTest {
 }
 ```
 
-#### 2. MetadataTableController Test
+#### 2. MetadataTableController测试
 
-**File**: `src/test/java/com/health/metadata/controller/MetadataTableControllerTest.java`
+**文件**: `src/test/java/com/health/metadata/controller/MetadataTableControllerTest.java`
 
 ```java
 package com.health.metadata.controller;
@@ -288,7 +288,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(MetadataTableController.class)
-@DisplayName("MetadataTableController Tests")
+@DisplayName("MetadataTableController测试")
 class MetadataTableControllerTest {
 
     @Autowired
@@ -301,11 +301,11 @@ class MetadataTableControllerTest {
     private MetadataTableService tableService;
 
     @Test
-    @DisplayName("Should create table and return 201")
+    @DisplayName("应创建表并返回201")
     void shouldCreateTable() throws Exception {
-        // Given
+        // 给定
         CreateMetadataTableRequest request = CreateMetadataTableRequest.builder()
-                .tableName("Test Table")
+                .tableName("测试表")
                 .tableCode("test_table")
                 .moduleCode("test")
                 .build();
@@ -317,7 +317,7 @@ class MetadataTableControllerTest {
 
         when(tableService.createTable(any())).thenReturn(response);
 
-        // When & Then
+        // 当和则
         mockMvc.perform(post("/api/metadata/tables")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
@@ -326,15 +326,15 @@ class MetadataTableControllerTest {
     }
 
     @Test
-    @DisplayName("Should return 400 when validation fails")
+    @DisplayName("验证失败时应返回400")
     void shouldReturn400_whenValidationFails() throws Exception {
-        // Given - invalid request (missing required fields)
+        // 给定 - 无效请求（缺少必填字段）
         CreateMetadataTableRequest request = CreateMetadataTableRequest.builder()
-                .tableName("") // Invalid: empty
-                .tableCode("invalid code!") // Invalid: contains spaces and special chars
+                .tableName("") // 无效：为空
+                .tableCode("无效代码！") // 无效：包含空格和特殊字符
                 .build();
 
-        // When & Then
+        // 当和则
         mockMvc.perform(post("/api/metadata/tables")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
@@ -342,9 +342,9 @@ class MetadataTableControllerTest {
     }
 
     @Test
-    @DisplayName("Should get table by id")
+    @DisplayName("应通过id获取表")
     void shouldGetTableById() throws Exception {
-        // Given
+        // 给定
         Long tableId = 1L;
         MetadataTableDTO table = MetadataTableDTO.builder()
                 .id(tableId)
@@ -353,7 +353,7 @@ class MetadataTableControllerTest {
 
         when(tableService.getTableById(tableId)).thenReturn(table);
 
-        // When & Then
+        // 当和则
         mockMvc.perform(get("/api/metadata/tables/{id}", tableId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.id").value(tableId))
@@ -361,23 +361,23 @@ class MetadataTableControllerTest {
     }
 
     @Test
-    @DisplayName("Should return 404 when table not found")
+    @DisplayName("表未找到时应返回404")
     void shouldReturn404_whenTableNotFound() throws Exception {
-        // Given
+        // 给定
         Long tableId = 999L;
         when(tableService.getTableById(tableId))
                 .thenThrow(new com.health.metadata.exception.TableNotFoundException(tableId));
 
-        // When & Then
+        // 当和则
         mockMvc.perform(get("/api/metadata/tables/{id}", tableId))
                 .andExpect(status().isNotFound());
     }
 }
 ```
 
-#### 3. Repository Layer Test
+#### 3. Repository层测试
 
-**File**: `src/test/java/com/health/metadata/repository/MetadataTableRepositoryTest.java`
+**文件**: `src/test/java/com/health/metadata/repository/MetadataTableRepositoryTest.java`
 
 ```java
 package com.health.metadata.repository;
@@ -397,7 +397,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 @ActiveProfiles("test")
-@DisplayName("MetadataTableRepository Tests")
+@DisplayName("MetadataTableRepository测试")
 class MetadataTableRepositoryTest {
 
     @Autowired
@@ -411,7 +411,7 @@ class MetadataTableRepositoryTest {
     @BeforeEach
     void setUp() {
         testTable = new MetadataTable();
-        testTable.setTableName("Test Table");
+        testTable.setTableName("测试表");
         testTable.setTableCode("test_table");
         testTable.setModuleCode("test");
         testTable.setStatus("draft");
@@ -419,44 +419,44 @@ class MetadataTableRepositoryTest {
     }
 
     @Test
-    @DisplayName("Should save table successfully")
+    @DisplayName("应成功保存表")
     void shouldSaveTable() {
-        // When
+        // 当
         MetadataTable saved = repository.save(testTable);
 
-        // Then
+        // 则
         assertThat(saved).isNotNull();
         assertThat(saved.getId()).isNotNull();
         assertThat(saved.getTableCode()).isEqualTo("test_table");
     }
 
     @Test
-    @DisplayName("Should find table by table code")
+    @DisplayName("应通过表代码查找表")
     void shouldFindByTableCode() {
-        // Given
+        // 给定
         entityManager.persist(testTable);
         entityManager.flush();
 
-        // When
+        // 当
         Optional<MetadataTable> found = repository.findByTableCode("test_table");
 
-        // Then
+        // 则
         assertThat(found).isPresent();
         assertThat(found.get().getTableCode()).isEqualTo("test_table");
     }
 
     @Test
-    @DisplayName("Should check if table code exists")
+    @DisplayName("应检查表代码是否存在")
     void shouldCheckIfExistsByTableCode() {
-        // Given
+        // 给定
         entityManager.persist(testTable);
         entityManager.flush();
 
-        // When
+        // 当
         boolean exists = repository.existsByTableCode("test_table");
         boolean notExists = repository.existsByTableCode("nonexistent");
 
-        // Then
+        // 则
         assertThat(exists).isTrue();
         assertThat(notExists).isFalse();
     }
@@ -465,13 +465,13 @@ class MetadataTableRepositoryTest {
 
 ---
 
-## Frontend Tests
+## 前端测试
 
-### Component Tests with Vitest
+### 使用Vitest的组件测试
 
-#### 1. FieldList Component Test
+#### 1. FieldList组件测试
 
-**File**: `src/components/metadata/__tests__/FieldList.spec.ts`
+**文件**: `src/components/metadata/__tests__/FieldList.spec.ts`
 
 ```typescript
 import { describe, it, expect, vi } from 'vitest'
@@ -480,7 +480,7 @@ import { ElTable, ElTag, ElButton } from 'element-plus'
 import FieldList from '../FieldList.vue'
 import type { MetadataField } from '@/api/metadata'
 
-describe('FieldList Component', () => {
+describe('FieldList组件', () => {
   const mockFields: MetadataField[] = [
     {
       id: 1,
@@ -500,7 +500,7 @@ describe('FieldList Component', () => {
     {
       id: 2,
       tableId: 1,
-      fieldName: 'Name',
+      fieldName: '姓名',
       fieldCode: 'name',
       fieldType: 'String',
       dbType: 'VARCHAR',
@@ -515,7 +515,7 @@ describe('FieldList Component', () => {
     }
   ]
 
-  it('should render field list correctly', () => {
+  it('应正确渲染字段列表', () => {
     const wrapper = mount(FieldList, {
       props: {
         fields: mockFields
@@ -525,15 +525,15 @@ describe('FieldList Component', () => {
       }
     })
 
-    // Check if table is rendered
+    // 检查表格是否已渲染
     expect(wrapper.findComponent(ElTable).exists()).toBe(true)
 
-    // Check if all fields are rendered
+    // 检查所有字段是否已渲染
     const rows = wrapper.findAll('.field-row')
     expect(rows.length).toBe(mockFields.length)
   })
 
-  it('should emit edit event when edit button clicked', async () => {
+  it('点击编辑按钮时应发出编辑事件', async () => {
     const wrapper = mount(FieldList, {
       props: {
         fields: mockFields,
@@ -544,15 +544,15 @@ describe('FieldList Component', () => {
       }
     })
 
-    // Click edit button on first field
+    // 点击第一个字段的编辑按钮
     await wrapper.findAll('.edit-btn')[0].trigger('click')
 
-    // Verify event emission
+    // 验证事件发出
     expect(wrapper.emitted('edit')).toBeTruthy()
     expect(wrapper.emitted('edit')![0]).toEqual([mockFields[0]])
   })
 
-  it('should emit delete event when delete button clicked', async () => {
+  it('点击删除按钮时应发出删除事件', async () => {
     const wrapper = mount(FieldList, {
       props: {
         fields: mockFields,
@@ -563,15 +563,15 @@ describe('FieldList Component', () => {
       }
     })
 
-    // Click delete button on non-system field
+    // 点击非系统字段的删除按钮
     await wrapper.findAll('.delete-btn')[1].trigger('click')
 
-    // Verify event emission
+    // 验证事件发出
     expect(wrapper.emitted('delete')).toBeTruthy()
     expect(wrapper.emitted('delete')![0]).toEqual([mockFields[1]])
   })
 
-  it('should disable delete button for system fields', () => {
+  it('系统字段的删除按钮应被禁用', () => {
     const wrapper = mount(FieldList, {
       props: {
         fields: mockFields,
@@ -582,12 +582,12 @@ describe('FieldList Component', () => {
       }
     })
 
-    // Find delete button for system field (first field)
+    // 查找系统字段（第一个字段）的删除按钮
     const deleteButtons = wrapper.findAll('.delete-btn')
     expect(deleteButtons[0].attributes('disabled')).toBeDefined()
   })
 
-  it('should not show action columns when readonly', () => {
+  it('只读模式不应显示操作列', () => {
     const wrapper = mount(FieldList, {
       props: {
         fields: mockFields,
@@ -598,15 +598,15 @@ describe('FieldList Component', () => {
       }
     })
 
-    // Action column should not be visible
+    // 操作列不应可见
     expect(wrapper.find('.action-column').exists()).toBe(false)
   })
 })
 ```
 
-#### 2. useTableForm Composable Test
+#### 2. useTableForm组合式API测试
 
-**File**: `src/composables/metadata/__tests__/useTableForm.spec.ts`
+**文件**: `src/composables/metadata/__tests__/useTableForm.spec.ts`
 
 ```typescript
 import { describe, it, expect, vi, beforeEach } from 'vitest'
@@ -623,12 +623,12 @@ vi.mock('@/api/metadata', () => ({
   }
 }))
 
-describe('useTableForm Composable', () => {
+describe('useTableForm组合式API', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  it('should initialize with default values', () => {
+  it('应使用默认值初始化', () => {
     const { tableData, mode, loading, saving } = useTableForm({
       mode: 'create'
     })
@@ -640,13 +640,13 @@ describe('useTableForm Composable', () => {
     expect(saving.value).toBe(false)
   })
 
-  it('should load table data for edit mode', async () => {
+  it('编辑模式应加载表数据', async () => {
     const mockTable = {
       id: 1,
-      tableName: 'Test Table',
+      tableName: '测试表',
       tableCode: 'test_table',
       status: 'draft',
-      // ... other fields
+      // ... 其他字段
     }
 
     const mockFields = [
@@ -665,15 +665,15 @@ describe('useTableForm Composable', () => {
     await loadTableData()
 
     expect(tableData.value.id).toBe(1)
-    expect(tableData.value.tableName).toBe('Test Table')
+    expect(tableData.value.tableName).toBe('测试表')
     expect(fields.value.length).toBe(2)
   })
 
-  it('should create table successfully', async () => {
+  it('应成功创建表', async () => {
     const mockResult = {
       id: 1,
       tableCode: 'new_table',
-      tableName: 'New Table'
+      tableName: '新表'
     }
 
     vi.mocked(metadataApi.metadataApi.createTable).mockResolvedValue(mockResult as any)
@@ -682,7 +682,7 @@ describe('useTableForm Composable', () => {
       mode: 'create'
     })
 
-    tableData.value.tableName = 'New Table'
+    tableData.value.tableName = '新表'
     tableData.value.tableCode = 'new_table'
     tableData.value.moduleCode = 'test'
 
@@ -692,23 +692,23 @@ describe('useTableForm Composable', () => {
     expect(result?.tableCode).toBe('new_table')
     expect(metadataApi.metadataApi.createTable).toHaveBeenCalledWith(
       expect.objectContaining({
-        tableName: 'New Table',
+        tableName: '新表',
         tableCode: 'new_table'
       })
     )
   })
 
-  it('should validate required fields before save', async () => {
+  it('保存前应验证必填字段', async () => {
     const { tableData, saveTable, tableFormRef } = useTableForm({
       mode: 'create'
     })
 
-    // Mock form validation to fail
+    // 模拟表单验证失败
     tableFormRef.value = {
-      validate: vi.fn().mockRejectedValue(new Error('Validation failed'))
+      validate: vi.fn().mockRejectedValue(new Error('验证失败'))
     } as any
 
-    tableData.value.tableName = '' // Missing required field
+    tableData.value.tableName = '' // 缺少必填字段
 
     const result = await saveTable()
 
@@ -720,11 +720,11 @@ describe('useTableForm Composable', () => {
 
 ---
 
-## Integration Tests
+## 集成测试
 
-### API Integration Test
+### API集成测试
 
-**File**: `src/test/java/com/health/metadata/integration/MetadataTableIntegrationTest.java`
+**文件**: `src/test/java/com/health/metadata/integration/MetadataTableIntegrationTest.java`
 
 ```java
 package com.health.metadata.integration;
@@ -748,7 +748,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 @Transactional
-@DisplayName("Metadata Table Integration Tests")
+@DisplayName("元数据表集成测试")
 class MetadataTableIntegrationTest {
 
     @Autowired
@@ -758,11 +758,11 @@ class MetadataTableIntegrationTest {
     private ObjectMapper objectMapper;
 
     @Test
-    @DisplayName("Should create table and retrieve it")
+    @DisplayName("应创建表并检索它")
     void shouldCreateAndRetrieveTable() throws Exception {
-        // Create table
+        // 创建表
         CreateMetadataTableRequest request = CreateMetadataTableRequest.builder()
-                .tableName("Integration Test Table")
+                .tableName("集成测试表")
                 .tableCode("integration_test_table")
                 .moduleCode("test")
                 .dbTableName("tbl_integration_test")
@@ -780,24 +780,24 @@ class MetadataTableIntegrationTest {
                 .getResponse()
                 .getContentAsString();
 
-        // Extract ID from response
+        // 从响应中提取ID
         Long tableId = objectMapper.readTree(createResponse)
                 .get("data").get("id").asLong();
 
-        // Retrieve the created table
+        // 检索创建的表
         mockMvc.perform(get("/api/metadata/tables/{id}", tableId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.id").value(tableId))
                 .andExpect(jsonPath("$.data.tableCode").value("integration_test_table"))
-                .andExpect(jsonPath("$.data.tableName").value("Integration Test Table"));
+                .andExpect(jsonPath("$.data.tableName").value("集成测试表"));
     }
 
     @Test
-    @DisplayName("Should update table successfully")
+    @DisplayName("应成功更新表")
     void shouldUpdateTable() throws Exception {
-        // Create table first
+        // 首先创建表
         CreateMetadataTableRequest createRequest = CreateMetadataTableRequest.builder()
-                .tableName("Original Name")
+                .tableName("原始名称")
                 .tableCode("update_test_table")
                 .moduleCode("test")
                 .build();
@@ -812,9 +812,9 @@ class MetadataTableIntegrationTest {
         Long tableId = objectMapper.readTree(createResponse)
                 .get("data").get("id").asLong();
 
-        // Update table
+        // 更新表
         CreateMetadataTableRequest updateRequest = CreateMetadataTableRequest.builder()
-                .tableName("Updated Name")
+                .tableName("更新名称")
                 .tableCode("update_test_table")
                 .moduleCode("test")
                 .build();
@@ -823,20 +823,20 @@ class MetadataTableIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(updateRequest)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.tableName").value("Updated Name"));
+                .andExpect(jsonPath("$.data.tableName").value("更新名称"));
 
-        // Verify update
+        // 验证更新
         mockMvc.perform(get("/api/metadata/tables/{id}", tableId))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.tableName").value("Updated Name"));
+                .andExpect(jsonPath("$.data.tableName").value("更新名称"));
     }
 
     @Test
-    @DisplayName("Should delete table successfully")
+    @DisplayName("应成功删除表")
     void shouldDeleteTable() throws Exception {
-        // Create table first
+        // 首先创建表
         CreateMetadataTableRequest request = CreateMetadataTableRequest.builder()
-                .tableName("Delete Test")
+                .tableName("删除测试")
                 .tableCode("delete_test_table")
                 .moduleCode("test")
                 .build();
@@ -851,11 +851,11 @@ class MetadataTableIntegrationTest {
         Long tableId = objectMapper.readTree(createResponse)
                 .get("data").get("id").asLong();
 
-        // Delete table
+        // 删除表
         mockMvc.perform(delete("/api/metadata/tables/{id}", tableId))
                 .andExpect(status().isOk());
 
-        // Verify deletion
+        // 验证删除
         mockMvc.perform(get("/api/metadata/tables/{id}", tableId))
                 .andExpect(status().isNotFound());
     }
@@ -864,18 +864,18 @@ class MetadataTableIntegrationTest {
 
 ---
 
-## E2E Tests with Playwright/Cypress
+## 使用Playwright/Cypress的端到端测试
 
-### User Flow Tests
+### 用户流程测试
 
-**File**: `tests/e2e/metadata.spec.ts`
+**文件**: `tests/e2e/metadata.spec.ts`
 
 ```typescript
 import { test, expect } from '@playwright/test'
 
-test.describe('Metadata Management E2E', () => {
+test.describe('元数据管理E2E', () => {
   test.beforeEach(async ({ page }) => {
-    // Login
+    // 登录
     await page.goto('/login')
     await page.fill('[data-testid="username"]', 'admin')
     await page.fill('[data-testid="password"]', 'admin123')
@@ -883,146 +883,146 @@ test.describe('Metadata Management E2E', () => {
     await expect(page).toHaveURL('/dashboard')
   })
 
-  test('should create new table end-to-end', async ({ page }) => {
-    // Navigate to table management
+  test('应端到端创建新表', async ({ page }) => {
+    // 导航到表管理
     await page.click('[data-testid="metadata-menu-item"]')
     await page.click('[data-testid="table-structure-link"]')
     await expect(page).toHaveURL('/settings/table-structure')
 
-    // Click create button
+    // 点击创建按钮
     await page.click('[data-testid="create-table-btn"]')
     await expect(page).toHaveURL('/settings/table-structure/create')
 
-    // Fill form
-    await page.fill('[data-testid="table-name-input"]', 'E2E Test Table')
+    // 填写表单
+    await page.fill('[data-testid="table-name-input"]', 'E2E测试表')
     await page.fill('[data-testid="table-code-input"]', 'e2e_test_table')
     await page.selectOption('[data-testid="module-select"]', 'patient')
-    await page.fill('[data-testid="table-comment-input"]', 'Created by E2E test')
+    await page.fill('[data-testid="table-comment-input"]', '由E2E测试创建')
 
-    // Add field
+    // 添加字段
     await page.click('[data-testid="add-field-btn"]')
-    await page.fill('[data-testid="field-name-input"]', 'Test Field')
+    await page.fill('[data-testid="field-name-input"]', '测试字段')
     await page.fill('[data-testid="field-code-input"]', 'test_field')
     await page.selectOption('[data-testid="field-type-select"]', 'String')
     await page.click('[data-testid="save-field-btn"]')
 
-    // Save table
+    // 保存表
     await page.click('[data-testid="save-table-btn"]')
 
-    // Verify success message
+    // 验证成功消息
     await expect(page.locator('.el-message--success')).toBeVisible()
 
-    // Verify redirect to detail page
+    // 验证重定向到详情页
     await expect(page).toHaveURL(/\/settings\/table-structure\/detail\/\d+/)
-    await expect(page.locator('text=E2E Test Table')).toBeVisible()
+    await expect(page.locator('text=E2E测试表')).toBeVisible()
   })
 
-  test('should edit existing table', async ({ page }) => {
-    // Navigate to existing table
+  test('应编辑现有表', async ({ page }) => {
+    // 导航到现有表
     await page.goto('/settings/table-structure/detail/1')
 
-    // Click edit button
+    // 点击编辑按钮
     await page.click('[data-testid="edit-table-btn"]')
     await expect(page).toHaveURL('/settings/table-structure/edit/1')
 
-    // Modify table name
-    await page.fill('[data-testid="table-name-input"]', 'Updated Table Name')
+    // 修改表名
+    await page.fill('[data-testid="table-name-input"]', '更新的表名')
     await page.click('[data-testid="save-table-btn"]')
 
-    // Verify update
-    await expect(page.locator('text=Updated Table Name')).toBeVisible()
+    // 验证更新
+    await expect(page.locator('text=更新的表名')).toBeVisible()
   })
 
-  test('should delete table with confirmation', async ({ page }) => {
-    // Create a test table first
-    // ... (create table code)
+  test('应确认删除表', async ({ page }) => {
+    // 首先创建一个测试表
+    // ... (创建表代码)
 
-    // Navigate to table list
+    // 导航到表列表
     await page.goto('/settings/table-structure')
 
-    // Click delete button on the test table
+    // 点击测试表的删除按钮
     await page.click('[data-testid="delete-table-1"]')
 
-    // Confirm deletion in dialog
+    // 在对话框中确认删除
     await expect(page.locator('.el-message-box')).toBeVisible()
     await page.click('.el-message-box__btnprimary')
 
-    // Verify success message
+    // 验证成功消息
     await expect(page.locator('.el-message--success')).toBeVisible()
 
-    // Verify table is removed from list
-    await expect(page.locator('text=Test Table')).not.toBeVisible()
+    // 验证表已从列表中移除
+    await expect(page.locator('text=测试表')).not.toBeVisible()
   })
 
-  test('should import database table', async ({ page }) => {
+  test('应导入数据库表', async ({ page }) => {
     await page.goto('/settings/table-structure')
 
-    // Open import dialog
+    // 打开导入对话框
     await page.click('[data-testid="import-table-btn"]')
     await expect(page.locator('.el-dialog')).toBeVisible()
 
-    // Select tables from list
+    // 从列表中选择表
     await page.check('[data-testid="table-checkbox-tbl_patient"]')
     await page.check('[data-testid="table-checkbox-tbl_doctor"]')
 
-    // Click import button
+    // 点击导入按钮
     await page.click('[data-testid="confirm-import-btn"]')
 
-    // Wait for import to complete
+    // 等待导入完成
     await expect(page.locator('[data-testid="import-progress"]')).toBeHidden()
     await expect(page.locator('.el-message--success')).toBeVisible()
 
-    // Verify imported tables appear in list
+    // 验证导入的表出现在列表中
     await expect(page.locator('text=tbl_patient')).toBeVisible()
     await expect(page.locator('text=tbl_doctor')).toBeVisible()
   })
 
-  test('should handle validation errors', async ({ page }) => {
+  test('应处理验证错误', async ({ page }) => {
     await page.goto('/settings/table-structure/create')
 
-    // Try to save without required fields
+    // 尝试保存没有必填字段
     await page.click('[data-testid="save-table-btn"]')
 
-    // Verify validation errors
+    // 验证验证错误
     await expect(page.locator('text=请输入表名称')).toBeVisible()
     await expect(page.locator('text=请输入表编码')).toBeVisible()
   })
 
-  test('should search and filter tables', async ({ page }) => {
+  test('应搜索和过滤表', async ({ page }) => {
     await page.goto('/settings/table-structure')
 
-    // Search by keyword
+    // 按关键词搜索
     await page.fill('[data-testid="search-input"]', 'patient')
     await page.click('[data-testid="search-btn"]')
 
-    // Verify filtered results
+    // 验证过滤结果
     await expect(page.locator('.el-table__row').first()).toBeVisible()
     const rows = await page.locator('.el-table__row').count()
     expect(rows).toBeGreaterThan(0)
 
-    // Filter by status
+    // 按状态过滤
     await page.selectOption('[data-testid="status-filter"]', 'published')
     await page.click('[data-testid="search-btn"]')
 
-    // Verify status filter applied
-    // ... (assertions)
+    // 验证状态过滤器已应用
+    // ... (断言)
   })
 })
 ```
 
 ---
 
-## Performance Tests
+## 性能测试
 
-### Load Testing with JMeter
+### 使用JMeter进行负载测试
 
-**Test Plan**: `performance-tests/metadata-api-load-test.jmx`
+**测试计划**: `performance-tests/metadata-api-load-test.jmx`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <jmeterTestPlan version="1.2" properties="5.0">
   <hashTree>
-    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Metadata API Load Test">
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="元数据API负载测试">
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments">
         <collectionProp name="Arguments.arguments">
           <elementProp name="BASE_URL" elementType="Argument">
@@ -1033,29 +1033,29 @@ test.describe('Metadata Management E2E', () => {
       </elementProp>
     </TestPlan>
     <hashTree>
-      <!-- Thread Group: 100 users, ramp-up 10s, duration 60s -->
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="User Group">
+      <!-- 线程组：100个用户，10秒启动时间，持续时间60秒 -->
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="用户组">
         <stringProp name="ThreadGroup.num_threads">100</stringProp>
         <stringProp name="ThreadGroup.ramp_time">10</stringProp>
         <stringProp name="ThreadGroup.duration">60</stringProp>
       </ThreadGroup>
       <hashTree>
-        <!-- Get All Tables -->
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get All Tables">
+        <!-- 获取所有表 -->
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="获取所有表">
           <stringProp name="HTTPSampler.domain">${BASE_URL}</stringProp>
           <stringProp name="HTTPSampler.path">/metadata/tables</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
         </HTTPSamplerProxy>
 
-        <!-- Create Table -->
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Create Table">
+        <!-- 创建表 -->
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="创建表">
           <stringProp name="HTTPSampler.domain">${BASE_URL}</stringProp>
           <stringProp name="HTTPSampler.path">/metadata/tables</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
             <collectionProp name="Arguments.arguments">
               <elementProp name="" elementType="HTTPArgument">
-                <stringProp name="Argument.value">{"tableName":"Load Test Table","tableCode":"load_test_${__counter(FALSE)}","moduleCode":"test"}</stringProp>
+                <stringProp name="Argument.value">{"tableName":"负载测试表","tableCode":"load_test_${__counter(FALSE)}","moduleCode":"test"}</stringProp>
                 <stringProp name="Argument.metadata">true</stringProp>
               </elementProp>
             </collectionProp>
@@ -1069,142 +1069,142 @@ test.describe('Metadata Management E2E', () => {
 
 ---
 
-## Test Coverage Goals
+## 测试覆盖率目标
 
-### Minimum Coverage Requirements
+### 最低覆盖率要求
 
-| Layer | Line Coverage | Branch Coverage |
-|-------|--------------|-----------------|
-| Controllers | 90% | 80% |
-| Services | 95% | 85% |
-| Repositories | 80% | 70% |
-| DTOs | 70% | 60% |
-| Vue Components | 80% | 70% |
-| Composables | 90% | 80% |
-| Utils | 95% | 90% |
+| 层次 | 行覆盖率 | 分支覆盖率 |
+|------|----------|------------|
+| 控制器 | 90% | 80% |
+| 服务 | 95% | 85% |
+| 仓库 | 80% | 70% |
+| DTO | 70% | 60% |
+| Vue组件 | 80% | 70% |
+| 组合式API | 90% | 80% |
+| 工具类 | 95% | 90% |
 
-### Coverage Report Generation
+### 覆盖率报告生成
 
-**Backend (JaCoCo)**:
+**后端 (JaCoCo)**:
 ```bash
 mvn clean test jacoco:report
 ```
 
-**Frontend (Vitest)**:
+**前端 (Vitest)**:
 ```bash
 npm run test:coverage
 ```
 
 ---
 
-## Test Execution
+## 测试执行
 
-### Run All Tests
+### 运行所有测试
 
 ```bash
-# Backend
+# 后端
 mvn test
 
-# Frontend
+# 前端
 npm run test
 
 # E2E
 npm run test:e2e
 
-# Performance
+# 性能
 cd performance-tests
 ./run-load-test.sh
 ```
 
-### CI/CD Integration
+### CI/CD集成
 
 **GitHub Actions**: `.github/workflows/test.yml`
 
 ```yaml
-name: Test Suite
+name: 测试套件
 
 on: [push, pull_request]
 
 jobs:
-  backend-tests:
+  后端测试:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - name: Set up JDK 17
+      - name: 设置JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
-      - name: Run tests
+      - name: 运行测试
         run: mvn test
-      - name: Generate coverage
+      - name: 生成覆盖率
         run: mvn jacoco:report
-      - name: Upload coverage
+      - name: 上传覆盖率
         uses: codecov/codecov-action@v3
 
-  frontend-tests:
+  前端测试:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - name: Setup Node.js
+      - name: 设置Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '18'
-      - name: Install dependencies
+      - name: 安装依赖
         run: npm ci
         working-directory: ./health-web-admin
-      - name: Run tests
+      - name: 运行测试
         run: npm run test:coverage
         working-directory: ./health-web-admin
 ```
 
 ---
 
-## Test Data Management
+## 测试数据管理
 
-### Test Data Fixtures
+### 测试数据固件
 
-**File**: `src/test/resources/fixtures/test-data.sql`
+**文件**: `src/test/resources/fixtures/test-data.sql`
 
 ```sql
--- Insert test data
+-- 插入测试数据
 INSERT INTO sys_metadata_table (table_name, table_code, module_code, status) VALUES
-('Test Table 1', 'test_table_1', 'test', 'draft'),
-('Test Table 2', 'test_table_2', 'test', 'published'),
-('Test Table 3', 'test_table_3', 'test', 'archived');
+('测试表1', 'test_table_1', 'test', 'draft'),
+('测试表2', 'test_table_2', 'test', 'published'),
+('测试表3', 'test_table_3', 'test', 'archived');
 
 INSERT INTO sys_metadata_field (table_id, field_name, field_code, field_type, db_type) VALUES
 (1, 'ID', 'id', 'Long', 'BIGINT'),
-(1, 'Name', 'name', 'String', 'VARCHAR');
+(1, '姓名', 'name', 'String', 'VARCHAR');
 ```
 
 ---
 
-## Best Practices
+## 最佳实践
 
-1. **Test Naming**: Use `should...when...` pattern
-2. **AAA Pattern**: Arrange, Act, Assert
-3. **One Assertion Per Test**: Keep tests focused
-4. **Test Independence**: No dependencies between tests
-5. **Mock External Dependencies**: Don't call real APIs
-6. **Use Test Profiles**: Separate test from production data
-7. **Clean Up**: Reset state after each test
-8. **Descriptive Messages**: Help debug failures
+1. **测试命名**: 使用`should...when...`模式
+2. **AAA模式**: 安排、执行、断言
+3. **每个测试一个断言**: 保持测试专注
+4. **测试独立性**: 测试间无依赖
+5. **模拟外部依赖**: 不调用真实API
+6. **使用测试配置文件**: 将测试与生产数据分离
+7. **清理**: 每个测试后重置状态
+8. **描述性消息**: 帮助调试失败
 
 ---
 
-## Summary
+## 总结
 
-This testing guide provides:
-- ✅ Unit tests for services, controllers, repositories
-- ✅ Component tests for Vue components and composables
-- ✅ Integration tests for API endpoints
-- ✅ E2E tests for critical user flows
-- ✅ Performance tests for load testing
-- ✅ Coverage targets and CI/CD integration
+本测试指南提供：
+- ✅ 服务、控制器、仓库的单元测试
+- ✅ Vue组件和组合式API的组件测试
+- ✅ API端点的集成测试
+- ✅ 关键用户流程的E2E测试
+- ✅ 负载测试的性能测试
+- ✅ 覆盖率目标和CI/CD集成
 
-**Next Steps**:
-1. Implement unit tests for all services
-2. Add component tests for critical UI components
-3. Set up E2E test pipeline
-4. Configure coverage reporting in CI/CD
-5. Establish minimum coverage thresholds
+**下一步**:
+1. 为所有服务实现单元测试
+2. 为关键UI组件添加组件测试
+3. 设置E2E测试管道
+4. 在CI/CD中配置覆盖率报告
+5. 建立最低覆盖率阈值

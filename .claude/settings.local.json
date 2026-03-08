@@ -175,7 +175,14 @@
       "Bash(powershell.exe:*)",
       "mcp__chrome-devtools__get_console_message",
       "mcp__chrome-devtools__get_network_request",
-      "Bash(npm run type-check:*)"
+      "Bash(npm run type-check:*)",
+      "Bash(REFRESH_TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsInR5cGUiOiJyZWZyZXNoIiwiaWF0IjoxNzcyOTY1OTI2LCJleHAiOjE3NzM1NzA3MjZ9.YZNRK0DdoK2DARe9TJDZGeUvyRCG5k6NL7O-T6lFs6DhMyX5802LBcuBr0xZ5RLlJW1vZqGY-D7hpaVL2JVOAQ\")",
+      "Bash(ACCESS_TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySWQiOjQsImVtYWlsIjoiYWRtaW5AaGVhbHRoLmxvY2FsIiwidXNlcm5hbWUiOiJhZG1pbiIsImlhdCI6MTc3Mjk2NTk0MCwiZXhwIjoxNzczMDUyMzQwfQ.rtOjhlWPluyD4UY9j_2Q3Pg0cqPyYvM9asZE8kdewDJt16TJL8I47Hjf9bqEtr0kj7OXH8n3exCmQizdX5a3Zw\")",
+      "Bash(move METADATA_SYSTEM_DESIGN_REVIEW.md docsmetadata-system )",
+      "Bash(move:*)",
+      "Bash(move METADATA_SYSTEM_IMPLEMENTATION_SUMMARY.md docsmetadata-system )",
+      "Bash(设计 \")",
+      "Bash(元数据 \")"
     ]
   }
 }

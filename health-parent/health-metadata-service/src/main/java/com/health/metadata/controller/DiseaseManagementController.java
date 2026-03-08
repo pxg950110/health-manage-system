@@ -114,7 +114,7 @@ public class DiseaseManagementController {
     public Result<Void> deleteDiseaseDefinition(
             @Parameter(description = "专病ID") @PathVariable Long id) {
         diseaseManagementService.deleteDiseaseDefinition(id);
-        return Result.success("删除成功");
+        return Result.success();
     }
 
     // ============================================================================
@@ -271,6 +271,6 @@ public class DiseaseManagementController {
     public Result<Void> deleteIndicatorDefinition(
             @Parameter(description = "指标ID") @PathVariable Long id) {
         diseaseManagementService.deleteIndicatorDefinition(id);
-        return Result.success("删除成功");
+        return Result.success();
     }
 }

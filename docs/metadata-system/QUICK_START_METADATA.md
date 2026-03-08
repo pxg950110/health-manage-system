@@ -1,13 +1,13 @@
-# Metadata Management System - Developer Quick Start
+# 元数据管理系统 - 开发者快速入门
 
-**Last Updated**: 2026-03-08
-**Version**: 1.1 (With Critical Improvements)
+**最后更新**: 2026-03-08
+**版本**: 1.1（包含关键改进）
 
 ---
 
-## 🚀 Quick Start
+## 🚀 快速入门
 
-### For Frontend Developers
+### 前端开发者
 
 ```bash
 cd health-web-admin
@@ -15,44 +15,44 @@ npm install
 npm run dev
 ```
 
-Navigate to: `http://localhost:5173/settings/table-structure`
+访问: `http://localhost:5173/settings/table-structure`
 
-### For Backend Developers
+### 后端开发者
 
 ```bash
 cd health-parent/health-metadata-service
 mvn spring-boot:run
 ```
 
-API Base URL: `http://localhost:8089/api`
+API 基础URL: `http://localhost:8089/api`
 
 ---
 
-## 📁 Key Files Reference
+## 📁 关键文件参考
 
-### Frontend
+### 前端
 
 ```
 src/
 ├── views/
-│   ├── TableStructureManagement.vue     # Main list page
-│   └── table-structure/detail.vue        # Detail view
+│   ├── TableStructureManagement.vue     # 主列表页面
+│   └── table-structure/detail.vue        # 详情视图
 ├── components/metadata/
-│   ├── TableDesigner.vue                 # Main designer
-│   ├── FieldList.vue                     # Field grid
-│   └── FieldEditForm.vue                 # Field CRUD
+│   ├── TableDesigner.vue                 # 主设计器
+│   ├── FieldList.vue                     # 字段网格
+│   └── FieldEditForm.vue                 # 字段CRUD
 ├── composables/metadata/
-│   ├── useTableList.ts                   # List logic
-│   ├── useTableForm.ts                   # Form logic
-│   └── useErrorHandler.ts               # Error handling ✨ NEW
+│   ├── useTableList.ts                   # 列表逻辑
+│   ├── useTableForm.ts                   # 表单逻辑
+│   └── useErrorHandler.ts               # 错误处理 ✨ 新增
 ├── api/
-│   └── metadata.ts                       # API client
+│   └── metadata.ts                       # API客户端
 └── utils/
-    ├── errorHandler.ts                   # Error handler ✨ NEW
-    └── statusHelper.ts                   # Status utilities ✨ NEW
+    ├── errorHandler.ts                   # 错误处理器 ✨ 新增
+    └── statusHelper.ts                   # 状态工具 ✨ 新增
 ```
 
-### Backend
+### 后端
 
 ```
 src/main/java/com/health/metadata/
@@ -66,7 +66,7 @@ src/main/java/com/health/metadata/
 ├── repository/
 │   ├── MetadataTableRepository.java
 │   └── MetadataFieldRepository.java
-└── exception/                           # ✨ NEW
+└── exception/                           # ✨ 新增
     ├── MetadataException.java
     ├── ErrorCode.java
     ├── TableNotFoundException.java
@@ -75,31 +75,31 @@ src/main/java/com/health/metadata/
 
 ---
 
-## 🎯 Common Tasks
+## 🎯 常见任务
 
-### Add a New Metadata Field Type
+### 添加新的元数据字段类型
 
-**Backend (1-3)**
+**后端 (1-3)**
 ```java
-// Update FieldType enum or add to database
+// 更新FieldType枚举或添加到数据库
 CREATE_METADATA_FIELD_REQUEST request = CreateMetadataFieldRequest.builder()
     .fieldName("New Field")
     .fieldCode("new_field")
-    .fieldType("CustomType")  // Your new type
+    .fieldType("CustomType")  // 您的新类型
     .dbType("CUSTOM_TYPE")
     .build();
 ```
 
-**Frontend (4)**
+**前端 (4)**
 ```typescript
-// Add to fieldTypeOptions in FieldEditForm.vue
+// 添加到FieldEditForm.vue中的fieldTypeOptions
 const fieldTypeOptions = [
-  // ... existing types
+  // ... 现有类型
   { label: 'Custom Type', value: 'CustomType' }
 ]
 ```
 
-### Handle API Errors
+### 处理API错误
 
 ```typescript
 import { handleError } from '@/utils/errorHandler'
@@ -114,7 +114,7 @@ try {
 }
 ```
 
-### Create Custom Exception
+### 创建自定义异常
 
 ```java
 public class CustomMetadataException extends MetadataException {
@@ -131,31 +131,31 @@ public class CustomMetadataException extends MetadataException {
 
 ---
 
-## 🔧 Error Handling Guide
+## 🔧 错误处理指南
 
-### Frontend Error Types
+### 前端错误类型
 
 ```typescript
 import { ErrorType, ErrorCode } from '@/utils/errorHandler'
 
-// Usage in components
+// 在组件中使用
 const { captureError } = useErrorHandler('MyComponent')
 
 try {
   await riskyOperation()
 } catch (error) {
-  captureError(error)  // Automatically shows notification
+  captureError(error)  // 自动显示通知
 }
 ```
 
-### Backend Error Codes
+### 后端错误代码
 
 ```java
-// In services
+// 在服务中
 throw new TableNotFoundException(tableId);
 
-// Automatically handled by GlobalExceptionHandler
-// Returns: {
+// 由GlobalExceptionHandler自动处理
+// 返回: {
 //   code: 4010,
 //   message: "Table not found: 1",
 //   data: { tableId: 1 }
@@ -164,67 +164,67 @@ throw new TableNotFoundException(tableId);
 
 ---
 
-## 📊 Database Queries
+## 📊 数据库查询
 
-### Common Query Patterns
+### 常见查询模式
 
 ```sql
--- Get active tables by module (optimized with index)
+-- 按模块获取活动表（使用索引优化）
 SELECT * FROM sys_metadata_table
 WHERE module_code = 'patient'
   AND status = 'published'
   AND is_deleted = false;
 
--- Full-text search (requires pg_trgm)
+-- 全文搜索（需要pg_trgm）
 SELECT * FROM sys_metadata_table
 WHERE table_name % 'search_term';
 
--- Get fields with ordering (optimized)
+-- 获取带排序的字段（已优化）
 SELECT * FROM sys_metadata_field
 WHERE table_id = 1
 ORDER BY sort_order;
 
--- Query JSONB configuration
+-- 查询JSONB配置
 SELECT * FROM sys_metadata_table
 WHERE display_config->>'visible' = 'true';
 ```
 
 ---
 
-## 🧪 Testing
+## 🧪 测试
 
-### Run Tests
+### 运行测试
 
 ```bash
-# Backend unit tests
+# 后端单元测试
 cd health-parent/health-metadata-service
 mvn test
 
-# Frontend unit tests
+# 前端单元测试
 cd health-web-admin
 npm run test
 
-# E2E tests
+# E2E测试
 npm run test:e2e
 ```
 
-### Coverage Report
+### 覆盖率报告
 
 ```bash
-# Backend
+# 后端
 mvn test jacoco:report
 open target/site/jacoco/index.html
 
-# Frontend
+# 前端
 npm run test:coverage
 open coverage/index.html
 ```
 
 ---
 
-## 🎨 UI Components
+## 🎨 UI组件
 
-### Status Tags
+### 状态标签
 
 ```vue
 <el-tag :type="getStatusType(table.status)">
@@ -232,13 +232,13 @@ open coverage/index.html
 </el-tag>
 ```
 
-### Loading States
+### 加载状态
 
 ```vue
-<!-- Basic -->
+<!-- 基础 -->
 <div v-loading="loading">Content</div>
 
-<!-- With skeleton (recommended) -->
+<!-- 带骨架屏（推荐） -->
 <el-skeleton :loading="loading" animated>
   <template #template>
     <el-skeleton-item variant="text" style="width: 240px" />
@@ -251,41 +251,41 @@ open coverage/index.html
 
 ---
 
-## 📈 Performance Tips
+## 📈 性能提示
 
-### Database
+### 数据库
 
-- Use the new composite indexes (V1.0.1)
-- Leverage partial indexes for active records
-- Query JSONB with GIN indexes
+- 使用新的复合索引（V1.0.1）
+- 为活动记录利用部分索引
+- 使用GIN索引查询JSONB
 
-### Frontend
+### 前端
 
-- Use route-based code splitting
-- Lazy load large field lists
-- Implement virtual scrolling for 100+ items
+- 使用基于路由的代码分割
+- 懒加载大型字段列表
+- 为100+个项目实现虚拟滚动
 
 ### API
 
-- Use pagination for large datasets
-- Cache frequently accessed tables
-- Batch field operations
+- 对大型数据集使用分页
+- 缓存频繁访问的表
+- 批量字段操作
 
 ---
 
-## 🐛 Debugging
+## 🐛 调试
 
-### Enable Debug Logging
+### 启用调试日志
 
 ```typescript
-// In browser console
+// 在浏览器控制台中
 localStorage.setItem('debug', 'true')
 
-// Check logs
+// 检查日志
 console.log('Error context:', error.context)
 ```
 
-### Backend Logging
+### 后端日志
 
 ```java
 @Slf4j
@@ -300,9 +300,9 @@ public class MetadataTableService {
 
 ---
 
-## 📝 Code Snippets
+## 📝 代码片段
 
-### API Call with Error Handling
+### 带错误处理的API调用
 
 ```typescript
 import { metadataApi } from '@/api/metadata'
@@ -323,7 +323,7 @@ export async function createTableSafely(data: CreateTableInput) {
 }
 ```
 
-### Composable Usage
+### 组合式API使用
 
 ```typescript
 import { useErrorHandler } from '@/composables/metadata/useErrorHandler'
@@ -344,61 +344,61 @@ export function useTableCreator() {
 
 ---
 
-## 🔄 Recent Changes (v1.1)
+## 🔄 最近变更 (v1.1)
 
-### ✨ New Features
+### ✨ 新功能
 
-1. **Global Error Handler**
-   - Structured error types and codes
-   - User-friendly error messages
-   - Vue composable integration
+1. **全局错误处理器**
+   - 结构化错误类型和代码
+   - 用户友好的错误消息
+   - Vue组合式API集成
 
-2. **Database Performance**
-   - 30+ new indexes
-   - 60-80% query improvement
-   - Full-text search enabled
+2. **数据库性能**
+   - 30+个新索引
+   - 60-80%查询性能提升
+   - 启用全文搜索
 
-3. **Shared Utilities**
-   - `statusHelper.ts` for status operations
-   - `useErrorHandler.ts` for error handling
+3. **共享工具**
+   - `statusHelper.ts`用于状态操作
+   - `useErrorHandler.ts`用于错误处理
 
-4. **Backend Exceptions**
-   - Custom exception classes
-   - Global exception handler
-   - Context-aware error responses
+4. **后端异常**
+   - 自定义异常类
+   - 全局异常处理器
+   - 上下文感知的错误响应
 
-### 📚 Documentation
+### 📚 文档
 
-- [Design Review Report](./METADATA_SYSTEM_DESIGN_REVIEW.md)
-- [Testing Guide](./METADATA_SYSTEM_TESTING_GUIDE.md)
-- [Implementation Summary](./METADATA_SYSTEM_IMPLEMENTATION_SUMMARY.md)
-
----
-
-## 🚦 Deployment
-
-### Pre-Deployment Checklist
-
-- [ ] Run database migration V1.0.1
-- [ ] Verify error handler configuration
-- [ ] Test error scenarios
-- [ ] Monitor query performance
-
-### Rollback Plan
-
-If issues occur:
-1. Disable new error handler in `client.ts`
-2. Rollback database to V1.0.0
-3. Check application logs
+- [设计审查报告](./METADATA_SYSTEM_DESIGN_REVIEW.md)
+- [测试指南](./METADATA_SYSTEM_TESTING_GUIDE.md)
+- [实现总结](./METADATA_SYSTEM_IMPLEMENTATION_SUMMARY.md)
 
 ---
 
-## 💡 Tips & Tricks
+## 🚦 部署
 
-### Quick Table Creation
+### 部署前检查清单
+
+- [ ] 运行数据库迁移V1.0.1
+- [ ] 验证错误处理器配置
+- [ ] 测试错误场景
+- [ ] 监控查询性能
+
+### 回滚计划
+
+如果出现问题：
+1. 在`client.ts`中禁用新的错误处理器
+2. 将数据库回滚到V1.0.0
+3. 检查应用程序日志
+
+---
+
+## 💡 技巧与提示
+
+### 快速表创建
 
 ```typescript
-// Minimal required fields
+// 最少必需字段
 const table = {
   tableName: 'My Table',
   tableCode: 'my_table',
@@ -407,10 +407,10 @@ const table = {
 }
 ```
 
-### Field Type Mapping
+### 字段类型映射
 
-| Frontend Type | Database Type | Java Type |
-|---------------|---------------|-----------|
+| 前端类型 | 数据库类型 | Java类型 |
+|----------|------------|----------|
 | String | VARCHAR | String |
 | Integer | INT | Integer |
 | Long | BIGINT | Long |
@@ -421,43 +421,43 @@ const table = {
 
 ---
 
-## 📞 Getting Help
+## 📞 获取帮助
 
-### Documentation
+### 文档
 
-- API Docs: `http://localhost:8089/swagger-ui.html`
-- Design Review: See design review document
-- Testing: See testing guide
+- API文档: `http://localhost:8089/swagger-ui.html`
+- 设计审查：查看设计审查文档
+- 测试：查看测试指南
 
-### Common Issues
+### 常见问题
 
-**Q: Error messages not showing**
-A: Check `errorHandler.ts` is imported in `client.ts`
+**Q: 错误消息不显示**
+A: 检查`errorHandler.ts`是否在`client.ts`中导入
 
-**Q: Database queries slow**
-A: Run migration V1.0.1 to add indexes
+**Q: 数据库查询缓慢**
+A: 运行迁移V1.0.1添加索引
 
-**Q: Tests failing**
-A: Ensure test profile is active in `application-test.yml`
+**Q: 测试失败**
+A: 确保`application-test.yml`中激活了测试配置
 
 ---
 
-## 🎓 Learning Resources
+## 🎓 学习资源
 
 ### Vue 3
-- [Composition API](https://vuejs.org/guide/extras/composition-api-faq.html)
+- [组合式API](https://vuejs.org/guide/extras/composition-api-faq.html)
 - [Script Setup](https://vuejs.org/api/sfc-script-setup.html)
 
 ### Spring Boot
 - [Spring Data JPA](https://spring.io/guides/gs/accessing-data-jpa/)
-- [Exception Handling](https://spring.io/blog/2013/11/01/exception-handling-in-spring-mvc)
+- [异常处理](https://spring.io/blog/2013/11/01/exception-handling-in-spring-mvc)
 
 ### PostgreSQL
-- [Index Types](https://www.postgresql.org/docs/current/indexes-types.html)
+- [索引类型](https://www.postgresql.org/docs/current/indexes-types.html)
 - [JSONB](https://www.postgresql.org/docs/current/datatype-json.html)
 
 ---
 
-**Happy Coding! 🎉**
+**快乐编码！🎉**
 
-For detailed information, refer to the comprehensive documentation files.
+有关详细信息，请参考完整的文档文件。

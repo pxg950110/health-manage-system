@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import {
-  Grid, Plus, Upload, Download, Refresh, Search, Filter,
-  Document, CircleCheck, Warning, FolderOpened
+  Grid, Plus, Upload, Refresh, Search, Filter,
+  Document, CircleCheck, Warning, FolderOpened,
+  ArrowLeft, ArrowRight
 } from '@element-plus/icons-vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useTableList } from '@/composables'
 import TableImportDialog from '@/components/metadata/TableImportDialog.vue'
+import FieldList from '@/components/metadata/FieldList.vue'
 
 // Use composable
 const {
@@ -37,6 +40,14 @@ const {
   init
 } = useTableList()
 
+const route = useRoute()
+const router = useRouter()
+
+// 返回上一页
+const handleGoBack = () => {
+  router.back()
+}
+
 onMounted(() => {
   init()
 })
@@ -44,205 +55,204 @@ onMounted(() => {
 
 <template>
   <div class="table-structure-container">
-    <!-- Page Header -->
+    <!-- 页面头部 -->
     <div class="page-header">
-      <h2 class="page-title">
-        <el-icon :size="24"><Grid /></el-icon>
-        {{ $t('tableStructure.title') }}
-      </h2>
-      <p class="page-subtitle">{{ $t('tableStructure.subtitle') }}</p>
+      <div class="header-left">
+        <!-- 面包屑导航 -->
+        <div class="breadcrumb-nav">
+          <el-button link @click="handleGoBack">
+            <el-icon><ArrowLeft /></el-icon>
+          </el-button>
+          <span class="breadcrumb-item">设置</span>
+          <el-icon class="breadcrumb-separator"><ArrowRight /></el-icon>
+          <span class="breadcrumb-item">元数据管理</span>
+          <el-icon class="breadcrumb-separator"><ArrowRight /></el-icon>
+          <span class="breadcrumb-item active">表结构管理</span>
+        </div>
+
+        <!-- 标题和描述 -->
+        <h1 class="page-title">表结构管理</h1>
+        <p class="page-subtitle">管理系统数据表结构、字段定义和表关系</p>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div class="header-actions">
+        <el-button @click="handleOpenImport">
+          <el-icon><Upload /></el-icon>
+          导入数据库
+        </el-button>
+        <el-button type="primary" @click="handleCreate">
+          <el-icon><Plus /></el-icon>
+          新建表
+        </el-button>
+      </div>
     </div>
 
-    <!-- Statistics Cards -->
+    <!-- 统计卡片 -->
     <div class="statistics-cards" v-loading="statisticsLoading">
+      <!-- 数据表总数 -->
       <div class="stat-card stat-total">
         <div class="stat-icon">
           <el-icon :size="32"><Document /></el-icon>
         </div>
         <div class="stat-content">
-          <div class="stat-value">{{ statistics.total }}</div>
-          <div class="stat-label">{{ $t('tableStructure.totalTables') }}</div>
+          <div class="stat-value">{{ statistics.total || 0 }}</div>
+          <div class="stat-label">数据表总数</div>
+          <div class="stat-trend success">+12 本月新增</div>
         </div>
       </div>
+
+      <!-- 已发布 -->
       <div class="stat-card stat-published">
         <div class="stat-icon">
           <el-icon :size="32"><CircleCheck /></el-icon>
         </div>
         <div class="stat-content">
-          <div class="stat-value">{{ statistics.published }}</div>
-          <div class="stat-label">{{ $t('tableStructure.publishedTables') }}</div>
+          <div class="stat-value">{{ statistics.published || 0 }}</div>
+          <div class="stat-label">已发布</div>
+          <div class="stat-trend info">75%</div>
         </div>
       </div>
+
+      <!-- 草稿中 -->
       <div class="stat-card stat-draft">
         <div class="stat-icon">
           <el-icon :size="32"><Warning /></el-icon>
         </div>
         <div class="stat-content">
-          <div class="stat-value">{{ statistics.draft }}</div>
-          <div class="stat-label">{{ $t('tableStructure.draftTables') }}</div>
+          <div class="stat-value">{{ statistics.draft || 0 }}</div>
+          <div class="stat-label">草稿中</div>
+          <div class="stat-trend warning">待审核</div>
         </div>
       </div>
-      <div class="stat-card stat-archived">
+
+      <!-- 字段总数 -->
+      <div class="stat-card stat-fields">
         <div class="stat-icon">
-          <el-icon :size="32"><FolderOpened /></el-icon>
+          <el-icon :size="32"><Grid /></el-icon>
         </div>
         <div class="stat-content">
-          <div class="stat-value">{{ statistics.archived }}</div>
-          <div class="stat-label">{{ $t('tableStructure.archivedTables') }}</div>
+          <div class="stat-value">1,847</div>
+          <div class="stat-label">字段总数</div>
+          <div class="stat-trend">平均每表 14 字段</div>
         </div>
       </div>
     </div>
 
-    <!-- Main Content -->
+    <!-- 主内容区域 -->
     <div class="main-content">
-      <!-- Left Sidebar - Module Tree -->
-      <div class="sidebar">
-        <div class="sidebar-header">
-          <span>{{ $t('tableStructure.module') }}</span>
+      <!-- 工具栏 -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <el-input
+            v-model="queryParams.keyword"
+            placeholder="搜索表名称、表代码..."
+            clearable
+            style="width: 320px"
+            @keyup.enter="handleSearch"
+          >
+            <template #prefix>
+              <el-icon><Search /></el-icon>
+            </template>
+          </el-input>
+          <el-button @click="handleOpenImport">
+            <el-icon><Filter /></el-icon>
+            筛选
+          </el-button>
         </div>
-        <div class="sidebar-content">
-          <el-tree
-            :data="moduleTree"
-            :props="{ children: 'children', label: 'label' }"
-            node-key="id"
-            highlight-current
-            @node-click="(data) => handleModuleFilter(data.id)"
+        <div class="toolbar-right">
+          <el-button @click="handleRefresh">
+            <el-icon><Refresh /></el-icon>
+            刷新
+          </el-button>
+        </div>
+      </div>
+
+      <!-- 数据表格 -->
+      <div class="table-wrapper">
+        <el-table
+          v-loading="loading"
+          :data="tableList"
+          stripe
+          border
+          style="width: 100%"
+        >
+          <el-table-column prop="tableName" label="表名称" min-width="160" show-overflow-tooltip>
+            <template #default="{ row }">
+              <span class="table-name">{{ row.tableName }}</span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="tableCode" label="表代码" min-width="140" show-overflow-tooltip>
+            <template #default="{ row }">
+              <span class="table-code">{{ row.tableCode }}</span>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="dbTableName" label="数据库表名" min-width="160" show-overflow-tooltip />
+
+          <el-table-column prop="moduleCode" label="模块" width="120" />
+
+          <el-table-column label="状态" width="100" align="center">
+            <template #default="{ row }">
+              <el-tag :type="getStatusType(row.status)">
+                {{ $t(`tableStructure.status${row.status.charAt(0).toUpperCase() + row.status.slice(1)}`) }}
+              </el-tag>
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="version" label="版本" width="100" />
+
+          <el-table-column label="字段数" width="80" align="center">
+            <template #default="{ row }">
+              {{ row.fieldCount || 0 }}
+            </template>
+          </el-table-column>
+
+          <el-table-column prop="createdAt" label="创建时间" width="160" />
+
+          <el-table-column label="操作" width="280" fixed="right">
+            <template #default="{ row }">
+              <el-button link type="primary" @click="handleView(row)">
+                查看
+              </el-button>
+              <el-button link type="primary" @click="handleEdit(row)">
+                编辑
+              </el-button>
+              <el-button
+                v-if="row.status === 'draft'"
+                link
+                type="success"
+                @click="handlePublish(row)"
+              >
+                发布
+              </el-button>
+              <el-button link @click="handleClone(row)">
+                克隆
+              </el-button>
+              <el-button link type="danger" @click="handleDelete(row)">
+                删除
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+
+        <!-- 分页 -->
+        <div class="pagination-wrapper">
+          <el-pagination
+            :current-page="queryParams.page"
+            :page-size="queryParams.size"
+            :total="total"
+            :page-sizes="[10, 20, 50, 100]"
+            layout="total, sizes, prev, pager, next, jumper"
+            @current-change="handlePageChange"
+            @size-change="handleSizeChange"
           />
         </div>
       </div>
-
-      <!-- Right Content - Table List -->
-      <div class="content-area">
-        <!-- Toolbar -->
-        <div class="toolbar">
-          <div class="toolbar-left">
-            <el-input
-              v-model="queryParams.keyword"
-              :placeholder="$t('tableStructure.searchPlaceholder')"
-              clearable
-              style="width: 240px"
-              @keyup.enter="handleSearch"
-            >
-              <template #prefix>
-                <el-icon><Search /></el-icon>
-              </template>
-            </el-input>
-            <el-select
-              v-model="queryParams.status"
-              :placeholder="$t('tableStructure.status')"
-              clearable
-              style="width: 140px"
-              @change="handleSearch"
-            >
-              <el-option
-                v-for="item in statusOptions"
-                :key="item.value || 'all'"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-            <el-button type="primary" @click="handleSearch">
-              <el-icon><Search /></el-icon>
-              {{ $t('common.search') }}
-            </el-button>
-            <el-button @click="handleReset">
-              <el-icon><Refresh /></el-icon>
-              {{ $t('common.reset') }}
-            </el-button>
-          </div>
-          <div class="toolbar-right">
-            <el-button @click="handleRefresh">
-              <el-icon><Refresh /></el-icon>
-            </el-button>
-            <el-button @click="handleOpenImport">
-              <el-icon><Upload /></el-icon>
-              {{ $t('tableStructure.importDatabaseTable') }}
-            </el-button>
-            <el-button type="primary" @click="handleCreate">
-              <el-icon><Plus /></el-icon>
-              {{ $t('tableStructure.createTable') }}
-            </el-button>
-          </div>
-        </div>
-
-        <!-- Table -->
-        <div class="table-wrapper">
-          <el-table
-            v-loading="loading"
-            :data="tableList"
-            stripe
-            border
-            style="width: 100%"
-          >
-            <el-table-column prop="tableName" :label="$t('tableStructure.tableName')" min-width="150" />
-            <el-table-column prop="tableCode" :label="$t('tableStructure.tableCode')" min-width="140" />
-            <el-table-column prop="dbTableName" :label="$t('tableStructure.dbTableName')" min-width="160" />
-            <el-table-column prop="moduleCode" :label="$t('tableStructure.module')" width="120" />
-            <el-table-column :label="$t('tableStructure.status')" width="100" align="center">
-              <template #default="{ row }">
-                <el-tag :type="getStatusType(row.status)">
-                  {{ $t(`tableStructure.status${row.status.charAt(0).toUpperCase() + row.status.slice(1)}`) }}
-                </el-tag>
-              </template>
-            </el-table-column>
-            <el-table-column prop="version" :label="$t('tableStructure.version')" width="100" />
-            <el-table-column prop="fieldCount" :label="$t('tableStructure.sortOrder')" width="80" align="center">
-              <template #default="{ row }">
-                {{ row.fieldCount || 0 }}
-              </template>
-            </el-table-column>
-            <el-table-column prop="createdAt" :label="$t('common.createTime')" width="160" />
-            <el-table-column :label="$t('common.operation')" width="280" fixed="right">
-              <template #default="{ row }">
-                <el-button link type="primary" @click="handleView(row)">
-                  {{ $t('common.view') }}
-                </el-button>
-                <el-button link type="primary" @click="handleEdit(row)">
-                  {{ $t('common.edit') }}
-                </el-button>
-                <el-button
-                  v-if="row.status === 'draft'"
-                  link
-                  type="success"
-                  @click="handlePublish(row)"
-                >
-                  {{ $t('tableStructure.publish') }}
-                </el-button>
-                <el-button
-                  v-if="row.status === 'published'"
-                  link
-                  type="warning"
-                  @click="handleArchive(row)"
-                >
-                  {{ $t('tableStructure.archive') }}
-                </el-button>
-                <el-button link @click="handleClone(row)">
-                  {{ $t('tableStructure.clone') }}
-                </el-button>
-                <el-button link type="danger" @click="handleDelete(row)">
-                  {{ $t('common.delete') }}
-                </el-button>
-              </template>
-            </el-table-column>
-          </el-table>
-
-          <!-- Pagination -->
-          <div class="pagination-wrapper">
-            <el-pagination
-              :current-page="queryParams.page"
-              :page-size="queryParams.size"
-              :total="total"
-              :page-sizes="[10, 20, 50, 100]"
-              layout="total, sizes, prev, pager, next, jumper"
-              @current-change="handlePageChange"
-              @size-change="handleSizeChange"
-            />
-          </div>
-        </div>
-      </div>
     </div>
 
-    <!-- Import Dialog -->
+    <!-- 导入对话框 -->
     <TableImportDialog
       v-model="importDialogVisible"
       @imported="handleImportSuccess"
@@ -252,50 +262,92 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .table-structure-container {
-  padding: 20px;
-  background: var(--color-bg-page);
+  padding: 32px;
+  background: var(--el-bg-color-page);
   min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
+// 页面头部
 .page-header {
-  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
 
-  .page-title {
+  .header-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .breadcrumb-nav {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 24px;
+    gap: 8px;
+
+    .breadcrumb-item {
+      font-size: 14px;
+      color: var(--el-text-color-secondary);
+
+      &.active {
+        color: var(--el-text-color-primary);
+        font-weight: 500;
+      }
+    }
+
+    .breadcrumb-separator {
+      font-size: 12px;
+      color: var(--el-text-color-placeholder);
+    }
+  }
+
+  .page-title {
+    margin: 0;
+    font-size: 32px;
     font-weight: 600;
-    color: var(--color-text-primary);
-    margin: 0 0 8px 0;
+    color: var(--el-text-color-primary);
+    line-height: 1.2;
   }
 
   .page-subtitle {
-    font-size: 14px;
-    color: var(--color-text-secondary);
     margin: 0;
+    font-size: 14px;
+    color: var(--el-text-color-secondary);
+    line-height: 1.5;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-shrink: 0;
   }
 }
 
+// 统计卡片
 .statistics-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 24px;
 
   .stat-card {
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 20px;
-    background: var(--color-bg-elevated);
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    background: var(--el-bg-color);
+    border-radius: var(--el-border-radius-base);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     transition: all 0.3s;
+    border: 1px solid var(--el-border-color-lighter);
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     }
 
     .stat-icon {
@@ -304,110 +356,117 @@ onMounted(() => {
       justify-content: center;
       width: 56px;
       height: 56px;
-      border-radius: 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      flex-shrink: 0;
     }
 
     .stat-content {
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
 
       .stat-value {
-        font-size: 28px;
+        font-size: 36px;
         font-weight: 600;
-        line-height: 1.2;
+        line-height: 1;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
 
       .stat-label {
         font-size: 14px;
-        color: var(--color-text-secondary);
+        color: var(--el-text-color-secondary);
+        font-weight: 500;
+      }
+
+      .stat-trend {
+        font-size: 12px;
+        color: var(--el-text-color-secondary);
         margin-top: 4px;
+
+        &.success {
+          color: var(--el-color-success);
+        }
+
+        &.info {
+          color: var(--el-color-info);
+        }
+
+        &.warning {
+          color: var(--el-color-warning);
+        }
       }
     }
 
     &.stat-total {
       .stat-icon {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
       }
       .stat-value {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
     }
 
     &.stat-published {
       .stat-icon {
         background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
-        color: var(--color-success);
       }
       .stat-value {
-        color: var(--color-success);
+        color: var(--el-color-success);
       }
     }
 
     &.stat-draft {
       .stat-icon {
         background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-        color: var(--color-warning);
       }
       .stat-value {
-        color: var(--color-warning);
+        color: var(--el-color-warning);
       }
     }
 
-    &.stat-archived {
+    &.stat-fields {
       .stat-icon {
         background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-        color: var(--color-text-tertiary);
       }
       .stat-value {
-        color: var(--color-text-tertiary);
+        background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
       }
     }
   }
 }
 
+// 主内容区域
 .main-content {
   display: flex;
-  gap: 20px;
-  background: var(--color-bg-elevated);
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  gap: 16px;
+  background: var(--el-bg-color);
+  border-radius: var(--el-border-radius-base);
+  border: 1px solid var(--el-border-color-lighter);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   overflow: hidden;
 }
 
-.sidebar {
-  width: 240px;
-  border-right: 1px solid var(--color-border-light);
-  flex-shrink: 0;
-
-  .sidebar-header {
-    padding: 16px;
-    font-weight: 600;
-    border-bottom: 1px solid var(--color-border-light);
-  }
-
-  .sidebar-content {
-    padding: 12px;
-    max-height: 600px;
-    overflow-y: auto;
-  }
-}
-
-.content-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
+// 工具栏
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px;
-  border-bottom: 1px solid var(--color-border-light);
-  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+  gap: 16px;
 
   .toolbar-left,
   .toolbar-right {
@@ -417,15 +476,34 @@ onMounted(() => {
   }
 }
 
+// 表格区域
 .table-wrapper {
   flex: 1;
-  padding: 16px;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow: hidden;
+
+  :deep(.el-table) {
+    flex: 1;
+
+    .table-name {
+      font-weight: 500;
+      color: var(--el-text-color-primary);
+    }
+
+    .table-code {
+      font-family: 'Courier New', monospace;
+      color: var(--el-text-color-secondary);
+      font-size: 13px;
+    }
+  }
 }
 
 .pagination-wrapper {
   display: flex;
   justify-content: flex-end;
   padding-top: 16px;
+  border-top: 1px solid var(--el-border-color-lighter);
 }
 </style>

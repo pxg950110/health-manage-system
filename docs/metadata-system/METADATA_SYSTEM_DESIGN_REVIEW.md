@@ -1,131 +1,131 @@
-# Metadata Management System - Design Review Report
+# 元数据管理系统 - 设计审查报告
 
-**Date**: 2026-03-08
-**Reviewer**: Claude Code
-**Project**: Health Manager System - Metadata Management Module
-
----
-
-## Executive Summary
-
-This comprehensive design review evaluates the metadata management system implementation across frontend, backend, and database layers. The system demonstrates **solid foundational architecture** with room for enhancement in error handling, user experience, and testing coverage.
-
-### Overall Assessment: **7.5/10**
-
-**Strengths:**
-- ✅ Clean REST API design with proper HTTP verb usage
-- ✅ Comprehensive TypeScript type definitions
-- ✅ Modular component architecture with Vue 3 Composition API
-- ✅ Well-structured database schema with appropriate indexes
-- ✅ Good separation of concerns between layers
-
-**Critical Areas for Improvement:**
-- ⚠️ Global error handling needs enhancement
-- ⚠️ Loading states need skeleton screens
-- ⚠️ Form validation requires real-time feedback
-- ⚠️ No test coverage found
-- ⚠️ Accessibility needs attention (ARIA labels, keyboard navigation)
+**日期**: 2026-03-08
+**审查者**: Claude Code
+**项目**: 健康管理系统 - 元数据管理模块
 
 ---
 
-## Phase 1: Frontend UI/UX Review
+## 执行摘要
 
-### 1.1 Visual Design Assessment
+本综合性设计审查评估了前端、后端和数据库层的元数据管理系统实现。该系统展示了**坚实的基础架构**，在错误处理、用户体验和测试覆盖率方面有改进空间。
 
-#### ✅ Strengths
+### 总体评估: **7.5/10**
 
-1. **Color Consistency**
-   - CSS variables properly defined in `variables.scss`
-   - Consistent spacing scale (4px, 8px, 12px, 16px, 24px, 32px)
-   - Good typography scale (11px - 28px)
-   - Proper z-index layering
+**优势**:
+- ✅ 清洁的REST API设计，正确的HTTP动词使用
+- ✅ 全面的TypeScript类型定义
+- ✅ 使用Vue 3 Composition API的模块化组件架构
+- ✅ 结构良好的数据库架构，具有适当的索引
+- ✅ 层次间良好的关注点分离
 
-2. **Statistics Cards** (TableStructureManagement.vue:57-94)
-   - Attractive gradient backgrounds
-   - Smooth hover transitions (0.3s ease)
-   - Clear visual hierarchy
-   - **Issue**: Gradients hardcoded in component, not using CSS variables
+**需要改进的关键领域**:
+- ⚠️ 全局错误处理需要增强
+- ⚠️ 加载状态需要骨架屏
+- ⚠️ 表单验证需要实时反馈
+- ⚠️ 未发现测试覆盖率
+- ⚠️ 可访问性需要关注（ARIA标签、键盘导航）
+
+---
+
+## 第1阶段：前端UI/UX审查
+
+### 1.1 视觉设计评估
+
+#### ✅ 优势
+
+1. **色彩一致性**
+   - CSS变量在`variables.scss`中正确定义
+   - 一致的间距比例（4px、8px、12px、16px、24px、32px）
+   - 良好的字体大小比例（11px - 28px）
+   - 适当的z-index分层
+
+2. **统计卡片**（TableStructureManagement.vue:57-94）
+   - 吸引人的渐变背景
+   - 平滑的悬停过渡效果（0.3s ease）
+   - 清晰的视觉层次
+   - **问题**: 渐变在组件中硬编码，不使用CSS变量
    ```scss
-   // Current (inline):
+   // 当前（内联）：
    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 
-   // Recommended:
+   // 推荐：
    background: var(--gradient-primary);
    ```
 
-3. **Layout Structure**
-   - Responsive grid layout (4 columns for stats)
-   - Proper use of flexbox for main content
-   - Sidebar + content area pattern
+3. **布局结构**
+   - 响应式网格布局（统计卡片4列）
+   - 主内容区域正确使用flexbox
+   - 侧边栏+内容区域模式
 
-#### ⚠️ Issues Identified
+#### ⚠️ 识别出的问题
 
-1. **Accessibility Concerns**
-   - Missing ARIA labels on icon-only buttons
-   - No focus indicators on custom components
-   - Color contrast ratios not verified (especially gradient text)
-   - Drag-and-drop lacks keyboard alternatives
+1. **可访问性问题**
+   - 仅包含图标的按钮缺少ARIA标签
+   - 自定义组件没有焦点指示器
+   - 未验证颜色对比率（特别是渐变文本）
+   - 拖放操作缺乏键盘替代方案
 
-2. **Mobile Responsiveness**
-   - No media queries for tablet/mobile (breakpoints defined but not used)
-   - Statistics cards fixed at 4 columns (need responsive breakdown)
-   - Sidebar may not collapse properly on small screens
+2. **移动端响应性**
+   - 没有为平板/移动端使用媒体查询（断点已定义但未使用）
+   - 统计卡片固定为4列（需要响应式分解）
+   - 侧边栏在小屏幕上可能无法正确折叠
 
-3. **Loading States**
-   - Basic `v-loading` directive used
-   - No skeleton screens for better perceived performance
-   - No optimistic updates for immediate feedback
+3. **加载状态**
+   - 使用基本的`v-loading`指令
+   - 没有骨架屏来改善感知性能
+   - 没有乐观更新以提供即时反馈
 
-**Location**: `TableStructureManagement.vue:57`, `TableDesigner.vue:144`
+**位置**: `TableStructureManagement.vue:57`, `TableDesigner.vue:144`
 
-**Recommendation**:
+**建议**:
 ```vue
-<!-- Add skeleton screens -->
+<!-- 添加骨架屏 -->
 <el-skeleton :loading="loading" animated>
   <template #template>
     <el-skeleton-item variant="text" style="width: 240px" />
-    <!-- Add more skeleton items -->
+    <!-- 添加更多骨架项 -->
   </template>
   <template #default>
-    <!-- Actual content -->
+    <!-- 实际内容 -->
   </template>
 </el-skeleton>
 ```
 
-### 1.2 Component Architecture Review
+### 1.2 组件架构审查
 
-#### ✅ Strengths
+#### ✅ 优势
 
-1. **Composable Pattern** (useTableList.ts, useTableForm.ts)
-   - Clean separation of business logic
-   - Reusable state management
-   - Proper TypeScript typing
-   - Good use of Vue 3 Composition API
+1. **组合式模式**（useTableList.ts, useTableForm.ts）
+   - 业务逻辑的清晰分离
+   - 可重用的状态管理
+   - 正确的TypeScript类型
+   - 良好使用Vue 3 Composition API
 
-2. **Component Organization**
-   - Logical file structure
-   - Props/emits properly typed
-   - Single responsibility principle followed
+2. **组件组织**
+   - 逻辑化的文件结构
+   - props/emits正确类型化
+   - 遵循单一职责原则
 
-#### ⚠️ Issues
+#### ⚠️ 问题
 
-1. **Code Duplication**
-   - Status type mapping duplicated in multiple components:
+1. **代码重复**
+   - 状态类型映射在多个组件中重复：
      - TableStructureManagement.vue:51-58
      - detail.vue:31-38
-   - Should be extracted to shared utility
+   - 应提取到共享工具中
 
-2. **Error Handling**
-   - Basic try-catch with console.error
-   - Generic error messages: "操作失败" (Operation failed)
-   - No error context preservation
-   - Missing error boundary component
+2. **错误处理**
+   - 使用console.error的基本try-catch
+   - 通用错误消息："操作失败"
+   - 没有错误上下文保留
+   - 缺少错误边界组件
 
-**Location**: Multiple files
+**位置**: 多个文件
 
-**Recommendation**:
+**建议**:
 ```typescript
-// Create src/utils/errorHandler.ts
+// 创建 src/utils/errorHandler.ts
 export class AppError extends Error {
   constructor(
     message: string,
@@ -140,108 +140,108 @@ export class AppError extends Error {
 
 export function handleError(error: unknown, context?: string) {
   if (error instanceof AppError) {
-    // Handle structured error
+    // 处理结构化错误
     ElMessage.error(error.message)
     if (error.context) {
       console.error(`[${context}]`, error.context)
     }
   } else if (axios.isAxiosError(error)) {
-    // Handle API errors with proper status codes
+    // 处理具有正确状态码的API错误
     handleApiError(error)
   } else {
-    // Handle unexpected errors
+    // 处理意外错误
     ElMessage.error('Unexpected error occurred')
     console.error('[Unexpected Error]', error)
   }
 }
 ```
 
-3. **Missing Component Tests**
-   - No test files found for components
-   - Critical for regression prevention
+3. **缺少组件测试**
+   - 未发现组件测试文件
+   - 对防止回归至关重要
 
-### 1.3 User Flow Analysis
+### 1.3 用户流程分析
 
-#### ✅ Good Flows
+#### ✅ 良好的流程
 
-1. **Table Creation Flow**
-   - Clear form structure
-   - Validation on required fields
-   - Confirmation dialogs for destructive actions
+1. **表创建流程**
+   - 清晰的表单结构
+   - 必填字段验证
+   - 破坏性操作的确认对话框
 
-2. **Field Management**
-   - Drag-and-drop reordering
-   - Inline editing
-   - Proper disabled states for system fields
+2. **字段管理**
+   - 拖放重新排序
+   - 内联编辑
+   - 系统字段的正确禁用状态
 
-#### ⚠️ Flow Issues
+#### ⚠️ 流程问题
 
-1. **Database Import** (TableImportDialog.vue - not fully reviewed)
-   - No progress indication for batch imports
-   - Unclear what happens if import fails mid-batch
-   - No undo mechanism
+1. **数据库导入**（TableImportDialog.vue - 未完全审查）
+   - 批量导入没有进度指示
+   - 如果导入中途失败，不清楚会发生什么
+   - 没有撤销机制
 
-2. **Version History**
-   - "Coming soon" placeholder (detail.vue:286-290)
-   - No restore functionality implemented
-   - Cannot compare versions visually
+2. **版本历史**
+   - "即将推出"占位符（detail.vue:286-290）
+   - 未实现恢复功能
+   - 无法视觉比较版本
 
-3. **Error Recovery**
-   - No automatic retry for failed requests
-   - No draft auto-save
-   - Lost work on browser refresh
+3. **错误恢复**
+   - 失败请求没有自动重试
+   - 没有草稿自动保存
+   - 浏览器刷新时丢失工作
 
-**Recommendation**:
-- Implement localStorage draft auto-save
-- Add version restore API
-- Show progress bar for batch operations
+**建议**:
+- 实现localStorage草稿自动保存
+- 添加版本恢复API
+- 为批量操作显示进度条
 
 ---
 
-## Phase 2: Backend Architecture Review
+## 第2阶段：后端架构审查
 
-### 2.1 API Design Review
+### 2.1 API设计审查
 
-#### ✅ Strengths
+#### ✅ 优势
 
-1. **RESTful Conventions**
-   - Proper HTTP verbs (GET, POST, PUT, DELETE)
-   - Resource-based URLs (`/metadata/tables/{id}`)
-   - Consistent response format with `Result<T>` wrapper
+1. **RESTful约定**
+   - 正确的HTTP动词（GET、POST、PUT、DELETE）
+   - 基于资源的URL（`/metadata/tables/{id}`）
+   - 使用`Result<T>`包装器的一致响应格式
 
-2. **Documentation**
-   - Swagger/OpenAPI annotations present
-   - Parameter descriptions included
-   - Operation summaries clear
+2. **文档**
+   - Swagger/OpenAPI注解存在
+   - 包含参数描述
+   - 操作摘要清晰
 
-3. **Validation**
-   - Jakarta Bean Validation (`@Valid`, `@NotNull`)
-   - Custom validators could be added for business rules
+3. **验证**
+   - Jakarta Bean Validation（`@Valid`、`@NotNull`）
+   - 可以为业务规则添加自定义验证器
 
-#### ⚠️ Issues
+#### ⚠️ 问题
 
-1. **Error Response Consistency**
-   - Generic exception messages: "元数据表不存在"
-   - No error codes for frontend handling
-   - Stack traces may leak in development
+1. **错误响应一致性**
+   - 通用异常消息："元数据表不存在"
+   - 没有前端处理的错误代码
+   - 开发中可能泄露堆栈跟踪
 
-**Location**: `MetadataTableService.java:35, 72, 109, 128`
+**位置**: `MetadataTableService.java:35, 72, 109, 128`
 
-**Current**:
+**当前**:
 ```java
 throw new RuntimeException("元数据表不存在: " + id);
 ```
 
-**Recommended**:
+**建议**:
 ```java
-// Create custom exception
+// 创建自定义异常
 public class MetadataTableNotFoundException extends MetadataException {
     public MetadataTableNotFoundException(Long id) {
         super(ErrorCode.TABLE_NOT_FOUND, "Table not found", Map.of("tableId", id));
     }
 }
 
-// In controller
+// 在控制器中
 @ExceptionHandler(MetadataTableNotFoundException.class)
 public ResponseEntity<Result<Void>> handleNotFound(MetadataTableNotFoundException ex) {
     return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -249,12 +249,12 @@ public ResponseEntity<Result<Void>> handleNotFound(MetadataTableNotFoundExceptio
 }
 ```
 
-2. **Pagination Not Implemented**
-   - `getAllTables()` returns all records (line 44)
-   - No pagination parameters
-   - Will cause performance issues at scale
+2. **未实现分页**
+   - `getAllTables()`返回所有记录（第44行）
+   - 没有分页参数
+   - 规模化时会导致性能问题
 
-**Recommendation**:
+**建议**:
 ```java
 @GetMapping("/tables")
 public Result<Page<MetadataTableDTO>> getAllTables(
@@ -267,48 +267,48 @@ public Result<Page<MetadataTableDTO>> getAllTables(
 }
 ```
 
-### 2.2 Service Layer Review
+### 2.2 服务层审查
 
-#### ✅ Strengths
+#### ✅ 优势
 
-1. **Transaction Management**
-   - `@Transactional` on create/update methods
-   - Proper rollback behavior
+1. **事务管理**
+   - create/update方法上的`@Transactional`
+   - 正确的回滚行为
 
-2. **Business Logic Separation**
-   - Service layer handles business rules
-   - Controllers thin and focused
+2. **业务逻辑分离**
+   - 服务层处理业务规则
+   - 控制器层简洁且专注
 
-#### ⚠️ Issues
+#### ⚠️ 问题
 
-1. **N+1 Query Problem**
-   - In `getTableById()` (line 107-121):
-     - Fetches table
-     - Then fetches fields separately
-     - For 100 tables = 101 queries
+1. **N+1查询问题**
+   - 在`getTableById()`中（第107-121行）：
+     - 获取表
+     - 然后单独获取字段
+     - 对于100个表 = 101个查询
 
-**Current**: MetadataTableService.java:114
+**当前**: MetadataTableService.java:114
 ```java
 List<MetadataField> fields = fieldRepository.findByTableIdOrderBySortOrder(id);
 ```
 
-**Recommended**:
+**建议**:
 ```java
-// Use JOIN FETCH
+// 使用JOIN FETCH
 @Query("SELECT t FROM MetadataTable t LEFT JOIN FETCH t.fields f WHERE t.id = :id")
 Optional<MetadataTable> findByIdWithFields(@Param("id") Long id);
 
-// Or use EntityGraph
+// 或使用EntityGraph
 @EntityGraph(attributePaths = {"fields"})
 Optional<MetadataTable> findById(Long id);
 ```
 
-2. **Missing Logging**
-   - No structured logging for operations
-   - Cannot track table creation/modification
-   - Difficult to debug production issues
+2. **缺少日志记录**
+   - 操作没有结构化日志
+   - 无法跟踪表创建/修改
+   - 难以调试生产问题
 
-**Recommendation**:
+**建议**:
 ```java
 @Slf4j
 @Service
@@ -317,7 +317,7 @@ public class MetadataTableService {
         log.info("Creating table: tableCode={}, module={}",
             request.getTableCode(), request.getModuleCode());
         try {
-            // ... logic
+            // ... 逻辑
             log.info("Table created successfully: id={}", table.getId());
             return dto;
         } catch (Exception e) {
@@ -329,109 +329,109 @@ public class MetadataTableService {
 }
 ```
 
-3. **No Input Sanitization**
-   - SQL injection risk (though JPA helps)
-   - XSS risk in JSONB fields
-   - No length validation on text fields
+3. **没有输入清理**
+   - SQL注入风险（虽然JPA有帮助）
+   - JSONB字段中的XSS风险
+   - 文本字段没有长度验证
 
-### 2.3 Data Model Review
+### 2.3 数据模型审查
 
-#### ✅ Strengths
+#### ✅ 优势
 
-1. **Entity Design**
-   - Proper JPA annotations
-   - Audit fields (createdAt, updatedAt)
-   - Soft delete pattern (isDeleted)
+1. **实体设计**
+   - 正确的JPA注解
+   - 审计字段（createdAt、updatedAt）
+   - 软删除模式（isDeleted）
 
-2. **JSONB Usage**
-   - Flexible configuration storage
-   - Good for display/permission configs
+2. **JSONB使用**
+   - 灵活的配置存储
+   - 适用于显示/权限配置
 
-#### ⚠️ Issues
+#### ⚠️ 问题
 
-1. **No Optimistic Locking**
-   - Concurrent edits may cause data loss
-   - No `@Version` field
+1. **没有乐观锁**
+   - 并发编辑可能导致数据丢失
+   - 没有`@Version`字段
 
-**Recommendation**:
+**建议**:
 ```java
 @Entity
 public class MetadataTable {
     @Version
-    private Long version; // JPA optimistic locking
-    // ... other fields
+    private Long version; // JPA乐观锁
+    // ... 其他字段
 }
 ```
 
-2. **Missing Indexes**
-   - No composite indexes for common query patterns
-   - See Phase 3 for details
+2. **缺少索引**
+   - 常见查询模式没有复合索引
+   - 详情见第3阶段
 
 ---
 
-## Phase 3: Database Schema Review
+## 第3阶段：数据库架构审查
 
-### 3.1 Schema Analysis
+### 3.1 架构分析
 
-#### ✅ Strengths
+#### ✅ 优势
 
-1. **Normalization**
-   - Proper 3NF design
-   - Separate tables for tables, fields, relations
-   - No redundancy
+1. **规范化**
+   - 正确的3NF设计
+   - 表、字段、关系的独立表
+   - 无冗余
 
-2. **Indexes**
-   - Basic indexes on foreign keys
-   - Indexes on frequently queried columns
-   - Unique constraints enforced
+2. **索引**
+   - 外键的基本索引
+   - 频繁查询列的索引
+   - 强制唯一约束
 
-3. **Triggers**
-   - Automatic `updated_at` timestamp
-   - Reduces application logic
+3. **触发器**
+   - 自动`updated_at`时间戳
+   - 减少应用程序逻辑
 
-#### ⚠️ Performance Issues
+#### ⚠️ 性能问题
 
-1. **Missing Composite Indexes**
+1. **缺少复合索引**
 
-**Location**: V1.0.0__create_metadata_tables.sql:36-40
+**位置**: V1.0.0__create_metadata_tables.sql:36-40
 
-Current indexes:
+当前索引：
 ```sql
 CREATE INDEX idx_metadata_table_module ON sys_metadata_table(module_code);
 CREATE INDEX idx_metadata_table_status ON sys_metadata_table(status);
 CREATE INDEX idx_metadata_table_deleted ON sys_metadata_table(is_deleted);
 ```
 
-**Missing** - Common query patterns:
+**缺少** - 常见查询模式：
 ```sql
--- Query: Get active tables by module
+-- 查询：按模块获取活动表
 CREATE INDEX idx_metadata_table_module_status_deleted
     ON sys_metadata_table(module_code, status, is_deleted);
 
--- Query: Search tables by name
+-- 查询：按名称搜索表
 CREATE INDEX idx_metadata_table_name_trgm
     ON sys_metadata_table USING gin(table_name gin_trgm_ops);
 
--- Query: Get fields for table with ordering
+-- 查询：获取带排序的表字段
 CREATE INDEX idx_metadata_field_table_order
     ON sys_metadata_field(table_id, sort_order);
 
--- Query: Find relations by source/target
+-- 查询：按源/目标查找关系
 CREATE INDEX idx_metadata_relation_source_target
     ON sys_metadata_relation(source_table_id, target_table_id);
 ```
 
-2. **No Partitioning Strategy**
-   - Table will grow indefinitely
-   - Consider partitioning by `created_at` or `module_code`
+2. **没有分区策略**
+   - 表将无限增长
+   - 考虑按`created_at`或`module_code`分区
 
-3. **JSONB Not Indexed**
-   - `display_config`, `permission_config` queried but not indexed
-   - GIN indexes needed for JSONB queries
+3. **JSONB未索引**
+   - `display_config`、`permission_config`被查询但未索引
+   - JSONB查询需要GIN索引
 
-**Recommendation**:
+**建议**:
 ```sql
--- Index for JSONB queries
+-- JSONB查询的索引
 CREATE INDEX idx_metadata_table_display_config
     ON sys_metadata_table USING gin(display_config);
 
@@ -439,234 +439,234 @@ CREATE INDEX idx_metadata_table_permission_config
     ON sys_metadata_table USING gin(permission_config);
 ```
 
-### 3.2 Migration Strategy
+### 3.2 迁移策略
 
-#### ⚠️ Issue
+#### ⚠️ 问题
 
-1. **No Down Migration**
-   - Flyway versioning only for upgrades
-   - No rollback scripts
-   - Risky for production deployments
+1. **没有向下迁移**
+   - Flyway版本控制仅用于升级
+   - 没有回滚脚本
+   - 生产部署有风险
 
-**Recommendation**:
-- Create down migrations for all changes
-- Test rollback procedures
-- Use database snapshots for major versions
+**建议**:
+- 为所有更改创建向下迁移
+- 测试回滚程序
+- 为主要版本使用数据库快照
 
 ---
 
-## Phase 4: Security Review
+## 第4阶段：安全审查
 
-### 4.1 Input Validation
+### 4.1 输入验证
 
-#### ✅ Present
+#### ✅ 已存在
 
-1. **Backend Validation**
-   - Jakarta Bean Validation annotations
-   - `@Valid` on controller methods
+1. **后端验证**
+   - Jakarta Bean Validation注解
+   - 控制器方法上的`@Valid`
 
-2. **Frontend Validation**
-   - Element Plus form rules
-   - Pattern matching on table codes
+2. **前端验证**
+   - Element Plus表单规则
+   - 表代码的模式匹配
 
-#### ⚠️ Missing
+#### ⚠️ 缺少
 
-1. **Business Rule Validation**
-   - No custom validators for:
-     - Table code naming conventions
-     - Field type compatibility
-     - Circular dependency detection in relations
+1. **业务规则验证**
+   - 没有自定义验证器用于：
+     - 表代码命名约定
+     - 字段类型兼容性
+     - 关系中的循环依赖检测
 
-2. **Rate Limiting**
-   - No rate limits on API endpoints
-   - Vulnerable to brute force / DoS
+2. **速率限制**
+   - API端点没有速率限制
+   - 容易受到暴力攻击/DoS攻击
 
-**Recommendation**:
+**建议**:
 ```java
 @RateLimiter(name = "metadataApi", fallbackMethod = "rateLimitFallback")
 public Result<MetadataTableDTO> createTable(@Valid @RequestBody CreateMetadataTableRequest request) {
-    // ... logic
+    // ... 逻辑
 }
 ```
 
-### 4.2 Authentication/Authorization
+### 4.2 身份验证/授权
 
-#### ⚠️ Not Reviewed
+#### ⚠️ 未审查
 
-- No authentication code found in metadata service
-- May be handled at gateway level
-- **Recommendation**: Verify JWT validation and role-based access
+- 元数据服务中未发现身份验证代码
+ - 可能由网关层处理
+- **建议**: 验证JWT验证和基于角色的访问
 
-### 4.3 SQL Injection Prevention
+### 4.3 SQL注入预防
 
-#### ✅ Good
+#### ✅ 良好
 
-- JPA parameterized queries
-- No raw SQL in code reviewed
-- Prepared statements used
+- JPA参数化查询
+- 代码中未发现原始SQL
+- 使用预处理语句
 
 ---
 
-## Phase 5: Performance Analysis
+## 第5阶段：性能分析
 
-### 5.1 Database Performance
+### 5.1 数据库性能
 
-#### Issues
+#### 问题
 
-1. **N+1 Queries** (see Backend Review)
-2. **Missing Indexes** (see Database Review)
-3. **No Caching Layer**
+1. **N+1查询**（见后端审查）
+2. **缺少索引**（见数据库审查）
+3. **没有缓存层**
 
-**Recommendation**:
+**建议**:
 ```java
 @Cacheable(value = "tables", key = "#id")
 public MetadataTableDTO getTableById(Long id) {
-    // ... logic
+    // ... 逻辑
 }
 
 @CacheEvict(value = "tables", key = "#id")
 public MetadataTableDTO updateTable(Long id, CreateMetadataTableRequest request) {
-    // ... logic
+    // ... 逻辑
 }
 ```
 
-### 5.2 Frontend Performance
+### 5.2 前端性能
 
-#### Issues
+#### 问题
 
-1. **No Lazy Loading**
-   - All fields loaded immediately
-   - Should lazy-load for large tables (100+ fields)
+1. **没有懒加载**
+   - 所有字段立即加载
+   - 应为大型表（100+字段）懒加载
 
-2. **No Bundle Optimization**
-   - Entire metadata module loaded upfront
-   - Should use route-based code splitting
+2. **没有包优化**
+   - 整个元数据模块预先加载
+   - 应使用基于路由的代码分割
 
-**Recommendation**:
+**建议**:
 ```typescript
-// Instead of: import TableDesigner from './TableDesigner.vue'
+// 替代: import TableDesigner from './TableDesigner.vue'
 const TableDesigner = () => import('./TableDesigner.vue')
 ```
 
-3. **No Virtual Scrolling**
-   - Long lists render all items
-   - Should use `el-virtual-list` for 100+ items
+3. **没有虚拟滚动**
+   - 长列表渲染所有项目
+   - 应对100+个项目使用`el-virtual-list`
 
 ---
 
-## Implementation Recommendations
+## 实现建议
 
-### Priority 1: Critical (Implement Immediately)
+### 优先级1：关键（立即实现）
 
-1. **Add Global Error Handler**
-   - Create structured error handling system
-   - Add user-friendly error messages
-   - Implement error boundary component
-   - **Effort**: 4-6 hours
+1. **添加全局错误处理器**
+   - 创建结构化错误处理系统
+   - 添加用户友好的错误消息
+   - 实现错误边界组件
+   - **工作量**: 4-6小时
 
-2. **Fix N+1 Queries**
-   - Add JOIN FETCH or EntityGraph
-   - Test query performance
-   - **Effort**: 2-3 hours
+2. **修复N+1查询**
+   - 添加JOIN FETCH或EntityGraph
+   - 测试查询性能
+   - **工作量**: 2-3小时
 
-3. **Add Pagination**
-   - Implement Spring Data pagination
-   - Update frontend to use paginated APIs
-   - **Effort**: 4-6 hours
+3. **添加分页**
+   - 实现 Spring Data 分页
+   - 更新前端使用分页API
+   - **工作量**: 4-6小时
 
-4. **Add Composite Database Indexes**
-   - Create migration file
-   - Test query performance improvements
-   - **Effort**: 2-3 hours
+4. **添加复合数据库索引**
+   - 创建迁移文件
+   - 测试查询性能改进
+   - **工作量**: 2-3小时
 
-### Priority 2: High (Implement This Sprint)
+### 优先级2：高（本周实现）
 
-5. **Add Loading Skeletons**
-   - Replace basic loading indicators
-   - Improve perceived performance
-   - **Effort**: 6-8 hours
+5. **添加加载骨架屏**
+   - 替换基本加载指示器
+   - 改善感知性能
+   - **工作量**: 6-8小时
 
-6. **Enhance Form Validation**
-   - Real-time validation feedback
-   - Better error messages
-   - **Effort**: 4-6 hours
+6. **增强表单验证**
+   - 实时验证反馈
+   - 更好的错误消息
+   - **工作量**: 4-6小时
 
-7. **Add Optimistic Locking**
-   - Add `@Version` field
-   - Handle concurrent edit conflicts
-   - **Effort**: 3-4 hours
+7. **添加乐观锁**
+   - 添加`@Version`字段
+   - 处理并发编辑冲突
+   - **工作量**: 3-4小时
 
-8. **Implement Draft Auto-Save**
-   - localStorage integration
-   - Restore on page reload
-   - **Effort**: 4-6 hours
+8. **实现草稿自动保存**
+   - localStorage集成
+   - 页面重新加载时恢复
+   - **工作量**: 4-6小时
 
-### Priority 3: Medium (Implement Next Sprint)
+### 优先级3：中（下周实现）
 
-9. **Add Unit Tests**
-   - Backend service tests
-   - Frontend component tests
-   - **Effort**: 16-20 hours
+9. **添加单元测试**
+   - 后端服务测试
+   - 前端组件测试
+   - **工作量**: 16-20小时
 
-10. **Improve Accessibility**
-    - ARIA labels
-    - Keyboard navigation
-    - Screen reader testing
-    - **Effort**: 8-12 hours
+10. **改进可访问性**
+    - ARIA标签
+    - 键盘导航
+    - 屏幕阅读器测试
+    - **工作量**: 8-12小时
 
-11. **Add Caching Layer**
-    - Redis integration
-    - Cache invalidation strategy
-    - **Effort**: 6-8 hours
+11. **添加缓存层**
+    - Redis集成
+    - 缓存失效策略
+    - **工作量**: 6-8小时
 
-12. **Mobile Responsive Design**
-    - Media queries for tablet/mobile
-    - Collapsible sidebar
-    - **Effort**: 8-10 hours
+12. **移动端响应式设计**
+    - 平板/移动端的媒体查询
+    - 可折叠侧边栏
+    - **工作量**: 8-10小时
 
-### Priority 4: Low (Backlog)
+### 优先级4：低（待办）
 
-13. **Version Restore Functionality**
-    - Backend API for restore
-    - Frontend UI for version comparison
-    - **Effort**: 12-16 hours
+13. **版本恢复功能**
+    - 恢复的后端API
+    - 版本比较的前端UI
+    - **工作量**: 12-16小时
 
-14. **Advanced Search**
-    - Full-text search
-    - Filter combinations
-    - **Effort**: 8-12 hours
+14. **高级搜索**
+    - 全文搜索
+    - 过滤器组合
+    - **工作量**: 8-12小时
 
 ---
 
-## Testing Recommendations
+## 测试建议
 
-### Unit Tests
+### 单元测试
 
-**Backend** (Priority: HIGH)
+**后端**（优先级：高）
 ```java
 @SpringBootTest
 class MetadataTableServiceTest {
     @Test
     void shouldCreateTable() {
-        // Given
+        // 给定
         CreateMetadataTableRequest request = createRequest();
 
-        // When
+        // 当
         MetadataTableDTO result = service.createTable(request);
 
-        // Then
+        // 则
         assertNotNull(result.getId());
         assertEquals(request.getTableCode(), result.getTableCode());
     }
 
     @Test
     void shouldThrowException_whenTableCodeExists() {
-        // Test duplicate table code
+        // 测试重复表代码
     }
 }
 ```
 
-**Frontend** (Priority: HIGH)
+**前端**（优先级：高）
 ```typescript
 describe('TableList', () => {
   it('should render table list', () => {
@@ -683,7 +683,7 @@ describe('TableList', () => {
 })
 ```
 
-### Integration Tests
+### 集成测试
 
 ```java
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
@@ -694,14 +694,14 @@ class MetadataTableIntegrationTest {
 
     @Test
     void shouldCreateAndRetrieveTable() throws Exception {
-        // Create table
+        // 创建表
         MvcResult result = mockMvc.perform(post("/api/metadata/tables")
             .contentType(MediaType.APPLICATION_JSON)
             .content(requestJson))
             .andExpect(status().isOk())
             .andReturn();
 
-        // Retrieve table
+        // 检索表
         mockMvc.perform(get("/api/metadata/tables/1"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.tableCode").value("test_table"));
@@ -709,7 +709,7 @@ class MetadataTableIntegrationTest {
 }
 ```
 
-### E2E Tests
+### E2E测试
 
 ```typescript
 describe('Metadata Management E2E', () => {
@@ -726,28 +726,28 @@ describe('Metadata Management E2E', () => {
 
 ---
 
-## Conclusion
+## 结论
 
-The metadata management system has a **solid foundation** with clean architecture and modern best practices. However, it requires enhancements in:
+元数据管理系统具有**坚实的基础**，架构清晰且遵循现代最佳实践。然而，它需要在以下方面进行改进：
 
-1. **Error Handling** - Critical for production stability
-2. **Performance** - Pagination and query optimization
-3. **User Experience** - Loading states and validation feedback
-4. **Testing** - Essential for long-term maintainability
+1. **错误处理** - 对生产稳定性至关重要
+2. **性能** - 分页和查询优化
+3. **用户体验** - 加载状态和验证反馈
+4. **测试** - 对长期可维护性至关重要
 
-**Recommended Implementation Order**:
-1. Start with Priority 1 items (error handling, N+1 queries, pagination)
-2. Follow with Priority 2 (UX improvements)
-3. Add comprehensive tests alongside all changes
-4. Implement Priority 3 and 4 as time permits
+**建议的实现顺序**：
+1. 从优先级1项目开始（错误处理、N+1查询、分页）
+2. 接着是优先级2（UX改进）
+3. 在所有更改中同时添加全面测试
+4. 根据时间情况实施优先级3和4
 
-**Estimated Total Effort**: 80-120 hours for all recommendations
+**建议总工作量**: 80-120小时（所有建议）
 
 ---
 
-## Appendix: File Inventory
+## 附录：文件清单
 
-### Frontend Files Reviewed
+### 已审查的前端文件
 - ✅ TableStructureManagement.vue
 - ✅ detail.vue
 - ✅ TableDesigner.vue
@@ -755,29 +755,29 @@ The metadata management system has a **solid foundation** with clean architectur
 - ✅ FieldEditForm.vue
 - ✅ useTableList.ts
 - ✅ useTableForm.ts
-- ✅ metadata.ts (API)
-- ✅ client.ts (Axios)
+- ✅ metadata.ts（API）
+- ✅ client.ts（Axios）
 - ✅ variables.scss
 
-### Backend Files Reviewed
+### 已审查的后端文件
 - ✅ MetadataTableController.java
 - ✅ MetadataFieldController.java
 - ✅ DatabaseImportController.java
-- ✅ MetadataTableService.java (partial)
+- ✅ MetadataTableService.java（部分）
 
-### Database Files Reviewed
+### 已审查的数据库文件
 - ✅ V1.0.0__create_metadata_tables.sql
 
-### Files Not Reviewed (Time Constraints)
+### 未审查的文件（时间限制）
 - ❌ RelationList.vue
 - ❌ VersionHistory.vue
 - ❌ CodePreview.vue
 - ❌ TableImportDialog.vue
 - ❌ MetadataRelationService.java
-- ❌ Repository implementations
-- ❌ DTO classes
+- ❌ Repository实现
+- ❌ DTO类
 
 ---
 
-**Report Generated**: 2026-03-08
-**Next Review Date**: After Priority 1 & 2 implementations complete
+**报告生成日期**: 2026-03-08
+**下次审查日期**: 优先级1和2实现完成后
