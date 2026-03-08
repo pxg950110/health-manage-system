@@ -1,5 +1,6 @@
 import axios, { AxiosError } from 'axios'
 import { useAuthStore } from '@/stores/auth'
+import { handleError, ErrorCode, ErrorType } from '@/utils/errorHandler'
 
 // 创建AbortController用于组件卸载时取消请求
 export const createAbortController = () => new AbortController()
@@ -104,7 +105,14 @@ apiClient.interceptors.response.use(
       }
     }
 
-    return Promise.reject(error)
+    // Handle other errors using global error handler
+    const appError = handleError(error, {
+      showNotification: true,
+      logToConsole: true,
+      context: 'API'
+    })
+
+    return Promise.reject(appError)
   }
 )
 
