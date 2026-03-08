@@ -27,6 +27,7 @@ services:
     restart: unless-stopped
     environment:
       # KRaft 配置
+      CLUSTER_ID: 'MkU3OEVBNTcwNTJENDM2Qk'  # KRaft 集群 ID
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: 'broker,controller'
       KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:9093'
@@ -51,8 +52,8 @@ services:
       # JMX 监控配置
       KAFKA_JMX_PORT: 9999
       KAFKA_JMX_HOSTNAME: localhost
-      KAFKA_METRIC_REPORTERS: 'io.confluent.metrics.reporter.ConfluentMetricsReporter'
-      CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: 'kafka:29092'
+      # KAFKA_METRIC_REPORTERS: 'io.confluent.metrics.reporter.ConfluentMetricsReporter'
+      # CONFLUENT_METRICS_REPORTER_BOOTSTRAP_SERVERS: 'kafka:29092'
 
       # 其他配置
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
