@@ -10,7 +10,13 @@ import java.time.LocalDateTime;
 
 @Data
 @Entity
-@Table(name = "health_records")
+@Table(name = "health_records", indexes = {
+    @Index(name = "idx_patient_id", columnList = "patient_id"),
+    @Index(name = "idx_record_date", columnList = "record_date"),
+    @Index(name = "idx_record_type", columnList = "record_type"),
+    @Index(name = "idx_patient_record", columnList = "patient_id, record_date"),
+    @Index(name = "idx_patient_type", columnList = "patient_id, record_type")
+})
 public class HealthRecord {
 
     @Id

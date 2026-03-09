@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -48,7 +49,7 @@ public class ApprovalController {
     })
     public Result<Approval> submitApproval(
             @Parameter(description = "审批请求信息", required = true)
-            @RequestBody ApprovalRequest request) {
+            @Valid @RequestBody ApprovalRequest request) {
         Approval approval = approvalService.submitApproval(request);
         return Result.success(approval);
     }

@@ -1,0 +1,163 @@
+# 医疗数据字典配置
+
+## 数据存储路径
+
+**主目录**: `E:\appData\health-manager-system\data\dictionaries\`
+
+## 目录结构
+
+```
+data/dictionaries/
+├── README.md                    # 总体说明文档
+├── config.json                  # 配置文件（本文件）
+├── icd10/                       # ICD-10 疾病分类字典
+│   ├── README.md
+│   ├── A00-B99-传染病和寄生虫病.json
+│   ├── C00-D48-肿瘤.json
+│   ├── D50-D89-血液疾病.json
+│   ├── E00-E90-内分泌疾病.json
+│   ├── F00-F99-精神障碍.json
+│   ├── G00-G99-神经系统疾病.json
+│   ├── H00-H59-眼部疾病.json
+│   ├── H60-H95-耳部疾病.json
+│   ├── I00-I99-循环系统疾病.json
+│   ├── J00-J99-呼吸系统疾病.json
+│   ├── K00-K93-消化系统疾病.json
+│   ├── L00-L99-皮肤疾病.json
+│   ├── M00-M99-肌肉骨骼疾病.json
+│   ├── N00-N99-泌尿生殖疾病.json
+│   ├── O00-O99-妊娠分娩.json
+│   ├── P00-P96-围生期疾病.json
+│   ├── Q00-Q99-先天性畸形.json
+│   ├── R00-R99-症状体征.json
+│   ├── S00-T98-损伤中毒.json
+│   ├── V01-Y98-外因.json
+│   └── Z00-Z99-健康因素.json
+├── drugs/                       # 药品字典
+│   ├── README.md
+│   ├── western-medicine.json    # 西药
+│   ├── chinese-medicine.json    # 中成药
+│   └── biological-products.json # 生物制品
+├── lab-tests/                   # 检验项目字典
+│   ├── README.md
+│   ├── hematology.json          # 血液学检验
+│   ├── biochemistry.json        # 生化检验
+│   ├── immunology.json          # 免疫学检验
+│   ├── microbiology.json        # 微生物学检验
+│   └── urinalysis.json          # 尿液检验
+├── imaging/                     # 影像检查字典
+│   ├── README.md
+│   ├── xray.json                # X线检查
+│   ├── ct.json                  # CT检查
+│   ├── mri.json                 # MRI检查
+│   ├── ultrasound.json          # 超声检查
+│   └── nuclear-medicine.json    # 核医学检查
+└── procedures/                  # 诊疗操作字典
+    ├── README.md
+    ├── diagnostic.json          # 诊断性操作
+    ├── therapeutic.json         # 治疗性操作
+    └── surgical.json            # 手术操作
+```
+
+## 数据格式标准
+
+### JSON 格式
+
+```json
+{
+  "version": "1.0",
+  "standard": "ICD-10-WHO",
+  "updated_at": "2026-03-10",
+  "items": [
+    {
+      "code": "I10",
+      "name": "原发性高血压",
+      "category": "循环系统疾病",
+      "description": "特发性（原发性）高血压",
+      "parent_code": "I10-I15",
+      "keywords": ["高血压", "hypertension"],
+      "notes": ""
+    }
+  ]
+}
+```
+
+### 字段说明
+
+- **code**: 标准编码（如 ICD-10 编码）
+- **name**: 中文名称
+- **category**: 所属分类
+- **description**: 详细描述
+- **parent_code**: 父级编码
+- **keywords**: 关键词（用于搜索）
+- **notes**: 备注信息
+
+## 数据来源
+
+| 字典类型 | 数据源 | 更新频率 |
+|---------|--------|----------|
+| ICD-10 | WHO / 国家卫健委 / 医保局 | 每年 |
+| 药品字典 | 国家药监局 / 医保局 | 每季度 |
+| 检验项目 | 临床检验操作规程 / LOINC | 每半年 |
+| 影像检查 | 放射学标准 / 医保局 | 每年 |
+| 诊疗操作 | ICD-9-CM-3 / 医保局 | 每年 |
+
+## 更新记录
+
+| 日期 | 类型 | 内容 | 操作人 |
+|------|------|------|--------|
+| 2026-03-10 | ICD-10 | 创建目录，添加4个分类（660条） | data-ops |
+
+## 使用方式
+
+### 在代码中使用
+
+```java
+// 读取 ICD-10 数据
+@Path("data/dictionaries/icd10")
+public class ICD10Dictionary {
+    
+    public List<Disease> loadDiseases(String category) {
+        String filePath = "data/dictionaries/icd10/" + category + ".json";
+        // 读取 JSON 文件
+        // 解析为 Disease 对象列表
+        return diseases;
+    }
+}
+```
+
+### 在应用中引用
+
+```yaml
+# application.yml
+dictionary:
+  base-path: E:/appData/health-manager-system/data/dictionaries
+  icd10-path: ${dictionary.base-path}/icd10
+  drugs-path: ${dictionary.base-path}/drugs
+  lab-tests-path: ${dictionary.base-path}/lab-tests
+  imaging-path: ${dictionary.base-path}/imaging
+  procedures-path: ${dictionary.base-path}/procedures
+```
+
+## 维护说明
+
+### 数据更新流程
+
+1. 从官方数据源下载最新数据
+2. 转换为标准 JSON 格式
+3. 验证数据完整性和准确性
+4. 更新到对应目录
+5. 更新版本号和更新日期
+
+### 质量检查
+
+- ✅ 编码唯一性检查
+- ✅ 必填字段完整性检查
+- ✅ JSON 格式验证
+- ✅ 分类层级一致性检查
+
+---
+
+**配置创建时间**: 2026-03-10 04:31  
+**维护者**: data-ops 助手  
+**版本**: v1.0

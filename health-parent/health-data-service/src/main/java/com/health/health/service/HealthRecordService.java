@@ -12,6 +12,9 @@ import com.health.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -30,7 +33,12 @@ public class HealthRecordService {
     private final HealthRecordRepository healthRecordRepository;
     private final ObjectMapper objectMapper;
 
+    // 缓存名称
+    private static final String CACHE_NAME_HEALTH_RECORDS = "health:records";
+    private static final String CACHE_NAME_HEALTH_RECORD = "health:record";
+
     @Transactional
+    @CacheEvict(value = CACHE_NAME_HEALTH_RECORDS, allEntries = true)
     public HealthRecordDTO createHealthRecord(CreateHealthRecordRequest request) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
@@ -60,6 +68,7 @@ public class HealthRecordService {
         return convertToDTO(record);
     }
 
+    @Cacheable(value = CACHE_NAME_HEALTH_RECORD, key = "#recordId", unless = "#result == null")
     public HealthRecordDTO getHealthRecordById(Long recordId) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
@@ -76,6 +85,9 @@ public class HealthRecordService {
         return convertToDTO(record);
     }
 
+    @Cacheable(value = CACHE_NAME_HEALTH_RECORDS,
+               key = "#userId + ':' + #current + ':' + #size + ':' + #recordType",
+               unless = "#result == null || #result.data.isEmpty()")
     public PageResult<HealthRecordDTO> getHealthRecords(Integer current, Integer size, String recordType) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
@@ -101,6 +113,10 @@ public class HealthRecordService {
     }
 
     @Transactional
+    @Caching(evict = {
+        @CacheEvict(value = CACHE_NAME_HEALTH_RECORD, key = "#recordId"),
+        @CacheEvict(value = CACHE_NAME_HEALTH_RECORDS, allEntries = true)
+    })
     public HealthRecordDTO updateHealthRecord(Long recordId, CreateHealthRecordRequest request) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
@@ -134,6 +150,10 @@ public class HealthRecordService {
     }
 
     @Transactional
+    @Caching(evict = {
+        @CacheEvict(value = CACHE_NAME_HEALTH_RECORD, key = "#recordId"),
+        @CacheEvict(value = CACHE_NAME_HEALTH_RECORDS, allEntries = true)
+    })
     public void deleteHealthRecord(Long recordId) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
