@@ -18,6 +18,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
 
@@ -37,22 +38,24 @@ public class HealthRecordService {
         }
 
         try {
-            objectMapper.readTree(request.getData());
+            objectMapper.readTree(request.getContent());
         } catch (JsonProcessingException e) {
             throw new BusinessException("健康数据格式不正确，必须是有效的JSON格式");
         }
 
         HealthRecord record = new HealthRecord();
-        record.setUserId(userId);
-        record.setDataType(request.getDataType());
-        record.setData(request.getData());
+        // 业务逻辑：使用 userId 作为 patientId
+        record.setPatientId(userId);
+        record.setRecordType(request.getRecordType());
+        record.setRecordDate(request.getRecordDate() != null ? request.getRecordDate() : LocalDate.now());
+        record.setTitle(request.getTitle());
+        record.setContent(request.getContent());
         record.setSource(request.getSource());
-        record.setAiAnalyzed(0);
-        record.setRecordedAt(request.getRecordedAt() != null ? request.getRecordedAt() : LocalDateTime.now());
+        record.setVerified(false);
 
         healthRecordRepository.save(record);
 
-        log.info("健康记录创建成功: userId={}, recordId={}, dataType={}", userId, record.getId(), record.getDataType());
+        log.info("健康记录创建成功: patientId={}, recordId={}, recordType={}", userId, record.getId(), record.getRecordType());
 
         return convertToDTO(record);
     }
@@ -66,26 +69,26 @@ public class HealthRecordService {
         HealthRecord record = healthRecordRepository.findById(recordId)
                 .orElseThrow(() -> new BusinessException("健康记录不存在"));
 
-        if (!record.getUserId().equals(userId)) {
+        if (!record.getPatientId().equals(userId)) {
             throw new BusinessException("无权访问该健康记录");
         }
 
         return convertToDTO(record);
     }
 
-    public PageResult<HealthRecordDTO> getHealthRecords(Integer current, Integer size, String dataType) {
+    public PageResult<HealthRecordDTO> getHealthRecords(Integer current, Integer size, String recordType) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
             throw new BusinessException("用户未登录");
         }
 
-        PageRequest pageRequest = PageRequest.of(current - 1, size, Sort.by(Sort.Direction.DESC, "recordedAt"));
+        PageRequest pageRequest = PageRequest.of(current - 1, size, Sort.by(Sort.Direction.DESC, "recordDate"));
         
         Page<HealthRecord> resultPage;
-        if (dataType != null && !dataType.isEmpty()) {
-            resultPage = healthRecordRepository.findByUserIdAndDataType(userId, dataType, pageRequest);
+        if (recordType != null && !recordType.isEmpty()) {
+            resultPage = healthRecordRepository.findByPatientIdAndRecordType(userId, recordType, pageRequest);
         } else {
-            resultPage = healthRecordRepository.findByUserId(userId, pageRequest);
+            resultPage = healthRecordRepository.findByPatientId(userId, pageRequest);
         }
 
         return resultPage.getContent().stream()
@@ -107,23 +110,25 @@ public class HealthRecordService {
         HealthRecord record = healthRecordRepository.findById(recordId)
                 .orElseThrow(() -> new BusinessException("健康记录不存在"));
 
-        if (!record.getUserId().equals(userId)) {
+        if (!record.getPatientId().equals(userId)) {
             throw new BusinessException("无权修改该健康记录");
         }
 
         try {
-            objectMapper.readTree(request.getData());
+            objectMapper.readTree(request.getContent());
         } catch (JsonProcessingException e) {
             throw new BusinessException("健康数据格式不正确，必须是有效的JSON格式");
         }
 
-        record.setDataType(request.getDataType());
-        record.setData(request.getData());
+        record.setRecordType(request.getRecordType());
+        record.setRecordDate(request.getRecordDate() != null ? request.getRecordDate() : record.getRecordDate());
+        record.setTitle(request.getTitle());
+        record.setContent(request.getContent());
         record.setSource(request.getSource());
 
         healthRecordRepository.save(record);
 
-        log.info("健康记录更新成功: userId={}, recordId={}", userId, recordId);
+        log.info("健康记录更新成功: patientId={}, recordId={}", userId, recordId);
 
         return convertToDTO(record);
     }
@@ -138,19 +143,21 @@ public class HealthRecordService {
         HealthRecord record = healthRecordRepository.findById(recordId)
                 .orElseThrow(() -> new BusinessException("健康记录不存在"));
 
-        if (!record.getUserId().equals(userId)) {
+        if (!record.getPatientId().equals(userId)) {
             throw new BusinessException("无权删除该健康记录");
         }
 
         healthRecordRepository.delete(record);
 
-        log.info("健康记录删除成功: userId={}, recordId={}", userId, recordId);
+        log.info("健康记录删除成功: patientId={}, recordId={}", userId, recordId);
     }
 
     @Transactional
-    public void markAsAnalyzed(Long recordId) {
+    public void markAsVerified(Long recordId, Long verifiedBy) {
         healthRecordRepository.findById(recordId).ifPresent(record -> {
-            record.setAiAnalyzed(1);
+            record.setVerified(true);
+            record.setVerifiedBy(verifiedBy);
+            record.setVerifiedAt(LocalDateTime.now());
             healthRecordRepository.save(record);
         });
     }

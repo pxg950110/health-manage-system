@@ -37,62 +37,11 @@ public class FileUploadService {
     private String baseUrl;
 
     /**
-     * 上传用户头像
+     * 上传用户头像（暂不支持）
      */
     @Transactional
     public Map<String, String> uploadAvatar(MultipartFile file) {
-        // 验证文件
-        validateImageFile(file);
-
-        Long userId = UserContext.getUserId();
-        if (userId == null) {
-            throw new BusinessException("用户未登录");
-        }
-
-        try {
-            // 生成文件路径: avatars/yyyyMMdd/userId_uuid.jpg
-            String dateStr = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-            String originalFilename = file.getOriginalFilename();
-            String extension = getFileExtension(originalFilename);
-            String newFileName = userId + "_" + UUID.randomUUID().toString().replace("-", "") + extension;
-            String relativePath = "avatars/" + dateStr + "/" + newFileName;
-
-            // 确保目录存在
-            Path uploadPath = Paths.get(fileUploadConfig.getUploadDir(), "avatars", dateStr);
-            if (!Files.exists(uploadPath)) {
-                Files.createDirectories(uploadPath);
-            }
-
-            // 保存文件
-            Path filePath = uploadPath.resolve(newFileName);
-            Files.write(filePath, file.getBytes());
-
-            // 生成访问URL
-            String fileUrl = baseUrl + fileUploadConfig.getUploadPathPrefix() + "/" + relativePath.replace("\\", "/");
-
-            // 更新用户头像URL
-            User user = userRepository.findById(userId).orElseThrow(() -> new BusinessException("用户不存在"));
-            if (user != null) {
-                // 删除旧头像文件（可选）
-                deleteOldAvatar(user.getAvatarUrl());
-
-                user.setAvatarUrl(fileUrl);
-                userRepository.save(user);
-                log.info("用户头像更新成功: userId={}, avatarUrl={}", userId, fileUrl);
-            }
-
-            // 返回结果
-            Map<String, String> result = new HashMap<>();
-            result.put("url", fileUrl);
-            result.put("filename", newFileName);
-            result.put("relativePath", relativePath);
-
-            return result;
-
-        } catch (IOException e) {
-            log.error("文件上传失败", e);
-            throw new BusinessException("文件上传失败: " + e.getMessage());
-        }
+        throw new BusinessException("头像上传功能暂不支持");
     }
 
     /**

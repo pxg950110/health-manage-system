@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -27,7 +28,7 @@ public class HealthStatisticsService {
     private final HealthRecordRepository healthRecordRepository;
     private final ObjectMapper objectMapper;
 
-    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
     public HealthStatisticsDTO getHealthStatistics(StatisticsRequest request) {
         Long userId = UserContext.getUserId();
@@ -35,21 +36,21 @@ public class HealthStatisticsService {
             throw new BusinessException("用户未登录");
         }
 
-        LocalDateTime startDate = parseStartDate(request);
-        LocalDateTime endDate = parseEndDate(request);
+        LocalDate startDate = parseStartDate(request);
+        LocalDate endDate = parseEndDate(request);
 
         List<HealthRecord> records;
         if (request.getDataType() != null && !request.getDataType().isEmpty()) {
-            records = healthRecordRepository.findByUserIdAndDataType(userId, request.getDataType());
+            records = healthRecordRepository.findByPatientIdAndRecordType(userId, request.getDataType());
         } else {
-            records = healthRecordRepository.findByUserId(userId);
+            records = healthRecordRepository.findByPatientId(userId);
         }
 
         records = records.stream()
-                .filter(r -> r.getRecordedAt() != null 
-                        && r.getRecordedAt().isAfter(startDate) 
-                        && r.getRecordedAt().isBefore(endDate))
-                .sorted(Comparator.comparing(HealthRecord::getRecordedAt).reversed())
+                .filter(r -> r.getRecordDate() != null 
+                        && !r.getRecordDate().isBefore(startDate) 
+                        && !r.getRecordDate().isAfter(endDate))
+                .sorted(Comparator.comparing(HealthRecord::getRecordDate).reversed())
                 .collect(Collectors.toList());
 
         if (records.isEmpty()) {
@@ -58,8 +59,8 @@ public class HealthStatisticsService {
 
         HealthStatisticsDTO.HealthStatisticsDTOBuilder builder = HealthStatisticsDTO.builder()
                 .userId(userId)
-                .startDate(startDate)
-                .endDate(endDate)
+                .startDate(startDate.atStartOfDay())
+                .endDate(endDate.atTime(23, 59, 59))
                 .totalRecords(records.size());
 
         Map<String, MetricStatisticsDTO> statsByType = calculateStatisticsByType(records);
@@ -81,20 +82,20 @@ public class HealthStatisticsService {
         return builder.build();
     }
 
-    public MetricStatisticsDTO getMetricStatistics(String dataType, String metricName) {
+    public MetricStatisticsDTO getMetricStatistics(String recordType, String metricName) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
             throw new BusinessException("用户未登录");
         }
 
-        LocalDateTime endDate = LocalDateTime.now();
-        LocalDateTime startDate = endDate.minusDays(30);
+        LocalDate endDate = LocalDate.now();
+        LocalDate startDate = endDate.minusDays(30);
 
-        List<HealthRecord> records = healthRecordRepository.findByUserIdAndDataType(userId, dataType);
+        List<HealthRecord> records = healthRecordRepository.findByPatientIdAndRecordType(userId, recordType);
         records = records.stream()
-                .filter(r -> r.getRecordedAt() != null 
-                        && r.getRecordedAt().isAfter(startDate) 
-                        && r.getRecordedAt().isBefore(endDate))
+                .filter(r -> r.getRecordDate() != null 
+                        && !r.getRecordDate().isBefore(startDate) 
+                        && !r.getRecordDate().isAfter(endDate))
                 .collect(Collectors.toList());
 
         List<BigDecimal> values = extractMetricValues(records, metricName);
@@ -109,30 +110,30 @@ public class HealthStatisticsService {
         return calculateMetricStatistics(metricName, values);
     }
 
-    public Map<String, Object> getTrendComparison(String dataType, String metricName, String granularity) {
+    public Map<String, Object> getTrendComparison(String recordType, String metricName, String granularity) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
             throw new BusinessException("用户未登录");
         }
 
-        LocalDateTime now = LocalDateTime.now();
-        LocalDateTime currentPeriodStart = getPeriodStart(now, granularity);
-        LocalDateTime previousPeriodStart = getPreviousPeriodStart(currentPeriodStart, granularity);
+        LocalDate now = LocalDate.now();
+        LocalDate currentPeriodStart = getPeriodStart(now, granularity);
+        LocalDate previousPeriodStart = getPreviousPeriodStart(currentPeriodStart, granularity);
 
-        List<HealthRecord> allRecords = dataType != null && !dataType.isEmpty()
-                ? healthRecordRepository.findByUserIdAndDataType(userId, dataType)
-                : healthRecordRepository.findByUserId(userId);
+        List<HealthRecord> allRecords = recordType != null && !recordType.isEmpty()
+                ? healthRecordRepository.findByPatientIdAndRecordType(userId, recordType)
+                : healthRecordRepository.findByPatientId(userId);
 
         List<HealthRecord> currentRecords = allRecords.stream()
-                .filter(r -> r.getRecordedAt() != null 
-                        && r.getRecordedAt().isAfter(currentPeriodStart) 
-                        && r.getRecordedAt().isBefore(now))
+                .filter(r -> r.getRecordDate() != null 
+                        && !r.getRecordDate().isBefore(currentPeriodStart) 
+                        && !r.getRecordDate().isAfter(now))
                 .collect(Collectors.toList());
 
         List<HealthRecord> previousRecords = allRecords.stream()
-                .filter(r -> r.getRecordedAt() != null 
-                        && r.getRecordedAt().isAfter(previousPeriodStart) 
-                        && r.getRecordedAt().isBefore(currentPeriodStart))
+                .filter(r -> r.getRecordDate() != null 
+                        && !r.getRecordDate().isBefore(previousPeriodStart) 
+                        && r.getRecordDate().isBefore(currentPeriodStart))
                 .collect(Collectors.toList());
 
         List<BigDecimal> currentValues = extractMetricValues(currentRecords, metricName);
@@ -140,15 +141,15 @@ public class HealthStatisticsService {
 
         Map<String, Object> result = new HashMap<>();
         result.put("currentPeriod", Map.of(
-                "start", currentPeriodStart,
-                "end", now,
+                "start", currentPeriodStart.atStartOfDay(),
+                "end", now.atTime(23, 59, 59),
                 "count", currentValues.size(),
                 "average", currentValues.isEmpty() ? BigDecimal.ZERO : calculateAverage(currentValues)
         ));
 
         result.put("previousPeriod", Map.of(
-                "start", previousPeriodStart,
-                "end", currentPeriodStart,
+                "start", previousPeriodStart.atStartOfDay(),
+                "end", currentPeriodStart.atStartOfDay(),
                 "count", previousValues.size(),
                 "average", previousValues.isEmpty() ? BigDecimal.ZERO : calculateAverage(previousValues)
         ));
@@ -174,18 +175,18 @@ public class HealthStatisticsService {
 
     private Map<String, MetricStatisticsDTO> calculateStatisticsByType(List<HealthRecord> records) {
         Map<String, List<HealthRecord>> groupedByType = records.stream()
-                .collect(Collectors.groupingBy(HealthRecord::getDataType));
+                .collect(Collectors.groupingBy(HealthRecord::getRecordType));
 
         Map<String, MetricStatisticsDTO> result = new HashMap<>();
 
         for (Map.Entry<String, List<HealthRecord>> entry : groupedByType.entrySet()) {
-            String dataType = entry.getKey();
+            String recordType = entry.getKey();
             List<HealthRecord> typeRecords = entry.getValue();
 
             Map<String, List<BigDecimal>> metrics = extractAllMetrics(typeRecords);
 
             for (Map.Entry<String, List<BigDecimal>> metricEntry : metrics.entrySet()) {
-                String metricName = dataType + "." + metricEntry.getKey();
+                String metricName = recordType + "." + metricEntry.getKey();
                 List<BigDecimal> values = metricEntry.getValue();
 
                 if (!values.isEmpty()) {
@@ -195,10 +196,10 @@ public class HealthStatisticsService {
             }
 
             MetricStatisticsDTO typeStats = MetricStatisticsDTO.builder()
-                    .metricName(dataType)
+                    .metricName(recordType)
                     .count(typeRecords.size())
                     .build();
-            result.put(dataType, typeStats);
+            result.put(recordType, typeStats);
         }
 
         return result;
@@ -209,7 +210,7 @@ public class HealthStatisticsService {
 
         for (HealthRecord record : records) {
             try {
-                JsonNode dataNode = objectMapper.readTree(record.getData());
+                JsonNode dataNode = objectMapper.readTree(record.getContent());
                 extractNumericValues(dataNode, "", metrics);
             } catch (JsonProcessingException e) {
                 log.warn("解析健康数据失败: recordId={}", record.getId(), e);
@@ -241,7 +242,7 @@ public class HealthStatisticsService {
 
         for (HealthRecord record : records) {
             try {
-                JsonNode dataNode = objectMapper.readTree(record.getData());
+                JsonNode dataNode = objectMapper.readTree(record.getContent());
                 BigDecimal value = extractValueByPath(dataNode, metricName);
 
                 if (value != null) {
@@ -307,18 +308,18 @@ public class HealthStatisticsService {
     }
 
     private List<TrendDataPoint> calculateTrendData(List<HealthRecord> records, String granularity) {
-        Map<LocalDateTime, List<HealthRecord>> groupedByTime = groupByTime(records, granularity);
+        Map<LocalDate, List<HealthRecord>> groupedByTime = groupByTime(records, granularity);
 
         List<TrendDataPoint> trendData = new ArrayList<>();
 
-        for (Map.Entry<LocalDateTime, List<HealthRecord>> entry : groupedByTime.entrySet()) {
-            LocalDateTime timestamp = entry.getKey();
+        for (Map.Entry<LocalDate, List<HealthRecord>> entry : groupedByTime.entrySet()) {
+            LocalDate date = entry.getKey();
             List<HealthRecord> timeRecords = entry.getValue();
 
             List<BigDecimal> allValues = new ArrayList<>();
             for (HealthRecord record : timeRecords) {
                 try {
-                    JsonNode dataNode = objectMapper.readTree(record.getData());
+                    JsonNode dataNode = objectMapper.readTree(record.getContent());
                     dataNode.fields().forEachRemaining(field -> {
                         if (field.getValue().isNumber()) {
                             allValues.add(field.getValue().decimalValue());
@@ -332,7 +333,7 @@ public class HealthStatisticsService {
             if (!allValues.isEmpty()) {
                 BigDecimal average = calculateAverage(allValues);
                 trendData.add(TrendDataPoint.builder()
-                        .timestamp(timestamp)
+                        .timestamp(date.atStartOfDay())
                         .value(average)
                         .count(timeRecords.size())
                         .build());
@@ -344,23 +345,23 @@ public class HealthStatisticsService {
                 .collect(Collectors.toList());
     }
 
-    private Map<LocalDateTime, List<HealthRecord>> groupByTime(List<HealthRecord> records, String granularity) {
-        Map<LocalDateTime, List<HealthRecord>> result = new HashMap<>();
+    private Map<LocalDate, List<HealthRecord>> groupByTime(List<HealthRecord> records, String granularity) {
+        Map<LocalDate, List<HealthRecord>> result = new HashMap<>();
 
         for (HealthRecord record : records) {
-            LocalDateTime key = truncateToGranularity(record.getRecordedAt(), granularity);
+            LocalDate key = truncateToGranularity(record.getRecordDate(), granularity);
             result.computeIfAbsent(key, k -> new ArrayList<>()).add(record);
         }
 
         return result;
     }
 
-    private LocalDateTime truncateToGranularity(LocalDateTime dateTime, String granularity) {
+    private LocalDate truncateToGranularity(LocalDate date, String granularity) {
         return switch (granularity) {
-            case "daily" -> dateTime.toLocalDate().atStartOfDay();
-            case "weekly" -> dateTime.toLocalDate().atStartOfDay().minusDays(dateTime.getDayOfWeek().getValue() - 1);
-            case "monthly" -> dateTime.toLocalDate().withDayOfMonth(1).atStartOfDay();
-            default -> dateTime.toLocalDate().atStartOfDay();
+            case "daily" -> date;
+            case "weekly" -> date.minusDays(date.getDayOfWeek().getValue() - 1);
+            case "monthly" -> date.withDayOfMonth(1);
+            default -> date;
         };
     }
 
@@ -376,7 +377,7 @@ public class HealthStatisticsService {
         int baseScore = 70;
         int recordBonus = Math.min(records.size() / 5, 20);
         long typeCount = records.stream()
-                .map(HealthRecord::getDataType)
+                .map(HealthRecord::getRecordType)
                 .distinct()
                 .count();
         int diversityBonus = (int) Math.min(typeCount * 3, 10);
@@ -406,7 +407,7 @@ public class HealthStatisticsService {
 
         for (HealthRecord record : records) {
             try {
-                JsonNode dataNode = objectMapper.readTree(record.getData());
+                JsonNode dataNode = objectMapper.readTree(record.getContent());
                 Iterator<JsonNode> fields = dataNode.elements();
 
                 while (fields.hasNext()) {
@@ -435,16 +436,16 @@ public class HealthStatisticsService {
                 value.compareTo(new BigDecimal("1000")) < 0;
     }
 
-    private LocalDateTime getPeriodStart(LocalDateTime dateTime, String granularity) {
+    private LocalDate getPeriodStart(LocalDate date, String granularity) {
         return switch (granularity) {
-            case "daily" -> dateTime.toLocalDate().atStartOfDay();
-            case "weekly" -> dateTime.minusDays(7);
-            case "monthly" -> dateTime.minusMonths(1);
-            default -> dateTime.minusDays(30);
+            case "daily" -> date;
+            case "weekly" -> date.minusDays(7);
+            case "monthly" -> date.minusMonths(1);
+            default -> date.minusDays(30);
         };
     }
 
-    private LocalDateTime getPreviousPeriodStart(LocalDateTime currentStart, String granularity) {
+    private LocalDate getPreviousPeriodStart(LocalDate currentStart, String granularity) {
         return switch (granularity) {
             case "daily" -> currentStart.minusDays(1);
             case "weekly" -> currentStart.minusDays(7);
@@ -453,27 +454,27 @@ public class HealthStatisticsService {
         };
     }
 
-    private LocalDateTime parseStartDate(StatisticsRequest request) {
+    private LocalDate parseStartDate(StatisticsRequest request) {
         if (request.getStartDate() != null && !request.getStartDate().isEmpty()) {
-            return LocalDateTime.parse(request.getStartDate(), DATE_FORMATTER);
+            return LocalDate.parse(request.getStartDate().substring(0, 10));
         }
 
-        LocalDateTime endDate = parseEndDate(request);
+        LocalDate endDate = parseEndDate(request);
         return endDate.minusDays(30);
     }
 
-    private LocalDateTime parseEndDate(StatisticsRequest request) {
+    private LocalDate parseEndDate(StatisticsRequest request) {
         if (request.getEndDate() != null && !request.getEndDate().isEmpty()) {
-            return LocalDateTime.parse(request.getEndDate(), DATE_FORMATTER);
+            return LocalDate.parse(request.getEndDate().substring(0, 10));
         }
-        return LocalDateTime.now();
+        return LocalDate.now();
     }
 
-    private HealthStatisticsDTO createEmptyStatistics(Long userId, LocalDateTime startDate, LocalDateTime endDate) {
+    private HealthStatisticsDTO createEmptyStatistics(Long userId, LocalDate startDate, LocalDate endDate) {
         return HealthStatisticsDTO.builder()
                 .userId(userId)
-                .startDate(startDate)
-                .endDate(endDate)
+                .startDate(startDate.atStartOfDay())
+                .endDate(endDate.atTime(23, 59, 59))
                 .totalRecords(0)
                 .statisticsByType(new HashMap<>())
                 .trendData(new ArrayList<>())

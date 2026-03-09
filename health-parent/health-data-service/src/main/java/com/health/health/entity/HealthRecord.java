@@ -3,6 +3,7 @@ package com.health.health.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
@@ -14,18 +15,34 @@ public class HealthRecord {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long userId;
+    @Column(name = "patient_id", nullable = false)
+    private Long patientId;
 
-    private String dataType;
+    @Column(name = "record_type", nullable = false, length = 50)
+    private String recordType;
 
-    private String data;
+    @Column(name = "record_date", nullable = false)
+    private LocalDate recordDate;
+
+    @Column(length = 200)
+    private String title;
+
+    @Column(columnDefinition = "jsonb", nullable = false)
+    private String content;
 
     private String source;
 
-    private Integer aiAnalyzed;
+    private Boolean verified = false;
 
-    private LocalDateTime recordedAt;
+    @Column(name = "verified_by")
+    private Long verifiedBy;
 
-    @Column(updatable = false)
+    @Column(name = "verified_at")
+    private LocalDateTime verifiedAt;
+
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 }

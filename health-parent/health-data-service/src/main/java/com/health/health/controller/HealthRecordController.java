@@ -54,8 +54,8 @@ public class HealthRecordController {
     public Result<PageResult<HealthRecordDTO>> getHealthRecords(
             @Parameter(description = "当前页") @RequestParam(defaultValue = "1") Integer current,
             @Parameter(description = "每页大小") @RequestParam(defaultValue = "10") Integer size,
-            @Parameter(description = "数据类型") @RequestParam(required = false) String dataType) {
-        PageResult<HealthRecordDTO> result = healthRecordService.getHealthRecords(current, size, dataType);
+            @Parameter(description = "记录类型") @RequestParam(required = false) String recordType) {
+        PageResult<HealthRecordDTO> result = healthRecordService.getHealthRecords(current, size, recordType);
         return Result.success(result);
     }
 
@@ -82,4 +82,3 @@ public class HealthRecordController {
         return Result.success("健康记录删除成功", null);
     }
 }
-

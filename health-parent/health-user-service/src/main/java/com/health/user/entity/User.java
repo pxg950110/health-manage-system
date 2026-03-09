@@ -13,7 +13,7 @@ import java.util.List;
  */
 @Data
 @Entity
-@Table(name = "sys_user")
+@Table(name = "users")
 public class User {
 
     @Id
@@ -33,22 +33,22 @@ public class User {
     private String hashedPassword;
 
     /**
-     * 头像URL
+     * 全名
      */
-    @Column(name = "avatar_url")
-    private String avatarUrl;
+    @Column(name = "full_name", length = 100)
+    private String fullName;
+
+    /**
+     * 角色
+     */
+    @Column(name = "role", length = 20)
+    private String role = "doctor";
 
     /**
      * 是否激活
      */
     @Column(name = "is_active")
-    private Integer isActive;
-
-    /**
-     * 用户偏好设置（JSON格式）
-     */
-    @Column(columnDefinition = "TEXT")
-    private String preferences;
+    private Boolean isActive = true;
 
     /**
      * 用户角色列表

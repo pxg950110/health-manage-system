@@ -3,6 +3,7 @@ package com.health.health.dto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
@@ -17,19 +18,30 @@ public class HealthRecordDTO {
     private Long id;
 
     /**
-     * 用户ID
+     * 患者ID
      */
-    private Long userId;
+    private Long patientId;
 
     /**
-     * 数据类型
+     * 记录类型 (vital_signs, symptoms, lab_results, medication)
      */
-    private String dataType;
+    private String recordType;
+
+    /**
+     * 记录日期
+     */
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate recordDate;
+
+    /**
+     * 标题
+     */
+    private String title;
 
     /**
      * 健康数据（JSON格式）
      */
-    private String data;
+    private String content;
 
     /**
      * 数据来源
@@ -37,19 +49,30 @@ public class HealthRecordDTO {
     private String source;
 
     /**
-     * 是否已被AI分析
+     * 是否已验证
      */
-    private Integer aiAnalyzed;
+    private Boolean verified;
 
     /**
-     * 记录时间
+     * 验证人ID
+     */
+    private Long verifiedBy;
+
+    /**
+     * 验证时间
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime recordedAt;
+    private LocalDateTime verifiedAt;
 
     /**
      * 创建时间
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createdAt;
+
+    /**
+     * 更新时间
+     */
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime updatedAt;
 }

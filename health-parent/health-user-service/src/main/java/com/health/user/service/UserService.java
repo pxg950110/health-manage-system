@@ -75,9 +75,7 @@ public class UserService {
             user.setEmail(request.getEmail());
         }
 
-        if (request.getPreferences() != null) {
-            user.setPreferences(request.getPreferences());
-        }
+        // preferences 字段暂时不支持更新
 
         userRepository.save(user);
 
@@ -99,15 +97,12 @@ public class UserService {
     }
 
     /**
-     * 更新用户偏好设置
+     * 更新用户偏好设置（暂不支持）
      */
     @Transactional
     @CacheEvict(value = CACHE_NAME_USER, key = "#userId")
     public void updatePreferences(Long userId, UpdatePreferencesRequest request) {
-        User user = getUserById(userId);
-        user.setPreferences(request.getPreferences());
-        userRepository.save(user);
-        log.info("用户偏好设置更新成功: userId={}", userId);
+        throw new BusinessException("偏好设置功能暂不支持");
     }
 
     /**
@@ -251,9 +246,7 @@ public class UserService {
         dto.setId(user.getId());
         dto.setUsername(user.getUsername());
         dto.setEmail(user.getEmail());
-        dto.setAvatarUrl(user.getAvatarUrl());
-        dto.setIsActive(user.getIsActive() != null && user.getIsActive() == 1);
-        dto.setPreferences(user.getPreferences());
+        dto.setIsActive(user.getIsActive() != null && user.getIsActive());
         dto.setCreatedAt(user.getCreatedAt());
         dto.setUpdatedAt(user.getUpdatedAt());
         return dto;
