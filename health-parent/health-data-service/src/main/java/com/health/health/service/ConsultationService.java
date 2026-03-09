@@ -185,6 +185,7 @@ public class ConsultationService {
         return conversation;
     }
 
+    
     private String buildConsultationContext(Long userId, SendMessageRequest request) {
         StringBuilder context = new StringBuilder();
         context.append("You are a helpful health AI assistant. ");
@@ -202,26 +203,26 @@ public class ConsultationService {
         return context.toString();
     }
 
-    private String fetchHealthContext(Long userId, String dataType) {
+    private String fetchHealthContext(Long userId, String recordType) {
         try {
-            PageRequest pageRequest = PageRequest.of(0, 5, Sort.by(Sort.Direction.DESC, "recordedAt"));
-            Page<HealthRecord> recordsPage = healthRecordRepository.findByUserIdAndDataType(userId, dataType, pageRequest);
+            PageRequest pageRequest = PageRequest.of(0, 5, Sort.by(Sort.Direction.DESC, "recordDate"));
+            Page<HealthRecord> recordsPage = healthRecordRepository.findByPatientIdAndRecordType(userId, recordType, pageRequest);
 
             if (recordsPage.isEmpty()) {
-                return dataType + ": No recent data\n";
+                return recordType + ": No recent data\n";
             }
 
             StringBuilder sb = new StringBuilder();
-            sb.append(dataType).append(":\n");
+            sb.append(recordType).append(":\n");
             for (HealthRecord record : recordsPage.getContent()) {
-                sb.append("  - ").append(record.getRecordedAt().toLocalDate())
-                        .append(": ").append(record.getData()).append("\n");
+                sb.append("  - ").append(record.getRecordDate())
+                        .append(": ").append(record.getContent()).append("\n");
             }
 
             return sb.toString();
         } catch (Exception e) {
-            log.warn("Failed to fetch health context for type: {}", dataType, e);
-            return dataType + ": Error loading data\n";
+            log.warn("Failed to fetch health context for type: {}", recordType, e);
+            return recordType + ": Error loading data\n";
         }
     }
 

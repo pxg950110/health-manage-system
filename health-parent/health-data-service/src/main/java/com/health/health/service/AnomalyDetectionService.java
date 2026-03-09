@@ -51,7 +51,7 @@ public class AnomalyDetectionService {
         HealthRecord record = healthRecordRepository.findById(recordId)
                 .orElseThrow(() -> new BusinessException("健康记录不存在"));
 
-        if (!record.getUserId().equals(userId)) {
+        if (!record.getPatientId().equals(userId)) {
             throw new BusinessException("无权操作该记录");
         }
 
@@ -60,31 +60,31 @@ public class AnomalyDetectionService {
 
     @Transactional
     public void detectAnomalies(HealthRecord record) {
-        Long userId = record.getUserId();
-        if (userId == null) {
-            userId = UserContext.getUserId();
+        Long patientId = record.getPatientId();
+        if (patientId == null) {
+            patientId = UserContext.getUserId();
         }
 
-        if (userId == null) {
+        if (patientId == null) {
             log.warn("用户未登录，跳过异常检测");
             return;
         }
 
-        AlertPreference preference = getAlertPreference(userId);
+        AlertPreference preference = getAlertPreference(patientId);
         if (preference != null && isQuietHours(preference)) {
             log.debug("当前处于免打扰时段，跳过告警检测");
             return;
         }
 
         try {
-            JsonNode dataNode = objectMapper.readTree(record.getData());
-            detectNumericAnomalies(dataNode, record, userId, preference);
+            JsonNode dataNode = objectMapper.readTree(record.getContent());
+            detectNumericAnomalies(dataNode, record, patientId, preference);
         } catch (Exception e) {
             log.error("解析健康数据失败: recordId={}", record.getId(), e);
         }
     }
 
-    private void detectNumericAnomalies(JsonNode dataNode, HealthRecord record, Long userId, AlertPreference preference) {
+    private void detectNumericAnomalies(JsonNode dataNode, HealthRecord record, Long patientId, AlertPreference preference) {
         dataNode.fields().forEachRemaining(entry -> {
             String metricName = entry.getKey();
             JsonNode valueNode = entry.getValue();
@@ -94,9 +94,9 @@ public class AnomalyDetectionService {
             }
 
             BigDecimal value = valueNode.decimalValue();
-            String dataType = record.getDataType();
+            String recordType = record.getRecordType();
 
-            List<AlertRule> rules = getAlertRules(userId, dataType, metricName);
+            List<AlertRule> rules = getAlertRules(patientId, recordType, metricName);
             if (rules.isEmpty()) {
                 return;
             }
@@ -108,7 +108,7 @@ public class AnomalyDetectionService {
 
                 AnomalyAlert alert = evaluateRule(rule, value, metricName, record);
                 if (alert != null) {
-                    alert.setUserId(userId);
+                    alert.setUserId(patientId);
                     alert.setSeverity(rule.getSeverity());
                     saveAlert(alert, preference);
                 }
@@ -151,7 +151,7 @@ public class AnomalyDetectionService {
     }
 
     private AnomalyAlert checkChangeRateRule(AlertRule rule, BigDecimal value, HealthRecord record, String metricName, String severity) {
-        List<HealthRecord> history = getRecentHealthRecords(record.getUserId(), record.getDataType(), 10);
+        List<HealthRecord> history = getRecentHealthRecords(record.getPatientId(), record.getRecordType(), 10);
 
         if (history.size() < 2) {
             return null;
@@ -206,7 +206,7 @@ public class AnomalyDetectionService {
         try {
             List<BigDecimal> values = new ArrayList<>();
             for (HealthRecord record : history) {
-                JsonNode dataNode = objectMapper.readTree(record.getData());
+                JsonNode dataNode = objectMapper.readTree(record.getContent());
                 JsonNode metricNode = dataNode.get(metricName);
                 if (metricNode != null && metricNode.isNumber()) {
                     values.add(metricNode.decimalValue());
@@ -233,13 +233,13 @@ public class AnomalyDetectionService {
         }
     }
 
-    private List<AlertRule> getAlertRules(Long userId, String dataType, String metricName) {
-        return alertRuleRepository.findByUserIdAndDataTypeAndMetricNameAndIsEnabledTrue(userId, dataType, metricName);
+    private List<AlertRule> getAlertRules(Long userId, String recordType, String metricName) {
+        return alertRuleRepository.findByUserIdAndDataTypeAndMetricNameAndIsEnabledTrue(userId, recordType, metricName);
     }
 
-    private List<HealthRecord> getRecentHealthRecords(Long userId, String dataType, int limit) {
-        PageRequest pageRequest = PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "recordedAt"));
-        Page<HealthRecord> page = healthRecordRepository.findByUserIdAndDataType(userId, dataType, pageRequest);
+    private List<HealthRecord> getRecentHealthRecords(Long patientId, String recordType, int limit) {
+        PageRequest pageRequest = PageRequest.of(0, limit, Sort.by(Sort.Direction.DESC, "recordDate"));
+        Page<HealthRecord> page = healthRecordRepository.findByPatientIdAndRecordType(patientId, recordType, pageRequest);
         return page.getContent();
     }
 
