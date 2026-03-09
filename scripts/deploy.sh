@@ -1,200 +1,276 @@
 #!/bin/bash
-# 健康管理系统部署脚本
-# 用法: ./deploy.sh [环境] [镜像tag] [部署策略]
-# 示例: ./deploy.sh staging latest blue-green
+
+# ========================================
+# 健康管理系统 - 生产环境部署脚本
+# ========================================
+# 用途: 执行完整的生产环境部署流程
+# 使用: ./deploy.sh [选项]
+#   --skip-backup     跳过数据库备份
+#   --canary          启用灰度发布模式
+#   --rollback        回滚到上一版本
+# ========================================
 
 set -e
 
-# 配置
-REGISTRY="${REGISTRY:-ghcr.io}"
-IMAGE_PREFIX="${IMAGE_PREFIX:-health-system}"
-PROJECT_NAME="health-system"
-COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.yml}"
-
-# 颜色输出
+# 颜色定义
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
-NC='\033[0m' # No Color
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+# 配置
+PROJECT_ROOT="/opt/health-system"
+BACKUP_DIR="${PROJECT_ROOT}/backups"
+LOG_DIR="${PROJECT_ROOT}/logs"
+TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+DEPLOY_LOG="${LOG_DIR}/deploy_${TIMESTAMP}.log"
+
+# 服务启动顺序（按依赖关系）
+SERVICES=(
+    "health-auth-service:8081"
+    "health-user-service:8082"
+    "health-data-service:8083"
+    "health-alert-service:8084"
+    "health-integration-service:8085"
+    "health-gateway:8080"
+)
+
+# 灰度发布配置
+CANARY_ENABLED=false
+CANARY_PERCENTAGE=10
 
 # 日志函数
-log_info() {
-    echo -e "${GREEN}[INFO]${NC} $1"
+log() {
+    echo -e "${BLUE}[$(date '+%Y-%m-%d %H:%M:%S')]${NC} $1" | tee -a "$DEPLOY_LOG"
 }
 
-log_warn() {
-    echo -e "${YELLOW}[WARN]${NC} $1"
+log_success() {
+    echo -e "${GREEN}[$(date '+%Y-%m-%d %H:%M:%S')] ✅ $1${NC}" | tee -a "$DEPLOY_LOG"
 }
 
 log_error() {
-    echo -e "${RED}[ERROR]${NC} $1"
+    echo -e "${RED}[$(date '+%Y-%m-%d %H:%M:%S')] ❌ $1${NC}" | tee -a "$DEPLOY_LOG"
 }
 
-# 显示帮助信息
-show_help() {
-    cat << EOF
-健康管理系统部署脚本
-
-用法: $0 [环境] [镜像tag] [部署策略]
-
-参数:
-  环境        必填，可选值: staging, production
-  镜像tag    可选，默认使用 'latest'
-  部署策略   可选，可选值: rolling, blue-green，默认 'rolling'
-
-示例:
-  $0 staging latest
-  $0 production v1.0.0 blue-green
-  $0 staging \$(git rev-parse --short HEAD)
-
-环境变量:
-  REGISTRY          Docker镜像仓库地址
-  IMAGE_PREFIX      镜像前缀
-  COMPOSE_FILE      Docker Compose文件路径
-  GITHUB_TOKEN      GitHub Token (用于拉取私有镜像)
-
-EOF
+log_warning() {
+    echo -e "${YELLOW}[$(date '+%Y-%m-%d %H:%M:%S')] ⚠️  $1${NC}" | tee -a "$DEPLOY_LOG"
 }
 
-# 检查参数
-if [ $# -lt 1 ]; then
-    show_help
-    exit 1
-fi
-
-ENVIRONMENT=$1
-IMAGE_TAG=${2:-latest}
-STRATEGY=${3:-rolling}
-
-# 验证环境
-case $ENVIRONMENT in
-    staging|production)
-        ;;
-    *)
-        log_error "无效的环境: $ENVIRONMENT"
-        exit 1
-        ;;
-esac
-
-log_info "开始部署到 ${ENVIRONMENT} 环境..."
-log_info "镜像标签: ${IMAGE_TAG}"
-log_info "部署策略: ${STRATEGY}"
-
-# 设置 registry 认证
-if [ -n "$GITHUB_TOKEN" ]; then
-    log_info "配置容器镜像认证..."
-    echo "${GITHUB_TOKEN}" | docker login ${REGISTRY} -u ${GITHUB_ACTOR:-github} --password-stdin
-fi
-
-# 拉取最新镜像
-log_info "拉取最新镜像..."
-SERVICES=(
-    "health-gateway"
-    "health-auth-service"
-    "health-user-service"
-    "health-data-service"
-    "health-questionnaire-service"
-    "health-alert-service"
-    "health-ai-service"
-    "health-frontend"
-)
-
-for service in "${SERVICES[@]}"; do
-    image="${REGISTRY}/${IMAGE_PREFIX}/${service}:${IMAGE_TAG}"
-    log_info "拉取镜像: ${image}"
-    if ! docker pull "${image}"; then
-        log_warn "无法拉取 ${service} 镜像，使用本地镜像或继续"
-    fi
+# 解析参数
+SKIP_BACKUP=false
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --skip-backup)
+            SKIP_BACKUP=true
+            shift
+            ;;
+        --canary)
+            CANARY_ENABLED=true
+            shift
+            ;;
+        *)
+            log_error "未知参数: $1"
+            exit 1
+            ;;
+    esac
 done
 
-# 根据策略部署
-case $STRATEGY in
-    rolling)
-        log_info "使用滚动更新策略..."
+# ========================================
+# 阶段1: 部署前检查
+# ========================================
+phase1_pre_check() {
+    log "========== 阶段1: 部署前检查 =========="
+    
+    # 1.1 检查必要的目录
+    log "检查目录结构..."
+    mkdir -p "$BACKUP_DIR"
+    mkdir -p "$LOG_DIR"
+    
+    # 1.2 检查环境变量
+    log "检查环境变量..."
+    local env_vars=("DATABASE_URL" "REDIS_URL" "NACOS_SERVER_ADDR")
+    for var in "${env_vars[@]}"; do
+        if [ -z "${!var}" ]; then
+            log_warning "环境变量 $var 未设置"
+        else
+            log_success "环境变量 $var 已设置"
+        fi
+    done
+    
+    # 1.3 数据库备份
+    if [ "$SKIP_BACKUP" = false ]; then
+        log "开始数据库备份..."
+        local backup_file="${BACKUP_DIR}/backup_${TIMESTAMP}.sql"
+        
+        if command -v pg_dump &> /dev/null; then
+            pg_dump -U postgres health_db > "$backup_file"
+            log_success "数据库备份完成: $backup_file"
+        else
+            log_warning "pg_dump 未安装，跳过数据库备份"
+        fi
+    else
+        log_warning "跳过数据库备份"
+    fi
+    
+    # 1.4 检查配置文件
+    log "检查配置文件..."
+    if [ -f "${PROJECT_ROOT}/application-prod.yml" ]; then
+        log_success "生产环境配置文件存在"
+    else
+        log_error "生产环境配置文件不存在"
+        exit 1
+    fi
+}
 
-        # 逐个更新服务
-        for service in "${SERVICES[@]}"; do
-            log_info "更新服务: ${service}"
+# ========================================
+# 阶段2: 停止旧版本服务
+# ========================================
+phase2_stop_services() {
+    log "========== 阶段2: 停止旧版本服务 =========="
+    
+    for service_port in "${SERVICES[@]}"; do
+        service=$(echo "$service_port" | cut -d: -f1)
+        log "停止服务: $service"
+        
+        # 查找进程ID
+        local pid=$(pgrep -f "$service")
+        
+        if [ -n "$pid" ]; then
+            # 发送 SIGTERM 信号
+            kill -15 "$pid" 2>/dev/null || true
+            
+            # 等待服务停止（最多30秒）
+            local count=0
+            while pgrep -f "$service" > /dev/null && [ $count -lt 30 ]; do
+                sleep 1
+                ((count++))
+            done
+            
+            # 如果还在运行，强制终止
+            if pgrep -f "$service" > /dev/null; then
+                log_warning "服务 $service 未正常停止，强制终止"
+                kill -9 $(pgrep -f "$service") 2>/dev/null || true
+            fi
+            
+            log_success "服务 $service 已停止"
+        else
+            log_warning "服务 $service 未运行"
+        fi
+    done
+}
 
-            # 停止容器
-            docker-compose -f ${COMPOSE_FILE} stop ${service} || true
-
-            # 拉取最新镜像
-            image="${REGISTRY}/${IMAGE_PREFIX}/${service}:${IMAGE_TAG}"
-            docker pull "${image}" || true
-
-            # 启动容器
-            docker-compose -f ${COMPOSE_FILE} up -d ${service}
-
-            # 健康检查
-            log_info "等待 ${service} 健康检查..."
-            sleep 10
-
-            # 简单健康检查（可以根据需要扩展）
-            if docker-compose -f ${COMPOSE_FILE} ps | grep -q "${service}.*Exit"; then
-                log_error "${service} 启动失败，回滚..."
-                docker-compose -f ${COMPOSE_FILE} up -d ${service}
+# ========================================
+# 阶段3: 启动新版本服务
+# ========================================
+phase3_start_services() {
+    log "========== 阶段3: 启动新版本服务 =========="
+    
+    if [ "$CANARY_ENABLED" = true ]; then
+        log "灰度发布模式已启用，初始流量: ${CANARY_PERCENTAGE}%"
+    fi
+    
+    for service_port in "${SERVICES[@]}"; do
+        service=$(echo "$service_port" | cut -d: -f1)
+        port=$(echo "$service_port" | cut -d: -f2)
+        
+        log "启动服务: $service (端口: $port)"
+        
+        cd "${PROJECT_ROOT}/${service}"
+        
+        # 启动服务
+        if [ -f "target/*.jar" ]; then
+            nohup java -jar target/*.jar \
+                --spring.profiles.active=prod \
+                --server.port=${port} \
+                > "${LOG_DIR}/${service}.log" 2>&1 &
+            
+            local pid=$!
+            log "服务 $service 启动中，PID: $pid"
+            
+            # 等待服务启动（最多60秒）
+            local count=0
+            local health_url="http://localhost:${port}/actuator/health"
+            
+            while [ $count -lt 60 ]; do
+                response=$(curl -s -o /dev/null -w "%{http_code}" "$health_url" 2>/dev/null || echo "000")
+                
+                if [ "$response" -eq 200 ]; then
+                    log_success "服务 $service 启动成功 (端口: $port)"
+                    break
+                fi
+                
+                sleep 2
+                ((count++))
+            done
+            
+            if [ $count -eq 60 ]; then
+                log_error "服务 $service 启动超时"
                 exit 1
             fi
-        done
-        ;;
-
-    blue-green)
-        log_info "使用蓝绿部署策略..."
-
-        # 创建蓝色和绿色的网络
-        BLUE_NETWORK="${PROJECT_NAME}-blue"
-        GREEN_NETWORK="${PROJECT_NAME}-green"
-
-        # 检查当前激活的环境
-        if docker network inspect ${BLUE_NETWORK} >/dev/null 2>&1; then
-            CURRENT="blue"
-            NEW="green"
         else
-            CURRENT="green"
-            NEW="blue"
+            log_error "服务 $service 的 JAR 文件不存在"
+            exit 1
         fi
+    done
+}
 
-        log_info "当前环境: ${CURRENT}, 新环境: ${NEW}"
+# ========================================
+# 阶段4: 部署验证
+# ========================================
+phase4_verify() {
+    log "========== 阶段4: 部署验证 =========="
+    
+    # 4.1 健康检查
+    log "执行健康检查..."
+    if [ -f "${PROJECT_ROOT}/scripts/health-check.sh" ]; then
+        bash "${PROJECT_ROOT}/scripts/health-check.sh"
+    else
+        log_warning "健康检查脚本不存在，跳过"
+    fi
+    
+    # 4.2 功能验证
+    log "执行功能验证..."
+    
+    # 登录测试
+    local login_response=$(curl -s -X POST http://localhost:8080/api/auth/login \
+        -H "Content-Type: application/json" \
+        -d '{"username":"admin","password":"admin123"}' 2>/dev/null || echo "failed")
+    
+    if echo "$login_response" | grep -q "token"; then
+        log_success "登录功能正常"
+    else
+        log_warning "登录功能可能存在问题"
+    fi
+    
+    # 4.3 性能快速测试（可选）
+    if command -v ab &> /dev/null; then
+        log "执行快速性能测试..."
+        ab -n 100 -c 10 http://localhost:8080/actuator/health > /dev/null 2>&1
+        log_success "性能测试完成"
+    fi
+}
 
-        # 创建新环境
-        NEW_NETWORK="${PROJECT_NAME}-${NEW}"
-        docker network create ${NEW_NETWORK} 2>/dev/null || true
+# ========================================
+# 主流程
+# ========================================
+main() {
+    log "========================================"
+    log "健康管理系统 - 生产环境部署"
+    log "部署时间: $(date '+%Y-%m-%d %H:%M:%S')"
+    log "部署模式: $([ "$CANARY_ENABLED" = true ] && echo "灰度发布" || echo "标准部署")"
+    log "========================================"
+    
+    phase1_pre_check
+    phase2_stop_services
+    phase3_start_services
+    phase4_verify
+    
+    log "========================================"
+    log_success "部署完成！"
+    log "部署日志: $DEPLOY_LOG"
+    log "========================================"
+}
 
-        # 使用新网络启动服务
-        docker-compose -f ${COMPOSE_FILE} -p ${PROJECT_NAME}-${NEW} up -d
-
-        # 等待新环境启动
-        log_info "等待新环境启动..."
-        sleep 30
-
-        # 健康检查新环境
-        log_info "健康检查新环境..."
-        # 这里可以添加更详细的健康检查
-
-        # 切换流量
-        log_info "切换流量到 ${NEW} 环境..."
-        # 这里需要根据实际的负载均衡器配置进行调整
-
-        # 停止旧环境
-        log_info "停止旧环境 ${CURRENT}..."
-        docker-compose -f ${COMPOSE_FILE} -p ${PROJECT_NAME}-${CURRENT} down
-
-        log_info "蓝绿部署完成!"
-        ;;
-
-    *)
-        log_error "不支持的部署策略: ${STRATEGY}"
-        exit 1
-        ;;
-esac
-
-# 清理旧镜像
-log_info "清理未使用的镜像..."
-docker image prune -f --filter "until=24h"
-
-# 显示运行状态
-log_info "部署完成! 服务状态:"
-docker-compose -f ${COMPOSE_FILE} ps
-
-log_info "部署成功!"
+# 执行主流程
+main

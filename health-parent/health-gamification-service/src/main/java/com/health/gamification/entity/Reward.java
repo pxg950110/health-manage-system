@@ -1,10 +1,12 @@
 package com.health.gamification.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 /**
  * 奖励商品实体
  */
+@Data
 @Entity
 @Table(name = "rewards", indexes = {
         @Index(name = "idx_category", columnList = "category"),

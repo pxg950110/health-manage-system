@@ -1,0 +1,27 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Health Auth Service,com.health.auth.entity,Approval,381,67,86,0,7,9,51,19,8,19
+Health Auth Service,com.health.auth.entity,User,368,0,70,0,14,0,58,0,23,0
+Health Auth Service,com.health.auth.entity,EmailVerificationCode,409,0,78,0,15,0,64,0,25,0
+Health Auth Service,com.health.auth.entity,RefreshToken,281,0,54,0,9,0,45,0,18,0
+Health Auth Service,com.health.auth,AuthApplication,8,0,0,0,3,0,2,0,2,0
+Health Auth Service,com.health.auth.service,ApprovalService,2,311,1,21,0,69,1,24,0,14
+Health Auth Service,com.health.auth.service,AuthService,519,0,38,0,120,0,29,0,10,0
+Health Auth Service,com.health.auth.service,EmailVerificationService,219,0,20,0,54,0,18,0,8,0
+Health Auth Service,com.health.auth.controller,ApprovalController,74,0,0,0,18,0,10,0,10,0
+Health Auth Service,com.health.auth.controller,EmailController,74,0,4,0,15,0,8,0,6,0
+Health Auth Service,com.health.auth.controller,AuthController,105,0,10,0,24,0,15,0,10,0
+Health Auth Service,com.health.auth.config,OpenApiConfig,95,0,0,0,28,0,3,0,3,0
+Health Auth Service,com.health.auth.config,JwtConfig,11,0,0,0,3,0,3,0,3,0
+Health Auth Service,com.health.auth.config,SecurityConfig,186,0,0,0,25,0,7,0,7,0
+Health Auth Service,com.health.auth.dto,LoginRequest,115,0,22,0,3,0,20,0,9,0
+Health Auth Service,com.health.auth.dto,EmailVerificationStatusDTO,216,0,38,0,8,0,34,0,15,0
+Health Auth Service,com.health.auth.dto,SendVerificationCodeRequest,155,0,30,0,4,0,26,0,11,0
+Health Auth Service,com.health.auth.dto,ApprovalRequest,164,31,38,0,0,5,23,9,4,9
+Health Auth Service,com.health.auth.dto,VerifyEmailCodeRequest,155,0,30,0,4,0,26,0,11,0
+Health Auth Service,com.health.auth.dto,ChangePasswordRequest,155,0,30,0,4,0,26,0,11,0
+Health Auth Service,com.health.auth.dto,RefreshTokenRequest,75,0,14,0,2,0,14,0,7,0
+Health Auth Service,com.health.auth.dto,ApprovalDecision,65,10,14,0,0,2,11,3,4,3
+Health Auth Service,com.health.auth.dto,RegisterRequest,155,0,30,0,4,0,26,0,11,0
+Health Auth Service,com.health.auth.dto,AuthResponse.AuthResponseBuilder,72,0,0,0,1,0,10,0,10,0
+Health Auth Service,com.health.auth.dto,AuthResponse,349,0,62,0,11,0,52,0,21,0
+Health Auth Service,com.health.auth.dto,EmailVerificationStatusDTO.EmailVerificationStatusDTOBuilder,47,0,0,0,1,0,7,0,7,0

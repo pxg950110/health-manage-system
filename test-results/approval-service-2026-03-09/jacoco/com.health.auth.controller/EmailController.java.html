@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmailController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Health Auth Service</a> &gt; <a href="index.source.html" class="el_package">com.health.auth.controller</a> &gt; <span class="el_source">EmailController.java</span></div><h1>EmailController.java</h1><pre class="source lang-java linenums">package com.health.auth.controller;
+
+import com.health.auth.dto.EmailVerificationStatusDTO;
+import com.health.auth.dto.VerifyEmailCodeRequest;
+import com.health.auth.dto.SendVerificationCodeRequest;
+import com.health.auth.service.EmailVerificationService;
+import com.health.common.dto.Result;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+
+/**
+ * 邮箱验证码控制器
+ */
+<span class="nc" id="L21">@Slf4j</span>
+@RestController
+@RequestMapping(&quot;/email-verification&quot;)
+<span class="nc" id="L24">@RequiredArgsConstructor</span>
+@Tag(name = &quot;邮箱验证接口&quot;, description = &quot;邮箱验证码相关接口&quot;)
+public class EmailController {
+
+    private final EmailVerificationService emailVerificationService;
+
+    /**
+     * 发送验证码
+     */
+    @PostMapping(&quot;/send&quot;)
+    @Operation(summary = &quot;发送验证码&quot;, description = &quot;向用户邮箱发送6位数字验证码&quot;)
+    public Result&lt;Void&gt; sendVerificationCode(@Valid @RequestBody SendVerificationCodeRequest request) {
+<span class="nc" id="L36">        emailVerificationService.sendVerificationCode(request.getEmail(), request.getVerificationType());</span>
+<span class="nc" id="L37">        return Result.success(&quot;验证码发送成功&quot;, null);</span>
+    }
+
+    /**
+     * 验证验证码
+     */
+    @PostMapping(&quot;/verify&quot;)
+    @Operation(summary = &quot;验证验证码&quot;, description = &quot;验证用户提交的验证码是否正确&quot;)
+    public Result&lt;Void&gt; verifyEmailCode(@Valid @RequestBody VerifyEmailCodeRequest request) {
+<span class="nc" id="L46">        emailVerificationService.verifyCode(request.getEmail(), request.getCode(), request.getVerificationType());</span>
+<span class="nc" id="L47">        return Result.success(&quot;验证码验证成功&quot;, null);</span>
+    }
+
+    /**
+     * 重新发送验证码
+     */
+    @PostMapping(&quot;/resend&quot;)
+    @Operation(summary = &quot;重新发送验证码&quot;, description = &quot;重新发送验证码到用户邮箱&quot;)
+    public Result&lt;Void&gt; resendCode(@Parameter(description = &quot;邮箱地址&quot;) @RequestParam String email) {
+<span class="nc" id="L56">        emailVerificationService.resendCode(email, &quot;register&quot;);</span>
+<span class="nc" id="L57">        return Result.success(&quot;验证码重新发送成功&quot;, null);</span>
+    }
+
+    /**
+     * 获取邮箱验证状态
+     */
+    @GetMapping(&quot;/status/{email}&quot;)
+    @Operation(summary = &quot;获取验证状态&quot;, description = &quot;查询指定邮箱的验证码发送状态&quot;)
+    public Result&lt;EmailVerificationStatusDTO&gt; getVerificationStatus(@Parameter(description = &quot;邮箱地址&quot;) @PathVariable String email) {
+        // 检查是否在限制时间内
+<span class="nc" id="L67">        Boolean canSend = emailVerificationService.canSendCode(email);</span>
+
+<span class="nc" id="L69">        return Result.success(EmailVerificationStatusDTO.builder()</span>
+<span class="nc" id="L70">                .canSend(canSend)</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">                .nextAttemptTime(canSend ? null : LocalDateTime.now().plusMinutes(1))</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">                .message(canSend ? &quot;可以发送验证码&quot; : &quot;请稍后再试&quot;)</span>
+<span class="nc" id="L73">                .createdAt(LocalDateTime.now())</span>
+<span class="nc" id="L74">                .build());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

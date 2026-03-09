@@ -90,6 +90,61 @@ scrape_configs:
           service: 'spring-boot'
           component: 'application'
 
+  # ==================== Health Manager System Services ====================
+  - job_name: 'health-gateway'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+        labels:
+          service: 'health-gateway'
+          component: 'api-gateway'
+
+  - job_name: 'health-auth-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['host.docker.internal:8081']
+        labels:
+          service: 'health-auth-service'
+          component: 'auth-service'
+
+  - job_name: 'health-user-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['host.docker.internal:8082']
+        labels:
+          service: 'health-user-service'
+          component: 'user-service'
+
+  - job_name: 'health-data-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['host.docker.internal:8083']
+        labels:
+          service: 'health-data-service'
+          component: 'data-service'
+
+  - job_name: 'health-alert-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['host.docker.internal:8084']
+        labels:
+          service: 'health-alert-service'
+          component: 'alert-service'
+
+  - job_name: 'health-integration-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 30s
+    static_configs:
+      - targets: ['host.docker.internal:8085']
+        labels:
+          service: 'health-integration-service'
+          component: 'integration-service'
+
   # ==================== PostgreSQL Exporter ====================
   - job_name: 'postgres-exporter'
     static_configs:

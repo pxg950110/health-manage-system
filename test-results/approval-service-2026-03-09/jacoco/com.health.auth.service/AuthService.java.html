@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Health Auth Service</a> &gt; <a href="index.source.html" class="el_package">com.health.auth.service</a> &gt; <span class="el_source">AuthService.java</span></div><h1>AuthService.java</h1><pre class="source lang-java linenums">package com.health.auth.service;
+
+import com.health.auth.dto.*;
+import com.health.auth.entity.RefreshToken;
+import com.health.auth.entity.User;
+import com.health.auth.repository.RefreshTokenRepository;
+import com.health.auth.repository.UserRepository;
+import com.health.common.exception.BusinessException;
+import com.health.common.util.JwtUtil;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * 认证服务
+ */
+<span class="nc" id="L24">@Slf4j</span>
+@Service
+<span class="nc" id="L26">@RequiredArgsConstructor</span>
+public class AuthService implements IAuthService {
+    private final UserRepository userRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final JwtUtil jwtUtil;
+    private final BCryptPasswordEncoder passwordEncoder;
+
+    private static final String REFRESH_TOKEN_CACHE_KEY = &quot;auth:refresh:&quot;;
+    private static final int REFRESH_TOKEN_EXPIRE_DAYS = 7;
+
+    /**
+     * 用户注册
+     */
+    @Transactional
+    public AuthResponse register(RegisterRequest request) {
+        // 检查用户名是否已存在
+<span class="nc bnc" id="L42" title="All 2 branches missed.">        if (userRepository.existsByUsername(request.getUsername())) {</span>
+<span class="nc" id="L43">            throw new BusinessException(&quot;用户名已存在&quot;);</span>
+        }
+
+        // 检查邮箱是否已存在
+<span class="nc bnc" id="L47" title="All 2 branches missed.">        if (userRepository.existsByEmail(request.getEmail())) {</span>
+<span class="nc" id="L48">            throw new BusinessException(&quot;邮箱已被注册&quot;);</span>
+        }
+
+        // 创建用户
+<span class="nc" id="L52">        User user = new User();</span>
+<span class="nc" id="L53">        user.setUsername(request.getUsername());</span>
+<span class="nc" id="L54">        user.setEmail(request.getEmail());</span>
+<span class="nc" id="L55">        user.setHashedPassword(passwordEncoder.encode(request.getPassword()));</span>
+<span class="nc" id="L56">        user.setIsActive(true);</span>
+<span class="nc" id="L57">        user.setPreferences(&quot;{}&quot;);</span>
+
+<span class="nc" id="L59">        User savedUser = userRepository.save(user);</span>
+<span class="nc" id="L60">        log.info(&quot;用户注册成功: userId={}, username={}&quot;, savedUser.getId(), savedUser.getUsername());</span>
+
+        // 生成Token
+<span class="nc" id="L63">        Map&lt;String, Object&gt; claims = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L64">        claims.put(&quot;userId&quot;, savedUser.getId());</span>
+<span class="nc" id="L65">        claims.put(&quot;username&quot;, savedUser.getUsername());</span>
+<span class="nc" id="L66">        claims.put(&quot;email&quot;, savedUser.getEmail());</span>
+
+<span class="nc" id="L68">        String accessToken = jwtUtil.generateToken(claims);</span>
+<span class="nc" id="L69">        String refreshToken = jwtUtil.generateRefreshToken(claims);</span>
+
+        // 保存刷新令牌
+<span class="nc" id="L72">        saveRefreshToken(savedUser.getId(), refreshToken);</span>
+
+<span class="nc" id="L74">        return AuthResponse.builder()</span>
+<span class="nc" id="L75">                .userId(savedUser.getId())</span>
+<span class="nc" id="L76">                .username(savedUser.getUsername())</span>
+<span class="nc" id="L77">                .email(savedUser.getEmail())</span>
+<span class="nc" id="L78">                .accessToken(accessToken)</span>
+<span class="nc" id="L79">                .refreshToken(refreshToken)</span>
+<span class="nc" id="L80">                .build();</span>
+    }
+
+    /**
+     * 检查用户名是否存在
+     */
+    public boolean checkUsernameExists(String username) {
+<span class="nc" id="L87">        return userRepository.existsByUsername(username);</span>
+    }
+
+    /**
+     * 用户登录
+     */
+    public AuthResponse login(LoginRequest request) {
+        // 查找用户
+<span class="nc" id="L95">        Optional&lt;User&gt; userOpt = userRepository.findByUsername(request.getUsername());</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">        if (userOpt.isEmpty()) {</span>
+<span class="nc" id="L97">            throw new BusinessException(&quot;用户名或密码错误&quot;);</span>
+        }
+
+<span class="nc" id="L100">        User user = userOpt.get();</span>
+
+        // 验证密码
+<span class="nc bnc" id="L103" title="All 2 branches missed.">        if (!passwordEncoder.matches(request.getPassword(), user.getHashedPassword())) {</span>
+<span class="nc" id="L104">            throw new BusinessException(&quot;用户名或密码错误&quot;);</span>
+        }
+
+        // 检查账户是否被禁用
+<span class="nc bnc" id="L108" title="All 2 branches missed.">        if (!user.getIsActive()) {</span>
+<span class="nc" id="L109">            throw new BusinessException(&quot;账户已被禁用，请联系管理员&quot;);</span>
+        }
+
+<span class="nc" id="L112">        log.info(&quot;用户登录成功: userId={}, username={}&quot;, user.getId(), user.getUsername());</span>
+
+        // 生成Token
+<span class="nc" id="L115">        Map&lt;String, Object&gt; claims = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L116">        claims.put(&quot;userId&quot;, user.getId());</span>
+<span class="nc" id="L117">        claims.put(&quot;username&quot;, user.getUsername());</span>
+<span class="nc" id="L118">        claims.put(&quot;email&quot;, user.getEmail());</span>
+
+<span class="nc" id="L120">        String accessToken = jwtUtil.generateToken(claims);</span>
+<span class="nc" id="L121">        String refreshToken = jwtUtil.generateRefreshToken(claims);</span>
+
+        // 保存刷新令牌
+<span class="nc" id="L124">        saveRefreshToken(user.getId(), refreshToken);</span>
+
+<span class="nc" id="L126">        return AuthResponse.builder()</span>
+<span class="nc" id="L127">                .userId(user.getId())</span>
+<span class="nc" id="L128">                .username(user.getUsername())</span>
+<span class="nc" id="L129">                .email(user.getEmail())</span>
+<span class="nc" id="L130">                .accessToken(accessToken)</span>
+<span class="nc" id="L131">                .refreshToken(refreshToken)</span>
+<span class="nc" id="L132">                .build();</span>
+    }
+
+    /**
+     * 验证Token
+     */
+    public boolean validateToken(String token) {
+<span class="nc bnc" id="L139" title="All 2 branches missed.">        if (!jwtUtil.validateToken(token)) {</span>
+<span class="nc" id="L140">            return false;</span>
+        }
+
+        // 检查是否是刷新令牌
+<span class="nc bnc" id="L144" title="All 2 branches missed.">        if (jwtUtil.isRefreshToken(token)) {</span>
+<span class="nc" id="L145">            return false;</span>
+        }
+
+<span class="nc" id="L148">        return true;</span>
+    }
+
+    /**
+     * 刷新Token
+     */
+    @Transactional
+    public AuthResponse refreshToken(RefreshTokenRequest request) {
+<span class="nc" id="L156">        String refreshToken = request.getRefreshToken();</span>
+
+        // 验证Token
+<span class="nc bnc" id="L159" title="All 2 branches missed.">        if (!jwtUtil.validateToken(refreshToken)) {</span>
+<span class="nc" id="L160">            throw new BusinessException(&quot;刷新令牌无效&quot;);</span>
+        }
+
+<span class="nc bnc" id="L163" title="All 2 branches missed.">        if (!jwtUtil.isRefreshToken(refreshToken)) {</span>
+<span class="nc" id="L164">            throw new BusinessException(&quot;无效的刷新令牌&quot;);</span>
+        }
+
+        // 查找刷新令牌记录
+<span class="nc" id="L168">        Optional&lt;RefreshToken&gt; tokenOpt = refreshTokenRepository.findByToken(refreshToken);</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">        if (tokenOpt.isEmpty()) {</span>
+<span class="nc" id="L170">            throw new BusinessException(&quot;刷新令牌不存在&quot;);</span>
+        }
+
+<span class="nc" id="L173">        RefreshToken tokenEntity = tokenOpt.get();</span>
+
+        // 检查是否已撤销
+<span class="nc bnc" id="L176" title="All 2 branches missed.">        if (tokenEntity.getIsRevoked()) {</span>
+<span class="nc" id="L177">            throw new BusinessException(&quot;刷新令牌已被撤销&quot;);</span>
+        }
+
+        // 检查是否过期
+<span class="nc bnc" id="L181" title="All 2 branches missed.">        if (tokenEntity.getExpiresAt().isBefore(LocalDateTime.now())) {</span>
+<span class="nc" id="L182">            throw new BusinessException(&quot;刷新令牌已过期&quot;);</span>
+        }
+
+        // 撤销旧令牌
+<span class="nc" id="L186">        tokenEntity.setIsRevoked(true);</span>
+<span class="nc" id="L187">        refreshTokenRepository.save(tokenEntity);</span>
+
+        // 查找用户
+<span class="nc" id="L190">        Optional&lt;User&gt; userOpt = userRepository.findById(tokenEntity.getUserId());</span>
+<span class="nc bnc" id="L191" title="All 2 branches missed.">        if (userOpt.isEmpty()) {</span>
+<span class="nc" id="L192">            throw new BusinessException(&quot;用户不存在&quot;);</span>
+        }
+
+<span class="nc" id="L195">        User user = userOpt.get();</span>
+
+        // 生成新Token
+<span class="nc" id="L198">        Map&lt;String, Object&gt; claims = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L199">        claims.put(&quot;userId&quot;, user.getId());</span>
+<span class="nc" id="L200">        claims.put(&quot;username&quot;, user.getUsername());</span>
+<span class="nc" id="L201">        claims.put(&quot;email&quot;, user.getEmail());</span>
+
+<span class="nc" id="L203">        String newAccessToken = jwtUtil.generateToken(claims);</span>
+<span class="nc" id="L204">        String newRefreshToken = jwtUtil.generateRefreshToken(claims);</span>
+
+        // 保存新刷新令牌
+<span class="nc" id="L207">        saveRefreshToken(user.getId(), newRefreshToken);</span>
+
+<span class="nc" id="L209">        return AuthResponse.builder()</span>
+<span class="nc" id="L210">                .userId(user.getId())</span>
+<span class="nc" id="L211">                .username(user.getUsername())</span>
+<span class="nc" id="L212">                .email(user.getEmail())</span>
+<span class="nc" id="L213">                .accessToken(newAccessToken)</span>
+<span class="nc" id="L214">                .refreshToken(newRefreshToken)</span>
+<span class="nc" id="L215">                .build();</span>
+    }
+
+    /**
+     * 修改密码
+     */
+    @Transactional
+    public void changePassword(ChangePasswordRequest request, Long userId) {
+        // 检查新密码和确认密码是否一致
+<span class="nc bnc" id="L224" title="All 2 branches missed.">        if (!request.getNewPassword().equals(request.getConfirmPassword())) {</span>
+<span class="nc" id="L225">            throw new BusinessException(&quot;新密码和确认密码不一致&quot;);</span>
+        }
+
+        // 查找用户
+<span class="nc" id="L229">        Optional&lt;User&gt; userOpt = userRepository.findById(userId);</span>
+<span class="nc bnc" id="L230" title="All 2 branches missed.">        if (userOpt.isEmpty()) {</span>
+<span class="nc" id="L231">            throw new BusinessException(&quot;用户不存在&quot;);</span>
+        }
+
+<span class="nc" id="L234">        User user = userOpt.get();</span>
+
+        // 验证旧密码
+<span class="nc bnc" id="L237" title="All 2 branches missed.">        if (!passwordEncoder.matches(request.getOldPassword(), user.getHashedPassword())) {</span>
+<span class="nc" id="L238">            throw new BusinessException(&quot;旧密码错误&quot;);</span>
+        }
+
+        // 检查新密码是否与旧密码相同
+<span class="nc bnc" id="L242" title="All 2 branches missed.">        if (passwordEncoder.matches(request.getNewPassword(), user.getHashedPassword())) {</span>
+<span class="nc" id="L243">            throw new BusinessException(&quot;新密码不能与旧密码相同&quot;);</span>
+        }
+
+        // 更新密码
+<span class="nc" id="L247">        user.setHashedPassword(passwordEncoder.encode(request.getNewPassword()));</span>
+<span class="nc" id="L248">        userRepository.save(user);</span>
+
+<span class="nc" id="L250">        log.info(&quot;用户修改密码成功: userId={}&quot;, userId);</span>
+<span class="nc" id="L251">    }</span>
+
+    /**
+     * 保存刷新令牌
+     */
+    private void saveRefreshToken(Long userId, String token) {
+<span class="nc" id="L257">        RefreshToken refreshToken = new RefreshToken();</span>
+<span class="nc" id="L258">        refreshToken.setUserId(userId);</span>
+<span class="nc" id="L259">        refreshToken.setToken(token);</span>
+<span class="nc" id="L260">        refreshToken.setExpiresAt(LocalDateTime.now().plusDays(REFRESH_TOKEN_EXPIRE_DAYS));</span>
+<span class="nc" id="L261">        refreshToken.setIsRevoked(false);</span>
+<span class="nc" id="L262">        refreshTokenRepository.save(refreshToken);</span>
+<span class="nc" id="L263">    }</span>
+
+    /**
+     * 用户登出
+     */
+    @Transactional
+    public void logout(String refreshToken) {
+<span class="nc bnc" id="L270" title="All 2 branches missed.">        if (refreshToken == null) {</span>
+<span class="nc" id="L271">            return;</span>
+        }
+
+        // 查找刷新令牌
+<span class="nc" id="L275">        Optional&lt;RefreshToken&gt; tokenOpt = refreshTokenRepository.findByToken(refreshToken);</span>
+<span class="nc bnc" id="L276" title="All 2 branches missed.">        if (tokenOpt.isPresent()) {</span>
+<span class="nc" id="L277">            RefreshToken tokenEntity = tokenOpt.get();</span>
+            // 撤销令牌
+<span class="nc" id="L279">            tokenEntity.setIsRevoked(true);</span>
+<span class="nc" id="L280">            refreshTokenRepository.save(tokenEntity);</span>
+
+<span class="nc" id="L282">            log.info(&quot;用户登出成功: userId={}&quot;, tokenEntity.getUserId());</span>
+        }
+<span class="nc" id="L284">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,6 @@
+TestType,Endpoint,ConcurrentUsers,AvgMs,MinMs,MaxMs,P95Ms,SuccessRate,ThroughputRPS,StatusCode,Notes
+Baseline,GET /api/user/profile,1,10.8,1,48,N/A,0,N/A,401,Auth service not running
+Baseline,GET /api/health/records,1,2.2,2,3,N/A,0,N/A,401,Auth service not running
+Baseline,GET /api/approval/pending,1,2.6,2,4,N/A,0,N/A,401,Auth service not running
+Concurrent,Mixed Endpoints,10,3.44,1,93,6,0,42.07,401,10 users 30 seconds
+Concurrent,Mixed Endpoints,50,2.51,1,101,4,0,24.53,401,50 users 60 seconds

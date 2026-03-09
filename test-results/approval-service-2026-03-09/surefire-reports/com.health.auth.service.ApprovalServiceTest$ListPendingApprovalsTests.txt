@@ -1,0 +1,32 @@
+-------------------------------------------------------------------------------
+Test set: com.health.auth.service.ApprovalServiceTest$ListPendingApprovalsTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.02 s <<< FAILURE! - in com.health.auth.service.ApprovalServiceTest$ListPendingApprovalsTests
+com.health.auth.service.ApprovalServiceTest$ListPendingApprovalsTests.listPendingApprovals_Success  Time elapsed: 0.007 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <3> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at com.health.auth.service.ApprovalServiceTest$ListPendingApprovalsTests.listPendingApprovals_Success(ApprovalServiceTest.java:554)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+com.health.auth.service.ApprovalServiceTest$ListPendingApprovalsTests.listPendingApprovals_EmptyList  Time elapsed: 0.008 s  <<< FAILURE!
+Wanted but not invoked:
+approvalRepository.findByStatusOrderByCreatedAtDesc(
+    "PENDING"
+);
+-> at com.health.auth.service.ApprovalServiceTest$ListPendingApprovalsTests.listPendingApprovals_EmptyList(ApprovalServiceTest.java:574)
+Actually, there were zero interactions with this mock.
+
+	at com.health.auth.service.ApprovalServiceTest$ListPendingApprovalsTests.listPendingApprovals_EmptyList(ApprovalServiceTest.java:574)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

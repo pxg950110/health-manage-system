@@ -100,6 +100,17 @@
 - [ ] 重启服务并测试
 - [ ] API 接口功能测试
 
+---
+
+## ⚠️ 重要规则
+
+### 任务管理规则
+**所有任务必须先写入飞书文档**
+- 飞书任务管理：https://my.feishu.cn/base/VOvVbw5aeavOBVsz17vcTNtMnHe
+- app_token: VOvVbw5aeavOBVsz17vcTNtMnHe
+- table_id: tbldVCrFlgVlZApf
+- 任务创建后同步到本地记忆
+
 ### P1 重要
 - [ ] 代码审查和优化
 - [ ] 补充单元测试

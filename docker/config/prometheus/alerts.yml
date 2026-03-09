@@ -262,3 +262,117 @@ groups:
         annotations:
           summary: "容器发生 OOM"
           description: "容器 {{ $labels.name }} 发生内存溢出被杀死"
+
+  # ==================== Health Manager System 告警 ====================
+  - name: health_system_alerts
+    interval: 30s
+    rules:
+      # 服务下线告警
+      - alert: HealthServiceDown
+        expr: up{job=~"health-.*"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          category: health-system
+        annotations:
+          summary: "健康管理系统服务离线"
+          description: "服务 {{ $labels.job }} 实例 {{ $labels.instance }} 已离线"
+
+      # 堆内存使用率过高告警
+      - alert: HealthHighHeapMemory
+        expr: jvm_memory_used_bytes{area="heap", job=~"health-.*"} / jvm_memory_max_bytes{area="heap", job=~"health-.*"} > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          category: health-system
+        annotations:
+          summary: "健康管理系统堆内存使用率过高"
+          description: "服务 {{ $labels.job }} 堆内存使用率超过85% (当前值: {{ $value | humanizePercentage }})"
+
+      # 堆内存使用率严重过高告警
+      - alert: HealthCriticalHeapMemory
+        expr: jvm_memory_used_bytes{area="heap", job=~"health-.*"} / jvm_memory_max_bytes{area="heap", job=~"health-.*"} > 0.95
+        for: 2m
+        labels:
+          severity: critical
+          category: health-system
+        annotations:
+          summary: "健康管理系统堆内存使用率严重过高"
+          description: "服务 {{ $labels.job }} 堆内存使用率超过95% (当前值: {{ $value | humanizePercentage }})"
+
+      # HTTP 请求错误率过高告警
+      - alert: HealthHighErrorRate
+        expr: rate(http_server_requests_seconds_count{status=~"5..", job=~"health-.*"}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          category: health-system
+        annotations:
+          summary: "健康管理系统HTTP错误率过高"
+          description: "服务 {{ $labels.job }} 5xx错误率过高 (当前值: {{ $value | humanize }}/s)"
+
+      # HTTP 响应时间过长告警
+      - alert: HealthHighResponseTime
+        expr: histogram_quantile(0.95, rate(http_server_requests_seconds_bucket{job=~"health-.*"}[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          category: health-system
+        annotations:
+          summary: "健康管理系统响应时间过长"
+          description: "服务 {{ $labels.job }} P95响应时间超过2秒 (当前值: {{ $value | humanize }}s)"
+
+      # GC 时间过长告警
+      - alert: HealthLongGcTime
+        expr: rate(jvm_gc_pause_seconds_sum{job=~"health-.*"}[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          category: health-system
+        annotations:
+          summary: "健康管理系统GC时间过长"
+          description: "服务 {{ $labels.job }} GC时间占比过高 (当前值: {{ $value | humanizePercentage }})"
+
+      # 数据库连接池使用率过高告警
+      - alert: HealthHighDbConnectionUsage
+        expr: hikaricp_connections_active{job=~"health-.*"} / hikaricp_connections_max{job=~"health-.*"} > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          category: health-system
+        annotations:
+          summary: "健康管理系统数据库连接池使用率过高"
+          description: "服务 {{ $labels.job }} 数据库连接池使用率超过80% (当前值: {{ $value | humanizePercentage }})"
+
+      # 数据库连接池等待时间过长告警
+      - alert: HealthLongDbConnectionWait
+        expr: hikaricp_connections_pending{job=~"health-.*"} > 10
+        for: 3m
+        labels:
+          severity: warning
+          category: health-system
+        annotations:
+          summary: "健康管理系统数据库连接等待时间过长"
+          description: "服务 {{ $labels.job }} 等待数据库连接数超过10 (当前值: {{ $value }})"
+
+      # 线程数过高告警
+      - alert: HealthHighThreadCount
+        expr: jvm_threads_live{job=~"health-.*"} > 500
+        for: 5m
+        labels:
+          severity: warning
+          category: health-system
+        annotations:
+          summary: "健康管理系统线程数过高"
+          description: "服务 {{ $labels.job }} 活跃线程数超过500 (当前值: {{ $value }})"
+
+      # Gateway 请求速率过低告警（可能影响用户访问）
+      - alert: HealthGatewayLowRequestRate
+        expr: rate(http_server_requests_seconds_count{job="health-gateway"}[5m]) < 1
+        for: 10m
+        labels:
+          severity: info
+          category: health-system
+        annotations:
+          summary: "健康管理系统Gateway请求速率过低"
+          description: "Gateway 请求速率低于1 req/s，可能影响用户访问 (当前值: {{ $value | humanize }}/s)"

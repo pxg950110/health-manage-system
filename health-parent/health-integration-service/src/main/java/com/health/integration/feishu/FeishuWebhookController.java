@@ -2,6 +2,14 @@ package com.health.integration.feishu;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -15,12 +23,13 @@ import java.util.Base64;
 /**
  * 飞书 Webhook 控制器
  * 
- * 接收飞书多维表格的变更事件
+ * 接收飞书多维表格的变更事件，实现飞书与健康管理系统之间的数据同步
  */
 @Slf4j
 @RestController
 @RequestMapping("/api/integration/feishu")
 @RequiredArgsConstructor
+@Tag(name = "飞书集成", description = "飞书多维表格集成相关接口")
 public class FeishuWebhookController {
 
     private final FeishuSyncService feishuSyncService;
@@ -39,10 +48,23 @@ public class FeishuWebhookController {
      * @return 响应
      */
     @PostMapping("/webhook")
+    @Operation(
+        summary = "接收飞书 Webhook 事件",
+        description = "接收飞书多维表格的变更通知，支持记录创建、更新、删除事件"
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "事件处理成功", content = @Content(schema = @Schema(implementation = String.class), examples = @ExampleObject("success"))),
+        @ApiResponse(responseCode = "401", description = "签名验证失败"),
+        @ApiResponse(responseCode = "500", description = "服务器内部错误")
+    })
     public ResponseEntity<String> handleWebhook(
+            @Parameter(description = "飞书签名，用于验证请求来源")
             @RequestHeader(value = "X-Feishu-Signature", required = false) String signature,
+            @Parameter(description = "飞书时间戳")
             @RequestHeader(value = "X-Feishu-Timestamp", required = false) String timestamp,
+            @Parameter(description = "飞书随机数")
             @RequestHeader(value = "X-Feishu-Nonce", required = false) String nonce,
+            @Parameter(description = "Webhook 事件数据", required = true)
             @RequestBody String body) {
 
         log.info("收到飞书 Webhook 事件");
@@ -163,9 +185,23 @@ public class FeishuWebhookController {
 
     /**
      * 手动触发同步（用于测试）
+     * 
+     * @param tableName 表名
+     * @return 同步结果
      */
     @PostMapping("/sync/{tableName}")
-    public ResponseEntity<String> triggerSync(@PathVariable String tableName) {
+    @Operation(
+        summary = "手动触发同步",
+        description = "手动从飞书同步指定表格的数据到本地数据库"
+    )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "同步成功"),
+        @ApiResponse(responseCode = "404", description = "表格不存在"),
+        @ApiResponse(responseCode = "500", description = "同步失败")
+    })
+    public ResponseEntity<String> triggerSync(
+            @Parameter(description = "飞书表格名称", required = true, example = "patients")
+            @PathVariable String tableName) {
         log.info("手动触发同步: table={}", tableName);
 
         int count = feishuSyncService.syncFromFeishu(tableName);

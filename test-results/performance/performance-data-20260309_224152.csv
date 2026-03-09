@@ -1,0 +1,5 @@
+﻿TestType,Endpoint,ConcurrentUsers,AvgMs,MinMs,MaxMs,P95Ms,SuccessRate,ThroughputRPS
+Baseline,GET /api/user/profile,1,10.8,1,48,N/A,0,N/A
+Baseline,GET /api/health/records,1,2.2,2,3,N/A,0,N/A
+Baseline,GET /api/approval/pending,1,2.6,2,4,N/A,0,N/A
+Concurrent,Mixed Endpoints,50,2.51,1,101,4,0,24.53

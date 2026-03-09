@@ -1,89 +1,69 @@
 #!/bin/bash
-# 健康检查脚本
-# 检查所有服务的健康状态
+
+# ========================================
+# 健康管理系统 - 服务健康检查脚本
+# ========================================
+# 用途: 检查所有微服务的健康状态
+# 使用: ./health-check.sh
+# ========================================
 
 set -e
 
-# 配置
-GATEWAY_URL="${GATEWAY_URL:-http://localhost:8080}"
-TIMEOUT="${TIMEOUT:-5}"
-MAX_RETRIES="${MAX_RETRIES:-3}"
-
-# 颜色
-GREEN='\033[0;32m'
+# 颜色定义
 RED='\033[0;31m'
+GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
-NC='\033[0m'
+NC='\033[0m' # No Color
 
-# 服务端点配置
-declare -A SERVICES=(
-    ["API Gateway"]="${GATEWAY_URL}/actuator/health"
-    ["Auth Service"]="${GATEWAY_URL}/auth/actuator/health"
-    ["User Service"]="${GATEWAY_URL}/user/actuator/health"
-    ["Data Service"]="${GATEWAY_URL}/data/actuator/health"
-    ["Questionnaire Service"]="${GATEWAY_URL}/questionnaire/actuator/health"
-    ["Alert Service"]="${GATEWAY_URL}/alert/actuator/health"
-    ["AI Service"]="http://localhost:8085/health"
-    ["Frontend"]="http://localhost:80"
+# 服务列表
+SERVICES=(
+    "health-gateway:8080"
+    "health-auth-service:8081"
+    "health-user-service:8082"
+    "health-data-service:8083"
+    "health-alert-service:8084"
+    "health-integration-service:8085"
 )
+
+# 计数器
+TOTAL=${#SERVICES[@]}
+SUCCESS=0
+FAILED=0
 
 echo "========================================"
 echo "健康管理系统 - 服务健康检查"
+echo "检查时间: $(date '+%Y-%m-%d %H:%M:%S')"
 echo "========================================"
 echo ""
 
-ALL_HEALTHY=true
-
-for service in "${!SERVICES[@]}"; do
-    url="${SERVICES[$service]}"
-    status="${RED}❌ DOWN${NC}"
-    details=""
-
-    for i in $(seq 1 $MAX_RETRIES); do
-        response=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout $TIMEOUT "$url" 2>/dev/null || echo "000")
-
-        if [ "$response" = "200" ] || [ "$response" = "302" ]; then
-            # 获取详细健康信息
-            health_json=$(curl -s --connect-timeout $TIMEOUT "$url" 2>/dev/null || echo "{}")
-            status_text=$(echo "$health_json" | grep -o '"status":"[^"]*"' | cut -d'"' -f4 2>/dev/null || echo "UP")
-
-            if [ "$status_text" = "UP" ] || [ "$status_text" = "healthy" ]; then
-                status="${GREEN}✅ UP${NC}"
-                details=" (HTTP $response)"
-                break
-            else
-                status="${YELLOW}⚠️ DEGRADED${NC}"
-                details=" (HTTP $response, status: $status_text)"
-            fi
-        elif [ "$response" = "404" ]; then
-            # 可能没有 actuator 端点，尝试根路径
-            root_response=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout $TIMEOUT "$(dirname $url)" 2>/dev/null || echo "000")
-            if [ "$root_response" = "200" ]; then
-                status="${GREEN}✅ UP${NC}"
-                details=" (HTTP $root_response)"
-                break
-            fi
-        fi
-
-        if [ $i -lt $MAX_RETRIES ]; then
-            sleep 2
-        fi
-    done
-
-    printf "%-25s %s%s\n" "$service:" "$status" "$details"
-
-    if [[ "$status" == *"DOWN"* ]] || [[ "$status" == *"DEGRADED"* ]]; then
-        ALL_HEALTHY=false
+for service_port in "${SERVICES[@]}"; do
+    service=$(echo "$service_port" | cut -d: -f1)
+    port=$(echo "$service_port" | cut -d: -f2)
+    url="http://localhost:${port}/actuator/health"
+    
+    # 尝试健康检查
+    response=$(curl -s -o /dev/null -w "%{http_code}" --max-time 5 "$url" 2>/dev/null || echo "000")
+    
+    if [ "$response" -eq 200 ]; then
+        echo -e "${GREEN}✅${NC} $service (端口: $port) - 状态: 正常"
+        ((SUCCESS++))
+    else
+        echo -e "${RED}❌${NC} $service (端口: $port) - 状态: 异常 (HTTP $response)"
+        ((FAILED++))
     fi
 done
 
 echo ""
 echo "========================================"
+echo "检查结果汇总:"
+echo "  总计: $TOTAL 个服务"
+echo -e "  ${GREEN}正常: $SUCCESS${NC}"
+echo -e "  ${RED}异常: $FAILED${NC}"
+echo "========================================"
 
-if [ "$ALL_HEALTHY" = true ]; then
-    echo -e "${GREEN}所有服务运行正常!${NC}"
-    exit 0
-else
-    echo -e "${RED}部分服务异常，请检查!${NC}"
+# 如果有失败的服务，返回非零状态码
+if [ $FAILED -gt 0 ]; then
     exit 1
 fi
+
+exit 0

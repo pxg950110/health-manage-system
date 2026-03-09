@@ -1,6 +1,8 @@
 package com.health.gamification.service.impl;
 
 import com.health.gamification.entity.*;
+import com.health.gamification.entity.PointsTransaction.TransactionType;
+import com.health.gamification.entity.Leaderboard.PeriodType;
 import com.health.gamification.repository.*;
 import com.health.gamification.service.GamificationService;
 import jakarta.transaction.Transactional;
@@ -43,7 +45,7 @@ public class GamificationServiceImpl implements GamificationService {
 
     @Override
     @Transactional
-    public void addPoints(Long patientId, Integer points, TransactionType type, String description) {
+    public void addPoints(Long patientId, Integer points, PointsTransaction.TransactionType type, String description) {
         UserPoints userPoints = getUserPoints(patientId);
         Integer before = userPoints.getTotalPoints();
 
@@ -381,6 +383,14 @@ public class GamificationServiceImpl implements GamificationService {
     // ========== 奖励兑换相关 ==========
 
     @Override
+    public List<Reward> getAvailableRewards() {
+        return rewardRepository.findAll().stream()
+                .filter(Reward::getIsAvailable)
+                .sorted(Comparator.comparing(Reward::getSortOrder))
+                .collect(Collectors.toList());
+    }
+
+    @Override
     @Transactional
     public RewardRedemption redeemReward(Long patientId, Long rewardId, Integer quantity) {
         Reward reward = rewardRepository.findById(rewardId).orElse(null);
@@ -448,7 +458,7 @@ public class GamificationServiceImpl implements GamificationService {
 
             // 升级奖励
             addPoints(userPoints.getPatientId(), userPoints.getCurrentLevel() * 10,
-                    TransactionType.LEVEL_UP,
+                    PointsTransaction.TransactionType.LEVEL_UP,
                     "升级到" + userPoints.getCurrentLevel() + "级");
         }
     }

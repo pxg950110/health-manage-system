@@ -1,0 +1,101 @@
+# 生产环境配置 - Integration Service
+server:
+  port: 8085
+
+spring:
+  application:
+    name: health-integration-service
+
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER:nacos-server}:8848
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD}
+      discovery:
+        enabled: true
+        namespace: ${NACOS_NAMESPACE:prod}
+        group: DEFAULT_GROUP
+      config:
+        enabled: true
+        namespace: ${NACOS_NAMESPACE:prod}
+        group: DEFAULT_GROUP
+        file-extension: yml
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${DB_HOST:postgres-server}:5432/${DB_NAME:health_db}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 50
+      minimum-idle: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  data:
+    redis:
+      host: ${REDIS_HOST:redis-server}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+
+feishu:
+  app:
+    id: ${FEISHU_APP_ID}
+    secret: ${FEISHU_APP_SECRET}
+  bitable:
+    app-token: ${FEISHU_BITABLE_APP_TOKEN}
+    table-id: ${FEISHU_BITABLE_TABLE_ID}
+
+logging:
+  level:
+    root: WARN
+    com.health.integration: INFO
+    org.springframework.web: WARN
+    org.hibernate: WARN
+  file:
+    name: /var/log/health-integration-service/application.log
+    max-size: 100MB
+    max-history: 30
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      show-components: when-authorized
+  health:
+    redis:
+      enabled: true
+    db:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+  info:
+    title: Health Integration Service API
+    version: 1.0.0-PROD
+    description: 健康管理系统 - 集成服务 API 文档 (生产环境)
