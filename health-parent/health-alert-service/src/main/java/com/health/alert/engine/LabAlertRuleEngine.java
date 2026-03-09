@@ -79,28 +79,28 @@ public class LabAlertRuleEngine {
 
         // 高血压相关规则
         addRule(createRule("SBP", "收缩压", "HYPERTENSION",
-                "yellow", 140, 160, null, null,
+                "yellow", 140.0, 160.0, null, null,
                 "血压偏高，建议注意休息"));
         addRule(createRule("SBP", "收缩压", "HYPERTENSION",
-                "orange", 160, 180, null, null,
+                "orange", 160.0, 180.0, null, null,
                 "血压明显偏高，建议就医调整用药"));
         addRule(createRule("SBP", "收缩压", "HYPERTENSION",
-                "red", 180, null, null, null,
+                "red", 180.0, null, null, null,
                 "血压严重偏高，存在心脑血管意外风险，请立即就医"));
 
         addRule(createRule("DBP", "舒张压", "HYPERTENSION",
-                "yellow", 90, 100, null, null,
+                "yellow", 90.0, 100.0, null, null,
                 "舒张压偏高，建议注意休息"));
         addRule(createRule("DBP", "舒张压", "HYPERTENSION",
-                "orange", 100, 110, null, null,
+                "orange", 100.0, 110.0, null, null,
                 "舒张压明显偏高，建议就医"));
         addRule(createRule("DBP", "舒张压", "HYPERTENSION",
-                "red", 110, null, null, null,
+                "red", 110.0, null, null, null,
                 "舒张压严重偏高，请立即就医"));
 
         // 肾功能相关规则
         addRule(createRule("CREA", "肌酐", "CHRONIC_KIDNEY",
-                "orange", 133, null, null, null,
+                "orange", 133.0, null, null, null,
                 "肾功能异常，建议肾内科就诊"));
         addRule(createRule("UREA", "尿素氮", "CHRONIC_KIDNEY",
                 "orange", 8.2, null, null, null,
@@ -116,14 +116,14 @@ public class LabAlertRuleEngine {
 
         // 肝功能相关规则
         addRule(createRule("ALT", "谷丙转氨酶", "LIVER",
-                "orange", 80, 200, null, null,
+                "orange", 80.0, 200.0, null, null,
                 "肝功能异常，建议进一步检查"));
         addRule(createRule("ALT", "谷丙转氨酶", "LIVER",
-                "red", 200, null, null, null,
+                "red", 200.0, null, null, null,
                 "肝功能严重异常，请立即就医"));
 
         addRule(createRule("AST", "谷草转氨酶", "LIVER",
-                "orange", 80, 200, null, null,
+                "orange", 80.0, 200.0, null, null,
                 "肝功能异常，建议进一步检查"));
 
         // 血脂相关规则
@@ -143,7 +143,7 @@ public class LabAlertRuleEngine {
 
         // 心肌损伤标志物
         addRule(createRule("CKMB", "肌酸激酶同工酶", "CORONARY",
-                "red", 25, null, null, null,
+                "red", 25.0, null, null, null,
                 "心肌损伤标志物升高，请立即就医"));
 
         addRule(createRule("TNI", "肌钙蛋白I", "CORONARY",
@@ -162,11 +162,11 @@ public class LabAlertRuleEngine {
                 "白细胞降低，请及时就医"));
 
         addRule(createRule("PLT", "血小板", "BLOOD",
-                "red", null, null, 100, null,
+                "red", null, null, 100.0, null,
                 "血小板降低，请及时就医"));
 
         addRule(createRule("HGB", "血红蛋白", "BLOOD",
-                "orange", null, null, 90, 120,
+                "orange", null, null, 90.0, 120.0,
                 "血红蛋白偏低，可能存在贫血"));
 
         log.info("加载默认检验预警规则完成");

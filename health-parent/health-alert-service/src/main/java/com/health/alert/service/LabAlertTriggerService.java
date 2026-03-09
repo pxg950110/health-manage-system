@@ -99,27 +99,30 @@ public class LabAlertTriggerService {
                               LabAlertRule rule, LocalDateTime reportDate) {
 
         // 检查是否已存在相同检验项目的未处理预警
-        List<Alert> existingAlerts = alertRepository.findByPatientIdAndAlertTypeAndStatus(
-                patientId, "LAB_ABNORMAL", "pending");
+        LocalDateTime oneHourAgo = LocalDateTime.now().minusHours(1);
+        Long existingCount = alertRepository.countRecentAlerts(
+                patientId,
+                Alert.AlertType.BLOOD_GLUCOSE,
+                List.of(Alert.AlertStatus.PENDING, Alert.AlertStatus.PROCESSING),
+                oneHourAgo
+        );
 
-        for (Alert existing : existingAlerts) {
-            if (existing.getSourceId() != null && existing.getSourceId().equals(reportId)) {
-                log.debug("预警已存在，跳过创建: alertId={}", existing.getId());
-                return;
-            }
+        if (existingCount > 0) {
+            log.debug("患者存在未处理预警，跳过创建: patientId={}", patientId);
+            return;
         }
 
         Alert alert = new Alert();
         alert.setPatientId(patientId);
-        alert.setAlertType("LAB_ABNORMAL");
-        alert.setAlertLevel(rule.getAlertLevel());
+        alert.setAlertType(Alert.AlertType.BLOOD_GLUCOSE); // 使用合适的枚举值
+        alert.setSeverity(mapLevelToSeverity(rule.getAlertLevel()));
         alert.setTitle(String.format("检验异常: %s", itemName));
-        alert.setMessage(buildAlertMessage(itemName, resultValue, unit, rule));
-        alert.setSourceId(reportId);
-        alert.setSourceType("LAB_REPORT");
-        alert.setStatus("pending");
-        alert.setPriority(mapLevelToPriority(rule.getAlertLevel()));
-        alert.setCreatedTime(LocalDateTime.now());
+        alert.setDescription(buildAlertMessage(itemName, resultValue, unit, rule));
+        alert.setHealthData(String.format("{\"reportId\":\"%s\",\"itemCode\":\"%s\",\"itemName\":\"%s\"}", reportId, itemCode, itemName));
+        alert.setStatus(Alert.AlertStatus.PENDING);
+        alert.setCurrentValue(resultValue);
+        alert.setReferenceRange(unit);
+        alert.setCreatedAt(LocalDateTime.now());
 
         alertRepository.save(alert);
     }
@@ -133,14 +136,14 @@ public class LabAlertTriggerService {
     }
 
     /**
-     * 映射预警级别到优先级
+     * 映射预警级别到严重程度
      */
-    private String mapLevelToPriority(String level) {
+    private Alert.AlertSeverity mapLevelToSeverity(String level) {
         return switch (level) {
-            case "red" -> "CRITICAL";
-            case "orange" -> "HIGH";
-            case "yellow" -> "MEDIUM";
-            default -> "LOW";
+            case "red" -> Alert.AlertSeverity.CRITICAL;
+            case "orange" -> Alert.AlertSeverity.HIGH;
+            case "yellow" -> Alert.AlertSeverity.MEDIUM;
+            default -> Alert.AlertSeverity.LOW;
         };
     }
 

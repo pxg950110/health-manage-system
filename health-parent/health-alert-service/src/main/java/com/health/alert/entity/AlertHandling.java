@@ -200,6 +200,41 @@ public class AlertHandling {
         this.handlingTime = handlingTime;
     }
 
+    // 别名方法，用于兼容旧代码
+    public Long getHandlerId() {
+        return handledBy;
+    }
+
+    public void setHandlerId(Long handlerId) {
+        this.handledBy = handlerId;
+    }
+
+    public String getAction() {
+        return handlingType != null ? handlingType.name() : null;
+    }
+
+    public void setAction(String action) {
+        if (action != null) {
+            this.handlingType = HandlingType.valueOf(action);
+        }
+    }
+
+    public String getNotes() {
+        return resultNotes;
+    }
+
+    public void setNotes(String notes) {
+        this.resultNotes = notes;
+    }
+
+    public LocalDateTime getCreatedTime() {
+        return handlingTime;
+    }
+
+    public void setCreatedTime(LocalDateTime createdTime) {
+        this.handlingTime = createdTime;
+    }
+
     /**
      * 处理类型枚举
      */

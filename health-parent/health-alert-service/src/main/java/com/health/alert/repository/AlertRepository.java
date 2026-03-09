@@ -35,6 +35,11 @@ public interface AlertRepository extends JpaRepository<Alert, Long>, JpaSpecific
     List<Alert> findByStatus(Alert.AlertStatus status);
 
     /**
+     * 根据患者ID、预警类型和状态查询预警
+     */
+    List<Alert> findByPatientIdAndAlertTypeAndStatus(Long patientId, Alert.AlertType alertType, Alert.AlertStatus status);
+
+    /**
      * 根据状态分页查询预警
      */
     Page<Alert> findByStatus(Alert.AlertStatus status, Pageable pageable);
@@ -62,6 +67,11 @@ public interface AlertRepository extends JpaRepository<Alert, Long>, JpaSpecific
      */
     @Query("SELECT a.status, COUNT(a) FROM Alert a GROUP BY a.status")
     List<Object[]> countByStatus();
+
+    /**
+     * 统计指定状态的预警数量
+     */
+    Long countByStatus(Alert.AlertStatus status);
 
     /**
      * 统计各严重程度的预警数量

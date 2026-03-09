@@ -258,6 +258,41 @@ public class Alert {
         this.updatedAt = updatedAt;
     }
 
+    // 别名方法，用于兼容旧代码
+    public String getAlertLevel() {
+        return severity != null ? severity.name() : null;
+    }
+
+    public void setAlertLevel(String alertLevel) {
+        if (alertLevel != null) {
+            this.severity = AlertSeverity.valueOf(alertLevel);
+        }
+    }
+
+    public String getMessage() {
+        return description;
+    }
+
+    public void setMessage(String message) {
+        this.description = message;
+    }
+
+    public Integer getPriority() {
+        return riskLevel;
+    }
+
+    public void setPriority(Integer priority) {
+        this.riskLevel = priority;
+    }
+
+    public LocalDateTime getCreatedTime() {
+        return createdAt;
+    }
+
+    public void setCreatedTime(LocalDateTime createdTime) {
+        this.createdAt = createdTime;
+    }
+
     /**
      * 预警类型枚举
      */

@@ -80,8 +80,8 @@ public class MultiChannelNotifier {
             sendSms(alert);
         }
 
-        // 红色预警发送电话通知
-        if (callEnabled && "red".equals(alert.getAlertLevel())) {
+        // CRITICAL 预警发送电话通知
+        if (callEnabled && alert.getSeverity() == Alert.AlertSeverity.CRITICAL) {
             sendCall(alert);
         }
     }
@@ -94,9 +94,9 @@ public class MultiChannelNotifier {
             Map<String, Object> push = new HashMap<>();
             push.put("type", "ALERT");
             push.put("title", alert.getTitle());
-            push.put("body", alert.getMessage());
+            push.put("body", alert.getDescription());
             push.put("alertId", alert.getId());
-            push.put("alertLevel", alert.getAlertLevel());
+            push.put("severity", alert.getSeverity().toString());
             push.put("timestamp", LocalDateTime.now().toString());
 
             String pushJson = convertToJson(push);
@@ -114,15 +114,17 @@ public class MultiChannelNotifier {
      * 发送短信
      */
     public void sendSms(Alert alert) {
+        if (!smsEnabled) {
+            log.debug("短信通知未启用");
+            return;
+        }
+
         try {
             Map<String, Object> sms = new HashMap<>();
             sms.put("type", "SMS");
-            sms.put("template", "ALERT_NOTIFICATION");
-            sms.put("params", Map.of(
-                    "title", alert.getTitle(),
-                    "message", alert.getMessage(),
-                    "alertLevel", alert.getAlertLevel()
-            ));
+            sms.put("phone", "患者手机号"); // TODO: 从患者信息获取
+            sms.put("message", buildSmsContent(alert));
+            sms.put("severity", alert.getSeverity().toString());
 
             String smsJson = convertToJson(sms);
 
@@ -170,9 +172,9 @@ public class MultiChannelNotifier {
         try {
             Map<String, Object> call = new HashMap<>();
             call.put("type", "CALL");
-            call.put("priority", alert.getPriority());
-            call.put("message", alert.getMessage());
-            call.put("alertLevel", alert.getAlertLevel());
+            call.put("priority", alert.getSeverity().toString());
+            call.put("message", alert.getDescription());
+            call.put("severity", alert.getSeverity().toString());
 
             String callJson = convertToJson(call);
 
@@ -186,26 +188,11 @@ public class MultiChannelNotifier {
     }
 
     /**
-     * 发送批量通知
+     * 构建短信内容
      */
-    public void sendBatchNotifications(java.util.List<Alert> alerts) {
-        for (Alert alert : alerts) {
-            try {
-                sendAlertNotification(alert);
-            } catch (Exception e) {
-                log.error("发送通知失败: alertId={}", alert.getId(), e);
-            }
-        }
-    }
-
-    /**
-     * 判断是否为高优先级预警
-     */
-    private boolean isHighPriority(Alert alert) {
-        return "HIGH".equals(alert.getPriority())
-                || "CRITICAL".equals(alert.getPriority())
-                || "red".equals(alert.getAlertLevel())
-                || "orange".equals(alert.getAlertLevel());
+    private String buildSmsContent(Alert alert) {
+        return String.format("【健康预警】%s：%s，请及时关注。", 
+                alert.getTitle(), alert.getDescription());
     }
 
     /**
@@ -216,12 +203,20 @@ public class MultiChannelNotifier {
         content.append("尊敬的用户：\n\n");
         content.append("您好！您的健康预警信息如下：\n\n");
         content.append("预警标题：").append(alert.getTitle()).append("\n");
-        content.append("预警级别：").append(alert.getAlertLevel()).append("\n");
-        content.append("预警内容：").append(alert.getMessage()).append("\n");
-        content.append("创建时间：").append(alert.getCreatedTime()).append("\n\n");
+        content.append("预警级别：").append(alert.getSeverity()).append("\n");
+        content.append("预警内容：").append(alert.getDescription()).append("\n");
+        content.append("创建时间：").append(alert.getCreatedAt()).append("\n\n");
         content.append("请及时关注健康状况，如有疑问请咨询医生。\n\n");
         content.append("感谢您使用健康管理系统！");
         return content.toString();
+    }
+
+    /**
+     * 判断是否为高优先级预警
+     */
+    private boolean isHighPriority(Alert alert) {
+        return alert.getSeverity() == Alert.AlertSeverity.CRITICAL
+                || alert.getSeverity() == Alert.AlertSeverity.HIGH;
     }
 
     /**

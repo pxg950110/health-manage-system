@@ -37,11 +37,10 @@ public class AlertHandlingWorkflow {
         }
 
         return switch (alert.getAlertType()) {
-            case "LAB_ABNORMAL" -> generateLabAlertSuggestion(alert);
-            case "VITAL_ABNORMAL" -> generateVitalAlertSuggestion(alert);
-            case "MEDICATION_MISSED" -> generateMedicationAlertSuggestion(alert);
-            case "FOLLOW_UP_MISSED" -> generateFollowUpAlertSuggestion(alert);
-            default -> generateDefaultSuggestion(alert);
+            case BLOOD_PRESSURE, BLOOD_GLUCOSE, HEART_RATE -> generateVitalAlertSuggestion(alert);
+            case MEDICATION -> generateMedicationAlertSuggestion(alert);
+            case COMPLIANCE -> generateFollowUpAlertSuggestion(alert);
+            case WEIGHT, ACTIVITY -> generateDefaultSuggestion(alert);
         };
     }
 
@@ -51,15 +50,15 @@ public class AlertHandlingWorkflow {
     private String generateLabAlertSuggestion(Alert alert) {
         StringBuilder suggestion = new StringBuilder();
 
-        if ("red".equals(alert.getAlertLevel())) {
+        if (alert.getSeverity() == Alert.AlertSeverity.CRITICAL) {
             suggestion.append("1. 立即通知患者就医\n");
             suggestion.append("2. 联系责任医生进行评估\n");
             suggestion.append("3. 做好抢救准备\n");
-        } else if ("orange".equals(alert.getAlertLevel())) {
+        } else if (alert.getSeverity() == Alert.AlertSeverity.HIGH) {
             suggestion.append("1. 建议患者24小时内就医\n");
             suggestion.append("2. 调整用药方案\n");
             suggestion.append("3. 加强监测频率\n");
-        } else if ("yellow".equals(alert.getAlertLevel())) {
+        } else if (alert.getSeverity() == Alert.AlertSeverity.MEDIUM || alert.getSeverity() == Alert.AlertSeverity.LOW) {
             suggestion.append("1. 建议患者调整生活方式\n");
             suggestion.append("2. 按时服药，定期复查\n");
             suggestion.append("3. 注意观察症状变化\n");
@@ -113,23 +112,39 @@ public class AlertHandlingWorkflow {
 
         AlertHandling handling = new AlertHandling();
         handling.setAlertId(alertId);
-        handling.setHandlerId(handlerId);
-        handling.setAction(action);
-        handling.setNotes(notes);
+        handling.setHandledBy(handlerId);
+        handling.setHandlingType(mapActionToHandlingType(action));
+        handling.setHandlingContent(notes);
+        handling.setStatusFrom(alert.getStatus().toString());
+        handling.setStatusTo(Alert.AlertStatus.PROCESSING.toString());
         handling.setHandlingTime(LocalDateTime.now());
-        handling.setCreatedTime(LocalDateTime.now());
 
         AlertHandling saved = alertHandlingRepository.save(handling);
 
         // 更新预警状态
-        alert.setStatus("handled");
-        alert.setHandledTime(LocalDateTime.now());
+        alert.setStatus(Alert.AlertStatus.PROCESSING);
+        alert.setHandledAt(LocalDateTime.now());
         alert.setHandledBy(handlerId);
         alertRepository.save(alert);
 
         log.info("创建预警处理记录: alertId={}, handlingId={}", alertId, saved.getId());
 
         return saved.getId();
+    }
+
+    /**
+     * 映射动作到处理类型
+     */
+    private AlertHandling.HandlingType mapActionToHandlingType(String action) {
+        return switch (action) {
+            case "AUTO_HANDLE" -> AlertHandling.HandlingType.MONITOR;
+            case "CONTACT" -> AlertHandling.HandlingType.CONTACT;
+            case "ADVICE" -> AlertHandling.HandlingType.ADVICE;
+            case "IGNORE" -> AlertHandling.HandlingType.IGNORE;
+            case "ESCALATE" -> AlertHandling.HandlingType.ESCALATE;
+            case "RESOLVED" -> AlertHandling.HandlingType.RESOLVED;
+            default -> AlertHandling.HandlingType.MONITOR;
+        };
     }
 
     /**
@@ -146,19 +161,20 @@ public class AlertHandlingWorkflow {
         String suggestion = generateHandlingSuggestion(alert);
 
         // 对于低级别预警，可以自动处理
-        if ("yellow".equals(alert.getAlertLevel())) {
+        if (alert.getSeverity() == Alert.AlertSeverity.LOW) {
             AlertHandling handling = new AlertHandling();
             handling.setAlertId(alertId);
-            handling.setHandlerId(-1L); // 系统自动处理
-            handling.setAction("AUTO_HANDLE");
-            handling.setNotes("系统自动处理，建议：" + suggestion);
+            handling.setHandledBy(-1L); // 系统自动处理
+            handling.setHandlingType(AlertHandling.HandlingType.MONITOR);
+            handling.setHandlingContent("系统自动处理，建议：" + suggestion);
+            handling.setStatusFrom(alert.getStatus().toString());
+            handling.setStatusTo(Alert.AlertStatus.RESOLVED.toString());
             handling.setHandlingTime(LocalDateTime.now());
-            handling.setCreatedTime(LocalDateTime.now());
 
             AlertHandling saved = alertHandlingRepository.save(handling);
 
-            alert.setStatus("auto_handled");
-            alert.setHandledTime(LocalDateTime.now());
+            alert.setStatus(Alert.AlertStatus.RESOLVED);
+            alert.setHandledAt(LocalDateTime.now());
             alertRepository.save(alert);
 
             log.info("自动处理预警: alertId={}", alertId);
@@ -180,9 +196,8 @@ public class AlertHandlingWorkflow {
         Alert alert = alertRepository.findById(alertId)
                 .orElseThrow(() -> new IllegalArgumentException("预警不存在: " + alertId));
 
-        alert.setAssignedTo(targetId);
-        alert.setForwardReason(reason);
-        alert.setForwardTime(LocalDateTime.now());
+        alert.setHandledBy(targetId);
+        alert.setDescription(alert.getDescription() + " | 转发原因: " + reason);
         alertRepository.save(alert);
 
         log.info("转发预警: alertId={}, targetId={}, reason={}", alertId, targetId, reason);
@@ -199,9 +214,8 @@ public class AlertHandlingWorkflow {
         Alert alert = alertRepository.findById(alertId)
                 .orElseThrow(() -> new IllegalArgumentException("预警不存在: " + alertId));
 
-        alert.setStatus("closed");
-        alert.setCloseReason(reason);
-        alert.setClosedTime(LocalDateTime.now());
+        alert.setStatus(Alert.AlertStatus.DISMISSED);
+        alert.setDescription(alert.getDescription() + " | 关闭原因: " + reason);
         alertRepository.save(alert);
 
         log.info("关闭预警: alertId={}, reason={}", alertId, reason);
@@ -216,17 +230,17 @@ public class AlertHandlingWorkflow {
         Map<String, Object> stats = new HashMap<>();
 
         long total = alertRepository.count();
-        long pending = alertRepository.countByStatus("pending");
-        long handled = alertRepository.countByStatus("handled");
-        long autoHandled = alertRepository.countByStatus("auto_handled");
-        long closed = alertRepository.countByStatus("closed");
+        long pending = alertRepository.countByStatus(Alert.AlertStatus.PENDING);
+        long processing = alertRepository.countByStatus(Alert.AlertStatus.PROCESSING);
+        long resolved = alertRepository.countByStatus(Alert.AlertStatus.RESOLVED);
+        long dismissed = alertRepository.countByStatus(Alert.AlertStatus.DISMISSED);
 
         stats.put("total", total);
         stats.put("pending", pending);
-        stats.put("handled", handled);
-        stats.put("autoHandled", autoHandled);
-        stats.put("closed", closed);
-        stats.put("handlingRate", total > 0 ? (handled + autoHandled) * 100.0 / total : 0);
+        stats.put("processing", processing);
+        stats.put("resolved", resolved);
+        stats.put("dismissed", dismissed);
+        stats.put("handlingRate", total > 0 ? (resolved + dismissed) * 100.0 / total : 0);
 
         return stats;
     }
