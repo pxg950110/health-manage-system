@@ -1,12 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:patient_app/core/network/api/api_client.dart';
 import 'package:patient_app/core/network/api/profile_api.dart';
 import '../models/profile.dart';
 import '../models/user_settings.dart';
 
 /// 个人中心API提供者
 final profileApiProvider = Provider<ProfileApi>((ref) {
-  return ProfileApi(ApiClient.dio);
+  return ProfileApi();
 });
 
 /// 个人信息状态
@@ -31,6 +30,20 @@ class ProfileState {
       isLoading: isLoading ?? this.isLoading,
       error: error,
     );
+  }
+
+  T when<T>({
+    required T Function() loading,
+    required T Function(ProfileState state) data,
+    required T Function(String error, StackTrace stack) error,
+  }) {
+    if (isLoading) {
+      return loading();
+    } else if (this.error != null) {
+      return error(this.error!, StackTrace.empty);
+    } else {
+      return data(this);
+    }
   }
 }
 
@@ -127,6 +140,20 @@ class UserSettingsState {
       isLoading: isLoading ?? this.isLoading,
       error: error,
     );
+  }
+
+  T when<T>({
+    required T Function() loading,
+    required T Function(UserSettingsState state) data,
+    required T Function(String error, StackTrace stack) error,
+  }) {
+    if (isLoading) {
+      return loading();
+    } else if (this.error != null) {
+      return error(this.error!, StackTrace.empty);
+    } else {
+      return data(this);
+    }
   }
 }
 

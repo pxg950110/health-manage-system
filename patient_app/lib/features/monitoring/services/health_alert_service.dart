@@ -182,13 +182,3 @@ class HealthAlertService {
     await _notifications.cancel(id);
   }
 }
-
-// 需要导入timezone包支持
-import 'package:timezone/timezone.dart' as tz;
-import 'package:timezone/data/latest.dart' as tz_data;
-
-TZDateTime tz.TZDateTime from(DateTime dateTime, Location location) {
-  return tz.TZDateTime.from(dateTime, location);
-}
-
-Location get local => tz.local;

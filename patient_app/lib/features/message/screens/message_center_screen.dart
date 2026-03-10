@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/message_provider.dart';
+import '../models/message.dart';
 import '../widgets/message_category_card.dart';
 import '../widgets/message_tile.dart';
 
@@ -95,7 +96,7 @@ class _MessageCenterScreenState extends ConsumerState<MessageCenterScreen> {
 
               const Divider(height: 1),
 
-              // 最近消息列表标题
+              // 最近消息列表标签
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: Row(
@@ -141,7 +142,7 @@ class _MessageCenterScreenState extends ConsumerState<MessageCenterScreen> {
                   );
                 },
                 loading: () => _buildLoadingList(),
-                error: (error, _) => _buildErrorState(error.toString()),
+                error_: (error) => _buildErrorState(error),
               ),
 
               const SizedBox(height: 16),

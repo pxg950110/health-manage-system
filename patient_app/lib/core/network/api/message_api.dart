@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
-import '../../features/message/models/message.dart';
+import '../../../features/message/models/message.dart';
 
 part 'message_api.g.dart';
 

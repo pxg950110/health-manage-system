@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/message_provider.dart';
 import '../widgets/message_tile.dart';
+import '../models/message.dart';
 
 /// 预约提醒列表页面
 class AppointmentMessageScreen extends ConsumerStatefulWidget {
@@ -95,7 +96,7 @@ class _AppointmentMessageScreenState extends ConsumerState<AppointmentMessageScr
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => _buildErrorState(error.toString()),
+        error_: (error) => _buildErrorState(error),
       ),
     );
   }

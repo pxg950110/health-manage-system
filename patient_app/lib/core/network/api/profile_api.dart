@@ -1,6 +1,6 @@
 import '../dio_client.dart';
-import '../../features/profile/models/profile.dart';
-import '../../features/profile/models/user_settings.dart';
+import '../../../features/profile/models/profile.dart';
+import '../../../features/profile/models/user_settings.dart';
 
 /// 个人中心API
 class ProfileApi {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/message_provider.dart';
+import '../models/message.dart';
 import '../widgets/message_tile.dart';
 
 /// 系统通知列表页面
@@ -95,7 +96,7 @@ class _SystemMessageScreenState extends ConsumerState<SystemMessageScreen> {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => _buildErrorState(error.toString()),
+        error_: (error) => _buildErrorState(error),
       ),
     );
   }

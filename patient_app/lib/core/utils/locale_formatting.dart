@@ -128,7 +128,7 @@ class LocaleFormatting {
         return locale.languageCode == 'zh' ? '昨天' : 'Yesterday';
       } else if (difference.inDays > -7) {
         return locale.languageCode == 'zh'
-            : '${-difference.inDays}天前'
+            ? '${-difference.inDays}天前'
             : '${-difference.inDays} days ago';
       }
     } else {

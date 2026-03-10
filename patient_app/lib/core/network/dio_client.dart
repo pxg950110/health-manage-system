@@ -2,6 +2,59 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+/// Dio Client 类
+class DioClient {
+  final Dio _dio;
+  
+  DioClient({Dio? dio}) : _dio = dio ?? _createDefaultDio();
+  
+  static Dio _createDefaultDio() {
+    return Dio(
+      BaseOptions(
+        baseUrl: const String.fromEnvironment(
+          'API_BASE_URL',
+          defaultValue: 'http://localhost:8080/api/v1',
+        ),
+        connectTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+      ),
+    );
+  }
+  
+  Future<Response> get(String path, {Map<String, dynamic>? queryParameters}) async {
+    final response = await _dio.get(path, queryParameters: queryParameters);
+    return response;
+  }
+  
+  Future<Response> post(String path, {dynamic data, Map<String, dynamic>? queryParameters}) async {
+    final response = await _dio.post(path, data: data, queryParameters: queryParameters);
+    return response;
+  }
+  
+  Future<Response> put(String path, {dynamic data, Map<String, dynamic>? queryParameters}) async {
+    final response = await _dio.put(path, data: data, queryParameters: queryParameters);
+    return response;
+  }
+  
+  Future<Response> delete(String path, {dynamic data, Map<String, dynamic>? queryParameters}) async {
+    final response = await _dio.delete(path, data: data, queryParameters: queryParameters);
+    return response;
+  }
+  
+  Future<Response> upload(String path, {required String filePath, String fieldName = 'file', Map<String, dynamic>? extraData}) async {
+    final formData = FormData.fromMap({
+      ...(extraData ?? {}),
+      fieldName: await MultipartFile.fromFile(filePath),
+    });
+    final response = await _dio.post(path, data: formData);
+    return response;
+  }
+}
+
 // Dio Client Provider
 final dioClientProvider = Provider<Dio>((ref) {
   final dio = Dio(

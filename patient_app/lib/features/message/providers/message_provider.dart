@@ -24,6 +24,9 @@ class MessageListState {
     this.hasMore = true,
   });
 
+  bool get hasValue => messages.isNotEmpty || !isLoading;
+  MessageListState get value => this;
+
   MessageListState copyWith({
     List<Message>? messages,
     bool? isLoading,
@@ -38,6 +41,20 @@ class MessageListState {
       page: page ?? this.page,
       hasMore: hasMore ?? this.hasMore,
     );
+  }
+
+  T when<T>({
+    required T Function() loading,
+    required T Function(MessageListState data) data,
+    required T Function(String error) error_,
+  }) {
+    if (isLoading && messages.isEmpty) {
+      return loading();
+    } else if (error != null && messages.isEmpty) {
+      return error_(error!);
+    } else {
+      return data(this);
+    }
   }
 }
 

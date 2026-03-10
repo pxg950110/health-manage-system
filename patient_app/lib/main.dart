@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'core/services/startup_optimizer.dart';
 import 'core/services/cache_service.dart';
-import 'core/services/sync_service.dart';
 
 /// 健康管家 - 患者端APP主入口
 /// 
@@ -12,7 +11,6 @@ import 'core/services/sync_service.dart';
 /// 主要功能：
 /// - 初始化核心服务
 /// - 配置缓存
-/// - 启动数据同步
 /// - 启动应用
 void main() async {
   // 确保Flutter绑定初始化
@@ -24,13 +22,11 @@ void main() async {
   // 初始化缓存服务
   await CacheService().init();
   
-  // 启动自动同步服务
-  SyncService().startAutoSync();
-  
   // 启动应用
+  // 注意：SyncService 已移至 Provider 初始化时启动
   runApp(
     const ProviderScope(
-      child: HealthManagerApp(),
+      child: PatientApp(),
     ),
   );
 }
