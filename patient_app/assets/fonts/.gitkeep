@@ -1,0 +1,7 @@
+# 此目录用于存放自定义字体文件
+# 当前配置需要以下字体文件：
+# - PingFang-Regular.ttf
+# - PingFang-Medium.ttf
+# - PingFang-Semibold.ttf
+# 
+# 如果使用系统默认字体，可以从pubspec.yaml中移除fonts配置
