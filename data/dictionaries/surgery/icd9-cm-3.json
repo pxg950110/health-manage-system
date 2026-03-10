@@ -1,0 +1,762 @@
+[
+  {
+    "code": "00.01",
+    "name": "头部穿刺术",
+    "category": "神经系统手术",
+    "body_part": "头部",
+    "description": "用于诊断或治疗的头部穿刺操作",
+    "is_common": false
+  },
+  {
+    "code": "00.02",
+    "name": "胸穿刺术",
+    "category": "呼吸系统手术",
+    "body_part": "胸部",
+    "description": "胸腔穿刺抽液或活检",
+    "is_common": true
+  },
+  {
+    "code": "00.03",
+    "name": "腹穿刺术",
+    "category": "消化系统手术",
+    "body_part": "腹部",
+    "description": "腹腔穿刺抽液或活检",
+    "is_common": true
+  },
+  {
+    "code": "00.04",
+    "name": "其他部位穿刺术",
+    "category": "其他手术",
+    "body_part": "其他部位",
+    "description": "其他部位的穿刺操作",
+    "is_common": false
+  },
+  {
+    "code": "00.09",
+    "name": "穿刺术，未特指部位",
+    "category": "其他手术",
+    "body_part": "未特指",
+    "description": "未特指部位的穿刺操作",
+    "is_common": false
+  },
+  {
+    "code": "00.10",
+    "name": "经皮穿刺注射或输注治疗",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺注射药物或液体",
+    "is_common": true
+  },
+  {
+    "code": "00.11",
+    "name": "经皮穿刺注射或输注治疗，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内经皮穿刺注射",
+    "is_common": false
+  },
+  {
+    "code": "00.12",
+    "name": "经皮穿刺注射或输注治疗，椎管内",
+    "category": "神经系统手术",
+    "body_part": "椎管",
+    "description": "椎管内经皮穿刺注射",
+    "is_common": false
+  },
+  {
+    "code": "00.13",
+    "name": "经皮穿刺注射或输注治疗，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺注射",
+    "is_common": true
+  },
+  {
+    "code": "00.14",
+    "name": "经皮穿刺注射或输注治疗，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺注射",
+    "is_common": false
+  },
+  {
+    "code": "00.15",
+    "name": "经皮穿刺注射或输注治疗，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺注射",
+    "is_common": true
+  },
+  {
+    "code": "00.16",
+    "name": "经皮穿刺注射或输注治疗，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节腔经皮穿刺注射",
+    "is_common": true
+  },
+  {
+    "code": "00.17",
+    "name": "经皮穿刺注射或输注治疗，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺注射",
+    "is_common": false
+  },
+  {
+    "code": "00.18",
+    "name": "经皮穿刺注射或输注治疗，韧带",
+    "category": "骨科手术",
+    "body_part": "韧带",
+    "description": "韧带经皮穿刺注射",
+    "is_common": false
+  },
+  {
+    "code": "00.19",
+    "name": "经皮穿刺注射或输注治疗，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺注射",
+    "is_common": false
+  },
+  {
+    "code": "00.20",
+    "name": "经皮穿刺注射或输注治疗，未特指部位",
+    "category": "治疗性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺注射",
+    "is_common": false
+  },
+  {
+    "code": "00.21",
+    "name": "经皮穿刺消融术",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺组织消融",
+    "is_common": true
+  },
+  {
+    "code": "00.22",
+    "name": "经皮穿刺消融术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内病变经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.23",
+    "name": "经皮穿刺消融术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓病变经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.24",
+    "name": "经皮穿刺消融术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.25",
+    "name": "经皮穿刺消融术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.26",
+    "name": "经皮穿刺消融术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺消融",
+    "is_common": true
+  },
+  {
+    "code": "00.27",
+    "name": "经皮穿刺消融术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.28",
+    "name": "经皮穿刺消融术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.29",
+    "name": "经皮穿刺消融术，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.30",
+    "name": "经皮穿刺消融术，未特指部位",
+    "category": "治疗性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺消融",
+    "is_common": false
+  },
+  {
+    "code": "00.31",
+    "name": "经皮穿刺引流术",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺置管引流",
+    "is_common": true
+  },
+  {
+    "code": "00.32",
+    "name": "经皮穿刺引流术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内经皮穿刺引流",
+    "is_common": false
+  },
+  {
+    "code": "00.33",
+    "name": "经皮穿刺引流术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓经皮穿刺引流",
+    "is_common": false
+  },
+  {
+    "code": "00.34",
+    "name": "经皮穿刺引流术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺引流",
+    "is_common": false
+  },
+  {
+    "code": "00.35",
+    "name": "经皮穿刺引流术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺引流",
+    "is_common": false
+  },
+  {
+    "code": "00.36",
+    "name": "经皮穿刺引流术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺引流",
+    "is_common": true
+  },
+  {
+    "code": "00.37",
+    "name": "经皮穿刺引流术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺引流",
+    "is_common": true
+  },
+  {
+    "code": "00.38",
+    "name": "经皮穿刺引流术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺引流",
+    "is_common": false
+  },
+  {
+    "code": "00.39",
+    "name": "经皮穿刺引流术，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺引流",
+    "is_common": false
+  },
+  {
+    "code": "00.40",
+    "name": "经皮穿刺引流术，未特指部位",
+    "category": "治疗性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺引流",
+    "is_common": false
+  },
+  {
+    "code": "00.41",
+    "name": "经皮穿刺活检术",
+    "category": "诊断性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺组织活检",
+    "is_common": true
+  },
+  {
+    "code": "00.42",
+    "name": "经皮穿刺活检术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内病变经皮穿刺活检",
+    "is_common": false
+  },
+  {
+    "code": "00.43",
+    "name": "经皮穿刺活检术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓病变经皮穿刺活检",
+    "is_common": false
+  },
+  {
+    "code": "00.44",
+    "name": "经皮穿刺活检术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺活检",
+    "is_common": false
+  },
+  {
+    "code": "00.45",
+    "name": "经皮穿刺活检术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺活检",
+    "is_common": false
+  },
+  {
+    "code": "00.46",
+    "name": "经皮穿刺活检术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺活检",
+    "is_common": true
+  },
+  {
+    "code": "00.47",
+    "name": "经皮穿刺活检术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺活检",
+    "is_common": true
+  },
+  {
+    "code": "00.48",
+    "name": "经皮穿刺活检术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺活检",
+    "is_common": false
+  },
+  {
+    "code": "00.49",
+    "name": "经皮穿刺活检术，其他部位",
+    "category": "诊断性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺活检",
+    "is_common": false
+  },
+  {
+    "code": "00.50",
+    "name": "经皮穿刺活检术，未特指部位",
+    "category": "诊断性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺活检",
+    "is_common": false
+  },
+  {
+    "code": "00.51",
+    "name": "经皮穿刺抽吸术",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺抽吸液体或组织",
+    "is_common": true
+  },
+  {
+    "code": "00.52",
+    "name": "经皮穿刺抽吸术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内经皮穿刺抽吸",
+    "is_common": false
+  },
+  {
+    "code": "00.53",
+    "name": "经皮穿刺抽吸术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓经皮穿刺抽吸",
+    "is_common": false
+  },
+  {
+    "code": "00.54",
+    "name": "经皮穿刺抽吸术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺抽吸",
+    "is_common": false
+  },
+  {
+    "code": "00.55",
+    "name": "经皮穿刺抽吸术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺抽吸",
+    "is_common": false
+  },
+  {
+    "code": "00.56",
+    "name": "经皮穿刺抽吸术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺抽吸",
+    "is_common": true
+  },
+  {
+    "code": "00.57",
+    "name": "经皮穿刺抽吸术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺抽吸",
+    "is_common": true
+  },
+  {
+    "code": "00.58",
+    "name": "经皮穿刺抽吸术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺抽吸",
+    "is_common": false
+  },
+  {
+    "code": "00.59",
+    "name": "经皮穿刺抽吸术，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺抽吸",
+    "is_common": false
+  },
+  {
+    "code": "00.60",
+    "name": "经皮穿刺抽吸术，未特指部位",
+    "category": "治疗性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺抽吸",
+    "is_common": false
+  },
+  {
+    "code": "00.61",
+    "name": "经皮穿刺置管术",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺置入导管",
+    "is_common": true
+  },
+  {
+    "code": "00.62",
+    "name": "经皮穿刺置管术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内经皮穿刺置管",
+    "is_common": false
+  },
+  {
+    "code": "00.63",
+    "name": "经皮穿刺置管术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓经皮穿刺置管",
+    "is_common": false
+  },
+  {
+    "code": "00.64",
+    "name": "经皮穿刺置管术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺置管",
+    "is_common": false
+  },
+  {
+    "code": "00.65",
+    "name": "经皮穿刺置管术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺置管",
+    "is_common": false
+  },
+  {
+    "code": "00.66",
+    "name": "经皮穿刺置管术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺置管",
+    "is_common": true
+  },
+  {
+    "code": "00.67",
+    "name": "经皮穿刺置管术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺置管",
+    "is_common": true
+  },
+  {
+    "code": "00.68",
+    "name": "经皮穿刺置管术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺置管",
+    "is_common": false
+  },
+  {
+    "code": "00.69",
+    "name": "经皮穿刺置管术，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺置管",
+    "is_common": false
+  },
+  {
+    "code": "00.70",
+    "name": "经皮穿刺置管术，未特指部位",
+    "category": "治疗性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺置管",
+    "is_common": false
+  },
+  {
+    "code": "00.71",
+    "name": "经皮穿刺电刺激术",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺电刺激治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.72",
+    "name": "经皮穿刺电刺激术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.73",
+    "name": "经皮穿刺电刺激术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.74",
+    "name": "经皮穿刺电刺激术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.75",
+    "name": "经皮穿刺电刺激术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.76",
+    "name": "经皮穿刺电刺激术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.77",
+    "name": "经皮穿刺电刺激术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.78",
+    "name": "经皮穿刺电刺激术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.79",
+    "name": "经皮穿刺电刺激术，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.80",
+    "name": "经皮穿刺电刺激术，未特指部位",
+    "category": "治疗性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺电刺激",
+    "is_common": false
+  },
+  {
+    "code": "00.81",
+    "name": "经皮穿刺冷冻治疗术",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺冷冻消融治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.82",
+    "name": "经皮穿刺冷冻治疗术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.83",
+    "name": "经皮穿刺冷冻治疗术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.84",
+    "name": "经皮穿刺冷冻治疗术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.85",
+    "name": "经皮穿刺冷冻治疗术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.86",
+    "name": "经皮穿刺冷冻治疗术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.87",
+    "name": "经皮穿刺冷冻治疗术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.88",
+    "name": "经皮穿刺冷冻治疗术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.89",
+    "name": "经皮穿刺冷冻治疗术，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.90",
+    "name": "经皮穿刺冷冻治疗术，未特指部位",
+    "category": "治疗性操作",
+    "body_part": "未特指",
+    "description": "未特指部位经皮穿刺冷冻治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.91",
+    "name": "经皮穿刺激光治疗术",
+    "category": "治疗性操作",
+    "body_part": "多部位",
+    "description": "经皮穿刺激光治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.92",
+    "name": "经皮穿刺激光治疗术，颅内",
+    "category": "神经系统手术",
+    "body_part": "颅内",
+    "description": "颅内经皮穿刺激光治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.93",
+    "name": "经皮穿刺激光治疗术，脊髓",
+    "category": "神经系统手术",
+    "body_part": "脊髓",
+    "description": "脊髓经皮穿刺激光治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.94",
+    "name": "经皮穿刺激光治疗术，周围神经",
+    "category": "神经系统手术",
+    "body_part": "周围神经",
+    "description": "周围神经经皮穿刺激光治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.95",
+    "name": "经皮穿刺激光治疗术，交感神经",
+    "category": "神经系统手术",
+    "body_part": "交感神经",
+    "description": "交感神经经皮穿刺激光治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.96",
+    "name": "经皮穿刺激光治疗术，椎间盘",
+    "category": "骨科手术",
+    "body_part": "脊柱",
+    "description": "椎间盘经皮穿刺激光治疗",
+    "is_common": true
+  },
+  {
+    "code": "00.97",
+    "name": "经皮穿刺激光治疗术，关节",
+    "category": "骨科手术",
+    "body_part": "关节",
+    "description": "关节经皮穿刺激光治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.98",
+    "name": "经皮穿刺激光治疗术，肌腱",
+    "category": "骨科手术",
+    "body_part": "肌腱",
+    "description": "肌腱经皮穿刺激光治疗",
+    "is_common": false
+  },
+  {
+    "code": "00.99",
+    "name": "经皮穿刺激光治疗术，其他部位",
+    "category": "治疗性操作",
+    "body_part": "其他部位",
+    "description": "其他部位经皮穿刺激光治疗",
+    "is_common": false
+  }
+]
