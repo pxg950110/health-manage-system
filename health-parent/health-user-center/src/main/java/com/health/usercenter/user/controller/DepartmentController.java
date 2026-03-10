@@ -4,7 +4,7 @@ import com.health.common.dto.Result;
 import com.health.usercenter.user.dto.CreateDepartmentRequest;
 import com.health.usercenter.user.dto.DepartmentDTO;
 import com.health.usercenter.user.dto.UpdateDepartmentRequest;
-import com.health.usercenter.user.entity.Department;
+import com.health.usercenter.user.entity.UserDepartment;
 import com.health.usercenter.user.service.DepartmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

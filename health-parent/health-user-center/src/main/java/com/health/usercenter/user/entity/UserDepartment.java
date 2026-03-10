@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "sys_department")
-public class Department {
+public class UserDepartment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -81,4 +81,3 @@ public class Department {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 }
-

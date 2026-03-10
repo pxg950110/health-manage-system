@@ -4,7 +4,7 @@ import com.health.common.exception.BusinessException;
 import com.health.usercenter.user.dto.CreateDepartmentRequest;
 import com.health.usercenter.user.dto.DepartmentDTO;
 import com.health.usercenter.user.dto.UpdateDepartmentRequest;
-import com.health.usercenter.user.entity.Department;
+import com.health.usercenter.user.entity.UserDepartment;
 import com.health.usercenter.user.repository.DepartmentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,7 +37,7 @@ public class DepartmentService {
             throw new BusinessException("科室编码已存在: " + request.getCode());
         }
 
-        Department department = new Department();
+        UserDepartment department = new UserDepartment();
         department.setName(request.getName());
         department.setCode(request.getCode());
         department.setParentId(request.getParentId());
@@ -59,7 +59,7 @@ public class DepartmentService {
      * 根据ID获取科室
      */
     public DepartmentDTO getDepartmentById(Long id) {
-        Department department = departmentRepository.findById(id)
+        UserDepartment department = departmentRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("科室不存在"));
         return convertToDTO(department);
     }
@@ -93,7 +93,7 @@ public class DepartmentService {
     /**
      * 条件查询科室
      */
-    public Page<DepartmentDTO> searchDepartments(Specification<Department> spec, Pageable pageable) {
+    public Page<DepartmentDTO> searchDepartments(Specification<UserDepartment> spec, Pageable pageable) {
         return departmentRepository.findAll(spec, pageable)
                 .map(this::convertToDTO);
     }
@@ -121,7 +121,7 @@ public class DepartmentService {
      */
     @Transactional
     public DepartmentDTO updateDepartment(Long id, UpdateDepartmentRequest request) {
-        Department department = departmentRepository.findById(id)
+        UserDepartment department = departmentRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("科室不存在"));
 
         if (department.getIsSystem() == 1) {
@@ -163,14 +163,14 @@ public class DepartmentService {
      */
     @Transactional
     public void deleteDepartment(Long id) {
-        Department department = departmentRepository.findById(id)
+        UserDepartment department = departmentRepository.findById(id)
                 .orElseThrow(() -> new BusinessException("科室不存在"));
 
         if (department.getIsSystem() == 1) {
             throw new BusinessException("系统内置科室不允许删除");
         }
 
-        List<Department> subDepartments = departmentRepository.findByParentId(id);
+        List<UserDepartment> subDepartments = departmentRepository.findByParentId(id);
         if (!subDepartments.isEmpty()) {
             throw new BusinessException("存在子科室，无法删除");
         }
@@ -183,7 +183,7 @@ public class DepartmentService {
     /**
      * 转换为DTO
      */
-    private DepartmentDTO convertToDTO(Department department) {
+    private DepartmentDTO convertToDTO(UserDepartment department) {
         DepartmentDTO dto = new DepartmentDTO();
         dto.setId(department.getId());
         dto.setName(department.getName());

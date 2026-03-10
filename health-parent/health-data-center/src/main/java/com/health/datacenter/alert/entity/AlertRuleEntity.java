@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
         @Index(name = "idx_rule_type", columnList = "rule_type"),
         @Index(name = "idx_is_active", columnList = "is_active")
 })
-public class AlertRule {
+public class AlertRuleEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

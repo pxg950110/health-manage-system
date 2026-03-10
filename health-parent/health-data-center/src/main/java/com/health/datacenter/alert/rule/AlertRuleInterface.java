@@ -1,7 +1,6 @@
 package com.health.datacenter.alert.rule;
 
 import com.health.datacenter.alert.entity.Alert;
-import com.health.datacenter.alert.entity.AlertRule;
 
 import java.util.Map;
 

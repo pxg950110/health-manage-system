@@ -2,7 +2,7 @@ package com.health.datacenter.alert.service;
 
 import com.health.datacenter.alert.dto.AlertRuleCreateRequest;
 import com.health.datacenter.alert.entity.Alert;
-import com.health.datacenter.alert.entity.AlertRule;
+import com.health.datacenter.alert.entity.AlertRuleEntity;
 import com.health.datacenter.alert.vo.AlertRuleVO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,12 +17,12 @@ public interface AlertRuleService {
     /**
      * 创建规则
      */
-    AlertRule createRule(AlertRuleCreateRequest request);
+    AlertRuleEntity createRule(AlertRuleCreateRequest request);
 
     /**
      * 更新规则
      */
-    AlertRule updateRule(Long id, AlertRuleCreateRequest request);
+    AlertRuleEntity updateRule(Long id, AlertRuleCreateRequest request);
 
     /**
      * 根据ID获取规则
@@ -32,17 +32,17 @@ public interface AlertRuleService {
     /**
      * 根据规则代码获取规则
      */
-    AlertRule getRuleByCode(String ruleCode);
+    AlertRuleEntity getRuleByCode(String ruleCode);
 
     /**
      * 获取所有启用的规则
      */
-    List<AlertRule> getActiveRules();
+    List<AlertRuleEntity> getActiveRules();
 
     /**
      * 根据类型获取启用的规则
      */
-    List<AlertRule> getActiveRulesByType(Alert.AlertType alertType);
+    List<AlertRuleEntity> getActiveRulesByType(Alert.AlertType alertType);
 
     /**
      * 删除规则
@@ -62,5 +62,5 @@ public interface AlertRuleService {
     /**
      * 转换为VO
      */
-    AlertRuleVO toVO(AlertRule rule);
+    AlertRuleVO toVO(AlertRuleEntity rule);
 }

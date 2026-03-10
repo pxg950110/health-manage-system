@@ -2,7 +2,7 @@ package com.health.datacenter.alert.service.impl;
 
 import com.health.datacenter.alert.dto.AlertRuleCreateRequest;
 import com.health.datacenter.alert.entity.Alert;
-import com.health.datacenter.alert.entity.AlertRule;
+import com.health.datacenter.alert.entity.AlertRuleEntity;
 import com.health.datacenter.alert.exception.AlertRuleNotFoundException;
 import com.health.datacenter.alert.exception.DuplicateRuleCodeException;
 import com.health.datacenter.alert.repository.AlertRuleRepository;
@@ -44,13 +44,13 @@ public class AlertRuleServiceImpl implements AlertRuleService {
 
     @Override
     @Transactional
-    public AlertRule createRule(AlertRuleCreateRequest request) {
+    public AlertRuleEntity createRule(AlertRuleCreateRequest request) {
         // 检查规则代码是否存在
         if (ruleRepository.existsByRuleCode(request.getRuleCode())) {
             throw new DuplicateRuleCodeException(request.getRuleCode());
         }
 
-        AlertRule rule = new AlertRule();
+        AlertRuleEntity rule = new AlertRuleEntity();
         rule.setName(request.getName());
         rule.setRuleCode(request.getRuleCode());
         rule.setRuleType(request.getRuleType());
@@ -63,7 +63,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
         rule.setNotificationChannels(request.getNotificationChannels());
         rule.setCreatedBy(0L); // TODO: 从上下文获取当前用户ID
 
-        AlertRule saved = ruleRepository.save(rule);
+        AlertRuleEntity saved = ruleRepository.save(rule);
         // 清除缓存
         clearRuleCache();
 
@@ -75,8 +75,8 @@ public class AlertRuleServiceImpl implements AlertRuleService {
 
     @Override
     @Transactional
-    public AlertRule updateRule(Long id, AlertRuleCreateRequest request) {
-        AlertRule rule = ruleRepository.findById(id)
+    public AlertRuleEntity updateRule(Long id, AlertRuleCreateRequest request) {
+        AlertRuleEntity rule = ruleRepository.findById(id)
                 .orElseThrow(() -> new AlertRuleNotFoundException(id));
 
         // 检查规则代码是否被其他规则使用
@@ -97,7 +97,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
         rule.setNotificationChannels(request.getNotificationChannels());
         rule.setUpdatedBy(0L); // TODO: 从上下文获取当前用户ID
 
-        AlertRule saved = ruleRepository.save(rule);
+        AlertRuleEntity saved = ruleRepository.save(rule);
         clearRuleCache();
         redisTemplate.delete(RULE_CACHE_PREFIX + id);
 
@@ -113,7 +113,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
             return cached;
         }
 
-        AlertRule rule = ruleRepository.findById(id)
+        AlertRuleEntity rule = ruleRepository.findById(id)
                 .orElseThrow(() -> new AlertRuleNotFoundException(id));
 
         AlertRuleVO vo = toVO(rule);
@@ -122,18 +122,18 @@ public class AlertRuleServiceImpl implements AlertRuleService {
     }
 
     @Override
-    public AlertRule getRuleByCode(String ruleCode) {
+    public AlertRuleEntity getRuleByCode(String ruleCode) {
         return ruleRepository.findByRuleCode(ruleCode)
                 .orElse(null);
     }
 
     @Override
-    public List<AlertRule> getActiveRules() {
+    public List<AlertRuleEntity> getActiveRules() {
         return ruleRepository.findByIsActiveTrueOrderByPriorityDesc();
     }
 
     @Override
-    public List<AlertRule> getActiveRulesByType(Alert.AlertType alertType) {
+    public List<AlertRuleEntity> getActiveRulesByType(Alert.AlertType alertType) {
         return ruleRepository.findByRuleTypeAndIsActiveTrue(alertType);
     }
 
@@ -154,7 +154,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
     @Override
     @Transactional
     public void toggleRuleStatus(Long id, Boolean isActive) {
-        AlertRule rule = ruleRepository.findById(id)
+        AlertRuleEntity rule = ruleRepository.findById(id)
                 .orElseThrow(() -> new AlertRuleNotFoundException(id));
 
         rule.setIsActive(isActive);
@@ -168,7 +168,7 @@ public class AlertRuleServiceImpl implements AlertRuleService {
 
     @Override
     public Page<AlertRuleVO> queryRules(String keyword, Pageable pageable) {
-        Specification<AlertRule> spec = (root, query, cb) -> {
+        Specification<AlertRuleEntity> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
 
             if (StringUtils.hasText(keyword)) {
@@ -183,12 +183,12 @@ public class AlertRuleServiceImpl implements AlertRuleService {
             return cb.and(predicates.toArray(new Predicate[0]));
         };
 
-        Page<AlertRule> page = ruleRepository.findAll(spec, pageable);
+        Page<AlertRuleEntity> page = ruleRepository.findAll(spec, pageable);
         return page.map(this::toVO);
     }
 
     @Override
-    public AlertRuleVO toVO(AlertRule rule) {
+    public AlertRuleVO toVO(AlertRuleEntity rule) {
         AlertRuleVO vo = new AlertRuleVO();
         vo.setId(rule.getId());
         vo.setName(rule.getName());

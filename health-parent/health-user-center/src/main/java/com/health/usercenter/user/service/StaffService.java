@@ -4,7 +4,7 @@ import com.health.common.exception.BusinessException;
 import com.health.usercenter.user.dto.CreateStaffRequest;
 import com.health.usercenter.user.dto.StaffDTO;
 import com.health.usercenter.user.dto.UpdateStaffRequest;
-import com.health.usercenter.user.entity.Department;
+import com.health.usercenter.user.entity.UserDepartment;
 import com.health.usercenter.user.entity.Staff;
 import com.health.usercenter.user.repository.DepartmentRepository;
 import com.health.usercenter.user.repository.StaffRepository;

@@ -7,7 +7,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.health.datacenter.alert.dto.HealthDataMessage;
 import com.health.datacenter.alert.entity.Alert;
-import com.health.datacenter.alert.entity.AlertRule;
+import com.health.datacenter.alert.entity.AlertRuleEntity;
 import com.health.datacenter.alert.producer.AlertProducer;
 import com.health.datacenter.alert.rule.RuleEngine;
 import com.health.datacenter.alert.service.AlertRuleService;
@@ -50,7 +50,7 @@ public class AlertProcessor {
             }
 
             // 执行规则引擎
-            AlertRule matchedRule = ruleEngine.execute(alertType, message.getData());
+            AlertRuleEntity matchedRule = ruleEngine.execute(alertType, message.getData());
 
             if (matchedRule != null) {
                 // 检查冷却时间
@@ -102,7 +102,7 @@ public class AlertProcessor {
         }
     }
 
-    private void createAlert(HealthDataMessage message, AlertRule rule) {
+    private void createAlert(HealthDataMessage message, AlertRuleEntity rule) {
         alertService.triggerAlertFromHealthData(
                 message.getPatientId(),
                 getAlertType(message.getDataType()),
@@ -112,7 +112,7 @@ public class AlertProcessor {
     }
 
     @SuppressWarnings("unchecked")
-    private void sendAlertEvent(HealthDataMessage message, AlertRule rule) {
+    private void sendAlertEvent(HealthDataMessage message, AlertRuleEntity rule) {
         try {
             Map<String, Object> event = new java.util.HashMap<>();
             event.put("eventType", "alert_triggered");
@@ -128,7 +128,7 @@ public class AlertProcessor {
         }
     }
 
-    private void pushAlertNotification(Long patientId, AlertRule rule) {
+    private void pushAlertNotification(Long patientId, AlertRuleEntity rule) {
         String notification = String.format("新预警: %s (%s)",
                 rule.getName(), rule.getSeverity());
         messagePusher.pushToPatient(patientId, notification);

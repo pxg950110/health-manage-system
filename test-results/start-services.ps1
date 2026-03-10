@@ -1,106 +1,63 @@
-# 服务启动脚本
-# 按依赖顺序启动所有微服务
+# Phase 3 Service Startup Script
+# Start all new microservices
 
-$ServicesPath = "E:\appData\health-manager-system\health-parent"
-$LogsPath = "E:\appData\health-manager-system\logs"
-
-# 创建日志目录
-if (-not (Test-Path $LogsPath)) {
-    New-Item -ItemType Directory -Path $LogsPath -Force
-}
-
-$Services = @(
-    @{ Name = "health-common"; Port = $null; Priority = 1 },
-    @{ Name = "health-gateway"; Port = 8080; Priority = 2 },
-    @{ Name = "health-auth-service"; Port = 8081; Priority = 3 },
-    @{ Name = "health-user-service"; Port = 8082; Priority = 3 },
-    @{ Name = "health-data-service"; Port = 8083; Priority = 3 },
-    @{ Name = "health-questionnaire-service"; Port = 8084; Priority = 3 },
-    @{ Name = "health-management-service"; Port = 8086; Priority = 3 },
-    @{ Name = "health-alert-service"; Port = 8087; Priority = 4 },
-    @{ Name = "health-knowledge-service"; Port = 8088; Priority = 4 },
-    @{ Name = "health-gamification-service"; Port = 8089; Priority = 4 }
+$services = @(
+    @{Name="health-user-center"; Port=8082},
+    @{Name="health-data-center"; Port=8083},
+    @{Name="health-intelligence"; Port=8084},
+    @{Name="health-support"; Port=8085}
 )
 
-function Start-Service {
-    param(
-        [string]$ServiceName,
-        [int]$Port
-    )
+$projectRoot = "E:\appData\health-manager-system\health-parent"
+$logDir = "E:\appData\health-manager-system\test-results"
+
+Write-Output "========================================" | Tee-Object -FilePath "$logDir\service-startup-report.log"
+Write-Output "Phase 3 - Service Startup Test" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Write-Output "Started at: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Write-Output "========================================" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Write-Output "" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+
+foreach ($service in $services) {
+    $serviceName = $service.Name
+    $port = $service.Port
+    $servicePath = "$projectRoot\$serviceName"
     
-    if ($null -eq $Port) {
-        Write-Host "跳过模块: $ServiceName (公共模块)" -ForegroundColor Gray
-        return $true
-    }
+    Write-Output "Starting $serviceName on port $port..." | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
     
-    # 检查端口是否已被占用
-    $portInUse = netstat -ano | Select-String ":$Port " | Select-Object -First 1
-    if ($portInUse) {
-        Write-Host "⚠️  $ServiceName 已在端口 $Port 运行" -ForegroundColor Yellow
-        return $true
-    }
+    # Start service in background
+    $job = Start-Job -ScriptBlock {
+        param($path, $name, $logDir)
+        Set-Location $path
+        mvn spring-boot:run 2>&1 | Out-File -FilePath "$logDir\$name-startup.log" -Encoding UTF8
+    } -ArgumentList $servicePath, $serviceName, $logDir
     
-    $JarPath = Join-Path $ServicesPath "$ServiceName\target\$ServiceName.jar"
+    Write-Output "  Job ID: $($job.Id)" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
     
-    if (-not (Test-Path $JarPath)) {
-        Write-Host "❌ 未找到 JAR 文件: $JarPath" -ForegroundColor Red
-        return $false
-    }
-    
-    $LogFile = Join-Path $LogsPath "$ServiceName.log"
-    
-    Write-Host "🚀 启动 $ServiceName (端口: $Port)..." -ForegroundColor Cyan
-    
-    Start-Process -FilePath "java" `
-        -ArgumentList "-jar", "-Xms256m", "-Xmx512m", $JarPath `
-        -RedirectStandardOutput $LogFile `
-        -RedirectStandardError "$LogFile.error" `
-        -WindowStyle Hidden
-    
-    # 等待服务启动
+    # Wait a bit before starting next service
     Start-Sleep -Seconds 5
-    
-    # 检查服务是否启动成功
-    $maxRetries = 10
-    $retryCount = 0
-    
-    while ($retryCount -lt $maxRetries) {
-        try {
-            $response = Invoke-WebRequest -Uri "http://localhost:$Port/actuator/health" -TimeoutSec 2 -ErrorAction SilentlyContinue
-            if ($response.StatusCode -eq 200) {
-                Write-Host "✅ $ServiceName 启动成功" -ForegroundColor Green
-                return $true
-            }
-        }
-        catch {
-            # 继续等待
-        }
-        
-        $retryCount++
-        Start-Sleep -Seconds 2
-    }
-    
-    Write-Host "❌ $ServiceName 启动失败 (超时)" -ForegroundColor Red
-    return $false
 }
 
-# 按优先级启动服务
-Write-Host "`n========== 启动微服务 ==========`n" -ForegroundColor Cyan
+Write-Output "" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Write-Output "All services started. Waiting 60 seconds for initialization..." | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Start-Sleep -Seconds 60
 
-$ServicesByPriority = $Services | Group-Object Priority | Sort-Object Name
+# Check service status
+Write-Output "" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Write-Output "Checking service status..." | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Write-Output "----------------------------------------" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
 
-foreach ($group in $ServicesByPriority) {
-    Write-Host "`n优先级 $($group.Name):" -ForegroundColor Yellow
+foreach ($service in $services) {
+    $port = $service.Port
+    $serviceName = $service.Name
     
-    foreach ($service in $group.Group) {
-        Start-Service -ServiceName $service.Name -Port $service.Port
+    $portStatus = netstat -ano | Select-String ":$port" | Select-Object -First 1
+    
+    if ($portStatus) {
+        Write-Output "✓ $serviceName (port $port): LISTENING" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+    } else {
+        Write-Output "✗ $serviceName (port $port): NOT STARTED" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
     }
 }
 
-Write-Host "`n========== 服务启动完成 ==========`n" -ForegroundColor Green
-
-# 显示服务状态
-Write-Host "服务状态:" -ForegroundColor Cyan
-netstat -ano | Select-String ":808[0-9] " | ForEach-Object {
-    Write-Host $_.ToString()
-}
+Write-Output "" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append
+Write-Output "Startup test completed at: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" | Tee-Object -FilePath "$logDir\service-startup-report.log" -Append

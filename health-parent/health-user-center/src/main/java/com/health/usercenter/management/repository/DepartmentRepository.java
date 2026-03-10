@@ -1,6 +1,6 @@
 package com.health.usercenter.management.repository;
 
-import com.health.usercenter.management.entity.Department;
+import com.health.usercenter.management.entity.ManagementDepartment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -10,24 +10,24 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface DepartmentRepository extends JpaRepository<Department, Long> {
+public interface DepartmentRepository extends JpaRepository<ManagementDepartment, Long> {
     
-    Optional<Department> findByCode(String code);
+    Optional<ManagementDepartment> findByCode(String code);
     
-    List<Department> findByIsActiveTrueOrderBySortOrderAsc();
+    List<ManagementDepartment> findByIsActiveTrueOrderBySortOrderAsc();
     
-    List<Department> findByParentIdOrderBySortOrderAsc(Long parentId);
+    List<ManagementDepartment> findByParentIdOrderBySortOrderAsc(Long parentId);
     
-    @Query("SELECT d FROM Department d WHERE " +
+    @Query("SELECT d FROM ManagementDepartment d WHERE " +
            "(:keyword IS NULL OR LOWER(d.deptName) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +
            "(:isActive IS NULL OR d.isActive = :isActive)")
-    List<Department> searchDepartments(
+    List<ManagementDepartment> searchDepartments(
         @Param("keyword") String keyword,
         @Param("isActive") Boolean isActive
     );
     
-    @Query("SELECT d FROM Department d WHERE d.parentId IS NULL AND d.isActive = true ORDER BY d.sortOrder")
-    List<Department> findRootDepartments();
+    @Query("SELECT d FROM ManagementDepartment d WHERE d.parentId IS NULL AND d.isActive = true ORDER BY d.sortOrder")
+    List<ManagementDepartment> findRootDepartments();
     
     boolean existsByCode(String code);
 }

@@ -7,7 +7,7 @@ import com.health.common.exception.BusinessException;
 import com.health.datacenter.data.dto.AlertPreferenceDTO;
 import com.health.datacenter.data.dto.AlertRuleDTO;
 import com.health.datacenter.data.dto.AnomalyAlertDTO;
-import com.health.datacenter.data.entity.AlertRule;
+import com.health.datacenter.data.entity.DataAlertRule;
 import com.health.datacenter.data.entity.AlertPreference;
 import com.health.datacenter.data.entity.AnomalyAlert;
 import com.health.datacenter.data.entity.HealthRecord;
@@ -96,12 +96,12 @@ public class AnomalyDetectionService {
             BigDecimal value = valueNode.decimalValue();
             String recordType = record.getRecordType();
 
-            List<AlertRule> rules = getAlertRules(patientId, recordType, metricName);
+            List<DataAlertRule> rules = getAlertRules(patientId, recordType, metricName);
             if (rules.isEmpty()) {
                 return;
             }
 
-            for (AlertRule rule : rules) {
+            for (DataAlertRule rule : rules) {
                 if (Boolean.FALSE.equals(rule.getIsEnabled())) {
                     continue;
                 }
@@ -116,7 +116,7 @@ public class AnomalyDetectionService {
         });
     }
 
-    private AnomalyAlert evaluateRule(AlertRule rule, BigDecimal value, String metricName, HealthRecord record) {
+    private AnomalyAlert evaluateRule(DataAlertRule rule, BigDecimal value, String metricName, HealthRecord record) {
         String ruleType = rule.getRuleType();
         String severity = rule.getSeverity();
 
@@ -128,7 +128,7 @@ public class AnomalyDetectionService {
         };
     }
 
-    private AnomalyAlert checkRangeRule(AlertRule rule, BigDecimal value, String metricName, String severity) {
+    private AnomalyAlert checkRangeRule(DataAlertRule rule, BigDecimal value, String metricName, String severity) {
         try {
             BigDecimal minValue = new BigDecimal(rule.getMinValue());
             BigDecimal maxValue = new BigDecimal(rule.getMaxValue());
@@ -150,7 +150,7 @@ public class AnomalyDetectionService {
         return null;
     }
 
-    private AnomalyAlert checkChangeRateRule(AlertRule rule, BigDecimal value, HealthRecord record, String metricName, String severity) {
+    private AnomalyAlert checkChangeRateRule(DataAlertRule rule, BigDecimal value, HealthRecord record, String metricName, String severity) {
         List<HealthRecord> history = getRecentHealthRecords(record.getPatientId(), record.getRecordType(), 10);
 
         if (history.size() < 2) {
@@ -176,7 +176,7 @@ public class AnomalyDetectionService {
         return null;
     }
 
-    private AnomalyAlert checkPatternRule(AlertRule rule, BigDecimal value, String metricName, String severity) {
+    private AnomalyAlert checkPatternRule(DataAlertRule rule, BigDecimal value, String metricName, String severity) {
         try {
             BigDecimal minValue = new BigDecimal(rule.getMinValue());
             BigDecimal maxValue = new BigDecimal(rule.getMaxValue());
@@ -233,7 +233,7 @@ public class AnomalyDetectionService {
         }
     }
 
-    private List<AlertRule> getAlertRules(Long userId, String recordType, String metricName) {
+    private List<DataAlertRule> getAlertRules(Long userId, String recordType, String metricName) {
         return alertRuleRepository.findByUserIdAndDataTypeAndMetricNameAndIsEnabledTrue(userId, recordType, metricName);
     }
 
@@ -382,7 +382,7 @@ public class AnomalyDetectionService {
             throw new BusinessException("用户未登录");
         }
 
-        AlertRule rule = new AlertRule();
+        DataAlertRule rule = new DataAlertRule();
         rule.setUserId(userId);
         rule.setDataType(request.getDataType());
         rule.setMetricName(request.getMetricName());
@@ -406,7 +406,7 @@ public class AnomalyDetectionService {
             throw new BusinessException("用户未登录");
         }
 
-        AlertRule rule = alertRuleRepository.findById(ruleId)
+        DataAlertRule rule = alertRuleRepository.findById(ruleId)
                 .orElseThrow(() -> new BusinessException("规则不存在"));
 
         if (!rule.getUserId().equals(userId)) {
@@ -433,7 +433,7 @@ public class AnomalyDetectionService {
             throw new BusinessException("用户未登录");
         }
 
-        AlertRule rule = alertRuleRepository.findById(ruleId)
+        DataAlertRule rule = alertRuleRepository.findById(ruleId)
                 .orElseThrow(() -> new BusinessException("规则不存在"));
 
         if (!rule.getUserId().equals(userId) && rule.getUserId() != null) {
@@ -450,7 +450,7 @@ public class AnomalyDetectionService {
             throw new BusinessException("用户未登录");
         }
 
-        List<AlertRule> rules = alertRuleRepository.findByUserId(userId);
+        List<DataAlertRule> rules = alertRuleRepository.findByUserId(userId);
         return rules.stream()
                 .map(this::convertRuleToDTO)
                 .collect(Collectors.toList());
@@ -520,7 +520,7 @@ public class AnomalyDetectionService {
         return dto;
     }
 
-    private AlertRuleDTO convertRuleToDTO(AlertRule entity) {
+    private AlertRuleDTO convertRuleToDTO(DataAlertRule entity) {
         AlertRuleDTO dto = new AlertRuleDTO();
         dto.setId(entity.getId());
         dto.setUserId(entity.getUserId());

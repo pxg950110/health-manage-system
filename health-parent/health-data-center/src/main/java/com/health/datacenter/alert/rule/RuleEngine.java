@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.health.datacenter.alert.entity.Alert;
-import com.health.datacenter.alert.entity.AlertRule;
+import com.health.datacenter.alert.entity.AlertRuleEntity;
 import com.health.datacenter.alert.service.AlertRuleService;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,7 @@ public class RuleEngine {
 
     private final AlertRuleService ruleService;
     private final List<AlertRuleInterface> ruleImplementations;
-    private final Map<Alert.AlertType, List<AlertRule>> ruleCache = new HashMap<>();
+    private final Map<Alert.AlertType, List<AlertRuleEntity>> ruleCache = new HashMap<>();
 
     @PostConstruct
     public void init() {
@@ -36,10 +36,10 @@ public class RuleEngine {
      * 加载规则
      */
     public void loadRules() {
-        List<AlertRule> activeRules = ruleService.getActiveRules();
+        List<AlertRuleEntity> activeRules = ruleService.getActiveRules();
         ruleCache.clear();
 
-        for (AlertRule rule : activeRules) {
+        for (AlertRuleEntity rule : activeRules) {
             ruleCache.computeIfAbsent(rule.getRuleType(), k -> new ArrayList<>()).add(rule);
         }
 
@@ -60,11 +60,11 @@ public class RuleEngine {
      * @param healthData 健康数据
      * @return 匹配的规则
      */
-    public AlertRule execute(Alert.AlertType alertType, Map<String, Object> healthData) {
+    public AlertRuleEntity execute(Alert.AlertType alertType, Map<String, Object> healthData) {
         // 先尝试数据库规则
-        List<AlertRule> rules = ruleCache.get(alertType);
+        List<AlertRuleEntity> rules = ruleCache.get(alertType);
         if (rules != null && !rules.isEmpty()) {
-            for (AlertRule rule : rules) {
+            for (AlertRuleEntity rule : rules) {
                 if (evaluateRule(rule, healthData)) {
                     log.debug("规则匹配: ruleCode={}, alertType={}", rule.getRuleCode(), alertType);
                     return rule;
@@ -86,7 +86,7 @@ public class RuleEngine {
     /**
      * 评估数据库规则
      */
-    private boolean evaluateRule(AlertRule rule, Map<String, Object> healthData) {
+    private boolean evaluateRule(AlertRuleEntity rule, Map<String, Object> healthData) {
         if (!rule.getIsActive()) {
             return false;
         }
@@ -149,8 +149,8 @@ public class RuleEngine {
     /**
      * 从内置规则创建虚拟规则
      */
-    private AlertRule createVirtualRule(AlertRuleInterface ruleImpl) {
-        AlertRule rule = new AlertRule();
+    private AlertRuleEntity createVirtualRule(AlertRuleInterface ruleImpl) {
+        AlertRuleEntity rule = new AlertRuleEntity();
         rule.setRuleCode("BUILTIN_" + ruleImpl.getAlertType().name());
         rule.setName(ruleImpl.getTitle());
         rule.setRuleType(ruleImpl.getAlertType());
@@ -163,7 +163,7 @@ public class RuleEngine {
     /**
      * 获取所有启用的规则
      */
-    public List<AlertRule> getAllActiveRules() {
+    public List<AlertRuleEntity> getAllActiveRules() {
         return ruleCache.values().stream()
                 .flatMap(List::stream)
                 .collect(Collectors.toList());
@@ -172,7 +172,7 @@ public class RuleEngine {
     /**
      * 根据类型获取规则
      */
-    public List<AlertRule> getRulesByType(Alert.AlertType alertType) {
+    public List<AlertRuleEntity> getRulesByType(Alert.AlertType alertType) {
         return ruleCache.getOrDefault(alertType, Collections.emptyList());
     }
 

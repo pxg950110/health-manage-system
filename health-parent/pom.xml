@@ -17,6 +17,14 @@
         <module>health-common</module>
         <module>health-gateway</module>
         <module>health-auth-service</module>
+        
+        <!-- 新模块（合并后的服务） -->
+        <module>health-user-center</module>
+        <module>health-data-center</module>
+        <module>health-intelligence</module>
+        <module>health-support</module>
+        
+        <!-- 旧模块（暂时保留，迁移完成后删除） -->
         <module>health-user-service</module>
         <module>health-data-service</module>
         <module>health-questionnaire-service</module>

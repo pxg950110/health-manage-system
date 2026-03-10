@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "health_alert_rules")
-public class AlertRule {
+public class DataAlertRule {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

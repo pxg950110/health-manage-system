@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import com.health.datacenter.alert.dto.AlertRuleCreateRequest;
 import com.health.datacenter.alert.entity.Alert;
-import com.health.datacenter.alert.entity.AlertRule;
+import com.health.datacenter.alert.entity.AlertRuleEntity;
 import com.health.datacenter.alert.service.AlertRuleService;
 import com.health.datacenter.alert.vo.AlertRuleVO;
 import com.health.datacenter.alert.vo.ApiResponse;
@@ -38,7 +38,7 @@ public class AlertRuleController {
     @PostMapping
     @Operation(summary = "创建规则", description = "创建新的预警规则")
     public ApiResponse<AlertRuleVO> createRule(@Valid @RequestBody AlertRuleCreateRequest request) {
-        AlertRule rule = ruleService.createRule(request);
+        AlertRuleEntity rule = ruleService.createRule(request);
         return ApiResponse.success(ruleService.toVO(rule));
     }
 
@@ -47,7 +47,7 @@ public class AlertRuleController {
     public ApiResponse<AlertRuleVO> updateRule(
             @Parameter(description = "规则ID") @PathVariable Long id,
             @Valid @RequestBody AlertRuleCreateRequest request) {
-        AlertRule rule = ruleService.updateRule(id, request);
+        AlertRuleEntity rule = ruleService.updateRule(id, request);
         return ApiResponse.success(ruleService.toVO(rule));
     }
 
@@ -70,13 +70,13 @@ public class AlertRuleController {
 
     @GetMapping("/active")
     @Operation(summary = "获取启用规则", description = "获取所有启用的预警规则")
-    public ApiResponse<List<AlertRule>> getActiveRules() {
+    public ApiResponse<List<AlertRuleEntity>> getActiveRules() {
         return ApiResponse.success(ruleService.getActiveRules());
     }
 
     @GetMapping("/type/{alertType}")
     @Operation(summary = "按类型获取规则", description = "根据预警类型获取启用的规则")
-    public ApiResponse<List<AlertRule>> getRulesByType(
+    public ApiResponse<List<AlertRuleEntity>> getRulesByType(
             @Parameter(description = "预警类型") @PathVariable Alert.AlertType alertType) {
         return ApiResponse.success(ruleService.getActiveRulesByType(alertType));
     }
