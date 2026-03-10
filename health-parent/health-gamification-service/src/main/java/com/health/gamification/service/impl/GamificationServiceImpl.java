@@ -271,22 +271,42 @@ public class GamificationServiceImpl implements GamificationService {
     @Transactional
     public UserTask updateTaskProgress(Long patientId, Long taskId, Integer currentValue) {
         LocalDate today = LocalDate.now();
+        
+        // 首先检查任务是否存在
+        DailyTask task = dailyTaskRepository.findById(taskId).orElse(null);
+        if (task == null) {
+            log.warn("Task not found with id: {}", taskId);
+            return null;
+        }
+        
         UserTask userTask = userTaskRepository
                 .findByPatientIdAndTaskIdAndTaskDate(patientId, taskId, today)
-                .orElseGet(() -> {
-                    DailyTask task = dailyTaskRepository.findById(taskId).orElse(null);
-                    return createUserTask(patientId, task, today);
-                });
+                .orElseGet(() -> createUserTaskInternal(patientId, task, today));
+
+        if (userTask == null) {
+            return null;
+        }
 
         userTask.setCurrentValue(currentValue);
 
         // 检查是否完成
-        DailyTask task = dailyTaskRepository.findById(taskId).orElse(null);
-        if (task != null && currentValue >= task.getTargetValue()) {
+        if (currentValue >= task.getTargetValue()) {
             userTask.setStatus(UserTask.TaskStatus.COMPLETED);
             userTask.setCompletedAt(LocalDateTime.now());
         }
 
+        return userTaskRepository.save(userTask);
+    }
+
+    private UserTask createUserTaskInternal(Long patientId, DailyTask task, LocalDate date) {
+        if (task == null) return null;
+
+        UserTask userTask = new UserTask();
+        userTask.setPatientId(patientId);
+        userTask.setTaskId(task.getId());
+        userTask.setTaskDate(date);
+        userTask.setCurrentValue(0);
+        userTask.setStatus(UserTask.TaskStatus.NOT_STARTED);
         return userTaskRepository.save(userTask);
     }
 
@@ -334,15 +354,7 @@ public class GamificationServiceImpl implements GamificationService {
     }
 
     private UserTask createUserTask(Long patientId, DailyTask task, LocalDate date) {
-        if (task == null) return null;
-
-        UserTask userTask = new UserTask();
-        userTask.setPatientId(patientId);
-        userTask.setTaskId(task.getId());
-        userTask.setTaskDate(date);
-        userTask.setCurrentValue(0);
-        userTask.setStatus(UserTask.TaskStatus.NOT_STARTED);
-        return userTaskRepository.save(userTask);
+        return createUserTaskInternal(patientId, task, date);
     }
 
     // ========== 排行榜相关 ==========
