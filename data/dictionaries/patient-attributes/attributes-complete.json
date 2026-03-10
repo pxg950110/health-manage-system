@@ -1,0 +1,728 @@
+{
+  "basic_info": [
+    {
+      "field": "patient_id",
+      "name": "患者ID",
+      "type": "string",
+      "required": true,
+      "description": "患者唯一标识符"
+    },
+    {
+      "field": "medical_record_no",
+      "name": "病历号",
+      "type": "string",
+      "required": true,
+      "description": "医院病历编号"
+    },
+    {
+      "field": "name",
+      "name": "姓名",
+      "type": "string",
+      "required": true,
+      "description": "患者姓名"
+    },
+    {
+      "field": "gender",
+      "name": "性别",
+      "type": "enum",
+      "values": [
+        "男",
+        "女",
+        "其他"
+      ],
+      "required": true
+    },
+    {
+      "field": "birth_date",
+      "name": "出生日期",
+      "type": "date",
+      "required": true
+    },
+    {
+      "field": "age",
+      "name": "年龄",
+      "type": "integer",
+      "range": [
+        0,
+        150
+      ],
+      "description": "患者年龄"
+    },
+    {
+      "field": "id_card",
+      "name": "身份证号",
+      "type": "string",
+      "pattern": "^[0-9X]{18}$"
+    },
+    {
+      "field": "nationality",
+      "name": "国籍",
+      "type": "string",
+      "default": "中国"
+    },
+    {
+      "field": "ethnicity",
+      "name": "民族",
+      "type": "string",
+      "default": "汉族"
+    },
+    {
+      "field": "marriage_status",
+      "name": "婚姻状况",
+      "type": "enum",
+      "values": [
+        "未婚",
+        "已婚",
+        "离异",
+        "丧偶"
+      ]
+    },
+    {
+      "field": "occupation",
+      "name": "职业",
+      "type": "string"
+    },
+    {
+      "field": "work_unit",
+      "name": "工作单位",
+      "type": "string"
+    },
+    {
+      "field": "education",
+      "name": "文化程度",
+      "type": "enum",
+      "values": [
+        "小学",
+        "初中",
+        "高中",
+        "大专",
+        "本科",
+        "硕士",
+        "博士"
+      ]
+    },
+    {
+      "field": "photo",
+      "name": "照片",
+      "type": "file",
+      "format": "image"
+    },
+    {
+      "field": "birth_place",
+      "name": "出生地",
+      "type": "string",
+      "description": "患者出生地"
+    },
+    {
+      "field": "native_place",
+      "name": "籍贯",
+      "type": "string",
+      "description": "患者籍贯"
+    },
+    {
+      "field": "political_status",
+      "name": "政治面貌",
+      "type": "enum",
+      "values": [
+        "中共党员",
+        "共青团员",
+        "群众",
+        "民主党派",
+        "无党派人士"
+      ]
+    },
+    {
+      "field": "religion",
+      "name": "宗教信仰",
+      "type": "enum",
+      "values": [
+        "无",
+        "佛教",
+        "道教",
+        "基督教",
+        "伊斯兰教",
+        "其他"
+      ]
+    },
+    {
+      "field": "height_date",
+      "name": "身高测量日期",
+      "type": "date"
+    },
+    {
+      "field": "weight_date",
+      "name": "体重测量日期",
+      "type": "date"
+    }
+  ],
+  "contact_info": [
+    {
+      "field": "phone",
+      "name": "手机号码",
+      "type": "string",
+      "pattern": "^1[3-9]\\d{9}$"
+    },
+    {
+      "field": "phone2",
+      "name": "备用电话",
+      "type": "string"
+    },
+    {
+      "field": "email",
+      "name": "电子邮箱",
+      "type": "string",
+      "format": "email"
+    },
+    {
+      "field": "address",
+      "name": "家庭住址",
+      "type": "string"
+    },
+    {
+      "field": "province",
+      "name": "省份",
+      "type": "string"
+    },
+    {
+      "field": "city",
+      "name": "城市",
+      "type": "string"
+    },
+    {
+      "field": "district",
+      "name": "区县",
+      "type": "string"
+    },
+    {
+      "field": "street",
+      "name": "街道",
+      "type": "string"
+    },
+    {
+      "field": "community",
+      "name": "社区",
+      "type": "string"
+    },
+    {
+      "field": "zip_code",
+      "name": "邮政编码",
+      "type": "string",
+      "pattern": "^\\d{6}$"
+    },
+    {
+      "field": "qq",
+      "name": "QQ号",
+      "type": "string"
+    },
+    {
+      "field": "wechat",
+      "name": "微信号",
+      "type": "string"
+    },
+    {
+      "field": "company_phone",
+      "name": "单位电话",
+      "type": "string"
+    },
+    {
+      "field": "fax",
+      "name": "传真号码",
+      "type": "string"
+    },
+    {
+      "field": "website",
+      "name": "个人网站",
+      "type": "string",
+      "format": "url"
+    }
+  ],
+  "health_info": [
+    {
+      "field": "blood_type",
+      "name": "血型",
+      "type": "enum",
+      "values": [
+        "A",
+        "B",
+        "AB",
+        "O",
+        "未知"
+      ]
+    },
+    {
+      "field": "rh_factor",
+      "name": "Rh因子",
+      "type": "enum",
+      "values": [
+        "阳性",
+        "阴性",
+        "未知"
+      ]
+    },
+    {
+      "field": "height",
+      "name": "身高",
+      "type": "float",
+      "unit": "cm",
+      "range": [
+        50,
+        250
+      ]
+    },
+    {
+      "field": "weight",
+      "name": "体重",
+      "type": "float",
+      "unit": "kg",
+      "range": [
+        2,
+        300
+      ]
+    },
+    {
+      "field": "bmi",
+      "name": "BMI",
+      "type": "float",
+      "description": "身体质量指数"
+    },
+    {
+      "field": "waist_circumference",
+      "name": "腰围",
+      "type": "float",
+      "unit": "cm"
+    },
+    {
+      "field": "hip_circumference",
+      "name": "臀围",
+      "type": "float",
+      "unit": "cm"
+    },
+    {
+      "field": "allergies",
+      "name": "过敏史",
+      "type": "array",
+      "items": "string"
+    },
+    {
+      "field": "drug_allergies",
+      "name": "药物过敏史",
+      "type": "array",
+      "items": "string"
+    },
+    {
+      "field": "food_allergies",
+      "name": "食物过敏史",
+      "type": "array",
+      "items": "string"
+    },
+    {
+      "field": "chronic_diseases",
+      "name": "慢性病史",
+      "type": "array",
+      "items": "string"
+    },
+    {
+      "field": "surgical_history",
+      "name": "手术史",
+      "type": "array"
+    },
+    {
+      "field": "hospitalization_history",
+      "name": "住院史",
+      "type": "array"
+    },
+    {
+      "field": "family_history",
+      "name": "家族病史",
+      "type": "object"
+    },
+    {
+      "field": "medication_history",
+      "name": "用药史",
+      "type": "array"
+    },
+    {
+      "field": "vaccination_status",
+      "name": "疫苗接种情况",
+      "type": "object"
+    },
+    {
+      "field": "smoking_status",
+      "name": "吸烟状况",
+      "type": "enum",
+      "values": [
+        "从不",
+        "已戒烟",
+        "吸烟中"
+      ]
+    },
+    {
+      "field": "smoking_years",
+      "name": "吸烟年数",
+      "type": "integer"
+    },
+    {
+      "field": "smoking_amount",
+      "name": "每日吸烟量",
+      "type": "integer",
+      "unit": "支"
+    },
+    {
+      "field": "drinking_status",
+      "name": "饮酒状况",
+      "type": "enum",
+      "values": [
+        "从不",
+        "偶尔",
+        "经常",
+        "戒酒"
+      ]
+    },
+    {
+      "field": "drinking_years",
+      "name": "饮酒年数",
+      "type": "integer"
+    },
+    {
+      "field": "exercise_frequency",
+      "name": "运动频率",
+      "type": "enum",
+      "values": [
+        "从不",
+        "偶尔",
+        "每周1-2次",
+        "每周3-5次",
+        "每天"
+      ]
+    },
+    {
+      "field": "dietary_habits",
+      "name": "饮食习惯",
+      "type": "array"
+    },
+    {
+      "field": "sleep_quality",
+      "name": "睡眠质量",
+      "type": "enum",
+      "values": [
+        "好",
+        "一般",
+        "差"
+      ]
+    },
+    {
+      "field": "sleep_hours",
+      "name": "每日睡眠时长",
+      "type": "float",
+      "unit": "小时"
+    },
+    {
+      "field": "blood_pressure_systolic",
+      "name": "收缩压",
+      "type": "integer",
+      "unit": "mmHg",
+      "range": [
+        60,
+        250
+      ]
+    },
+    {
+      "field": "blood_pressure_diastolic",
+      "name": "舒张压",
+      "type": "integer",
+      "unit": "mmHg",
+      "range": [
+        40,
+        150
+      ]
+    },
+    {
+      "field": "heart_rate",
+      "name": "心率",
+      "type": "integer",
+      "unit": "次/分",
+      "range": [
+        40,
+        200
+      ]
+    },
+    {
+      "field": "temperature",
+      "name": "体温",
+      "type": "float",
+      "unit": "°C",
+      "range": [
+        35,
+        42
+      ]
+    },
+    {
+      "field": "respiratory_rate",
+      "name": "呼吸频率",
+      "type": "integer",
+      "unit": "次/分",
+      "range": [
+        10,
+        40
+      ]
+    },
+    {
+      "field": "oxygen_saturation",
+      "name": "血氧饱和度",
+      "type": "float",
+      "unit": "%",
+      "range": [
+        70,
+        100
+      ]
+    },
+    {
+      "field": "vision_left",
+      "name": "左眼视力",
+      "type": "float",
+      "description": "如5.0, 4.8等"
+    },
+    {
+      "field": "vision_right",
+      "name": "右眼视力",
+      "type": "float",
+      "description": "如5.0, 4.8等"
+    },
+    {
+      "field": "hearing_left",
+      "name": "左耳听力",
+      "type": "enum",
+      "values": [
+        "正常",
+        "轻度下降",
+        "中度下降",
+        "重度下降",
+        "丧失"
+      ]
+    },
+    {
+      "field": "hearing_right",
+      "name": "右耳听力",
+      "type": "enum",
+      "values": [
+        "正常",
+        "轻度下降",
+        "中度下降",
+        "重度下降",
+        "丧失"
+      ]
+    },
+    {
+      "field": "dental_condition",
+      "name": "牙齿状况",
+      "type": "string"
+    },
+    {
+      "field": "skin_condition",
+      "name": "皮肤状况",
+      "type": "string"
+    },
+    {
+      "field": "mental_status",
+      "name": "精神状态",
+      "type": "enum",
+      "values": [
+        "清醒",
+        "嗜睡",
+        "昏迷",
+        "烦躁"
+      ]
+    },
+    {
+      "field": "pain_score",
+      "name": "疼痛评分",
+      "type": "integer",
+      "range": [
+        0,
+        10
+      ],
+      "description": "VAS疼痛评分0-10分"
+    },
+    {
+      "field": "mobility_status",
+      "name": "活动能力",
+      "type": "enum",
+      "values": [
+        "正常",
+        "受限",
+        "卧床",
+        "轮椅"
+      ]
+    },
+    {
+      "field": "nutrition_status",
+      "name": "营养状况",
+      "type": "enum",
+      "values": [
+        "正常",
+        "营养不良",
+        "营养过剩"
+      ]
+    },
+    {
+      "field": "pregnancy_status",
+      "name": "妊娠状态",
+      "type": "enum",
+      "values": [
+        "未妊娠",
+        "妊娠",
+        "哺乳期"
+      ]
+    },
+    {
+      "field": "last_menstruation",
+      "name": "末次月经",
+      "type": "date"
+    },
+    {
+      "field": "menopause_age",
+      "name": "绝经年龄",
+      "type": "integer",
+      "range": [
+        40,
+        60
+      ]
+    }
+  ],
+  "insurance_info": [
+    {
+      "field": "insurance_type",
+      "name": "医保类型",
+      "type": "enum",
+      "values": [
+        "城镇职工医保",
+        "城乡居民医保",
+        "新农合",
+        "商业保险",
+        "自费"
+      ]
+    },
+    {
+      "field": "insurance_id",
+      "name": "医保卡号",
+      "type": "string"
+    },
+    {
+      "field": "insurance_company",
+      "name": "保险公司",
+      "type": "string"
+    },
+    {
+      "field": "insurance_policy",
+      "name": "保险单号",
+      "type": "string"
+    },
+    {
+      "field": "insurance_validity",
+      "name": "保险有效期",
+      "type": "date"
+    },
+    {
+      "field": "insurance_coverage",
+      "name": "保险范围",
+      "type": "string"
+    },
+    {
+      "field": "deductible",
+      "name": "免赔额",
+      "type": "float"
+    }
+  ],
+  "emergency_contact": [
+    {
+      "field": "emergency_name",
+      "name": "紧急联系人姓名",
+      "type": "string",
+      "required": true
+    },
+    {
+      "field": "emergency_relation",
+      "name": "紧急联系人关系",
+      "type": "string",
+      "required": true
+    },
+    {
+      "field": "emergency_phone",
+      "name": "紧急联系人电话",
+      "type": "string",
+      "required": true
+    },
+    {
+      "field": "emergency_address",
+      "name": "紧急联系人地址",
+      "type": "string"
+    },
+    {
+      "field": "emergency_name2",
+      "name": "第二紧急联系人姓名",
+      "type": "string"
+    },
+    {
+      "field": "emergency_relation2",
+      "name": "第二紧急联系人关系",
+      "type": "string"
+    },
+    {
+      "field": "emergency_phone2",
+      "name": "第二紧急联系人电话",
+      "type": "string"
+    }
+  ],
+  "medical_records": [
+    {
+      "field": "chief_complaint",
+      "name": "主诉",
+      "type": "string"
+    },
+    {
+      "field": "present_illness",
+      "name": "现病史",
+      "type": "string"
+    },
+    {
+      "field": "past_history",
+      "name": "既往史",
+      "type": "string"
+    },
+    {
+      "field": "physical_examination",
+      "name": "体格检查",
+      "type": "string"
+    },
+    {
+      "field": "diagnosis",
+      "name": "诊断",
+      "type": "string"
+    },
+    {
+      "field": "icd10_code",
+      "name": "ICD-10编码",
+      "type": "string"
+    },
+    {
+      "field": "treatment_plan",
+      "name": "治疗方案",
+      "type": "string"
+    },
+    {
+      "field": "prescription",
+      "name": "处方",
+      "type": "array"
+    },
+    {
+      "field": "lab_results",
+      "name": "检验结果",
+      "type": "array"
+    },
+    {
+      "field": "imaging_results",
+      "name": "影像结果",
+      "type": "array"
+    }
+  ]
+}
