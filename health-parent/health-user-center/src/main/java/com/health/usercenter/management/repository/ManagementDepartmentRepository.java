@@ -9,8 +9,12 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * 管理模块-科室Repository
+ * 重命名以避免与user模块的DepartmentRepository冲突
+ */
 @Repository
-public interface DepartmentRepository extends JpaRepository<ManagementDepartment, Long> {
+public interface ManagementDepartmentRepository extends JpaRepository<ManagementDepartment, Long> {
     
     Optional<ManagementDepartment> findByCode(String code);
     
@@ -31,4 +35,3 @@ public interface DepartmentRepository extends JpaRepository<ManagementDepartment
     
     boolean existsByCode(String code);
 }
-

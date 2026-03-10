@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface AlertRuleRepository extends JpaRepository<DataAlertRule, Long> {
+public interface DataAlertRuleRepository extends JpaRepository<DataAlertRule, Long> {
     List<DataAlertRule> findByUserId(Long userId);
     List<DataAlertRule> findByUserIdAndIsEnabledTrue(Long userId);
     List<DataAlertRule> findByIsEnabledTrue();

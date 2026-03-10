@@ -5,22 +5,35 @@ spring:
   application:
     name: health-data-center
   
+  main:
+    allow-bean-definition-overriding: true
+  
+  config:
+    import: "optional:nacos:"
+  
   cloud:
     nacos:
+      server-addr: localhost:8848
+      username: nacos
+      password: nacos
       discovery:
-        server-addr: localhost:8848
+        enabled: true
+        namespace: ""
+        group: DEFAULT_GROUP
+      config:
+        enabled: false
+        import-check:
+          enabled: false
   
   datasource:
     url: jdbc:postgresql://localhost:5432/health_manager
     username: postgres
     password: 123456
     driver-class-name: org.postgresql.Driver
-    type: com.alibaba.druid.pool.DruidDataSource
-    druid:
-      initial-size: 5
-      min-idle: 5
-      max-active: 20
-      max-wait: 60000
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
   
   jpa:
     hibernate:
@@ -30,6 +43,16 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: health-data-center-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    producer:
+      acks: all
+      retries: 3
 
 management:
   endpoints:

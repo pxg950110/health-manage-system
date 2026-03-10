@@ -3,6 +3,7 @@ package com.health.datacenter.alert.notification;
 import com.health.datacenter.alert.entity.Alert;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.mail.SimpleMailMessage;
@@ -24,6 +25,9 @@ public class MultiChannelNotifier {
 
     private final KafkaTemplate<String, String> kafkaTemplate;
 
+    @Autowired(required = false)
+    private JavaMailSender mailSender;
+
     @Value("${notification.email.enabled:true}")
     private boolean emailEnabled;
 
@@ -38,8 +42,6 @@ public class MultiChannelNotifier {
 
     @Value("${kafka.topic.notification:notification}")
     private String notificationTopic;
-
-    private final JavaMailSender mailSender;
 
     @Value("${spring.mail.from:noreply@health.com}")
     private String fromEmail;

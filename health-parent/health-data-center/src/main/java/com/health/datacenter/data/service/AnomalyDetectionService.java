@@ -11,7 +11,7 @@ import com.health.datacenter.data.entity.DataAlertRule;
 import com.health.datacenter.data.entity.AlertPreference;
 import com.health.datacenter.data.entity.AnomalyAlert;
 import com.health.datacenter.data.entity.HealthRecord;
-import com.health.datacenter.data.repository.AlertRuleRepository;
+import com.health.datacenter.data.repository.DataAlertRuleRepository;
 import com.health.datacenter.data.repository.AlertPreferenceRepository;
 import com.health.datacenter.data.repository.AnomalyAlertRepository;
 import com.health.datacenter.data.repository.HealthRecordRepository;
@@ -37,7 +37,7 @@ public class AnomalyDetectionService {
 
     private final HealthRecordRepository healthRecordRepository;
     private final AnomalyAlertRepository anomalyAlertRepository;
-    private final AlertRuleRepository alertRuleRepository;
+    private final DataAlertRuleRepository alertRuleRepository;
     private final AlertPreferenceRepository alertPreferenceRepository;
     private final ObjectMapper objectMapper;
 

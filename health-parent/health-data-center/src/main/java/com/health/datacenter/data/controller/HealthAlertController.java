@@ -23,7 +23,7 @@ import java.util.List;
 @RequestMapping("/health-alerts")
 @RequiredArgsConstructor
 @Tag(name = "健康异常告警接口", description = "健康数据异常检测和告警相关接口")
-public class AlertController {
+public class HealthAlertController {
 
     private final AnomalyDetectionService anomalyDetectionService;
 
