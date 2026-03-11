@@ -86,4 +86,11 @@ public interface PatientService {
      * 重置对话会话
      */
     ChatSession resetChatSession(String sessionId);
+
+    /**
+     * 生成测试患者数据
+     * @param count 生成数量（10-20）
+     * @return 成功生成的数量
+     */
+    int generateTestData(int count);
 }
