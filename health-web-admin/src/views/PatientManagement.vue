@@ -10,7 +10,7 @@
           <el-icon><ChatDotRound /></el-icon>
           {{ $t('management.chatSearch') || '对话式检索' }}
         </button>
-        <button class="btn-primary" @click="showCreateDialog = true">
+        <button class="btn-primary" @click="handleAddPatient">
           <el-icon><Plus /></el-icon>
           {{ $t('management.addPatient') }}
         </button>
@@ -224,23 +224,34 @@
       </div>
     </div>
 
-    <el-dialog v-model="showCreateDialog" :title="editingPatient ? $t('management.editPatient') : $t('management.addPatient')" width="700px">
-      <el-form :model="patientForm" label-width="100px" class="patient-form">
+    <el-dialog
+      v-model="showCreateDialog"
+      :title="editingPatient ? $t('management.editPatient') : $t('management.addPatient')"
+      width="700px"
+      :close-on-click-modal="false"
+    >
+      <el-form
+        ref="patientFormRef"
+        :model="patientForm"
+        :rules="patientFormRules"
+        label-width="100px"
+        class="patient-form"
+      >
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item :label="$t('management.patientName')" required>
-              <el-input v-model="patientForm.name" />
+            <el-form-item :label="$t('management.patientName')" prop="name">
+              <el-input v-model="patientForm.name" :placeholder="$t('common.pleaseInput')" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item :label="$t('management.patientNo')">
-              <el-input v-model="patientForm.patientNo" :placeholder="$t('management.autoGenerate')" />
+              <el-input v-model="patientForm.patientNo" :placeholder="$t('management.autoGenerate')" clearable />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item :label="$t('management.gender')">
+            <el-form-item :label="$t('management.gender')" prop="gender">
               <el-radio-group v-model="patientForm.gender">
                 <el-radio value="male">{{ $t('common.male') }}</el-radio>
                 <el-radio value="female">{{ $t('common.female') }}</el-radio>
@@ -249,19 +260,26 @@
           </el-col>
           <el-col :span="12">
             <el-form-item :label="$t('management.birthDate')">
-              <el-date-picker v-model="patientForm.birthDate" type="date" style="width: 100%" />
+              <el-date-picker
+                v-model="patientForm.birthDate"
+                type="date"
+                style="width: 100%"
+                :placeholder="$t('common.pleaseSelect')"
+                value-format="YYYY-MM-DD"
+                :disabled-date="disabledDate"
+              />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item :label="$t('management.phone')">
-              <el-input v-model="patientForm.phone" />
+            <el-form-item :label="$t('management.phone')" prop="phone">
+              <el-input v-model="patientForm.phone" :placeholder="$t('common.pleaseInput')" clearable maxlength="11" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item :label="$t('management.bloodType')">
-              <el-select v-model="patientForm.bloodType" style="width: 100%">
+              <el-select v-model="patientForm.bloodType" style="width: 100%" :placeholder="$t('common.pleaseSelect')" clearable>
                 <el-option label="A" value="A" />
                 <el-option label="B" value="B" />
                 <el-option label="AB" value="AB" />
@@ -272,30 +290,64 @@
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item :label="$t('management.emergencyContact')">
-              <el-input v-model="patientForm.emergencyContact" />
+            <el-form-item :label="$t('management.status')" prop="status">
+              <el-select v-model="patientForm.status" style="width: 100%" :placeholder="$t('common.pleaseSelect')">
+                <el-option :label="$t('management.statusActive')" value="active" />
+                <el-option :label="$t('management.statusHospitalized')" value="hospitalized" />
+                <el-option :label="$t('management.statusDischarged')" value="discharged" />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
+            <el-form-item :label="$t('management.riskLevel')" prop="riskLevel">
+              <el-select v-model="patientForm.riskLevel" style="width: 100%" :placeholder="$t('common.pleaseSelect')">
+                <el-option :label="$t('questionnaire.low')" value="low" />
+                <el-option :label="$t('questionnaire.medium')" value="medium" />
+                <el-option :label="$t('questionnaire.high')" value="high" />
+                <el-option :label="$t('management.critical')" value="critical" />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
+            <el-form-item :label="$t('management.department')">
+              <el-select
+                v-model="patientForm.departmentId"
+                style="width: 100%"
+                :placeholder="$t('common.pleaseSelect')"
+                clearable
+                filterable
+                :loading="loadingDepartments"
+              >
+                <el-option
+                  v-for="dept in departments"
+                  :key="dept.id"
+                  :label="dept.name"
+                  :value="dept.id"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item :label="$t('management.emergencyContact')">
+              <el-input v-model="patientForm.emergencyContact" :placeholder="$t('common.pleaseInput')" clearable />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="20">
+          <el-col :span="12">
             <el-form-item :label="$t('management.emergencyPhone')">
-              <el-input v-model="patientForm.emergencyPhone" />
+              <el-input v-model="patientForm.emergencyPhone" :placeholder="$t('common.pleaseInput')" clearable maxlength="11" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item :label="$t('management.address')">
-          <el-input v-model="patientForm.address" type="textarea" :rows="2" />
-        </el-form-item>
-        <el-form-item :label="$t('management.riskLevel')">
-          <el-select v-model="patientForm.riskLevel" style="width: 100%">
-            <el-option :label="$t('questionnaire.low')" value="low" />
-            <el-option :label="$t('questionnaire.medium')" value="medium" />
-            <el-option :label="$t('questionnaire.high')" value="high" />
-            <el-option :label="$t('management.critical')" value="critical" />
-          </el-select>
+          <el-input v-model="patientForm.address" type="textarea" :rows="2" :placeholder="$t('common.pleaseInput')" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showCreateDialog = false">{{ $t('common.cancel') }}</el-button>
+        <el-button @click="handleCancelForm">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" @click="savePatient" :loading="saving">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
@@ -430,13 +482,17 @@
 import { ref, reactive, onMounted, computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ElMessage } from 'element-plus'
+import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { managementApi, type Patient, type ChronicDisease } from '@/api/management'
 import { patientApi, type AISearchRequest, type PatientMatch, type QueryIntent, type PatientMatchHighlight, type ChatSession, type ChatMessage } from '@/api/patient'
+import { departmentApi, type Department } from '@/api/department'
 import { User, House, Notebook, FirstAidKit, DocumentChecked, MagicStick, QuestionFilled, Search, ChatDotRound, Service, Promotion, Plus, Edit, View, Document, More } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
 const router = useRouter()
+
+// 表单引用
+const patientFormRef = ref<FormInstance>()
 
 const loading = ref(false)
 const saving = ref(false)
@@ -446,6 +502,10 @@ const showPatientDetail = ref(false)
 const editingPatient = ref<Patient | null>(null)
 const currentPatient = ref<Patient | null>(null)
 const chronicRecords = ref<ChronicDisease[]>([])
+
+// 科室列表
+const departments = ref<Department[]>([])
+const loadingDepartments = ref(false)
 
 const searchForm = reactive({
   name: '',
@@ -471,7 +531,34 @@ const patientForm = reactive({
   emergencyContact: '',
   emergencyPhone: '',
   address: '',
-  riskLevel: 'low'
+  riskLevel: 'low',
+  status: 'active',
+  departmentId: undefined as number | undefined
+})
+
+// 表单验证规则
+const patientFormRules = reactive<FormRules>({
+  name: [
+    { required: true, message: t('common.pleaseInput') + t('management.patientName'), trigger: 'blur' },
+    { min: 2, max: 50, message: t('validation.lengthRange', { min: 2, max: 50 }), trigger: 'blur' }
+  ],
+  phone: [
+    { required: true, message: t('common.pleaseInput') + t('management.phone'), trigger: 'blur' },
+    {
+      pattern: /^1[3-9]\d{9}$/,
+      message: t('validation.invalidPhone'),
+      trigger: 'blur'
+    }
+  ],
+  gender: [
+    { required: true, message: t('common.pleaseSelect') + t('management.gender'), trigger: 'change' }
+  ],
+  status: [
+    { required: true, message: t('common.pleaseSelect') + t('management.status'), trigger: 'change' }
+  ],
+  riskLevel: [
+    { required: true, message: t('common.pleaseSelect') + t('management.riskLevel'), trigger: 'change' }
+  ]
 })
 
 const stats = ref({
@@ -550,7 +637,8 @@ async function loadPatients() {
       page: pagination.page - 1,
       size: pagination.size
     })
-    patients.value = response.data.data || []
+    // 后端返回 PageResult 结构，使用 records 字段
+    patients.value = response.data.records || []
     pagination.total = response.data.total || 0
   } catch (error) {
     console.error('Failed to load patients:', error)
@@ -583,6 +671,21 @@ async function loadStatistics() {
   }
 }
 
+// 加载科室列表
+async function loadDepartments() {
+  loadingDepartments.value = true
+  try {
+    const response = await departmentApi.getAll()
+    departments.value = response || []
+  } catch (error) {
+    console.error('Failed to load departments:', error)
+    ElMessage.error(t('messages.loadDepartmentsFailed'))
+    departments.value = []
+  } finally {
+    loadingDepartments.value = false
+  }
+}
+
 function handleSearch() {
   pagination.page = 1
   loadPatients()
@@ -591,6 +694,12 @@ function handleSearch() {
 function handleReset() {
   Object.assign(searchForm, { name: '', patientNo: '', phone: '', status: '', riskLevel: '' })
   handleSearch()
+}
+
+// 点击新增患者按钮
+function handleAddPatient() {
+  resetPatientForm()
+  showCreateDialog.value = true
 }
 
 // AI 搜索函数
@@ -780,6 +889,15 @@ function scrollToBottom() {
 }
 
 async function savePatient() {
+  // 表单验证
+  if (!patientFormRef.value) return
+
+  const valid = await patientFormRef.value.validate().catch(() => false)
+  if (!valid) {
+    ElMessage.warning(t('validation.pleaseCompleteForm'))
+    return
+  }
+
   saving.value = true
   try {
     if (editingPatient.value) {
@@ -790,13 +908,47 @@ async function savePatient() {
       ElMessage.success(t('messages.createSuccess'))
     }
     showCreateDialog.value = false
+    resetPatientForm()
     loadPatients()
     loadStatistics()
   } catch (error: any) {
-    ElMessage.error(error.response?.data?.message || t('messages.operationFailed'))
+    console.error('Failed to save patient:', error)
+    const errorMsg = error.response?.data?.message || error.message || t('messages.operationFailed')
+    ElMessage.error(errorMsg)
   } finally {
     saving.value = false
   }
+}
+
+// 重置患者表单
+function resetPatientForm() {
+  Object.assign(patientForm, {
+    name: '',
+    patientNo: '',
+    gender: 'male',
+    birthDate: '',
+    phone: '',
+    bloodType: '',
+    emergencyContact: '',
+    emergencyPhone: '',
+    address: '',
+    riskLevel: 'low',
+    status: 'active',
+    departmentId: undefined
+  })
+  editingPatient.value = null
+  patientFormRef.value?.resetFields()
+}
+
+// 取消表单
+function handleCancelForm() {
+  showCreateDialog.value = false
+  resetPatientForm()
+}
+
+// 禁用未来日期
+function disabledDate(time: Date) {
+  return time.getTime() > Date.now()
 }
 
 function editPatient(patient: Patient) {
@@ -811,7 +963,9 @@ function editPatient(patient: Patient) {
     emergencyContact: patient.emergencyContact,
     emergencyPhone: patient.emergencyPhone,
     address: patient.address,
-    riskLevel: patient.riskLevel || 'low'
+    riskLevel: patient.riskLevel || 'low',
+    status: patient.status || 'active',
+    departmentId: patient.departmentId
   })
   showCreateDialog.value = true
 }
@@ -855,6 +1009,7 @@ async function handleCommand(command: string, patient: Patient) {
 onMounted(() => {
   loadPatients()
   loadStatistics()
+  loadDepartments()
 })
 </script>
 
