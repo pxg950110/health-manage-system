@@ -1,5 +1,5 @@
-# 健康检查脚本
-# 用于检查所有微服务的健康状态
+# Health Check Script
+# Check health status of all microservices
 
 $services = @(
     @{Name="health-gateway"; Port=8080},
@@ -10,13 +10,13 @@ $services = @(
     @{Name="health-support"; Port=8085}
 )
 
-Write-Host "`n========================================" -ForegroundColor Cyan
-Write-Host "   Health Manager - 服务健康检查" -ForegroundColor Cyan
-Write-Host "========================================`n" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "Health Manager - Service Health Check" -ForegroundColor Cyan
+Write-Host "=======================================" -ForegroundColor Cyan
+Write-Host ""
 
 $healthyCount = 0
 $unhealthyCount = 0
-$results = @()
 
 foreach ($service in $services) {
     $url = "http://localhost:$($service.Port)/actuator/health"
@@ -29,73 +29,55 @@ foreach ($service in $services) {
         
         if ($status -eq "UP") {
             $healthyCount++
-            $color = "Green"
-            $icon = "✓"
+            Write-Host "[OK] $serviceName : $status" -ForegroundColor Green
         } else {
             $unhealthyCount++
-            $color = "Yellow"
-            $icon = "⚠"
+            Write-Host "[WARN] $serviceName : $status" -ForegroundColor Yellow
         }
-        
-        $results += [PSCustomObject]@{
-            Service = $serviceName
-            Port = $service.Port
-            Status = $status
-            Icon = $icon
-        }
-        
-        Write-Host "[$icon] $serviceName : $status" -ForegroundColor $color
     }
     catch {
         $unhealthyCount++
-        $errorMsg = $_.Exception.Message
-        
-        $results += [PSCustomObject]@{
-            Service = $serviceName
-            Port = $service.Port
-            Status = "FAILED"
-            Icon = "✗"
-        }
-        
-        Write-Host "[✗] $serviceName : FAILED - $errorMsg" -ForegroundColor Red
+        Write-Host "[FAIL] $serviceName : Connection Failed" -ForegroundColor Red
     }
 }
 
-Write-Host "`n----------------------------------------" -ForegroundColor Gray
-Write-Host "健康服务: $healthyCount / $($services.Count)" -ForegroundColor Green
-Write-Host "异常服务: $unhealthyCount / $($services.Count)" -ForegroundColor Red
-Write-Host "----------------------------------------`n" -ForegroundColor Gray
+Write-Host ""
+Write-Host "Healthy Services: $healthyCount / $($services.Count)" -ForegroundColor Green
+Write-Host "Unhealthy Services: $unhealthyCount / $($services.Count)" -ForegroundColor Red
+Write-Host ""
 
-# 检查基础设施
-Write-Host "基础设施检查:" -ForegroundColor Cyan
+# Check Infrastructure
+Write-Host "Infrastructure Check:" -ForegroundColor Cyan
 
 # PostgreSQL
 try {
     $pgProcess = Get-Process -Name postgres -ErrorAction Stop
-    Write-Host "[✓] PostgreSQL: Running (PID: $($pgProcess.Id))" -ForegroundColor Green
+    Write-Host "[OK] PostgreSQL: Running" -ForegroundColor Green
 } catch {
-    Write-Host "[✗] PostgreSQL: Not Running" -ForegroundColor Red
+    Write-Host "[FAIL] PostgreSQL: Not Running" -ForegroundColor Red
 }
 
 # Redis
 try {
     $redisProcess = Get-Process -Name redis-server -ErrorAction Stop
-    Write-Host "[✓] Redis: Running (PID: $($redisProcess.Id))" -ForegroundColor Green
+    Write-Host "[OK] Redis: Running" -ForegroundColor Green
 } catch {
-    Write-Host "[✗] Redis: Not Running" -ForegroundColor Red
+    Write-Host "[FAIL] Redis: Not Running" -ForegroundColor Red
 }
 
 # Nacos
 try {
     $nacosResponse = Invoke-WebRequest -Uri "http://localhost:8848/nacos/v1/console/health/readiness" -TimeoutSec 5 -UseBasicParsing
-    Write-Host "[✓] Nacos: Running" -ForegroundColor Green
+    Write-Host "[OK] Nacos: Running" -ForegroundColor Green
 } catch {
-    Write-Host "[✗] Nacos: Not Running" -ForegroundColor Red
+    Write-Host "[FAIL] Nacos: Not Running" -ForegroundColor Red
 }
 
-Write-Host "`n========================================`n" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "=======================================" -ForegroundColor Cyan
+Write-Host ""
 
-# 返回退出码
+# Return exit code
 if ($unhealthyCount -gt 0) {
     exit 1
 } else {
