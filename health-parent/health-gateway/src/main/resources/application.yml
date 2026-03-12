@@ -64,17 +64,17 @@ spring:
           filters:
             - StripPrefix=1
 
-        # 管理服务路由
+        # 管理服务路由 - 路由到health-user-center (8082端口)
         - id: health-management-service
-          uri: lb://health-management-service
+          uri: lb://health-user-center
           predicates:
             - Path=/api/management/**
           filters:
             - StripPrefix=1
 
-        # Dashboard路由 - 直接映射到管理服务的dashboard
+        # Dashboard路由 - 直接映射到user-center的dashboard
         - id: dashboard-route
-          uri: lb://health-management-service
+          uri: lb://health-user-center
           predicates:
             - Path=/api/dashboard/**
           filters:
