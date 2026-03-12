@@ -116,13 +116,13 @@ class PersonalInfoScreen extends ConsumerWidget {
                     ),
                     const Divider(height: 1),
                     if (info.bloodType != null)
-                      _buildInfoTile(context, '血型', info.bloodType!, icon: Icons.bloodtype),
+                      _buildInfoTile(context, '血�?, info.bloodType!, icon: Icons.bloodtype),
                     if (info.height != null)
                       _buildInfoTile(context, '身高', '${info.height!.toStringAsFixed(1)} cm', icon: Icons.height),
                     if (info.weight != null)
                       _buildInfoTile(context, '体重', '${info.weight!.toStringAsFixed(1)} kg', icon: Icons.monitor_weight),
                     if (info.allergyHistory != null && info.allergyHistory!.isNotEmpty)
-                      _buildInfoTile(context, '过敏史', info.allergyHistory!, icon: Icons.warning),
+                      _buildInfoTile(context, '过敏�?, info.allergyHistory!, icon: Icons.warning),
                     if (info.medicalHistory != null && info.medicalHistory!.isNotEmpty)
                       _buildInfoTile(context, '既往病史', info.medicalHistory!, icon: Icons.history),
                   ],
@@ -192,8 +192,7 @@ class PersonalInfoScreen extends ConsumerWidget {
     );
   }
   
-  /// 构建信息项
-  Widget _buildInfoTile(
+  /// 构建信息�?  Widget _buildInfoTile(
     BuildContext context,
     String label,
     String value, {
@@ -218,8 +217,7 @@ class PersonalInfoScreen extends ConsumerWidget {
     );
   }
   
-  /// 显示编辑对话框
-  void _showEditDialog(BuildContext context, WidgetRef ref) {
+  /// 显示编辑对话�?  void _showEditDialog(BuildContext context, WidgetRef ref) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(

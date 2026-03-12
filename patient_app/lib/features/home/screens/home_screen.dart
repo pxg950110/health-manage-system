@@ -75,11 +75,10 @@ class HomeScreen extends ConsumerWidget {
               ),
               _buildQuickActions(context, ref),
 
-              // 最近记录
-              const Padding(
+              // 最近记�?              const Padding(
                 padding: EdgeInsets.fromLTRB(16, 24, 16, 8),
                 child: Text(
-                  '最近记录',
+                  '最近记�?,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -147,7 +146,7 @@ class HomeScreen extends ConsumerWidget {
               onPressed: () {
                 _showHealthCard(context);
               },
-              tooltip: '健康卡',
+              tooltip: '健康�?,
             ),
           ],
         ),
@@ -187,8 +186,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  /// 构建最近记录列表
-  Widget _buildRecentRecords(
+  /// 构建最近记录列�?  Widget _buildRecentRecords(
       BuildContext context, WidgetRef ref, dynamic homeState) {
     if (homeState.isLoadingRecords) {
       return const Padding(
@@ -238,8 +236,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  /// 构建单个记录项
-  Widget _buildRecordItem(
+  /// 构建单个记录�?  Widget _buildRecordItem(
     BuildContext context, {
     required String title,
     required String value,
@@ -266,8 +263,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  /// 构建底部导航栏
-  Widget _buildBottomNavBar(BuildContext context, WidgetRef ref) {
+  /// 构建底部导航�?  Widget _buildBottomNavBar(BuildContext context, WidgetRef ref) {
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
       selectedItemColor: Theme.of(context).colorScheme.primary,
@@ -301,8 +297,7 @@ class HomeScreen extends ConsumerWidget {
   void _handleNavigation(BuildContext context, int index) {
     switch (index) {
       case 0:
-        // 当前页面，不做任何操作
-        break;
+        // 当前页面，不做任何操�?        break;
       case 1:
         context.go('/appointment');
         break;
@@ -315,8 +310,7 @@ class HomeScreen extends ConsumerWidget {
     }
   }
 
-  /// 获取记录类型对应的图标
-  IconData _getRecordIcon(String type) {
+  /// 获取记录类型对应的图�?  IconData _getRecordIcon(String type) {
     switch (type) {
       case 'blood_pressure':
         return Icons.favorite;
@@ -333,8 +327,7 @@ class HomeScreen extends ConsumerWidget {
     }
   }
 
-  /// 获取记录类型对应的颜色
-  Color _getRecordColor(String type) {
+  /// 获取记录类型对应的颜�?  Color _getRecordColor(String type) {
     switch (type) {
       case 'blood_pressure':
         return Colors.red;
@@ -358,12 +351,11 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  /// 显示健康卡
-  void _showHealthCard(BuildContext context) {
+  /// 显示健康�?  void _showHealthCard(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('健康卡'),
+        title: const Text('健康�?),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

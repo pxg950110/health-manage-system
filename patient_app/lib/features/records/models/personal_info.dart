@@ -31,8 +31,7 @@ class PersonalInfo with _$PersonalInfo {
     /// 家庭住址
     String? address,
     
-    /// 血型
-    String? bloodType,
+    /// 血�?    String? bloodType,
     
     /// 身高(cm)
     double? height,
@@ -40,8 +39,7 @@ class PersonalInfo with _$PersonalInfo {
     /// 体重(kg)
     double? weight,
     
-    /// 过敏史
-    String? allergyHistory,
+    /// 过敏�?    String? allergyHistory,
     
     /// 既往病史
     String? medicalHistory,
@@ -49,8 +47,7 @@ class PersonalInfo with _$PersonalInfo {
     /// 紧急联系人
     String? emergencyContact,
     
-    /// 紧急联系电话
-    String? emergencyPhone,
+    /// 紧急联系电�?    String? emergencyPhone,
     
     /// 创建时间
     @JsonKey(name: 'created_at') DateTime? createdAt,

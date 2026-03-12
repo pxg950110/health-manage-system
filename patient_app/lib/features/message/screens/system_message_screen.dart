@@ -63,8 +63,7 @@ class _SystemMessageScreenState extends ConsumerState<SystemMessageScreen> {
               itemCount: state.messages.length + (state.hasMore ? 1 : 0),
               itemBuilder: (context, index) {
                 if (index == state.messages.length) {
-                  // 加载更多指示器
-                  if (state.isLoading) {
+                  // 加载更多指示�?                  if (state.isLoading) {
                     return const Padding(
                       padding: EdgeInsets.all(16),
                       child: Center(child: CircularProgressIndicator()),
@@ -83,12 +82,10 @@ class _SystemMessageScreenState extends ConsumerState<SystemMessageScreen> {
                 return MessageTile(
                   message: message,
                   onTap: () {
-                    // 标记为已读
-                    ref
+                    // 标记为已�?                    ref
                         .read(systemMessageProvider.notifier)
                         .markAsRead(message.id);
-                    // 跳转到详情
-                    context.push('/message/${message.id}');
+                    // 跳转到详�?                    context.push('/message/${message.id}');
                   },
                 );
               },

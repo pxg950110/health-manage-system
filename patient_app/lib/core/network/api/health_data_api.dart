@@ -1,7 +1,7 @@
-import 'package:cloudcare/features/monitoring/models/health_data.dart';
-import 'package:cloudcare/features/monitoring/models/health_trend_data.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/core/network/api_client.dart';
+import 'package:patient_app/features/monitoring/models/health_data.dart';
+import 'package:patient_app/features/monitoring/models/health_trend_data.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/core/network/api_client.dart';
 
 /// 健康数据API
 class HealthDataApi {
@@ -15,13 +15,11 @@ class HealthDataApi {
       final response = await _client.get('/health-data/today');
       return HealthData.fromJson(response.data as Map<String, dynamic>);
     } catch (e) {
-      // 返回模拟数据用于开发
-      return _getMockTodayData();
+      // 返回模拟数据用于开�?      return _getMockTodayData();
     }
   }
 
-  /// 获取周趋势数据
-  Future<List<HealthTrendData>> getWeeklyTrend() async {
+  /// 获取周趋势数�?  Future<List<HealthTrendData>> getWeeklyTrend() async {
     try {
       final response = await _client.get('/health-data/trend', queryParameters: {
         'days': 7,
@@ -30,13 +28,11 @@ class HealthDataApi {
           .map((e) => HealthTrendData.fromJson(e as Map<String, dynamic>))
           .toList();
     } catch (e) {
-      // 返回模拟数据用于开发
-      return _getMockTrendData();
+      // 返回模拟数据用于开�?      return _getMockTrendData();
     }
   }
 
-  /// 获取指定指标的趋势数据
-  Future<List<HealthTrendData>> getTrendData(
+  /// 获取指定指标的趋势数�?  Future<List<HealthTrendData>> getTrendData(
     MetricType metricType, {
     int days = 7,
   }) async {
@@ -49,13 +45,11 @@ class HealthDataApi {
           .map((e) => HealthTrendData.fromJson(e as Map<String, dynamic>))
           .toList();
     } catch (e) {
-      // 返回模拟数据用于开发
-      return _getMockTrendData(metricType: metricType);
+      // 返回模拟数据用于开�?      return _getMockTrendData(metricType: metricType);
     }
   }
 
-  /// 记录血压数据
-  Future<void> recordBloodPressure({
+  /// 记录血压数�?  Future<void> recordBloodPressure({
     required int systolic,
     required int diastolic,
     int? pulse,
@@ -79,8 +73,7 @@ class HealthDataApi {
     }
   }
 
-  /// 记录血糖数据
-  Future<void> recordBloodGlucose({
+  /// 记录血糖数�?  Future<void> recordBloodGlucose({
     required double value,
     String? measurementType,
     String? note,
@@ -168,8 +161,7 @@ class HealthDataApi {
       });
       return (response.data as List).cast<Map<String, dynamic>>();
     } catch (e) {
-      // 返回空列表
-      return [];
+      // 返回空列�?      return [];
     }
   }
 

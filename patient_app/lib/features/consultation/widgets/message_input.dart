@@ -65,8 +65,7 @@ class _MessageInputState extends State<MessageInput> {
               color: Colors.grey.shade600,
             ),
             
-            // 输入框
-            Expanded(
+            // 输入�?            Expanded(
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.grey.shade100,
@@ -93,8 +92,7 @@ class _MessageInputState extends State<MessageInput> {
             
             const SizedBox(width: 8),
             
-            // 发送按钮
-            AnimatedContainer(
+            // 发送按�?            AnimatedContainer(
               duration: const Duration(milliseconds: 200),
               child: IconButton(
                 icon: Icon(

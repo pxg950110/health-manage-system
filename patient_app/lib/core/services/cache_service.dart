@@ -9,16 +9,14 @@ class CacheService {
   late Box<dynamic> _box;
   bool _isInitialized = false;
   
-  /// 初始化缓存服务
-  Future<void> init() async {
+  /// 初始化缓存服�?  Future<void> init() async {
     if (_isInitialized) return;
     
     await Hive.initFlutter();
     _box = await Hive.openBox(_cacheBox);
     _isInitialized = true;
     
-    // 启动时清理过期缓存
-    await clearExpired();
+    // 启动时清理过期缓�?    await clearExpired();
   }
   
   /// 确保已初始化
@@ -30,9 +28,7 @@ class CacheService {
   
   /// 缓存数据
   /// 
-  /// [key] 缓存键
-  /// [value] 缓存值
-  /// [expiry] 过期时间（可选）
+  /// [key] 缓存�?  /// [value] 缓存�?  /// [expiry] 过期时间（可选）
   Future<void> set(String key, dynamic value, {Duration? expiry}) async {
     await _ensureInitialized();
     
@@ -46,16 +42,14 @@ class CacheService {
   
   /// 获取缓存
   /// 
-  /// [key] 缓存键
-  /// 返回缓存值，如果不存在或已过期则返回null
+  /// [key] 缓存�?  /// 返回缓存值，如果不存在或已过期则返回null
   T? get<T>(String key) {
     if (!_isInitialized) return null;
     
     final data = _box.get(key);
     if (data == null) return null;
     
-    // 检查过期时间
-    final expiry = data['expiry'] as int?;
+    // 检查过期时�?    final expiry = data['expiry'] as int?;
     if (expiry != null) {
       final timestamp = data['timestamp'] as int;
       final now = DateTime.now().millisecondsSinceEpoch;
@@ -68,15 +62,13 @@ class CacheService {
     return data['value'] as T;
   }
   
-  /// 检查缓存是否存在
-  bool has(String key) {
+  /// 检查缓存是否存�?  bool has(String key) {
     if (!_isInitialized) return false;
     
     final data = _box.get(key);
     if (data == null) return false;
     
-    // 检查过期时间
-    final expiry = data['expiry'] as int?;
+    // 检查过期时�?    final expiry = data['expiry'] as int?;
     if (expiry != null) {
       final timestamp = data['timestamp'] as int;
       final now = DateTime.now().millisecondsSinceEpoch;
@@ -94,14 +86,12 @@ class CacheService {
     await _box.delete(key);
   }
   
-  /// 清除所有缓存
-  Future<void> clear() async {
+  /// 清除所有缓�?  Future<void> clear() async {
     await _ensureInitialized();
     await _box.clear();
   }
   
-  /// 获取缓存大小（字节数估算）
-  int getCacheSize() {
+  /// 获取缓存大小（字节数估算�?  int getCacheSize() {
     if (!_isInitialized) return 0;
     
     return _box.values.fold(0, (sum, item) {
@@ -109,8 +99,7 @@ class CacheService {
     });
   }
   
-  /// 获取缓存项数量
-  int getCacheCount() {
+  /// 获取缓存项数�?  int getCacheCount() {
     if (!_isInitialized) return 0;
     return _box.length;
   }
@@ -158,21 +147,17 @@ class CacheService {
     };
   }
   
-  /// 检查缓存是否需要清理
-  bool needsCleanup() {
-    return getCacheSize() > _maxCacheSize * 0.8; // 超过80%时需要清理
-  }
+  /// 检查缓存是否需要清�?  bool needsCleanup() {
+    return getCacheSize() > _maxCacheSize * 0.8; // 超过80%时需要清�?  }
   
-  /// 智能清理缓存（LRU策略）
-  Future<int> smartCleanup({double targetRatio = 0.5}) async {
+  /// 智能清理缓存（LRU策略�?  Future<int> smartCleanup({double targetRatio = 0.5}) async {
     await _ensureInitialized();
     
     final targetSize = (_maxCacheSize * targetRatio).toInt();
     var currentSize = getCacheSize();
     var deletedCount = 0;
     
-    // 获取所有缓存项及其时间戳
-    final items = <MapEntry<dynamic, dynamic>>[];
+    // 获取所有缓存项及其时间�?    final items = <MapEntry<dynamic, dynamic>>[];
     for (final key in _box.keys) {
       final data = _box.get(key);
       if (data != null) {
@@ -180,8 +165,7 @@ class CacheService {
       }
     }
     
-    // 按时间戳排序（最旧的优先删除）
-    items.sort((a, b) {
+    // 按时间戳排序（最旧的优先删除�?    items.sort((a, b) {
       final timestampA = a.value['timestamp'] as int;
       final timestampB = b.value['timestamp'] as int;
       return timestampA.compareTo(timestampB);

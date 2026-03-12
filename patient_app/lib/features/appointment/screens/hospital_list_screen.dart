@@ -32,8 +32,7 @@ class _HospitalListScreenState extends ConsumerState<HospitalListScreen> {
       ),
       body: Column(
         children: [
-          // 搜索栏
-          Padding(
+          // 搜索�?          Padding(
             padding: const EdgeInsets.all(16),
             child: SearchBar(
               hint: '搜索医院名称、地址',
@@ -131,8 +130,7 @@ class _HospitalListScreenState extends ConsumerState<HospitalListScreen> {
   }
 
   void _handleLocationTap() {
-    // TODO: 获取当前位置并加载附近医院
-    ScaffoldMessenger.of(context).showSnackBar(
+    // TODO: 获取当前位置并加载附近医�?    ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('正在定位附近医院...'),
         duration: Duration(seconds: 2),

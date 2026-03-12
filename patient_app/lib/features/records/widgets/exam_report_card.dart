@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/exam_report.dart';
 
-/// 检查报告卡片组件
-class ExamReportCard extends StatelessWidget {
+/// 检查报告卡片组�?class ExamReportCard extends StatelessWidget {
   final ExamReport report;
   final VoidCallback? onTap;
   
@@ -24,8 +23,7 @@ class ExamReportCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 顶部：检查项目和状态
-              Row(
+              // 顶部：检查项目和状�?              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
@@ -94,8 +92,7 @@ class ExamReportCard extends StatelessWidget {
                 ],
               ),
               
-              // 检查部位
-              if (report.examPart != null && report.examPart!.isNotEmpty) ...[
+              // 检查部�?              if (report.examPart != null && report.examPart!.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -128,7 +125,7 @@ class ExamReportCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      '${report.imageUrls!.length}张影像',
+                      '${report.imageUrls!.length}张影�?,
                       style: TextStyle(
                         fontSize: 12,
                         color: Theme.of(context).colorScheme.secondary,
@@ -138,14 +135,13 @@ class ExamReportCard extends StatelessWidget {
                 ),
               ],
               
-              // 检查结论
-              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
+              // 检查结�?              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
                 const Divider(height: 16),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '结论：',
+                      '结论�?,
                       style: TextStyle(
                         fontSize: 13,
                         color: Colors.grey.shade600,
@@ -172,19 +168,18 @@ class ExamReportCard extends StatelessWidget {
     );
   }
   
-  /// 获取检查类型图标
-  IconData _getExamIcon() {
+  /// 获取检查类型图�?  IconData _getExamIcon() {
     final examName = report.examName.toLowerCase();
     
-    if (examName.contains('x光') || examName.contains('x线')) {
-      return Icons.radiology;
+    if (examName.contains('x�?) || examName.contains('x�?)) {
+      return Icons.image_search;
     } else if (examName.contains('ct')) {
       return Icons.scanner;
-    } else if (examName.contains('mri') || examName.contains('磁共振')) {
+    } else if (examName.contains('mri') || examName.contains('磁共�?)) {
       return Icons.view_in_ar;
-    } else if (examName.contains('超声') || examName.contains('b超')) {
+    } else if (examName.contains('超声') || examName.contains('b�?)) {
       return Icons.monitor_heart;
-    } else if (examName.contains('心电图') || examName.contains('ecg')) {
+    } else if (examName.contains('心电�?) || examName.contains('ecg')) {
       return Icons.favorite;
     } else if (examName.contains('内镜')) {
       return Icons.video_camera_front;
@@ -193,19 +188,18 @@ class ExamReportCard extends StatelessWidget {
     }
   }
   
-  /// 构建状态标签
-  Widget _buildStatusChip(BuildContext context) {
+  /// 构建状态标�?  Widget _buildStatusChip(BuildContext context) {
     Color statusColor;
     String statusText;
     
     switch (report.status) {
-      case '已完成':
+      case '已完�?:
         statusColor = Colors.green;
         break;
-      case '待审核':
+      case '待审�?:
         statusColor = Colors.orange;
         break;
-      case '进行中':
+      case '进行�?:
         statusColor = Colors.blue;
         break;
       default:

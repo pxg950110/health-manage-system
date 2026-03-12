@@ -3,15 +3,12 @@ import 'dart:async';
 
 /// 电池优化服务
 /// 
-/// 提供低功耗模式管理、电池状态监听和省电建议，
-/// 帮助延长设备续航时间。
-class BatteryOptimizer {
+/// 提供低功耗模式管理、电池状态监听和省电建议�?/// 帮助延长设备续航时间�?class BatteryOptimizer {
   static final BatteryOptimizer _instance = BatteryOptimizer._internal();
   factory BatteryOptimizer() => _instance;
   BatteryOptimizer._internal();
 
-  /// 低功耗模式状态
-  bool _lowPowerMode = false;
+  /// 低功耗模式状�?  bool _lowPowerMode = false;
 
   /// 电池电量
   int _batteryLevel = 100;
@@ -19,32 +16,26 @@ class BatteryOptimizer {
   /// 是否正在充电
   bool _isCharging = false;
 
-  /// 状态变化流控制器
-  final _stateController = StreamController<BatteryState>.broadcast();
+  /// 状态变化流控制�?  final _stateController = StreamController<BatteryState>.broadcast();
 
   /// 优化回调列表
   final List<VoidCallback> _lowPowerModeCallbacks = [];
 
-  /// 动画帧率（正常60fps，低功耗30fps）
-  static const double _normalFrameRate = 60.0;
+  /// 动画帧率（正�?0fps，低功�?0fps�?  static const double _normalFrameRate = 60.0;
   static const double _lowPowerFrameRate = 30.0;
 
-  /// 获取低功耗模式状态
-  bool get isLowPowerMode => _lowPowerMode;
+  /// 获取低功耗模式状�?  bool get isLowPowerMode => _lowPowerMode;
 
   /// 获取电池电量
   int get batteryLevel => _batteryLevel;
 
-  /// 获取充电状态
-  bool get isCharging => _isCharging;
+  /// 获取充电状�?  bool get isCharging => _isCharging;
 
   /// 获取电池状态流
   Stream<BatteryState> get stateStream => _stateController.stream;
 
-  /// 设置低功耗模式
-  /// 
-  /// [enabled] 是否启用低功耗模式
-  void setLowPowerMode(bool enabled) {
+  /// 设置低功耗模�?  /// 
+  /// [enabled] 是否启用低功耗模�?  void setLowPowerMode(bool enabled) {
     if (_lowPowerMode == enabled) return;
 
     _lowPowerMode = enabled;
@@ -55,8 +46,7 @@ class BatteryOptimizer {
       _disableLowPowerOptimizations();
     }
 
-    // 通知状态变化
-    _notifyStateChange();
+    // 通知状态变�?    _notifyStateChange();
 
     // 触发回调
     for (final callback in _lowPowerModeCallbacks) {
@@ -66,16 +56,13 @@ class BatteryOptimizer {
     debugPrint('Low power mode: ${enabled ? 'enabled' : 'disabled'}');
   }
 
-  /// 根据电池状态自动切换低功耗模式
-  /// 
-  /// [level] 电池电量百分比
-  /// [charging] 是否正在充电
+  /// 根据电池状态自动切换低功耗模�?  /// 
+  /// [level] 电池电量百分�?  /// [charging] 是否正在充电
   void updateBatteryStatus(int level, bool charging) {
     _batteryLevel = level;
     _isCharging = charging;
 
-    // 自动切换低功耗模式
-    if (!charging && level <= 20) {
+    // 自动切换低功耗模�?    if (!charging && level <= 20) {
       setLowPowerMode(true);
     } else if (charging && level >= 80) {
       setLowPowerMode(false);
@@ -84,16 +71,14 @@ class BatteryOptimizer {
     _notifyStateChange();
   }
 
-  /// 启用低功耗优化
-  void _enableLowPowerOptimizations() {
+  /// 启用低功耗优�?  void _enableLowPowerOptimizations() {
     // 1. 降低动画帧率
     _reduceAnimationFrameRate();
 
     // 2. 减少后台任务频率
     _reduceBackgroundTaskFrequency();
 
-    // 3. 禁用非必要刷新
-    _disableNonEssentialRefreshes();
+    // 3. 禁用非必要刷�?    _disableNonEssentialRefreshes();
 
     // 4. 降低定位精度
     _reduceLocationAccuracy();
@@ -104,8 +89,7 @@ class BatteryOptimizer {
     debugPrint('Low power optimizations enabled');
   }
 
-  /// 禁用低功耗优化
-  void _disableLowPowerOptimizations() {
+  /// 禁用低功耗优�?  void _disableLowPowerOptimizations() {
     // 1. 恢复正常动画帧率
     _restoreAnimationFrameRate();
 
@@ -126,8 +110,7 @@ class BatteryOptimizer {
 
   /// 降低动画帧率
   void _reduceAnimationFrameRate() {
-    // 在实际实现中，可以调整动画控制器的时间尺度
-    // 或使用自定义渲染逻辑
+    // 在实际实现中，可以调整动画控制器的时间尺�?    // 或使用自定义渲染逻辑
   }
 
   /// 恢复动画帧率
@@ -137,16 +120,14 @@ class BatteryOptimizer {
 
   /// 减少后台任务频率
   void _reduceBackgroundTaskFrequency() {
-    // 降低后台同步、轮询等任务的频率
-  }
+    // 降低后台同步、轮询等任务的频�?  }
 
   /// 恢复后台任务频率
   void _restoreBackgroundTaskFrequency() {
     // 恢复正常频率
   }
 
-  /// 禁用非必要刷新
-  void _disableNonEssentialRefreshes() {
+  /// 禁用非必要刷�?  void _disableNonEssentialRefreshes() {
     // 停止非关键的数据刷新
   }
 
@@ -162,8 +143,7 @@ class BatteryOptimizer {
 
   /// 恢复定位精度
   void _restoreLocationAccuracy() {
-    // 恢复高精度定位
-  }
+    // 恢复高精度定�?  }
 
   /// 禁用动画效果
   void _disableAnimations() {
@@ -175,8 +155,7 @@ class BatteryOptimizer {
     // 恢复动画效果
   }
 
-  /// 通知状态变化
-  void _notifyStateChange() {
+  /// 通知状态变�?  void _notifyStateChange() {
     _stateController.add(BatteryState(
       level: _batteryLevel,
       isCharging: _isCharging,
@@ -184,18 +163,15 @@ class BatteryOptimizer {
     ));
   }
 
-  /// 添加低功耗模式变化回调
-  void addLowPowerModeCallback(VoidCallback callback) {
+  /// 添加低功耗模式变化回�?  void addLowPowerModeCallback(VoidCallback callback) {
     _lowPowerModeCallbacks.add(callback);
   }
 
-  /// 移除低功耗模式变化回调
-  void removeLowPowerModeCallback(VoidCallback callback) {
+  /// 移除低功耗模式变化回�?  void removeLowPowerModeCallback(VoidCallback callback) {
     _lowPowerModeCallbacks.remove(callback);
   }
 
-  /// 获取推荐的动画时长
-  /// 
+  /// 获取推荐的动画时�?  /// 
   /// 在低功耗模式下返回调整后的时长
   Duration getAdaptiveAnimationDuration(Duration baseDuration) {
     if (_lowPowerMode) {
@@ -214,8 +190,7 @@ class BatteryOptimizer {
     return !_lowPowerMode;
   }
 
-  /// 获取推荐的刷新间隔
-  Duration getAdaptiveRefreshInterval(Duration baseInterval) {
+  /// 获取推荐的刷新间�?  Duration getAdaptiveRefreshInterval(Duration baseInterval) {
     if (_lowPowerMode) {
       // 低功耗模式下增加刷新间隔
       return Duration(
@@ -229,25 +204,25 @@ class BatteryOptimizer {
   static const List<BatterySavingTip> batterySavingTips = [
     BatterySavingTip(
       title: '降低屏幕亮度',
-      description: '屏幕是最大的耗电来源，适当降低亮度可显著延长续航',
+      description: '屏幕是最大的耗电来源，适当降低亮度可显著延长续�?,
       icon: Icons.brightness_medium,
       impact: 'high',
     ),
     BatterySavingTip(
       title: '关闭后台应用刷新',
-      description: '减少后台数据同步和更新频率',
+      description: '减少后台数据同步和更新频�?,
       icon: Icons.sync_disabled,
       impact: 'medium',
     ),
     BatterySavingTip(
       title: '减少动画效果',
-      description: '关闭或减少UI动画可节省GPU能耗',
+      description: '关闭或减少UI动画可节省GPU能�?,
       icon: Icons.animation,
       impact: 'low',
     ),
     BatterySavingTip(
       title: '使用深色主题',
-      description: '在OLED屏幕上，深色主题可节省电量',
+      description: '在OLED屏幕上，深色主题可节省电�?,
       icon: Icons.dark_mode,
       impact: 'medium',
     ),
@@ -259,13 +234,13 @@ class BatteryOptimizer {
     ),
     BatterySavingTip(
       title: '关闭蓝牙和WiFi',
-      description: '不使用时关闭无线功能可延长续航',
+      description: '不使用时关闭无线功能可延长续�?,
       icon: Icons.bluetooth_disabled,
       impact: 'medium',
     ),
     BatterySavingTip(
       title: '关闭振动反馈',
-      description: '振动马达消耗大量电量',
+      description: '振动马达消耗大量电�?,
       icon: Icons.vibration,
       impact: 'low',
     ),
@@ -280,8 +255,7 @@ class BatteryOptimizer {
   /// 根据当前电量获取省电建议
   List<BatterySavingTip> getRelevantTips() {
     if (_batteryLevel <= 10) {
-      // 电量极低，显示所有建议
-      return batterySavingTips;
+      // 电量极低，显示所有建�?      return batterySavingTips;
     } else if (_batteryLevel <= 20) {
       // 电量较低，显示高影响建议
       return batterySavingTips.where((t) => t.impact == 'high').toList();
@@ -291,8 +265,7 @@ class BatteryOptimizer {
           .where((t) => t.impact == 'high' || t.impact == 'medium')
           .toList();
     }
-    // 电量充足，不需要建议
-    return [];
+    // 电量充足，不需要建�?    return [];
   }
 
   /// 释放资源
@@ -302,8 +275,7 @@ class BatteryOptimizer {
   }
 }
 
-/// 电池状态
-class BatteryState {
+/// 电池状�?class BatteryState {
   final int level;
   final bool isCharging;
   final bool isLowPowerMode;
@@ -314,12 +286,11 @@ class BatteryState {
     required this.isLowPowerMode,
   });
 
-  /// 获取电池状态描述
-  String get statusDescription {
+  /// 获取电池状态描�?  String get statusDescription {
     if (isCharging) {
-      return '充电中 ($level%)';
+      return '充电�?($level%)';
     } else if (level <= 20) {
-      return '电量低 ($level%)';
+      return '电量�?($level%)';
     } else {
       return '电量正常 ($level%)';
     }
@@ -363,11 +334,11 @@ class BatterySavingTip {
   String getImpactText() {
     switch (impact) {
       case 'high':
-        return '高影响';
+        return '高影�?;
       case 'medium':
         return '中等影响';
       case 'low':
-        return '低影响';
+        return '低影�?;
       default:
         return '未知';
     }

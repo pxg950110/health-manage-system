@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// 无障碍按钮组件
-/// 
+/// 无障碍按钮组�?/// 
 /// 提供完整的屏幕阅读器支持，包括标签和提示
 class AccessibleButton extends StatelessWidget {
-  /// 无障碍标签
-  final String label;
+  /// 无障碍标�?  final String label;
   
-  /// 无障碍提示（描述按钮操作结果）
-  final String? hint;
+  /// 无障碍提示（描述按钮操作结果�?  final String? hint;
   
   /// 点击回调
   final VoidCallback? onPressed;
@@ -43,15 +40,13 @@ class AccessibleButton extends StatelessWidget {
   }
 }
 
-/// 无障碍图片组件
-/// 
+/// 无障碍图片组�?/// 
 /// 为图片提供语义化标签，支持屏幕阅读器
 class AccessibleImage extends StatelessWidget {
   /// 图片语义标签
   final String semanticLabel;
   
-  /// 图片提供者
-  final ImageProvider image;
+  /// 图片提供�?  final ImageProvider image;
   
   /// 图片适配方式
   final BoxFit fit;
@@ -84,10 +79,8 @@ class AccessibleImage extends StatelessWidget {
   }
 }
 
-/// 无障碍卡片组件
-/// 
-/// 可点击的卡片，提供完整的无障碍支持
-class AccessibleCard extends StatelessWidget {
+/// 无障碍卡片组�?/// 
+/// 可点击的卡片，提供完整的无障碍支�?class AccessibleCard extends StatelessWidget {
   /// 卡片标签
   final String label;
   
@@ -100,8 +93,7 @@ class AccessibleCard extends StatelessWidget {
   /// 点击回调
   final VoidCallback? onTap;
   
-  /// 是否选中（用于列表选择）
-  final bool isSelected;
+  /// 是否选中（用于列表选择�?  final bool isSelected;
 
   const AccessibleCard({
     super.key,
@@ -131,13 +123,11 @@ class AccessibleCard extends StatelessWidget {
 
 /// 无障碍列表项组件
 /// 
-/// 用于列表中的可访问项目
-class AccessibleListTile extends StatelessWidget {
+/// 用于列表中的可访问项�?class AccessibleListTile extends StatelessWidget {
   /// 标题
   final String title;
   
-  /// 副标题
-  final String? subtitle;
+  /// 副标�?  final String? subtitle;
   
   /// 提示文本
   final String? hint;
@@ -183,36 +173,29 @@ class AccessibleListTile extends StatelessWidget {
   }
 }
 
-/// 无障碍文本字段
-/// 
+/// 无障碍文本字�?/// 
 /// 提供完整的表单字段无障碍支持
 class AccessibleTextField extends StatelessWidget {
-  /// 无障碍标签
-  final String label;
+  /// 无障碍标�?  final String label;
   
-  /// 无障碍提示
-  final String? hint;
+  /// 无障碍提�?  final String? hint;
   
   /// 错误信息
   final String? errorText;
   
-  /// 控制器
-  final TextEditingController? controller;
+  /// 控制�?  final TextEditingController? controller;
   
   /// 输入类型
   final TextInputType? keyboardType;
   
-  /// 是否为密码字段
-  final bool obscureText;
+  /// 是否为密码字�?  final bool obscureText;
   
   /// 是否启用
   final bool enabled;
   
-  /// 最大行数
-  final int? maxLines;
+  /// 最大行�?  final int? maxLines;
   
-  /// 值变化回调
-  final ValueChanged<String>? onChanged;
+  /// 值变化回�?  final ValueChanged<String>? onChanged;
   
   /// 提交回调
   final ValueChanged<String>? onSubmitted;
@@ -258,15 +241,12 @@ class AccessibleTextField extends StatelessWidget {
   }
 }
 
-/// 无障碍图标按钮
-/// 
+/// 无障碍图标按�?/// 
 /// 带有语义化标签的图标按钮
 class AccessibleIconButton extends StatelessWidget {
-  /// 无障碍标签
-  final String label;
+  /// 无障碍标�?  final String label;
   
-  /// 无障碍提示
-  final String? hint;
+  /// 无障碍提�?  final String? hint;
   
   /// 图标
   final Widget icon;
@@ -302,18 +282,14 @@ class AccessibleIconButton extends StatelessWidget {
   }
 }
 
-/// 无障碍开关组件
-/// 
-/// 带有完整语义支持的开关
-class AccessibleSwitch extends StatelessWidget {
+/// 无障碍开关组�?/// 
+/// 带有完整语义支持的开�?class AccessibleSwitch extends StatelessWidget {
   /// 标签
   final String label;
   
-  /// 当前值
-  final bool value;
+  /// 当前�?  final bool value;
   
-  /// 值变化回调
-  final ValueChanged<bool>? onChanged;
+  /// 值变化回�?  final ValueChanged<bool>? onChanged;
   
   /// 提示文本
   final String? hint;
@@ -331,7 +307,7 @@ class AccessibleSwitch extends StatelessWidget {
     return Semantics(
       toggled: value,
       label: label,
-      hint: hint ?? (value ? '已开启，双击关闭' : '已关闭，双击开启'),
+      hint: hint ?? (value ? '已开启，双击关闭' : '已关闭，双击开�?),
       child: SwitchListTile(
         title: Text(label),
         value: value,
@@ -345,11 +321,9 @@ class AccessibleSwitch extends StatelessWidget {
 /// 
 /// 提供进度状态的语义化通知
 class AccessibleProgressIndicator extends StatelessWidget {
-  /// 进度值（0.0-1.0），null表示不确定进度
-  final double? value;
+  /// 进度值（0.0-1.0），null表示不确定进�?  final double? value;
   
-  /// 无障碍标签
-  final String? label;
+  /// 无障碍标�?  final String? label;
   
   /// 是否为线性进度条
   final bool isLinear;
@@ -364,7 +338,7 @@ class AccessibleProgressIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progressText = value != null 
-        ? '进度：${(value! * 100).toInt()}%' 
+        ? '进度�?{(value! * 100).toInt()}%' 
         : '正在加载';
     
     return Semantics(

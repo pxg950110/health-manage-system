@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/providers/health_data_provider.dart';
-import 'package:cloudcare/features/monitoring/widgets/health_trend_chart.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/features/monitoring/screens/health_statistics_screen.dart';
+import 'package:patient_app/features/monitoring/providers/health_data_provider.dart';
+import 'package:patient_app/features/monitoring/widgets/health_trend_chart.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/screens/health_statistics_screen.dart';
 
-/// 血糖记录页面
-class BloodGlucoseScreen extends ConsumerStatefulWidget {
+/// 血糖记录页�?class BloodGlucoseScreen extends ConsumerStatefulWidget {
   const BloodGlucoseScreen({super.key});
 
   @override
@@ -39,7 +38,7 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('血糖记录'),
+          title: const Text('血糖记�?),
           bottom: const TabBar(
             tabs: [
               Tab(text: '记录'),
@@ -69,8 +68,7 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 血糖值输入
-          Card(
+          // 血糖值输�?          Card(
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -82,7 +80,7 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '血糖值',
+                    '血糖�?,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -145,8 +143,7 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
           
           const SizedBox(height: 16),
           
-          // 参考范围提示
-          Card(
+          // 参考范围提�?          Card(
             elevation: 0,
             color: Colors.blue.shade50,
             shape: RoundedRectangleBorder(
@@ -162,7 +159,7 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
                       Icon(Icons.info_outline, color: Colors.blue.shade700, size: 20),
                       const SizedBox(width: 8),
                       Text(
-                        '参考范围',
+                        '参考范�?,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.blue.shade700,
@@ -171,9 +168,9 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  _buildReferenceRow('空腹血糖', '3.9 - 6.1 mmol/L'),
+                  _buildReferenceRow('空腹血�?, '3.9 - 6.1 mmol/L'),
                   _buildReferenceRow('餐后2小时', '< 7.8 mmol/L'),
-                  _buildReferenceRow('随机血糖', '3.9 - 11.1 mmol/L'),
+                  _buildReferenceRow('随机血�?, '3.9 - 11.1 mmol/L'),
                 ],
               ),
             ),
@@ -204,7 +201,7 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
                     controller: _noteController,
                     maxLines: 2,
                     decoration: InputDecoration(
-                      hintText: '例如：服药后、运动后等',
+                      hintText: '例如：服药后、运动后�?,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -279,7 +276,7 @@ class _BloodGlucoseScreenState extends ConsumerState<BloodGlucoseScreen> {
     
     if (value == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请输入血糖值')),
+        const SnackBar(content: Text('请输入血糖�?)),
       );
       return;
     }

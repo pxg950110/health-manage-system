@@ -26,7 +26,7 @@ class _TimeSlotPickerState extends State<TimeSlotPicker> {
         child: Padding(
           padding: EdgeInsets.all(16),
           child: Text(
-            '暂无可用时间段',
+            '暂无可用时间�?,
             style: TextStyle(
               fontSize: 14,
               color: Colors.grey,

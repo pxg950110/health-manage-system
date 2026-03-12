@@ -41,8 +41,7 @@ class PaymentApi {
     }
   }
 
-  /// 查询支付状态
-  Future<PaymentResult> queryPaymentStatus(String orderId) async {
+  /// 查询支付状�?  Future<PaymentResult> queryPaymentStatus(String orderId) async {
     try {
       final response = await _dio.get('/payments/$orderId/status');
       final data = response.data['data'];
@@ -55,13 +54,12 @@ class PaymentApi {
     } catch (e) {
       return PaymentResult(
         success: false,
-        message: '查询支付状态失败: $e',
+        message: '查询支付状态失�? $e',
       );
     }
   }
 
-  /// 申请退款
-  Future<bool> requestRefund({
+  /// 申请退�?  Future<bool> requestRefund({
     required String orderId,
     required double amount,
     String? reason,
@@ -73,7 +71,7 @@ class PaymentApi {
       });
       return true;
     } catch (e) {
-      throw Exception('申请退款失败: $e');
+      throw Exception('申请退款失�? $e');
     }
   }
 

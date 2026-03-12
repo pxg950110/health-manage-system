@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/exam_report_provider.dart';
 
-/// 检查报告详情页面
-class ExamReportDetailScreen extends ConsumerWidget {
+/// 检查报告详情页�?class ExamReportDetailScreen extends ConsumerWidget {
   final String reportId;
   
   const ExamReportDetailScreen({
@@ -17,7 +16,7 @@ class ExamReportDetailScreen extends ConsumerWidget {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('检查报告详情'),
+        title: const Text('检查报告详�?),
         actions: [
           IconButton(
             icon: const Icon(Icons.download),
@@ -64,14 +63,14 @@ class ExamReportDetailScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       _buildInfoRow(context, '报告编号', report.id),
-                      _buildInfoRow(context, '检查日期', report.examDate),
+                      _buildInfoRow(context, '检查日�?, report.examDate),
                       _buildInfoRow(context, '送检医生', report.doctorName),
                       if (report.institution != null)
-                        _buildInfoRow(context, '检查机构', report.institution!),
+                        _buildInfoRow(context, '检查机�?, report.institution!),
                       if (report.examPart != null)
-                        _buildInfoRow(context, '检查部位', report.examPart!),
+                        _buildInfoRow(context, '检查部�?, report.examPart!),
                       if (report.examEquipment != null)
-                        _buildInfoRow(context, '检查设备', report.examEquipment!),
+                        _buildInfoRow(context, '检查设�?, report.examEquipment!),
                     ],
                   ),
                 ),
@@ -97,7 +96,7 @@ class ExamReportDetailScreen extends ConsumerWidget {
                                   ),
                             ),
                             Text(
-                              '共${report.imageUrls!.length}张',
+                              '�?{report.imageUrls!.length}�?,
                               style: TextStyle(
                                 fontSize: 14,
                                 color: Colors.grey.shade600,
@@ -151,15 +150,14 @@ class ExamReportDetailScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
               ],
               
-              // 检查所见
-              Card(
+              // 检查所�?              Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '检查所见',
+                        '检查所�?,
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -174,8 +172,7 @@ class ExamReportDetailScreen extends ConsumerWidget {
                 ),
               ),
               
-              // 检查结论
-              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
+              // 检查结�?              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Card(
                   child: Padding(
@@ -184,7 +181,7 @@ class ExamReportDetailScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '检查结论',
+                          '检查结�?,
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -236,19 +233,18 @@ class ExamReportDetailScreen extends ConsumerWidget {
     );
   }
   
-  /// 获取检查类型图标
-  IconData _getExamIcon(String examName) {
+  /// 获取检查类型图�?  IconData _getExamIcon(String examName) {
     final name = examName.toLowerCase();
     
-    if (name.contains('x光') || name.contains('x线')) {
-      return Icons.radiology;
+    if (name.contains('x�?) || name.contains('x�?)) {
+      return Icons.image_search;
     } else if (name.contains('ct')) {
       return Icons.scanner;
-    } else if (name.contains('mri') || name.contains('磁共振')) {
+    } else if (name.contains('mri') || name.contains('磁共�?)) {
       return Icons.view_in_ar;
-    } else if (name.contains('超声') || name.contains('b超')) {
+    } else if (name.contains('超声') || name.contains('b�?)) {
       return Icons.monitor_heart;
-    } else if (name.contains('心电图') || name.contains('ecg')) {
+    } else if (name.contains('心电�?) || name.contains('ecg')) {
       return Icons.favorite;
     } else if (name.contains('内镜')) {
       return Icons.video_camera_front;
@@ -257,8 +253,7 @@ class ExamReportDetailScreen extends ConsumerWidget {
     }
   }
   
-  /// 构建信息行
-  Widget _buildInfoRow(BuildContext context, String label, String value) {
+  /// 构建信息�?  Widget _buildInfoRow(BuildContext context, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -286,18 +281,17 @@ class ExamReportDetailScreen extends ConsumerWidget {
     );
   }
   
-  /// 构建状态标签
-  Widget _buildStatusChip(BuildContext context, String status) {
+  /// 构建状态标�?  Widget _buildStatusChip(BuildContext context, String status) {
     Color statusColor;
     
     switch (status) {
-      case '已完成':
+      case '已完�?:
         statusColor = Colors.green;
         break;
-      case '待审核':
+      case '待审�?:
         statusColor = Colors.orange;
         break;
-      case '进行中':
+      case '进行�?:
         statusColor = Colors.blue;
         break;
       default:
@@ -321,8 +315,7 @@ class ExamReportDetailScreen extends ConsumerWidget {
     );
   }
   
-  /// 显示图片对话框
-  void _showImageDialog(BuildContext context, String imageUrl) {
+  /// 显示图片对话�?  void _showImageDialog(BuildContext context, String imageUrl) {
     showDialog(
       context: context,
       builder: (context) => Dialog(

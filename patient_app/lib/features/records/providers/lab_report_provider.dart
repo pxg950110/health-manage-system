@@ -1,20 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/lab_report.dart';
-import '../../core/network/api/lab_report_api.dart';
+import '../../../core/network/api/lab_report_api.dart';
 
-/// 检验报告API提供者
-final labReportApiProvider = Provider<LabReportApi>((ref) {
+/// 检验报告API提供�?final labReportApiProvider = Provider<LabReportApi>((ref) {
   return LabReportApi();
 });
 
-/// 检验报告列表状态提供者
-final labReportListProvider = FutureProvider<List<LabReport>>((ref) async {
+/// 检验报告列表状态提供�?final labReportListProvider = FutureProvider<List<LabReport>>((ref) async {
   final api = ref.watch(labReportApiProvider);
   return await api.getLabReports();
 });
 
-/// 检验报告详情状态提供者
-final labReportDetailProvider = FutureProvider.family<LabReport, String>((ref, reportId) async {
+/// 检验报告详情状态提供�?final labReportDetailProvider = FutureProvider.family<LabReport, String>((ref, reportId) async {
   final api = ref.watch(labReportApiProvider);
   return await api.getLabReportById(reportId);
 });
@@ -25,13 +22,11 @@ final labReportListNotifierProvider =
   return LabReportListNotifier(ref);
 });
 
-/// 检验报告列表状态
-class LabReportListState {
+/// 检验报告列表状�?class LabReportListState {
   final List<LabReport> reports;
   final bool isLoading;
   final String? error;
-  final String filter; // 筛选条件：全部、血常规、尿常规、生化、免疫
-  
+  final String filter; // 筛选条件：全部、血常规、尿常规、生化、免�?  
   LabReportListState({
     this.reports = const [],
     this.isLoading = false,
@@ -53,8 +48,7 @@ class LabReportListState {
     );
   }
   
-  /// 获取筛选后的报告
-  List<LabReport> get filteredReports {
+  /// 获取筛选后的报�?  List<LabReport> get filteredReports {
     if (filter == '全部') return reports;
     return reports.where((report) => report.testName.contains(filter)).toList();
   }
@@ -67,8 +61,7 @@ class LabReportListNotifier extends StateNotifier<LabReportListState> {
     _loadReports();
   }
   
-  /// 加载检验报告列表
-  Future<void> _loadReports() async {
+  /// 加载检验报告列�?  Future<void> _loadReports() async {
     state = state.copyWith(isLoading: true, error: null);
     try {
       final api = ref.read(labReportApiProvider);
@@ -79,8 +72,7 @@ class LabReportListNotifier extends StateNotifier<LabReportListState> {
     }
   }
   
-  /// 设置筛选条件
-  void setFilter(String filter) {
+  /// 设置筛选条�?  void setFilter(String filter) {
     state = state.copyWith(filter: filter);
   }
   

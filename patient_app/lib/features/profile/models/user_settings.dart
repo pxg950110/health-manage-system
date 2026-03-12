@@ -16,8 +16,7 @@ class UserSettings with _$UserSettings {
     /// 短信通知
     @Default(true) bool smsNotification,
     
-    /// 显示在线状态
-    @Default(true) bool showOnlineStatus,
+    /// 显示在线状�?    @Default(true) bool showOnlineStatus,
     
     /// 位置共享
     @Default(false) bool locationSharing,

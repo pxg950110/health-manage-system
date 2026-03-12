@@ -59,8 +59,7 @@ class ConsultationDoctorCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // 姓名和职称
-                    Row(
+                    // 姓名和职�?                    Row(
                       children: [
                         Text(
                           doctor.name,
@@ -92,8 +91,7 @@ class ConsultationDoctorCard extends StatelessWidget {
                     
                     const SizedBox(height: 6),
                     
-                    // 科室和医院
-                    Text(
+                    // 科室和医�?                    Text(
                       '${doctor.department} · ${doctor.hospital}',
                       style: TextStyle(
                         fontSize: 13,
@@ -118,7 +116,7 @@ class ConsultationDoctorCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 12),
                         Text(
-                          '${doctor.consultationCount ?? 0}次问诊',
+                          '${doctor.consultationCount ?? 0}次问�?,
                           style: TextStyle(
                             fontSize: 13,
                             color: Colors.grey.shade600,
@@ -155,8 +153,7 @@ class ConsultationDoctorCard extends StatelessWidget {
                       ),
                     ],
                     
-                    // 简介
-                    if (doctor.introduction != null) ...[
+                    // 简�?                    if (doctor.introduction != null) ...[
                       const SizedBox(height: 8),
                       Text(
                         doctor.introduction!,

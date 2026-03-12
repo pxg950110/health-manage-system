@@ -3,13 +3,11 @@ import 'package:patient_app/core/network/api/order_api.dart';
 import 'package:patient_app/features/payment/models/order.dart';
 import 'package:patient_app/features/payment/models/order_status.dart';
 
-/// 订单API提供者
-final orderApiProvider = Provider<OrderApi>((ref) {
+/// 订单API提供�?final orderApiProvider = Provider<OrderApi>((ref) {
   return OrderApi();
 });
 
-/// 订单列表状态
-class OrderListState {
+/// 订单列表状�?class OrderListState {
   final List<Order> orders;
   final bool isLoading;
   final String? error;
@@ -122,8 +120,7 @@ class OrderListNotifier extends StateNotifier<OrderListState> {
     try {
       await _api.cancelOrder(orderId);
       
-      // 更新订单状态
-      state = state.copyWith(
+      // 更新订单状�?      state = state.copyWith(
         orders: state.orders.map((order) {
           if (order.id == orderId) {
             return order.copyWith(status: OrderStatus.cancelled);
@@ -193,8 +190,7 @@ class OrderActionNotifier extends StateNotifier<AsyncValue<void>> {
     }
   }
 
-  /// 清空状态
-  void clear() {
+  /// 清空状�?  void clear() {
     state = const AsyncValue.data(null);
   }
 }

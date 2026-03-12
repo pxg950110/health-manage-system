@@ -23,7 +23,7 @@ class Department with _$Department {
 enum DepartmentCategory {
   internal('内科', 'internal'),
   surgery('外科', 'surgery'),
-  obstetrics('妇产科', 'obstetrics'),
+  obstetrics('妇产�?, 'obstetrics'),
   pediatrics('儿科', 'pediatrics'),
   other('其他', 'other');
 

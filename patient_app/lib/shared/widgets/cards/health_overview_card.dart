@@ -34,8 +34,7 @@ class HealthOverviewCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 标题行
-              Row(
+              // 标题�?              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
@@ -99,8 +98,7 @@ class HealthOverviewCard extends StatelessWidget {
     );
   }
 
-  /// 构建单个健康指标项
-  Widget _buildHealthItem(BuildContext context, HealthIndicator indicator) {
+  /// 构建单个健康指标�?  Widget _buildHealthItem(BuildContext context, HealthIndicator indicator) {
     final color = _parseColor(indicator.color);
 
     return Column(
@@ -135,8 +133,7 @@ class HealthOverviewCard extends StatelessWidget {
     );
   }
 
-  /// 构建加载中卡片
-  Widget _buildLoadingCard(BuildContext context) {
+  /// 构建加载中卡�?  Widget _buildLoadingCard(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: Padding(
@@ -147,7 +144,7 @@ class HealthOverviewCard extends StatelessWidget {
               const CircularProgressIndicator(),
               const SizedBox(height: 16),
               Text(
-                '加载中...',
+                '加载�?..',
                 style: TextStyle(color: Colors.grey.shade600),
               ),
             ],
@@ -157,8 +154,7 @@ class HealthOverviewCard extends StatelessWidget {
     );
   }
 
-  /// 构建空数据卡片
-  Widget _buildEmptyCard(BuildContext context) {
+  /// 构建空数据卡�?  Widget _buildEmptyCard(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: Padding(
@@ -190,8 +186,7 @@ class HealthOverviewCard extends StatelessWidget {
     return Colors.red;
   }
 
-  /// 解析颜色字符串
-  Color _parseColor(String colorString) {
+  /// 解析颜色字符�?  Color _parseColor(String colorString) {
     switch (colorString.toLowerCase()) {
       case 'red':
         return Colors.red;
@@ -208,8 +203,7 @@ class HealthOverviewCard extends StatelessWidget {
     }
   }
 
-  /// 解析图标字符串
-  IconData _parseIcon(String iconString) {
+  /// 解析图标字符�?  IconData _parseIcon(String iconString) {
     switch (iconString) {
       case 'favorite':
         return Icons.favorite;

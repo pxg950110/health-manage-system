@@ -1,20 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/medical_record.dart';
-import '../../core/network/api/medical_record_api.dart';
+import '../../../core/network/api/medical_record_api.dart';
 
-/// 病历记录API提供者
-final medicalRecordApiProvider = Provider<MedicalRecordApi>((ref) {
+/// 病历记录API提供�?final medicalRecordApiProvider = Provider<MedicalRecordApi>((ref) {
   return MedicalRecordApi();
 });
 
-/// 病历列表状态提供者
-final medicalRecordListProvider = FutureProvider<List<MedicalRecord>>((ref) async {
+/// 病历列表状态提供�?final medicalRecordListProvider = FutureProvider<List<MedicalRecord>>((ref) async {
   final api = ref.watch(medicalRecordApiProvider);
   return await api.getMedicalRecords();
 });
 
-/// 病历详情状态提供者
-final medicalRecordDetailProvider = FutureProvider.family<MedicalRecord, String>((ref, recordId) async {
+/// 病历详情状态提供�?final medicalRecordDetailProvider = FutureProvider.family<MedicalRecord, String>((ref, recordId) async {
   final api = ref.watch(medicalRecordApiProvider);
   return await api.getMedicalRecordById(recordId);
 });
@@ -25,8 +22,7 @@ final medicalRecordListNotifierProvider =
   return MedicalRecordListNotifier(ref);
 });
 
-/// 病历列表状态
-class MedicalRecordListState {
+/// 病历列表状�?class MedicalRecordListState {
   final List<MedicalRecord> records;
   final bool isLoading;
   final String? error;
@@ -53,8 +49,7 @@ class MedicalRecordListState {
     );
   }
   
-  /// 获取筛选后的记录
-  List<MedicalRecord> get filteredRecords {
+  /// 获取筛选后的记�?  List<MedicalRecord> get filteredRecords {
     if (filter == '全部') return records;
     return records.where((record) => record.visitType == filter).toList();
   }
@@ -79,8 +74,7 @@ class MedicalRecordListNotifier extends StateNotifier<MedicalRecordListState> {
     }
   }
   
-  /// 设置筛选条件
-  void setFilter(String filter) {
+  /// 设置筛选条�?  void setFilter(String filter) {
     state = state.copyWith(filter: filter);
   }
   

@@ -43,11 +43,9 @@ class RestoreOptions {
 
 /// 数据恢复服务
 class RestoreService {
-  /// 支持的备份版本
-  static const String _currentVersion = '1.0.0';
+  /// 支持的备份版�?  static const String _currentVersion = '1.0.0';
   
-  /// 从文件恢复
-  Future<RestoreResult> restoreFromFile(
+  /// 从文件恢�?  Future<RestoreResult> restoreFromFile(
     File file, {
     RestoreOptions? options,
   }) async {
@@ -71,11 +69,10 @@ class RestoreService {
         );
       }
       
-      // 4. 检查版本兼容性
-      if (!_isVersionCompatible(backup.version)) {
+      // 4. 检查版本兼容�?      if (!_isVersionCompatible(backup.version)) {
         return RestoreResult(
           success: false,
-          message: '备份版本不兼容（当前版本: $_currentVersion, 备份版本: ${backup.version}）',
+          message: '备份版本不兼容（当前版本: $_currentVersion, 备份版本: ${backup.version}�?,
           warnings: ['建议使用相同版本的APP进行恢复'],
         );
       }
@@ -96,8 +93,7 @@ class RestoreService {
     }
   }
   
-  /// 从文件选择器恢复
-  Future<RestoreResult> restoreFromPicker({
+  /// 从文件选择器恢�?  Future<RestoreResult> restoreFromPicker({
     RestoreOptions? options,
   }) async {
     try {
@@ -133,15 +129,14 @@ class RestoreService {
     }
   }
   
-  /// 从应用备份列表恢复
-  Future<RestoreResult> restoreFromAppBackup(
+  /// 从应用备份列表恢�?  Future<RestoreResult> restoreFromAppBackup(
     File file, {
     RestoreOptions? options,
   }) async {
     if (!await file.exists()) {
       return RestoreResult(
         success: false,
-        message: '备份文件不存在',
+        message: '备份文件不存�?,
       );
     }
     
@@ -163,14 +158,13 @@ class RestoreService {
         !backup.data.containsKey('health_records') &&
         !backup.data.containsKey('medications') &&
         !backup.data.containsKey('appointments')) {
-      return ValidationResult(isValid: false, error: '备份数据结构不完整');
+      return ValidationResult(isValid: false, error: '备份数据结构不完�?);
     }
     
     return ValidationResult(isValid: true);
   }
   
-  /// 检查版本兼容性
-  bool _isVersionCompatible(String backupVersion) {
+  /// 检查版本兼容�?  bool _isVersionCompatible(String backupVersion) {
     // 简单的版本检查：主版本号相同
     final currentParts = _currentVersion.split('.');
     final backupParts = backupVersion.split('.');
@@ -243,7 +237,7 @@ class RestoreService {
     
     return RestoreResult(
       success: true,
-      message: '恢复成功，共恢复 $restoredItems 条数据',
+      message: '恢复成功，共恢复 $restoredItems 条数�?,
       restoredItems: restoredItems,
       warnings: warnings,
       errors: errors,

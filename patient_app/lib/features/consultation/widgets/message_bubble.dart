@@ -213,7 +213,7 @@ class MessageBubble extends StatelessWidget {
     if (difference.inMinutes < 1) {
       return '刚刚';
     } else if (difference.inHours < 1) {
-      return '${difference.inMinutes}分钟前';
+      return '${difference.inMinutes}分钟�?;
     } else if (difference.inDays < 1) {
       return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
     } else if (difference.inDays < 7) {

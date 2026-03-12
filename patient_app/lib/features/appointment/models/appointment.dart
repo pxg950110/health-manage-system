@@ -4,10 +4,10 @@ part 'appointment.freezed.dart';
 part 'appointment.g.dart';
 
 enum AppointmentStatus {
-  pending('待就诊', 'pending'),
-  completed('已完成', 'completed'),
-  cancelled('已取消', 'cancelled'),
-  expired('已过期', 'expired');
+  pending('待就�?, 'pending'),
+  completed('已完�?, 'completed'),
+  cancelled('已取�?, 'cancelled'),
+  expired('已过�?, 'expired');
 
   final String label;
   final String value;

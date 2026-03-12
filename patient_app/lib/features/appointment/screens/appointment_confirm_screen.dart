@@ -99,9 +99,8 @@ class _AppointmentConfirmScreenState
 
                 const SizedBox(height: 24),
 
-                // 患者信息
-                const Text(
-                  '患者信息',
+                // 患者信�?                const Text(
+                  '患者信�?,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -116,13 +115,13 @@ class _AppointmentConfirmScreenState
                         TextFormField(
                           controller: _patientNameController,
                           decoration: const InputDecoration(
-                            labelText: '患者姓名 *',
+                            labelText: '患者姓�?*',
                             border: OutlineInputBorder(),
                             prefixIcon: Icon(Icons.person_outline),
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return '请输入患者姓名';
+                              return '请输入患者姓�?;
                             }
                             return null;
                           },
@@ -138,7 +137,7 @@ class _AppointmentConfirmScreenState
                           keyboardType: TextInputType.phone,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return '请输入联系电话';
+                              return '请输入联系电�?;
                             }
                             if (!RegExp(r'^1[3-9]\d{9}$').hasMatch(value)) {
                               return '请输入有效的手机号码';
@@ -150,7 +149,7 @@ class _AppointmentConfirmScreenState
                         TextFormField(
                           controller: _descriptionController,
                           decoration: const InputDecoration(
-                            labelText: '病情描述（选填）',
+                            labelText: '病情描述（选填�?,
                             border: OutlineInputBorder(),
                             prefixIcon: Icon(Icons.description_outlined),
                           ),
@@ -178,7 +177,7 @@ class _AppointmentConfirmScreenState
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            '请准时就诊，如需取消请提前24小时操作',
+                            '请准时就诊，如需取消请提�?4小时操作',
                             style: TextStyle(
                               fontSize: 14,
                               color: Colors.blue.shade700,

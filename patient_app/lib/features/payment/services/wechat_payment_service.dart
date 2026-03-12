@@ -11,8 +11,7 @@ class WeChatPaymentService {
 
   bool _isInitialized = false;
 
-  /// 初始化微信支付
-  Future<bool> initialize({required String appId}) async {
+  /// 初始化微信支�?  Future<bool> initialize({required String appId}) async {
     try {
       // TODO: 实际项目中集成微信支付SDK
       // await fluwx.register(
@@ -22,10 +21,10 @@ class WeChatPaymentService {
       // );
 
       _isInitialized = true;
-      debugPrint('微信支付初始化成功');
+      debugPrint('微信支付初始化成�?);
       return true;
     } catch (e) {
-      debugPrint('微信支付初始化失败: $e');
+      debugPrint('微信支付初始化失�? $e');
       return false;
     }
   }
@@ -59,8 +58,7 @@ class WeChatPaymentService {
 
       debugPrint('微信支付发起成功');
 
-      // 模拟支付成功（实际项目中应该监听支付结果）
-      await Future.delayed(const Duration(seconds: 2));
+      // 模拟支付成功（实际项目中应该监听支付结果�?      await Future.delayed(const Duration(seconds: 2));
 
       return true;
     } catch (e) {
@@ -69,17 +67,14 @@ class WeChatPaymentService {
     }
   }
 
-  /// 检查微信是否安装
-  Future<bool> isWeChatInstalled() async {
-    // TODO: 实际项目中检查微信是否安装
-    // return await fluwx.isWeChatInstalled;
+  /// 检查微信是否安�?  Future<bool> isWeChatInstalled() async {
+    // TODO: 实际项目中检查微信是否安�?    // return await fluwx.isWeChatInstalled;
     return true;
   }
 
   /// 监听支付结果
   Stream<PaymentResult> get paymentResultStream async* {
-    // TODO: 实际项目中监听微信支付结果
-    // fluwx.weChatResponseEventHandler.listen((response) {
+    // TODO: 实际项目中监听微信支付结�?    // fluwx.weChatResponseEventHandler.listen((response) {
     //   final success = response.isSuccessful;
     //   yield PaymentResult(
     //     success: success,

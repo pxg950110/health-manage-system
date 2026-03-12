@@ -22,8 +22,7 @@ class MedicalRecord with _$MedicalRecord {
     /// 就诊医生
     @JsonKey(name: 'doctor_name') required String doctorName,
     
-    /// 就诊类型（门诊/住院/急诊）
-    @JsonKey(name: 'visit_type') required String visitType,
+    /// 就诊类型（门�?住院/急诊�?    @JsonKey(name: 'visit_type') required String visitType,
     
     /// 医院名称
     @JsonKey(name: 'hospital_name') required String hospitalName,
@@ -31,11 +30,9 @@ class MedicalRecord with _$MedicalRecord {
     /// 主诉
     @JsonKey(name: 'chief_complaint') required String chiefComplaint,
     
-    /// 现病史
-    @JsonKey(name: 'present_illness') required String presentIllness,
+    /// 现病�?    @JsonKey(name: 'present_illness') required String presentIllness,
     
-    /// 既往史
-    @JsonKey(name: 'past_history') String? pastHistory,
+    /// 既往�?    @JsonKey(name: 'past_history') String? pastHistory,
     
     /// 诊断列表
     required List<String> diagnoses,
@@ -70,8 +67,7 @@ class Prescription with _$Prescription {
     /// 医嘱
     String? advice,
     
-    /// 开方日期
-    @JsonKey(name: 'prescribed_date') String? prescribedDate,
+    /// 开方日�?    @JsonKey(name: 'prescribed_date') String? prescribedDate,
   }) = _Prescription;
 
   factory Prescription.fromJson(Map<String, dynamic> json) =>

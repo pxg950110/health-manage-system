@@ -2,19 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// 语言区域状态提供者
-/// 
+/// 语言区域状态提供�?/// 
 /// 管理应用的语言设置，支持持久化存储
 final localeProvider = StateNotifierProvider<LocaleNotifier, Locale>((ref) {
   return LocaleNotifier();
 });
 
-/// 语言区域状态通知器
-/// 
+/// 语言区域状态通知�?/// 
 /// 负责管理语言设置的加载、保存和切换
 class LocaleNotifier extends StateNotifier<Locale> {
-  /// SharedPreferences 存储键
-  static const String _languageCodeKey = 'language_code';
+  /// SharedPreferences 存储�?  static const String _languageCodeKey = 'language_code';
   static const String _countryCodeKey = 'country_code';
   
   /// 默认语言（中文简体）
@@ -22,8 +19,7 @@ class LocaleNotifier extends StateNotifier<Locale> {
   
   /// 支持的语言列表
   static const List<Locale> supportedLocales = [
-    Locale('zh', 'CN'), // 中文简体
-    Locale('en', 'US'), // 英语（美国）
+    Locale('zh', 'CN'), // 中文简�?    Locale('en', 'US'), // 英语（美国）
   ];
   
   LocaleNotifier() : super(defaultLocale) {
@@ -60,8 +56,7 @@ class LocaleNotifier extends StateNotifier<Locale> {
       state = locale;
     } catch (e) {
       debugPrint('Failed to save locale: $e');
-      // 即使保存失败也更新状态
-      state = locale;
+      // 即使保存失败也更新状�?      state = locale;
     }
   }
   
@@ -87,7 +82,7 @@ class LocaleNotifier extends StateNotifier<Locale> {
   String getLanguageDisplayName() {
     switch (state.languageCode) {
       case 'zh':
-        return '简体中文';
+        return '简体中�?;
       case 'en':
         return 'English';
       default:
@@ -108,14 +103,13 @@ class LocaleNotifier extends StateNotifier<Locale> {
   }
 }
 
-/// 语言区域列表提供者
-/// 
+/// 语言区域列表提供�?/// 
 /// 提供所有支持的语言列表及其信息
 final supportedLocalesProvider = Provider<List<LocaleInfo>>((ref) {
   return [
     LocaleInfo(
       locale: const Locale('zh', 'CN'),
-      name: '简体中文',
+      name: '简体中�?,
       nativeName: '中文（简体）',
       flag: '🇨🇳',
     ),
@@ -128,8 +122,7 @@ final supportedLocalesProvider = Provider<List<LocaleInfo>>((ref) {
   ];
 });
 
-/// 语言区域信息类
-class LocaleInfo {
+/// 语言区域信息�?class LocaleInfo {
   final Locale locale;
   final String name;
   final String nativeName;

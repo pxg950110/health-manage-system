@@ -6,7 +6,7 @@ enum TextScaleLevel {
   /// 标准 (1.0)
   normal,
   
-  /// 大 (1.2)
+  /// �?(1.2)
   large,
   
   /// 超大 (1.4)
@@ -37,8 +37,7 @@ class TextScaleNotifier extends StateNotifier<TextScaleLevel> {
     return Hive.box(_boxName);
   }
 
-  /// 从本地存储加载设置
-  Future<void> _loadScale() async {
+  /// 从本地存储加载设�?  Future<void> _loadScale() async {
     final box = await _getBox();
     final index = box.get(_key, defaultValue: 0) as int;
     if (index >= 0 && index < TextScaleLevel.values.length) {
@@ -73,7 +72,7 @@ class TextScaleNotifier extends StateNotifier<TextScaleLevel> {
       case TextScaleLevel.normal:
         return '标准';
       case TextScaleLevel.large:
-        return '大';
+        return '�?;
       case TextScaleLevel.extraLarge:
         return '超大';
       case TextScaleLevel.huge:
@@ -81,24 +80,21 @@ class TextScaleNotifier extends StateNotifier<TextScaleLevel> {
     }
   }
 
-  /// 增加一级缩放
-  Future<void> increaseScale() async {
+  /// 增加一级缩�?  Future<void> increaseScale() async {
     final currentIndex = state.index;
     if (currentIndex < TextScaleLevel.values.length - 1) {
       await setScale(TextScaleLevel.values[currentIndex + 1]);
     }
   }
 
-  /// 减少一级缩放
-  Future<void> decreaseScale() async {
+  /// 减少一级缩�?  Future<void> decreaseScale() async {
     final currentIndex = state.index;
     if (currentIndex > 0) {
       await setScale(TextScaleLevel.values[currentIndex - 1]);
     }
   }
 
-  /// 重置为默认值
-  Future<void> resetToDefault() async {
+  /// 重置为默认�?  Future<void> resetToDefault() async {
     await setScale(TextScaleLevel.normal);
   }
 }

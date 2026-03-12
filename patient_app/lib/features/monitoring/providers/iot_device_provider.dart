@@ -1,9 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/services/iot_device_service.dart';
-import 'package:cloudcare/features/monitoring/models/health_data.dart';
+import 'package:patient_app/features/monitoring/services/iot_device_service.dart';
+import 'package:patient_app/features/monitoring/models/health_data.dart';
 
-/// IoT设备状态
-class IoTDeviceState {
+/// IoT设备状�?class IoTDeviceState {
   final List<IoTDevice> discoveredDevices;
   final IoTDevice? connectedDevice;
   final IoTDeviceStatus connectionStatus;
@@ -70,8 +69,7 @@ class IoTDeviceNotifier extends StateNotifier<IoTDeviceState> {
       final success = await _service.connectDevice(deviceId);
       
       if (success) {
-        // 从已发现设备列表中找到设备
-        final device = state.discoveredDevices.firstWhere(
+        // 从已发现设备列表中找到设�?        final device = state.discoveredDevices.firstWhere(
           (d) => d.id == deviceId,
           orElse: () => IoTDevice(
             id: deviceId,

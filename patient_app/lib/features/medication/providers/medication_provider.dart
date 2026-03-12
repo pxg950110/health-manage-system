@@ -7,19 +7,16 @@ import '../models/check_in_request.dart';
 import '../services/medication_notification_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-/// 用药提醒API提供者
-final medicationApiProvider = Provider<MedicationApi>((ref) {
+/// 用药提醒API提供�?final medicationApiProvider = Provider<MedicationApi>((ref) {
   return MedicationApi(ApiClient.dio);
 });
 
-/// 通知服务提供者
-final notificationServiceProvider = Provider<MedicationNotificationService>((ref) {
+/// 通知服务提供�?final notificationServiceProvider = Provider<MedicationNotificationService>((ref) {
   final notifications = FlutterLocalNotificationsPlugin();
   return MedicationNotificationService(notifications);
 });
 
-/// 用药提醒列表状态
-class MedicationListState {
+/// 用药提醒列表状�?class MedicationListState {
   final List<Medication> medications;
   final bool isLoading;
   final String? error;
@@ -90,8 +87,7 @@ class MedicationListNotifier extends StateNotifier<MedicationListState> {
     }
   }
 
-  /// 切换提醒状态
-  Future<bool> toggleMedicationActive(String medicationId) async {
+  /// 切换提醒状�?  Future<bool> toggleMedicationActive(String medicationId) async {
     try {
       final medication = state.medications.firstWhere((m) => m.id == medicationId);
       final updated = await _api.updateMedication(

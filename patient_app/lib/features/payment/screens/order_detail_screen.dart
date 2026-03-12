@@ -301,7 +301,7 @@ class OrderDetailScreen extends ConsumerWidget {
                     width: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('支付宝', style: TextStyle(fontSize: 16)),
+                : const Text('支付�?, style: TextStyle(fontSize: 16)),
           ),
         ),
       ],
@@ -322,7 +322,7 @@ class OrderDetailScreen extends ConsumerWidget {
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: Colors.orange[700]!),
               ),
-              child: Text('申请退款', style: TextStyle(color: Colors.orange[700])),
+              child: Text('申请退�?, style: TextStyle(color: Colors.orange[700])),
             ),
           ),
         ],
@@ -361,7 +361,7 @@ class OrderDetailScreen extends ConsumerWidget {
                       .cancelOrder(order.id);
                   if (success && context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('订单已取消')),
+                      const SnackBar(content: Text('订单已取�?)),
                     );
                     ref.invalidate(orderDetailProvider(order.id));
                   }
@@ -454,15 +454,15 @@ class OrderDetailScreen extends ConsumerWidget {
   String _getStatusDescription(OrderStatus status) {
     switch (status) {
       case OrderStatus.paid:
-        return '订单已支付成功';
+        return '订单已支付成�?;
       case OrderStatus.unpaid:
-        return '订单待支付';
+        return '订单待支�?;
       case OrderStatus.cancelled:
-        return '订单已取消';
+        return '订单已取�?;
       case OrderStatus.refunded:
-        return '订单已退款';
+        return '订单已退�?;
       case OrderStatus.expired:
-        return '订单已过期';
+        return '订单已过�?;
     }
   }
 
@@ -491,12 +491,12 @@ class OrderDetailScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('申请退款'),
+        title: const Text('申请退�?),
         content: TextField(
           controller: reasonController,
           decoration: const InputDecoration(
-            labelText: '退款原因',
-            hintText: '请输入退款原因',
+            labelText: '退款原�?,
+            hintText: '请输入退款原�?,
             border: OutlineInputBorder(),
           ),
           maxLines: 3,
@@ -524,7 +524,7 @@ class OrderDetailScreen extends ConsumerWidget {
               } else if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('申请退款失败'),
+                    content: Text('申请退款失�?),
                     backgroundColor: Colors.red,
                   ),
                 );

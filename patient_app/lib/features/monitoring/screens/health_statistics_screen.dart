@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/providers/health_statistics_provider.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/features/monitoring/models/health_statistics.dart';
-import 'package:cloudcare/features/monitoring/widgets/health_trend_chart.dart';
+import 'package:patient_app/features/monitoring/providers/health_statistics_provider.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/models/health_statistics.dart';
+import 'package:patient_app/features/monitoring/widgets/health_trend_chart.dart';
 
 /// 健康数据统计页面
 class HealthStatisticsScreen extends ConsumerStatefulWidget {
@@ -70,7 +70,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
               
               // 趋势图表
               Text(
-                '趋势图',
+                '趋势�?,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -105,7 +105,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
               
               // 记录历史
               Text(
-                '最近记录',
+                '最近记�?,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -138,12 +138,11 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
   Widget _buildStatistics(HealthStatistics stats) {
     return Column(
       children: [
-        // 统计卡片行
-        Row(
+        // 统计卡片�?        Row(
           children: [
             Expanded(
               child: _StatCard(
-                title: '平均值',
+                title: '平均�?,
                 value: stats.averageDisplay,
                 unit: widget.metricType.unit,
                 color: Colors.blue,
@@ -152,7 +151,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
             const SizedBox(width: 12),
             Expanded(
               child: _StatCard(
-                title: '最高值',
+                title: '最高�?,
                 value: stats.maxDisplay,
                 unit: widget.metricType.unit,
                 color: Colors.red,
@@ -161,7 +160,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
             const SizedBox(width: 12),
             Expanded(
               child: _StatCard(
-                title: '最低值',
+                title: '最低�?,
                 value: stats.minDisplay,
                 unit: widget.metricType.unit,
                 color: Colors.green,
@@ -190,7 +189,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
             ),
             title: const Text('记录次数'),
             trailing: Text(
-              '${stats.recordCount} 次',
+              '${stats.recordCount} �?,
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -239,8 +238,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
   Widget _buildBloodPressureStatistics(BloodPressureStatistics stats) {
     return Column(
       children: [
-        // 收缩压统计
-        Card(
+        // 收缩压统�?        Card(
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -263,7 +261,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
                     ),
                     const SizedBox(width: 12),
                     const Text(
-                      '收缩压',
+                      '收缩�?,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -276,8 +274,8 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _buildBPStatItem('平均', stats.systolicAverageDisplay),
-                    _buildBPStatItem('最高', stats.systolicMax.toString()),
-                    _buildBPStatItem('最低', stats.systolicMin.toString()),
+                    _buildBPStatItem('最�?, stats.systolicMax.toString()),
+                    _buildBPStatItem('最�?, stats.systolicMin.toString()),
                   ],
                 ),
               ],
@@ -287,8 +285,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
         
         const SizedBox(height: 12),
         
-        // 舒张压统计
-        Card(
+        // 舒张压统�?        Card(
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -311,7 +308,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
                     ),
                     const SizedBox(width: 12),
                     const Text(
-                      '舒张压',
+                      '舒张�?,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -324,8 +321,8 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _buildBPStatItem('平均', stats.diastolicAverageDisplay),
-                    _buildBPStatItem('最高', stats.diastolicMax.toString()),
-                    _buildBPStatItem('最低', stats.diastolicMin.toString()),
+                    _buildBPStatItem('最�?, stats.diastolicMax.toString()),
+                    _buildBPStatItem('最�?, stats.diastolicMin.toString()),
                   ],
                 ),
               ],
@@ -353,7 +350,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
             ),
             title: const Text('记录次数'),
             trailing: Text(
-              '${stats.recordCount} 次',
+              '${stats.recordCount} �?,
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -484,7 +481,7 @@ class _HealthStatisticsScreenState extends ConsumerState<HealthStatisticsScreen>
               style: const TextStyle(fontWeight: FontWeight.w500),
             ),
             subtitle: Text(
-              '${date.month}月${date.day}日 ${date.hour}:${date.minute.toString().padLeft(2, '0')}',
+              '${date.month}�?{date.day}�?${date.hour}:${date.minute.toString().padLeft(2, '0')}',
               style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
             ),
           );

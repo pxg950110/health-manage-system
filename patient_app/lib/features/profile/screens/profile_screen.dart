@@ -113,8 +113,7 @@ class ProfileScreen extends ConsumerWidget {
                   ],
                 ),
                 
-                // 退出登录按钮
-                Padding(
+                // 退出登录按�?                Padding(
                   padding: const EdgeInsets.all(16),
                   child: ElevatedButton(
                     onPressed: () => _handleLogout(context, ref),
@@ -123,7 +122,7 @@ class ProfileScreen extends ConsumerWidget {
                       backgroundColor: Colors.red,
                       foregroundColor: Colors.white,
                     ),
-                    child: const Text('退出登录'),
+                    child: const Text('退出登�?),
                   ),
                 ),
                 
@@ -185,8 +184,8 @@ class ProfileScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('确认退出'),
-        content: const Text('确定要退出登录吗？'),
+        title: const Text('确认退�?),
+        content: const Text('确定要退出登录吗�?),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -209,7 +208,7 @@ class ProfileScreen extends ConsumerWidget {
       } catch (e) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('退出失败: $e')),
+            SnackBar(content: Text('退出失�? $e')),
           );
         }
       }

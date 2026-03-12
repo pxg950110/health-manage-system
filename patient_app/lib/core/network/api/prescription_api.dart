@@ -16,8 +16,7 @@ class PrescriptionApi {
     }
   }
   
-  /// 获取问诊的处方列表
-  Future<List<Prescription>> getPrescriptionsByConsultation(String consultationId) async {
+  /// 获取问诊的处方列�?  Future<List<Prescription>> getPrescriptionsByConsultation(String consultationId) async {
     try {
       final response = await _dio.get(
         '/prescription/consultation/$consultationId',
@@ -61,8 +60,7 @@ class PrescriptionApi {
         options: Options(responseType: ResponseType.bytes),
       );
       
-      // TODO: 保存PDF文件并返回路径
-      return '';
+      // TODO: 保存PDF文件并返回路�?      return '';
     } catch (e) {
       print('Failed to download prescription PDF: $e');
       rethrow;
@@ -83,8 +81,7 @@ class PrescriptionApi {
     }
   }
   
-  /// 获取处方二维码
-  Future<String> getPrescriptionQrCode(String prescriptionId) async {
+  /// 获取处方二维�?  Future<String> getPrescriptionQrCode(String prescriptionId) async {
     try {
       final response = await _dio.get(
         '/prescription/$prescriptionId/qrcode',

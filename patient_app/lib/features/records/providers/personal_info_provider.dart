@@ -1,14 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/personal_info.dart';
-import '../../core/network/api/personal_info_api.dart';
+import '../../../core/network/api/personal_info_api.dart';
 
-/// 个人信息API提供者
-final personalInfoApiProvider = Provider<PersonalInfoApi>((ref) {
+/// 个人信息API提供�?final personalInfoApiProvider = Provider<PersonalInfoApi>((ref) {
   return PersonalInfoApi();
 });
 
-/// 个人信息状态提供者
-final personalInfoProvider = FutureProvider<PersonalInfo>((ref) async {
+/// 个人信息状态提供�?final personalInfoProvider = FutureProvider<PersonalInfo>((ref) async {
   final api = ref.watch(personalInfoApiProvider);
   return await api.getPersonalInfo();
 });

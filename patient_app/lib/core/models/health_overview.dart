@@ -35,14 +35,13 @@ class HealthOverview {
     };
   }
 
-  /// 获取默认的健康概览数据（用于演示）
-  factory HealthOverview.defaultData() {
+  /// 获取默认的健康概览数据（用于演示�?  factory HealthOverview.defaultData() {
     return HealthOverview(
       score: 85,
       level: '良好',
       indicators: const [
         HealthIndicator(
-          name: '血压',
+          name: '血�?,
           value: '120/80',
           unit: 'mmHg',
           status: HealthStatus.normal,
@@ -50,7 +49,7 @@ class HealthOverview {
           color: 'red',
         ),
         HealthIndicator(
-          name: '血糖',
+          name: '血�?,
           value: '5.6',
           unit: 'mmol/L',
           status: HealthStatus.normal,
@@ -115,8 +114,7 @@ class HealthIndicator {
   }
 }
 
-/// 健康状态枚举
-enum HealthStatus {
+/// 健康状态枚�?enum HealthStatus {
   normal,    // 正常
   warning,   // 警告
   danger,    // 危险

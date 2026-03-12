@@ -32,17 +32,16 @@ class _ConsultationHistoryScreenState extends ConsumerState<ConsultationHistoryS
       ),
       body: Column(
         children: [
-          // 筛选条件
-          Container(
+          // 筛选条�?          Container(
             height: 50,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: [
                 _buildFilterChip('全部', '全部'),
-                _buildFilterChip('进行中', '进行中'),
-                _buildFilterChip('已完成', '已完成'),
-                _buildFilterChip('已取消', '已取消'),
+                _buildFilterChip('进行�?, '进行�?),
+                _buildFilterChip('已完�?, '已完�?),
+                _buildFilterChip('已取�?, '已取�?),
               ],
             ),
           ),
@@ -127,20 +126,18 @@ class _ConsultationHistoryScreenState extends ConsumerState<ConsultationHistoryS
   }
   
   List<dynamic> _filterConsultations(List<dynamic> consultations) {
-    // TODO: 根据状态筛选
-    return consultations;
+    // TODO: 根据状态筛�?    return consultations;
   }
   
   void _showFilterDialog() {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('筛选问诊记录'),
+        title: const Text('筛选问诊记�?),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // TODO: 添加更多筛选条件
-          ],
+            // TODO: 添加更多筛选条�?          ],
         ),
         actions: [
           TextButton(

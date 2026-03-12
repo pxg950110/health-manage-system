@@ -26,8 +26,7 @@ class ConsultationChatNotifier extends StateNotifier<ConsultationState> {
     state = state.copyWith(isLoading: true);
     
     try {
-      // 加载医生信息和历史消息
-      final doctor = await _chatApi.getDoctorInfo(doctorId);
+      // 加载医生信息和历史消�?      final doctor = await _chatApi.getDoctorInfo(doctorId);
       final messages = await _chatApi.getMessages(doctorId);
       
       state = state.copyWith(
@@ -54,8 +53,7 @@ class ConsultationChatNotifier extends StateNotifier<ConsultationState> {
   
   void _handleWebSocketMessage(dynamic data) {
     // 处理WebSocket消息
-    // TODO: 解析并更新消息列表
-  }
+    // TODO: 解析并更新消息列�?  }
   
   Future<void> sendMessage(String text) async {
     final user = ref.read(authProvider).user;

@@ -49,7 +49,7 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
           },
         ),
         Text(
-          DateFormat('yyyy年MM月').format(_focusedDay),
+          DateFormat('yyyy年MM�?).format(_focusedDay),
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -84,7 +84,7 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
   }
 
   Widget _buildWeekdayHeaders() {
-    const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+    const weekdays = ['�?, '一', '�?, '�?, '�?, '�?, '�?];
     return Row(
       children: weekdays.map((day) {
         return Expanded(
@@ -110,8 +110,7 @@ class _ScheduleCalendarState extends State<ScheduleCalendar> {
   ) {
     final days = <Widget>[];
 
-    // 填充前面的空白
-    for (var i = 0; i < startWeekday; i++) {
+    // 填充前面的空�?    for (var i = 0; i < startWeekday; i++) {
       days.add(const Expanded(child: SizedBox()));
     }
 

@@ -279,8 +279,7 @@ class _MessageDetailScreenState extends ConsumerState<MessageDetailScreen> {
       // 处理跳转逻辑
       if (message.actionUrl!.startsWith('http')) {
         // 外部链接，使用浏览器打开
-        // 可以使用 url_launcher 包
-        ScaffoldMessenger.of(context).showSnackBar(
+        // 可以使用 url_launcher �?        ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('正在打开链接...'),
             behavior: SnackBarBehavior.floating,
@@ -298,7 +297,7 @@ class _MessageDetailScreenState extends ConsumerState<MessageDetailScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('确认删除'),
-        content: const Text('确定要删除这条消息吗？删除后无法恢复。'),
+        content: const Text('确定要删除这条消息吗？删除后无法恢复�?),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -322,7 +321,7 @@ class _MessageDetailScreenState extends ConsumerState<MessageDetailScreen> {
         if (success) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('消息已删除'),
+              content: Text('消息已删�?),
               behavior: SnackBarBehavior.floating,
             ),
           );

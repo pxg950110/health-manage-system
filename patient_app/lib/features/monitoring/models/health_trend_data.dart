@@ -1,11 +1,10 @@
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
 
 /// 健康趋势数据模型
 class HealthTrendData {
   final DateTime date;
   final double value;
-  final double? secondaryValue; // 用于血压等双值指标
-  final MetricType metricType;
+  final double? secondaryValue; // 用于血压等双值指�?  final MetricType metricType;
 
   const HealthTrendData({
     required this.date,
@@ -14,13 +13,11 @@ class HealthTrendData {
     required this.metricType,
   });
 
-  /// 获取日期显示字符串
-  String get dateLabel {
+  /// 获取日期显示字符�?  String get dateLabel {
     return '${date.month}/${date.day}';
   }
 
-  /// 获取完整日期显示字符串
-  String get fullDateLabel {
+  /// 获取完整日期显示字符�?  String get fullDateLabel {
     return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
   }
 
@@ -70,11 +67,9 @@ class HealthTrendDataSet {
     this.averageValue,
   });
 
-  /// 是否有数据
-  bool get hasData => data.isNotEmpty;
+  /// 是否有数�?  bool get hasData => data.isNotEmpty;
 
-  /// 数据点数量
-  int get length => data.length;
+  /// 数据点数�?  int get length => data.length;
 
   /// 从JSON创建
   factory HealthTrendDataSet.fromJson(Map<String, dynamic> json) {

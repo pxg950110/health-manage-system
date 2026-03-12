@@ -77,8 +77,7 @@ class ProfileApi {
     }
   }
   
-  /// 退出登录
-  Future<void> logout() async {
+  /// 退出登�?  Future<void> logout() async {
     try {
       await _dioClient.post('/auth/logout');
     } catch (e) {

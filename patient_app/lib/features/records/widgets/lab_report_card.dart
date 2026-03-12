@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/lab_report.dart';
 
-/// 检验报告卡片组件
-class LabReportCard extends StatelessWidget {
+/// 检验报告卡片组�?class LabReportCard extends StatelessWidget {
   final LabReport report;
   final VoidCallback? onTap;
   
@@ -14,8 +13,7 @@ class LabReportCard extends StatelessWidget {
   
   @override
   Widget build(BuildContext context) {
-    // 统计异常项目数
-    final abnormalCount = report.items.where((item) => item.isAbnormal).length;
+    // 统计异常项目�?    final abnormalCount = report.items.where((item) => item.isAbnormal).length;
     
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -27,8 +25,7 @@ class LabReportCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 顶部：检验项目和状态
-              Row(
+              // 顶部：检验项目和状�?              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
@@ -92,7 +89,7 @@ class LabReportCard extends StatelessWidget {
                 children: [
                   _buildInfoChip(
                     context,
-                    '共${report.items.length}项',
+                    '�?{report.items.length}�?,
                     Icons.list_alt,
                     Colors.blue,
                   ),
@@ -100,15 +97,14 @@ class LabReportCard extends StatelessWidget {
                   if (abnormalCount > 0)
                     _buildInfoChip(
                       context,
-                      '异常$abnormalCount项',
+                      '异常$abnormalCount�?,
                       Icons.warning,
                       Colors.red,
                     ),
                 ],
               ),
               
-              // 简要结论
-              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
+              // 简要结�?              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
                 const Divider(height: 16),
                 Text(
                   report.conclusion!,
@@ -127,19 +123,18 @@ class LabReportCard extends StatelessWidget {
     );
   }
   
-  /// 构建状态标签
-  Widget _buildStatusChip(BuildContext context) {
+  /// 构建状态标�?  Widget _buildStatusChip(BuildContext context) {
     Color statusColor;
     String statusText;
     
     switch (report.status) {
-      case '已完成':
+      case '已完�?:
         statusColor = Colors.green;
         break;
-      case '待审核':
+      case '待审�?:
         statusColor = Colors.orange;
         break;
-      case '进行中':
+      case '进行�?:
         statusColor = Colors.blue;
         break;
       default:

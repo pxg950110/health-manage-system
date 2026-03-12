@@ -1,8 +1,7 @@
 import 'dart:async';
-import 'package:cloudcare/features/monitoring/models/health_data.dart';
+import 'package:patient_app/features/monitoring/models/health_data.dart';
 
-/// IoT设备状态
-enum IoTDeviceStatus {
+/// IoT设备状�?enum IoTDeviceStatus {
   disconnected,
   connecting,
   connected,
@@ -13,8 +12,7 @@ enum IoTDeviceStatus {
 class IoTDevice {
   final String id;
   final String name;
-  final String type; // 血压计、血糖仪、体重秤等
-  final String? manufacturer;
+  final String type; // 血压计、血糖仪、体重秤�?  final String? manufacturer;
   final String? model;
   final IoTDeviceStatus status;
   final int? batteryLevel;
@@ -71,11 +69,9 @@ class IoTDeviceService {
   /// 设备状态流
   Stream<IoTDeviceStatus> get statusStream => _statusController.stream;
 
-  /// 健康数据流
-  Stream<HealthData> get dataStream => _dataController.stream;
+  /// 健康数据�?  Stream<HealthData> get dataStream => _dataController.stream;
 
-  /// 当前连接的设备
-  IoTDevice? _currentDevice;
+  /// 当前连接的设�?  IoTDevice? _currentDevice;
   IoTDevice? get currentDevice => _currentDevice;
 
   /// 扫描可用设备
@@ -102,8 +98,8 @@ class IoTDeviceService {
       ),
       const IoTDevice(
         id: 'ws_001',
-        name: '小米体脂秤',
-        type: '体重秤',
+        name: '小米体脂�?,
+        type: '体重�?,
         manufacturer: 'Xiaomi',
         model: 'Mi Body Composition Scale 2',
       ),
@@ -115,8 +111,7 @@ class IoTDeviceService {
     try {
       _statusController.add(IoTDeviceStatus.connecting);
       
-      // TODO: 实现实际的蓝牙连接
-      await Future.delayed(const Duration(seconds: 2));
+      // TODO: 实现实际的蓝牙连�?      await Future.delayed(const Duration(seconds: 2));
       
       // 模拟连接成功
       _statusController.add(IoTDeviceStatus.connected);
@@ -149,8 +144,7 @@ class IoTDeviceService {
     }
 
     try {
-      // TODO: 实现实际的数据同步
-      await Future.delayed(const Duration(seconds: 1));
+      // TODO: 实现实际的数据同�?      await Future.delayed(const Duration(seconds: 1));
       
       // 模拟数据
       final data = HealthData(
@@ -174,8 +168,7 @@ class IoTDeviceService {
     // TODO: 实现实时数据监听
   }
 
-  /// 停止实时数据流
-  Future<void> stopRealTimeStream() async {
+  /// 停止实时数据�?  Future<void> stopRealTimeStream() async {
     // TODO: 停止实时数据监听
   }
 
@@ -186,8 +179,7 @@ class IoTDeviceService {
   }
 }
 
-/// IoT设备协议解析器接口
-abstract class IoTProtocolParser {
+/// IoT设备协议解析器接�?abstract class IoTProtocolParser {
   /// 解析原始数据
   HealthData? parse(List<int> rawData);
   
@@ -195,8 +187,7 @@ abstract class IoTProtocolParser {
   String get deviceType;
 }
 
-/// 标准健康设备协议解析器（示例）
-class StandardHealthDeviceParser implements IoTProtocolParser {
+/// 标准健康设备协议解析器（示例�?class StandardHealthDeviceParser implements IoTProtocolParser {
   @override
   String get deviceType => 'standard';
 

@@ -25,8 +25,7 @@ class HighContrastTheme {
         outlineVariant: Colors.black54,
       ),
       
-      // 文本主题 - 增大字号以提高可读性
-      textTheme: const TextTheme(
+      // 文本主题 - 增大字号以提高可读�?      textTheme: const TextTheme(
         displayLarge: TextStyle(color: Colors.black, fontSize: 57, fontWeight: FontWeight.bold),
         displayMedium: TextStyle(color: Colors.black, fontSize: 45, fontWeight: FontWeight.bold),
         displaySmall: TextStyle(color: Colors.black, fontSize: 36, fontWeight: FontWeight.bold),
@@ -44,8 +43,7 @@ class HighContrastTheme {
         labelSmall: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.w500),
       ),
 
-      // 应用栏主题
-      appBarTheme: const AppBarTheme(
+      // 应用栏主�?      appBarTheme: const AppBarTheme(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         elevation: 0,
@@ -100,8 +98,7 @@ class HighContrastTheme {
         ),
       ),
 
-      // 输入框主题
-      inputDecorationTheme: const InputDecorationTheme(
+      // 输入框主�?      inputDecorationTheme: const InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
@@ -123,8 +120,7 @@ class HighContrastTheme {
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       ),
 
-      // 分割线主题
-      dividerTheme: const DividerThemeData(
+      // 分割线主�?      dividerTheme: const DividerThemeData(
         color: Colors.black,
         thickness: 2,
       ),
@@ -142,8 +138,7 @@ class HighContrastTheme {
         shape: CircleBorder(),
       ),
 
-      // 底部导航栏主题
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      // 底部导航栏主�?      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: Colors.white,
         selectedItemColor: Colors.black,
         unselectedItemColor: Colors.black54,
@@ -151,8 +146,7 @@ class HighContrastTheme {
         elevation: 0,
       ),
 
-      // 开关主题
-      switchTheme: SwitchThemeData(
+      // 开关主�?      switchTheme: SwitchThemeData(
         thumbColor: MaterialStateProperty.resolveWith((states) {
           if (states.contains(MaterialState.selected)) {
             return Colors.black;
@@ -179,8 +173,7 @@ class HighContrastTheme {
         side: const BorderSide(color: Colors.black, width: 2),
       ),
 
-      // 单选按钮主题
-      radioTheme: RadioThemeData(
+      // 单选按钮主�?      radioTheme: RadioThemeData(
         fillColor: MaterialStateProperty.resolveWith((states) {
           if (states.contains(MaterialState.selected)) {
             return Colors.black;
@@ -199,8 +192,7 @@ class HighContrastTheme {
         valueIndicatorTextStyle: TextStyle(color: Colors.white),
       ),
 
-      // 进度指示器主题
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      // 进度指示器主�?      progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: Colors.black,
         linearTrackColor: Colors.black26,
         circularTrackColor: Colors.black26,
@@ -246,8 +238,7 @@ class HighContrastTheme {
         labelSmall: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w500),
       ),
 
-      // 应用栏主题
-      appBarTheme: const AppBarTheme(
+      // 应用栏主�?      appBarTheme: const AppBarTheme(
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
@@ -302,8 +293,7 @@ class HighContrastTheme {
         ),
       ),
 
-      // 输入框主题
-      inputDecorationTheme: const InputDecorationTheme(
+      // 输入框主�?      inputDecorationTheme: const InputDecorationTheme(
         filled: true,
         fillColor: Colors.black,
         border: OutlineInputBorder(
@@ -325,8 +315,7 @@ class HighContrastTheme {
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       ),
 
-      // 分割线主题
-      dividerTheme: const DividerThemeData(
+      // 分割线主�?      dividerTheme: const DividerThemeData(
         color: Colors.white,
         thickness: 2,
       ),
@@ -344,8 +333,7 @@ class HighContrastTheme {
         shape: CircleBorder(),
       ),
 
-      // 底部导航栏主题
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+      // 底部导航栏主�?      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: Colors.black,
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white54,
@@ -353,8 +341,7 @@ class HighContrastTheme {
         elevation: 0,
       ),
 
-      // 开关主题
-      switchTheme: SwitchThemeData(
+      // 开关主�?      switchTheme: SwitchThemeData(
         thumbColor: MaterialStateProperty.resolveWith((states) {
           if (states.contains(MaterialState.selected)) {
             return Colors.white;
@@ -381,8 +368,7 @@ class HighContrastTheme {
         side: const BorderSide(color: Colors.white, width: 2),
       ),
 
-      // 单选按钮主题
-      radioTheme: RadioThemeData(
+      // 单选按钮主�?      radioTheme: RadioThemeData(
         fillColor: MaterialStateProperty.resolveWith((states) {
           if (states.contains(MaterialState.selected)) {
             return Colors.white;
@@ -401,8 +387,7 @@ class HighContrastTheme {
         valueIndicatorTextStyle: TextStyle(color: Colors.black),
       ),
 
-      // 进度指示器主题
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      // 进度指示器主�?      progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: Colors.white,
         linearTrackColor: Colors.white24,
         circularTrackColor: Colors.white24,

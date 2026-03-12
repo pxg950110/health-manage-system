@@ -195,7 +195,7 @@ const Map<String, String> enUS = {
   
   // ==================== Language Settings ====================
   'language_title': 'Language Settings',
-  'language_chinese': '简体中文',
+  'language_chinese': '简体中�?,
   'language_chinese_subtitle': 'Chinese (Simplified)',
   'language_english': 'English',
   'language_english_subtitle': 'English (US)',

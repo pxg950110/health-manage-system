@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/message.dart';
 
-/// 消息列表项组件
-class MessageTile extends StatelessWidget {
+/// 消息列表项组�?class MessageTile extends StatelessWidget {
   final Message message;
   final VoidCallback onTap;
   final VoidCallback? onDelete;
@@ -49,8 +48,7 @@ class MessageTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // 标题和未读标记
-                    Row(
+                    // 标题和未读标�?                    Row(
                       children: [
                         Expanded(
                           child: Text(

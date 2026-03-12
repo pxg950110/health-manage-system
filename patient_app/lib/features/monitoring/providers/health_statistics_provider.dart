@@ -1,21 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/models/health_statistics.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/core/network/api/health_statistics_api.dart';
+import 'package:patient_app/features/monitoring/models/health_statistics.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/core/network/api/health_statistics_api.dart';
 
 /// 统计时间范围
 enum StatisticsRange {
-  week(7, '7天'),
-  month(30, '30天'),
-  quarter(90, '90天');
+  week(7, '7�?),
+  month(30, '30�?),
+  quarter(90, '90�?);
 
   final int days;
   final String label;
   const StatisticsRange(this.days, this.label);
 }
 
-/// 健康统计数据状态
-class HealthStatisticsState {
+/// 健康统计数据状�?class HealthStatisticsState {
   final Map<String, HealthStatistics> statistics;
   final BloodPressureStatistics? bloodPressureStats;
   final StatisticsRange selectedRange;
@@ -55,8 +54,7 @@ class HealthStatisticsNotifier extends StateNotifier<HealthStatisticsState> {
     loadAllStatistics();
   }
 
-  /// 加载所有统计数据
-  Future<void> loadAllStatistics() async {
+  /// 加载所有统计数�?  Future<void> loadAllStatistics() async {
     state = state.copyWith(isLoading: true, error: null);
     
     try {
@@ -74,8 +72,7 @@ class HealthStatisticsNotifier extends StateNotifier<HealthStatisticsState> {
         statistics[type.name] = stats;
       }
       
-      // 加载血压专项统计
-      final bpStats = await _api.getBloodPressureStatistics(days: days);
+      // 加载血压专项统�?      final bpStats = await _api.getBloodPressureStatistics(days: days);
       
       state = state.copyWith(
         statistics: statistics,

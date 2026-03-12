@@ -2,8 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-/// Dio Client 类
-class DioClient {
+/// Dio Client �?class DioClient {
   final Dio _dio;
   
   DioClient({Dio? dio}) : _dio = dio ?? _createDefaultDio();
@@ -72,10 +71,8 @@ final dioClientProvider = Provider<Dio>((ref) {
     ),
   );
 
-  // 添加拦截器
-  dio.interceptors.addAll([
-    // 认证拦截器
-    InterceptorsWrapper(
+  // 添加拦截�?  dio.interceptors.addAll([
+    // 认证拦截�?    InterceptorsWrapper(
       onRequest: (options, handler) async {
         // 从安全存储中获取 token
         const storage = FlutterSecureStorage();
@@ -88,16 +85,14 @@ final dioClientProvider = Provider<Dio>((ref) {
         return handler.next(options);
       },
       onError: (error, handler) async {
-        // 处理 401 未授权错误
-        if (error.response?.statusCode == 401) {
+        // 处理 401 未授权错�?        if (error.response?.statusCode == 401) {
           // TODO: 刷新 token 或跳转到登录页面
         }
         return handler.next(error);
       },
     ),
     
-    // 日志拦截器（仅在调试模式）
-    LogInterceptor(
+    // 日志拦截器（仅在调试模式�?    LogInterceptor(
       requestBody: true,
       responseBody: true,
       error: true,

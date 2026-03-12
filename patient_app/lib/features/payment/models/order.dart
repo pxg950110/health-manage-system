@@ -10,14 +10,12 @@ class Order extends Equatable {
   final String productImage;       // 商品图片
   final String? productDesc;       // 商品描述
   final double amount;             // 订单金额
-  final OrderStatus status;        // 订单状态
-  final PaymentMethod? paymentMethod;  // 支付方式
+  final OrderStatus status;        // 订单状�?  final PaymentMethod? paymentMethod;  // 支付方式
   final DateTime createdAt;        // 创建时间
   final DateTime? paidAt;         // 支付时间
   final DateTime? expiredAt;      // 过期时间
   final String? remark;            // 备注
-  final String? transactionId;    // 交易流水号
-
+  final String? transactionId;    // 交易流水�?
   const Order({
     required this.id,
     required this.productId,
@@ -34,8 +32,7 @@ class Order extends Equatable {
     this.transactionId,
   });
 
-  /// 获取状态文本
-  String get statusText => status.text;
+  /// 获取状态文�?  String get statusText => status.text;
 
   /// 获取支付方式文本
   String get paymentMethodText =>

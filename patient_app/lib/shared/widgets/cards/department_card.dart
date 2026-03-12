@@ -72,7 +72,7 @@ class DepartmentCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '${department.doctorCount}位医生',
+                          '${department.doctorCount}位医�?,
                           style: const TextStyle(fontSize: 14),
                         ),
                       ],

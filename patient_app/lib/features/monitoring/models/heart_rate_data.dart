@@ -1,13 +1,11 @@
 /// 心率数据模型
 class HeartRateData {
   final String id;
-  final int value; // 心率值 (bpm)
+  final int value; // 心率�?(bpm)
   final DateTime recordedAt;
   final String? activityState; // 静息/运动/睡眠
   final int? restingHeartRate; // 静息心率
-  final int? maxHeartRate; // 最大心率
-  final int? minHeartRate; // 最小心率
-  final String? note;
+  final int? maxHeartRate; // 最大心�?  final int? minHeartRate; // 最小心�?  final String? note;
   final String trend; // 'up', 'down', 'stable'
 
   const HeartRateData({
@@ -22,13 +20,11 @@ class HeartRateData {
     this.trend = 'stable',
   });
 
-  /// 是否正常（静息状态60-100）
-  bool get isNormal {
+  /// 是否正常（静息状�?0-100�?  bool get isNormal {
     if (activityState == '静息') {
       return value >= 60 && value <= 100;
     }
-    // 运动状态下心率会升高，根据年龄计算最大心率
-    return value > 0 && value <= 220;
+    // 运动状态下心率会升高，根据年龄计算最大心�?    return value > 0 && value <= 220;
   }
 
   /// 是否偏高
@@ -47,15 +43,13 @@ class HeartRateData {
     return false;
   }
 
-  /// 获取状态描述
-  String get statusDescription {
+  /// 获取状态描�?  String get statusDescription {
     if (isHigh) return '偏高';
     if (isLow) return '偏低';
     return '正常';
   }
 
-  /// 格式化显示值
-  String get displayValue => value.toString();
+  /// 格式化显示�?  String get displayValue => value.toString();
 
   /// 从JSON创建
   factory HeartRateData.fromJson(Map<String, dynamic> json) {
@@ -87,8 +81,7 @@ class HeartRateData {
     };
   }
 
-  /// 复制并修改
-  HeartRateData copyWith({
+  /// 复制并修�?  HeartRateData copyWith({
     String? id,
     int? value,
     DateTime? recordedAt,

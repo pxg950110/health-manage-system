@@ -11,7 +11,7 @@ class PrivacyScreen extends StatelessWidget {
       ),
       body: ListView(
         children: [
-          _buildSection('个人信息可见性'),
+          _buildSection('个人信息可见�?),
           SwitchListTile(
             secondary: const Icon(Icons.person),
             title: const Text('公开个人资料'),
@@ -31,7 +31,7 @@ class PrivacyScreen extends StatelessWidget {
           ),
           SwitchListTile(
             secondary: const Icon(Icons.phone),
-            title: const Text('显示手机号'),
+            title: const Text('显示手机�?),
             value: false,
             onChanged: (value) {
               // TODO: 更新设置
@@ -61,7 +61,7 @@ class PrivacyScreen extends StatelessWidget {
           SwitchListTile(
             secondary: const Icon(Icons.history),
             title: const Text('保存历史记录'),
-            subtitle: const Text('保存您的问诊和用药记录'),
+            subtitle: const Text('保存您的问诊和用药记�?),
             value: true,
             onChanged: (value) {
               // TODO: 更新设置
@@ -82,8 +82,8 @@ class PrivacyScreen extends StatelessWidget {
           _buildSection('通讯权限'),
           SwitchListTile(
             secondary: const Icon(Icons.contacts),
-            title: const Text('访问通讯录'),
-            subtitle: const Text('允许应用访问您的通讯录'),
+            title: const Text('访问通讯�?),
+            subtitle: const Text('允许应用访问您的通讯�?),
             value: false,
             onChanged: (value) {
               // TODO: 更新设置
@@ -123,7 +123,7 @@ class PrivacyScreen extends StatelessWidget {
           SwitchListTile(
             secondary: const Icon(Icons.bug_report),
             title: const Text('错误报告'),
-            subtitle: const Text('自动发送错误报告帮助我们改进应用'),
+            subtitle: const Text('自动发送错误报告帮助我们改进应�?),
             value: true,
             onChanged: (value) {
               // TODO: 更新设置
@@ -186,14 +186,14 @@ class PrivacyScreen extends StatelessWidget {
           children: [
             Text('我们将为您生成一个包含以下数据的数据包：'),
             SizedBox(height: 16),
-            Text('• 个人信息'),
-            Text('• 健康档案'),
-            Text('• 问诊记录'),
-            Text('• 用药记录'),
-            Text('• 健康数据'),
+            Text('�?个人信息'),
+            Text('�?健康档案'),
+            Text('�?问诊记录'),
+            Text('�?用药记录'),
+            Text('�?健康数据'),
             SizedBox(height: 16),
             Text(
-              '数据将在24小时内生成，并通过邮件发送给您。',
+              '数据将在24小时内生成，并通过邮件发送给您�?,
               style: TextStyle(color: Colors.grey),
             ),
           ],
@@ -207,7 +207,7 @@ class PrivacyScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('数据导出请求已提交，请查收邮件')),
+                const SnackBar(content: Text('数据导出请求已提交，请查收邮�?)),
               );
             },
             child: const Text('确定'),
@@ -229,7 +229,7 @@ class PrivacyScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              '警告：此操作不可恢复！',
+              '警告：此操作不可恢复�?,
               style: TextStyle(
                 color: Colors.red,
                 fontWeight: FontWeight.bold,
@@ -238,16 +238,16 @@ class PrivacyScreen extends StatelessWidget {
             const SizedBox(height: 16),
             const Text('删除账号将：'),
             const SizedBox(height: 8),
-            const Text('• 删除您的所有个人信息'),
-            const Text('• 删除您的健康档案'),
-            const Text('• 删除您的问诊记录'),
-            const Text('• 删除您的用药记录'),
+            const Text('�?删除您的所有个人信�?),
+            const Text('�?删除您的健康档案'),
+            const Text('�?删除您的问诊记录'),
+            const Text('�?删除您的用药记录'),
             const SizedBox(height: 16),
             TextField(
               controller: passwordController,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: '请输入密码确认',
+                labelText: '请输入密码确�?,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -279,8 +279,8 @@ class PrivacyScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('最后确认'),
-        content: const Text('您确定要删除账号吗？此操作无法撤销。'),
+        title: const Text('最后确�?),
+        content: const Text('您确定要删除账号吗？此操作无法撤销�?),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -291,7 +291,7 @@ class PrivacyScreen extends StatelessWidget {
               Navigator.pop(context);
               // TODO: 执行删除账号操作
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('账号删除请求已提交')),
+                const SnackBar(content: Text('账号删除请求已提�?)),
               );
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),

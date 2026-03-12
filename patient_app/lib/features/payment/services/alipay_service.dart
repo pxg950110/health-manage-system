@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 
-/// 支付宝服务
-class AlipayService {
+/// 支付宝服�?class AlipayService {
   static final AlipayService _instance = AlipayService._internal();
 
   factory AlipayService() => _instance;
@@ -26,13 +25,12 @@ class AlipayService {
     }
   }
 
-  /// 发起支付宝支付
-  Future<bool> pay({
+  /// 发起支付宝支�?  Future<bool> pay({
     required String orderInfo,
   }) async {
     try {
       if (!_isInitialized) {
-        debugPrint('支付宝未初始化');
+        debugPrint('支付宝未初始�?);
         return false;
       }
 
@@ -41,12 +39,11 @@ class AlipayService {
 
       debugPrint('支付宝支付发起成功，订单信息: $orderInfo');
 
-      // 模拟支付成功（实际项目中应该监听支付结果）
-      await Future.delayed(const Duration(seconds: 2));
+      // 模拟支付成功（实际项目中应该监听支付结果�?      await Future.delayed(const Duration(seconds: 2));
 
       return true;
     } catch (e) {
-      debugPrint('支付宝支付失败: $e');
+      debugPrint('支付宝支付失�? $e');
       return false;
     }
   }

@@ -62,7 +62,7 @@ class AboutScreen extends StatelessWidget {
           ),
           _buildInfoTile(
             icon: Icons.star_outline,
-            title: '给我们评分',
+            title: '给我们评�?,
             onTap: () {
               _openAppStore();
             },
@@ -112,7 +112,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '为您的健康保驾护航',
+                  '为您的健康保驾护�?,
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey.shade600,
@@ -155,7 +155,7 @@ class AboutScreen extends StatelessWidget {
               ),
               SizedBox(height: 16),
               _FeatureItem(title: '预约挂号', desc: '在线预约医院挂号'),
-              _FeatureItem(title: '在线问诊', desc: '与医生进行远程咨询'),
+              _FeatureItem(title: '在线问诊', desc: '与医生进行远程咨�?),
               _FeatureItem(title: '健康档案', desc: '管理个人健康记录'),
               _FeatureItem(title: '健康监测', desc: '实时监测健康数据'),
               _FeatureItem(title: '用药提醒', desc: '智能用药提醒服务'),
@@ -166,7 +166,7 @@ class AboutScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('知道了'),
+            child: const Text('知道�?),
           ),
         ],
       ),
@@ -183,8 +183,7 @@ class AboutScreen extends StatelessWidget {
   
   Future<void> _shareApp() async {
     // TODO: 实现应用分享功能
-    // 可以使用 share_plus 包
-  }
+    // 可以使用 share_plus �?  }
   
   void _showFeedbackDialog(BuildContext context) {
     final controller = TextEditingController();
@@ -211,7 +210,7 @@ class AboutScreen extends StatelessWidget {
               // TODO: 提交反馈
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('感谢您的反馈！')),
+                const SnackBar(content: Text('感谢您的反馈�?)),
               );
             },
             child: const Text('提交'),
@@ -254,7 +253,7 @@ class _FeatureItem extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('• ', style: TextStyle(fontWeight: FontWeight.bold)),
+          const Text('�?', style: TextStyle(fontWeight: FontWeight.bold)),
           Expanded(
             child: RichText(
               text: TextSpan(
@@ -264,7 +263,7 @@ class _FeatureItem extends StatelessWidget {
                     text: title,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  const TextSpan(text: '：'),
+                  const TextSpan(text: '�?),
                   TextSpan(text: desc),
                 ],
               ),

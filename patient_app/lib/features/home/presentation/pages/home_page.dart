@@ -154,7 +154,7 @@ class ProfileTab extends StatelessWidget {
       body: ListView(
         children: [
           const UserAccountsDrawerHeader(
-            accountName: Text('用户名'),
+            accountName: Text('用户�?),
             accountEmail: Text('138****8888'),
             currentAccountPicture: CircleAvatar(
               child: Icon(Icons.person, size: 40),
@@ -186,7 +186,7 @@ class ProfileTab extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.help),
-            title: const Text('帮助与反馈'),
+            title: const Text('帮助与反�?),
             trailing: const Icon(Icons.chevron_right),
             onTap: () {},
           ),

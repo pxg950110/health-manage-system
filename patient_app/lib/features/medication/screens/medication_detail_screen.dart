@@ -28,7 +28,7 @@ class MedicationDetailScreen extends ConsumerWidget {
       body: medicationAsync.when(
         data: (medication) {
           if (medication == null) {
-            return const Center(child: Text('未找到用药提醒'));
+            return const Center(child: Text('未找到用药提�?));
           }
           return _buildDetailBody(context, ref, medication);
         },
@@ -60,8 +60,7 @@ class MedicationDetailScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 状态卡片
-          _buildStatusCard(medication),
+          // 状态卡�?          _buildStatusCard(medication),
           const SizedBox(height: 24),
 
           // 基本信息
@@ -128,7 +127,7 @@ class MedicationDetailScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  isActive ? '提醒已启用' : '提醒已停用',
+                  isActive ? '提醒已启�? : '提醒已停�?,
                   style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
@@ -162,7 +161,7 @@ class MedicationDetailScreen extends ConsumerWidget {
             _buildInfoRow('频率', medication.frequencyText),
             const Divider(),
             _buildInfoRow(
-                '开始日期',
+                '开始日�?,
                 '${medication.startDate.year}-${medication.startDate.month.toString().padLeft(2, '0')}-${medication.startDate.day.toString().padLeft(2, '0')}'),
             if (medication.endDate != null) ...[
               const Divider(),
@@ -361,7 +360,7 @@ class MedicationDetailScreen extends ConsumerWidget {
           Icon(Icons.check_circle, color: Colors.green, size: 32),
           SizedBox(width: 12),
           Text(
-            '今日已打卡',
+            '今日已打�?,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,

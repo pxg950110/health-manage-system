@@ -19,8 +19,7 @@ class _SplashPageState extends State<SplashPage> {
     await Future.delayed(const Duration(seconds: 2));
     
     if (mounted) {
-      // TODO: 检查登录状态
-      const isLoggedIn = false;
+      // TODO: 检查登录状�?      const isLoggedIn = false;
       if (isLoggedIn) {
         context.go('/home');
       } else {

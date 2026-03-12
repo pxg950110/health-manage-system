@@ -49,12 +49,11 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
               const Spacer(flex: 2),
-              // 手机号输入
-              TextField(
+              // 手机号输�?              TextField(
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
                 decoration: const InputDecoration(
-                  labelText: '手机号',
+                  labelText: '手机�?,
                   prefixIcon: Icon(Icons.phone),
                 ),
               ),
@@ -109,7 +108,7 @@ class _LoginPageState extends State<LoginPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('还没有账号?'),
+                  const Text('还没有账�?'),
                   TextButton(
                     onPressed: () {
                       // TODO: 跳转注册

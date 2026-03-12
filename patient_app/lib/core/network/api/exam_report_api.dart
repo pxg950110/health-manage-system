@@ -8,8 +8,7 @@ class ExamReportApi {
   ExamReportApi({DioClient? dioClient})
       : _dioClient = dioClient ?? DioClient();
   
-  /// 获取检查报告列表
-  Future<List<ExamReport>> getExamReports({
+  /// 获取检查报告列�?  Future<List<ExamReport>> getExamReports({
     String? examName,
     String? status,
     int? page,
@@ -34,8 +33,7 @@ class ExamReportApi {
     }
   }
   
-  /// 获取检查报告详情
-  Future<ExamReport> getExamReportById(String reportId) async {
+  /// 获取检查报告详�?  Future<ExamReport> getExamReportById(String reportId) async {
     try {
       final response = await _dioClient.get('/patient/exam-reports/$reportId');
       return ExamReport.fromJson(response.data);
@@ -44,8 +42,7 @@ class ExamReportApi {
     }
   }
   
-  /// 下载检查报告
-  Future<String> downloadExamReport(String reportId) async {
+  /// 下载检查报�?  Future<String> downloadExamReport(String reportId) async {
     try {
       final response = await _dioClient.get(
         '/patient/exam-reports/$reportId/download',
@@ -56,8 +53,7 @@ class ExamReportApi {
     }
   }
   
-  /// 获取检查报告影像图片
-  Future<List<String>> getExamReportImages(String reportId) async {
+  /// 获取检查报告影像图�?  Future<List<String>> getExamReportImages(String reportId) async {
     try {
       final response = await _dioClient.get(
         '/patient/exam-reports/$reportId/images',

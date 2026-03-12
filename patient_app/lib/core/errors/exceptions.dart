@@ -6,15 +6,15 @@ class NetworkException implements Exception {
 class ServerException implements Exception {
   final int? code;
   final String message;
-  ServerException([this.code, this.message = '服务器错误']);
+  ServerException([this.code, this.message = '服务器错�?]);
 }
 class UnauthorizedException implements Exception {
   final String message;
-  UnauthorizedException([this.message = '未授权']);
+  UnauthorizedException([this.message = '未授�?]);
 }
 class NotFoundException implements Exception {
   final String message;
-  NotFoundException([this.message = '资源不存在']);
+  NotFoundException([this.message = '资源不存�?]);
 }
 class ValidationException implements Exception {
   final String message;

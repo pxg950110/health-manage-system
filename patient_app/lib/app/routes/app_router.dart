@@ -3,8 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:patient_app/features/splash/presentation/pages/splash_page.dart';
 import 'package:patient_app/features/auth/presentation/pages/login_page.dart';
 import 'package:patient_app/features/home/presentation/pages/home_page.dart';
-// Sprint 2 - 新首页
-import 'package:patient_app/features/home/screens/home_screen.dart';
+// Sprint 2 - 新首�?import 'package:patient_app/features/home/screens/home_screen.dart';
 // Sprint 8 - 消息中心
 import 'package:patient_app/features/message/screens/message_center_screen.dart';
 import 'package:patient_app/features/message/screens/system_message_screen.dart';
@@ -154,7 +153,7 @@ class AppRouter {
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(
-        child: Text('页面不存在: ${state.error}'),
+        child: Text('页面不存�? ${state.error}'),
       ),
     ),
   );

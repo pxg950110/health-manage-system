@@ -3,13 +3,11 @@ import 'package:patient_app/core/network/api/api_client.dart';
 import 'package:patient_app/core/network/api/message_api.dart';
 import '../models/message.dart';
 
-/// 消息API提供者
-final messageApiProvider = Provider<MessageApi>((ref) {
+/// 消息API提供�?final messageApiProvider = Provider<MessageApi>((ref) {
   return MessageApi(ApiClient.dio);
 });
 
-/// 消息列表状态
-class MessageListState {
+/// 消息列表状�?class MessageListState {
   final List<Message> messages;
   final bool isLoading;
   final String? error;
@@ -129,8 +127,7 @@ class MessageListNotifier extends StateNotifier<MessageListState> {
     }
   }
 
-  /// 标记为已读
-  Future<bool> markAsRead(String messageId) async {
+  /// 标记为已�?  Future<bool> markAsRead(String messageId) async {
     try {
       final response = await _api.markAsRead(messageId);
       state = state.copyWith(
@@ -145,8 +142,7 @@ class MessageListNotifier extends StateNotifier<MessageListState> {
     }
   }
 
-  /// 全部标记为已读
-  Future<bool> markAllAsRead({MessageType? type}) async {
+  /// 全部标记为已�?  Future<bool> markAllAsRead({MessageType? type}) async {
     try {
       await _api.markAllAsRead(type?.name);
       state = state.copyWith(

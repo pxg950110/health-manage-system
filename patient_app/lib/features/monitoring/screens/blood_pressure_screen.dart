@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/providers/health_data_provider.dart';
-import 'package:cloudcare/features/monitoring/providers/health_statistics_provider.dart';
-import 'package:cloudcare/features/monitoring/widgets/data_input_form.dart';
-import 'package:cloudcare/features/monitoring/widgets/health_trend_chart.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/features/monitoring/screens/health_statistics_screen.dart';
+import 'package:patient_app/features/monitoring/providers/health_data_provider.dart';
+import 'package:patient_app/features/monitoring/providers/health_statistics_provider.dart';
+import 'package:patient_app/features/monitoring/widgets/data_input_form.dart';
+import 'package:patient_app/features/monitoring/widgets/health_trend_chart.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/screens/health_statistics_screen.dart';
 
-/// 血压记录页面
-class BloodPressureScreen extends ConsumerStatefulWidget {
+/// 血压记录页�?class BloodPressureScreen extends ConsumerStatefulWidget {
   const BloodPressureScreen({super.key});
 
   @override
@@ -40,7 +39,7 @@ class _BloodPressureScreenState extends ConsumerState<BloodPressureScreen> {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('血压记录'),
+          title: const Text('血压记�?),
           bottom: const TabBar(
             tabs: [
               Tab(text: '记录'),
@@ -70,8 +69,7 @@ class _BloodPressureScreenState extends ConsumerState<BloodPressureScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 快速输入卡片
-          Card(
+          // 快速输入卡�?          Card(
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -83,19 +81,18 @@ class _BloodPressureScreenState extends ConsumerState<BloodPressureScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '血压值',
+                    '血压�?,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                   ),
                   const SizedBox(height: 20),
                   
-                  // 收缩压/舒张压输入
-                  Row(
+                  // 收缩�?舒张压输�?                  Row(
                     children: [
                       Expanded(
                         child: _NumberInput(
-                          label: '收缩压',
+                          label: '收缩�?,
                           controller: _systolicController,
                           unit: 'mmHg',
                           color: Colors.red,
@@ -113,7 +110,7 @@ class _BloodPressureScreenState extends ConsumerState<BloodPressureScreen> {
                       ),
                       Expanded(
                         child: _NumberInput(
-                          label: '舒张压',
+                          label: '舒张�?,
                           controller: _diastolicController,
                           unit: 'mmHg',
                           color: Colors.blue,
@@ -224,7 +221,7 @@ class _BloodPressureScreenState extends ConsumerState<BloodPressureScreen> {
                     controller: _noteController,
                     maxLines: 2,
                     decoration: InputDecoration(
-                      hintText: '例如：运动后、服药后等',
+                      hintText: '例如：运动后、服药后�?,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -287,7 +284,7 @@ class _BloodPressureScreenState extends ConsumerState<BloodPressureScreen> {
     
     if (systolic == null || diastolic == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请输入血压值')),
+        const SnackBar(content: Text('请输入血压�?)),
       );
       return;
     }

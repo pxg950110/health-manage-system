@@ -15,15 +15,12 @@ class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
   
-  /// 本地化代理
-  static const LocalizationsDelegate<AppLocalizations> delegate =
+  /// 本地化代�?  static const LocalizationsDelegate<AppLocalizations> delegate =
       _AppLocalizationsDelegate();
   
   /// 获取翻译文本
   /// 
-  /// [key] - 翻译键
-  /// 返回对应语言的翻译文本，如果找不到则返回键本身
-  String translate(String key) {
+  /// [key] - 翻译�?  /// 返回对应语言的翻译文本，如果找不到则返回键本�?  String translate(String key) {
     return _localizedValues[locale.languageCode]?[key] ?? key;
   }
   
@@ -51,8 +48,7 @@ class AppLocalizations {
   }
 }
 
-/// AppLocalizations的本地化代理类
-class _AppLocalizationsDelegate
+/// AppLocalizations的本地化代理�?class _AppLocalizationsDelegate
     extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
   

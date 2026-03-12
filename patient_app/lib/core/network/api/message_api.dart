@@ -65,16 +65,13 @@ abstract class MessageApi {
   @GET('/api/v1/messages/stats')
   Future<MessageCategoryStats> getCategoryStats();
 
-  /// 标记消息为已读
-  @PUT('/api/v1/messages/{id}/read')
+  /// 标记消息为已�?  @PUT('/api/v1/messages/{id}/read')
   Future<MessageResponse> markAsRead(@Path('id') String messageId);
 
-  /// 批量标记为已读
-  @PUT('/api/v1/messages/batch-read')
+  /// 批量标记为已�?  @PUT('/api/v1/messages/batch-read')
   Future<void> batchMarkAsRead(@Body() List<String> messageIds);
 
-  /// 全部标记为已读
-  @PUT('/api/v1/messages/read-all')
+  /// 全部标记为已�?  @PUT('/api/v1/messages/read-all')
   Future<void> markAllAsRead(@Query('type') String? type);
 
   /// 删除消息

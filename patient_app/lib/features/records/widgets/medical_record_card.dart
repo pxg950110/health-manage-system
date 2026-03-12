@@ -41,8 +41,7 @@ class MedicalRecordCard extends StatelessWidget {
               
               const SizedBox(height: 12),
               
-              // 科室和医生
-              Row(
+              // 科室和医�?              Row(
                 children: [
                   Icon(
                     Icons.local_hospital,
@@ -108,7 +107,7 @@ class MedicalRecordCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '诊断：',
+                      '诊断�?,
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.grey.shade600,
@@ -116,7 +115,7 @@ class MedicalRecordCard extends StatelessWidget {
                     ),
                     Expanded(
                       child: Text(
-                        record.diagnoses.join('、'),
+                        record.diagnoses.join('�?),
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -141,7 +140,7 @@ class MedicalRecordCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      '有处方',
+                      '有处�?,
                       style: TextStyle(
                         fontSize: 12,
                         color: Theme.of(context).colorScheme.secondary,

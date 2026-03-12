@@ -82,7 +82,7 @@ class MedicationNotificationService {
       await _notifications.zonedSchedule(
         _generateNotificationId(medication.id, time.hour, time.minute),
         '用药提醒',
-        '该服用 ${medication.name} 了，剂量：${medication.dosage}',
+        '该服�?${medication.name} 了，剂量�?{medication.dosage}',
         scheduledDate,
         _buildNotificationDetails(),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
@@ -102,13 +102,11 @@ class MedicationNotificationService {
     }
   }
 
-  /// 取消所有用药提醒
-  Future<void> cancelAllReminders() async {
+  /// 取消所有用药提�?  Future<void> cancelAllReminders() async {
     await _notifications.cancelAll();
   }
 
-  /// 发送即时通知（测试用）
-  Future<void> showInstantNotification({
+  /// 发送即时通知（测试用�?  Future<void> showInstantNotification({
     required String title,
     required String body,
     String? payload,

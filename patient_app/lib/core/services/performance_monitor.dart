@@ -5,9 +5,7 @@ import 'package:flutter/scheduler.dart';
 
 /// 性能监控服务
 /// 
-/// 提供性能追踪、帧率监控和性能报告功能，
-/// 帮助开发者发现和解决性能问题。
-class PerformanceMonitor {
+/// 提供性能追踪、帧率监控和性能报告功能�?/// 帮助开发者发现和解决性能问题�?class PerformanceMonitor {
   static final PerformanceMonitor _instance = PerformanceMonitor._internal();
   factory PerformanceMonitor() => _instance;
   PerformanceMonitor._internal();
@@ -22,8 +20,7 @@ class PerformanceMonitor {
   /// 帧率回调
   final List<void Function(double fps)> _fpsCallbacks = [];
 
-  /// 慢帧阈值（毫秒）
-  static const double _slowFrameThreshold = 16.67; // 60fps
+  /// 慢帧阈值（毫秒�?  static const double _slowFrameThreshold = 16.67; // 60fps
 
   /// 是否正在监控
   bool _isMonitoring = false;
@@ -31,8 +28,7 @@ class PerformanceMonitor {
   /// 监控间隔
   Duration _monitorInterval = const Duration(seconds: 1);
 
-  /// 计时器
-  Timer? _monitorTimer;
+  /// 计时�?  Timer? _monitorTimer;
 
   /// 开始性能追踪
   /// 
@@ -91,8 +87,7 @@ class PerformanceMonitor {
     }
   }
 
-  /// 开始帧率监控
-  void startFrameRateMonitoring() {
+  /// 开始帧率监�?  void startFrameRateMonitoring() {
     if (_isMonitoring) return;
     _isMonitoring = true;
 
@@ -107,12 +102,10 @@ class PerformanceMonitor {
     _monitorTimer = null;
   }
 
-  /// 帧回调
-  void _onFrame(Duration timestamp) {
+  /// 帧回�?  void _onFrame(Duration timestamp) {
     if (!_isMonitoring) return;
 
-    // 记录帧信息
-    if (_frameHistory.isNotEmpty) {
+    // 记录帧信�?    if (_frameHistory.isNotEmpty) {
       final lastFrame = _frameHistory.last;
       final frameTime = timestamp - lastFrame.timestamp;
       final fps = 1000000 / frameTime.inMicroseconds; // 微秒转fps
@@ -146,16 +139,14 @@ class PerformanceMonitor {
     SchedulerBinding.instance.addPersistentFrameCallback(_onFrame);
   }
 
-  /// 开始定期报告
-  void _startPeriodicReport() {
+  /// 开始定期报�?  void _startPeriodicReport() {
     _monitorTimer?.cancel();
     _monitorTimer = Timer.periodic(_monitorInterval, (_) {
       _reportFrameStats();
     });
   }
 
-  /// 报告帧统计
-  void _reportFrameStats() {
+  /// 报告帧统�?  void _reportFrameStats() {
     if (_frameHistory.isEmpty) return;
 
     final stats = getFrameStats();
@@ -182,8 +173,7 @@ class PerformanceMonitor {
     }
 
     final fpsList = _frameHistory
-        .skip(1) // 跳过第一帧（没有fps数据）
-        .map((f) => f.fps)
+        .skip(1) // 跳过第一帧（没有fps数据�?        .map((f) => f.fps)
         .toList();
 
     if (fpsList.isEmpty) {
@@ -280,13 +270,11 @@ class PerformanceMonitor {
     _frameHistory.clear();
   }
 
-  /// 获取时间戳（微秒）
-  int _getTimestamp() {
+  /// 获取时间戳（微秒�?  int _getTimestamp() {
     return DateTime.now().microsecondsSinceEpoch;
   }
 
-  /// 记录自定义指标
-  void recordMetric(String name, num value, {String? unit}) {
+  /// 记录自定义指�?  void recordMetric(String name, num value, {String? unit}) {
     final metric = _metrics[name];
     if (metric != null) {
       metric.customMetrics[name] = {
@@ -337,8 +325,7 @@ class _PerformanceMetric {
   });
 }
 
-/// 帧信息
-class _FrameInfo {
+/// 帧信�?class _FrameInfo {
   final Duration timestamp;
   final Duration frameTime;
   final double fps;
@@ -354,8 +341,7 @@ class _FrameInfo {
 
 /// 性能追踪Widget
 /// 
-/// 自动追踪Widget的构建时间
-class PerformanceTrackedWidget extends StatefulWidget {
+/// 自动追踪Widget的构建时�?class PerformanceTrackedWidget extends StatefulWidget {
   final Widget child;
   final String traceName;
 

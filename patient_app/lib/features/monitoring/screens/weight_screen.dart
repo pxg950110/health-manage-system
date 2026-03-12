@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/providers/health_data_provider.dart';
-import 'package:cloudcare/features/monitoring/widgets/health_trend_chart.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/features/monitoring/screens/health_statistics_screen.dart';
+import 'package:patient_app/features/monitoring/providers/health_data_provider.dart';
+import 'package:patient_app/features/monitoring/widgets/health_trend_chart.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/screens/health_statistics_screen.dart';
 
 /// 体重记录页面
 class WeightScreen extends ConsumerStatefulWidget {
@@ -81,15 +81,14 @@ class _WeightScreenState extends ConsumerState<WeightScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '体重值',
+                    '体重�?,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                   ),
                   const SizedBox(height: 20),
                   
-                  // 体重输入框
-                  TextField(
+                  // 体重输入�?                  TextField(
                     controller: _weightController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     textAlign: TextAlign.center,
@@ -145,7 +144,7 @@ class _WeightScreenState extends ConsumerState<WeightScreen> {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
-                          '可选',
+                          '可�?,
                           style: TextStyle(
                             fontSize: 10,
                             color: Colors.grey.shade600,
@@ -171,12 +170,11 @@ class _WeightScreenState extends ConsumerState<WeightScreen> {
                   
                   const SizedBox(height: 12),
                   
-                  // 体脂率
-                  TextField(
+                  // 体脂�?                  TextField(
                     controller: _bodyFatController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
-                      labelText: '体脂率',
+                      labelText: '体脂�?,
                       suffixText: '%',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -186,12 +184,11 @@ class _WeightScreenState extends ConsumerState<WeightScreen> {
                   
                   const SizedBox(height: 12),
                   
-                  // 肌肉量
-                  TextField(
+                  // 肌肉�?                  TextField(
                     controller: _muscleMassController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
-                      labelText: '肌肉量',
+                      labelText: '肌肉�?,
                       suffixText: 'kg',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -233,7 +230,7 @@ class _WeightScreenState extends ConsumerState<WeightScreen> {
                     controller: _noteController,
                     maxLines: 2,
                     decoration: InputDecoration(
-                      hintText: '例如：早晨空腹测量',
+                      hintText: '例如：早晨空腹测�?,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -417,7 +414,7 @@ class _WeightScreenState extends ConsumerState<WeightScreen> {
     
     if (weight == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请输入体重值')),
+        const SnackBar(content: Text('请输入体重�?)),
       );
       return;
     }

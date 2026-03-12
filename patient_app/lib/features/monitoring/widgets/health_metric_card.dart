@@ -47,8 +47,7 @@ class HealthMetricCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // 标题行
-              Row(
+              // 标题�?              Row(
                 children: [
                   Container(
                     padding: const EdgeInsets.all(8),
@@ -74,8 +73,7 @@ class HealthMetricCard extends StatelessWidget {
               
               const Spacer(),
               
-              // 数值显示
-              Row(
+              // 数值显�?              Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
@@ -157,8 +155,7 @@ class HealthMetricCard extends StatelessWidget {
   }
 }
 
-/// 紧凑型健康指标卡片
-class CompactHealthMetricCard extends StatelessWidget {
+/// 紧凑型健康指标卡�?class CompactHealthMetricCard extends StatelessWidget {
   final String title;
   final String value;
   final String unit;

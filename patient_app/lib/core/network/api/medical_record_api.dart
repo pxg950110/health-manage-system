@@ -1,5 +1,5 @@
 import '../dio_client.dart';
-import '../../features/records/models/medical_record.dart';
+import '../../../features/records/models/medical_record.dart';
 
 /// 病历记录API
 class MedicalRecordApi {

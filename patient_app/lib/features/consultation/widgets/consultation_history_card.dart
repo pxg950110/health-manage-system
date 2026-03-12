@@ -23,8 +23,7 @@ class ConsultationHistoryCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 头部：医生信息和状态
-              Row(
+              // 头部：医生信息和状�?              Row(
                 children: [
                   CircleAvatar(
                     radius: 24,
@@ -90,7 +89,7 @@ class ConsultationHistoryCard extends StatelessWidget {
                           Icon(Icons.chat_bubble_outline, size: 16, color: Colors.grey.shade600),
                           const SizedBox(width: 4),
                           Text(
-                            '${consultation.messageCount}条消息',
+                            '${consultation.messageCount}条消�?,
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.grey.shade600,
@@ -112,8 +111,7 @@ class ConsultationHistoryCard extends StatelessWidget {
                 ),
               ),
               
-              // 诊断和处方信息
-              if (consultation.diagnosis != null || consultation.prescriptionId != null)
+              // 诊断和处方信�?              if (consultation.diagnosis != null || consultation.prescriptionId != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: Row(
@@ -152,7 +150,7 @@ class ConsultationHistoryCard extends StatelessWidget {
                               Icon(Icons.receipt_long, size: 14, color: Colors.green.shade700),
                               const SizedBox(width: 4),
                               Text(
-                                '有处方',
+                                '有处�?,
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.green.shade700,
@@ -178,19 +176,19 @@ class ConsultationHistoryCard extends StatelessWidget {
     
     switch (consultation.status) {
       case ConsultationStatus.waiting:
-        label = '等待中';
+        label = '等待�?;
         color = Colors.orange;
         break;
       case ConsultationStatus.ongoing:
-        label = '进行中';
+        label = '进行�?;
         color = Colors.blue;
         break;
       case ConsultationStatus.completed:
-        label = '已完成';
+        label = '已完�?;
         color = Colors.green;
         break;
       case ConsultationStatus.cancelled:
-        label = '已取消';
+        label = '已取�?;
         color = Colors.grey;
         break;
     }

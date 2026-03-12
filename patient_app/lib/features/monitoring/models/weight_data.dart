@@ -1,11 +1,11 @@
 /// 体重数据模型
 class WeightData {
   final String id;
-  final double value; // 体重值 (kg)
+  final double value; // 体重�?(kg)
   final DateTime recordedAt;
   final double? height; // 身高 (cm)，用于计算BMI
-  final double? bodyFat; // 体脂率 (%)
-  final double? muscleMass; // 肌肉量 (kg)
+  final double? bodyFat; // 体脂�?(%)
+  final double? muscleMass; // 肌肉�?(kg)
   final String? note;
   final String trend; // 'up', 'down', 'stable'
 
@@ -34,8 +34,7 @@ class WeightData {
     return bmiValue >= 18.5 && bmiValue < 24;
   }
 
-  /// 获取BMI状态描述
-  String? get bmiStatusDescription {
+  /// 获取BMI状态描�?  String? get bmiStatusDescription {
     final bmiValue = bmi;
     if (bmiValue == null) return null;
     if (bmiValue < 18.5) return '偏瘦';
@@ -44,8 +43,7 @@ class WeightData {
     return '肥胖';
   }
 
-  /// 格式化显示值
-  String get displayValue => value.toStringAsFixed(1);
+  /// 格式化显示�?  String get displayValue => value.toStringAsFixed(1);
 
   /// 从JSON创建
   factory WeightData.fromJson(Map<String, dynamic> json) {
@@ -75,8 +73,7 @@ class WeightData {
     };
   }
 
-  /// 复制并修改
-  WeightData copyWith({
+  /// 复制并修�?  WeightData copyWith({
     String? id,
     double? value,
     DateTime? recordedAt,

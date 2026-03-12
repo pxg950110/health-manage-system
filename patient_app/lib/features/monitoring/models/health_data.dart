@@ -1,8 +1,8 @@
-import 'package:cloudcare/features/monitoring/models/blood_pressure_data.dart';
-import 'package:cloudcare/features/monitoring/models/blood_glucose_data.dart';
-import 'package:cloudcare/features/monitoring/models/weight_data.dart';
-import 'package:cloudcare/features/monitoring/models/heart_rate_data.dart';
-import 'package:cloudcare/features/monitoring/models/health_trend_data.dart';
+import 'package:patient_app/features/monitoring/models/blood_pressure_data.dart';
+import 'package:patient_app/features/monitoring/models/blood_glucose_data.dart';
+import 'package:patient_app/features/monitoring/models/weight_data.dart';
+import 'package:patient_app/features/monitoring/models/heart_rate_data.dart';
+import 'package:patient_app/features/monitoring/models/health_trend_data.dart';
 
 /// 综合健康数据模型
 class HealthData {
@@ -22,15 +22,13 @@ class HealthData {
     required this.lastUpdated,
   });
 
-  /// 是否有任何数据
-  bool get hasAnyData =>
+  /// 是否有任何数�?  bool get hasAnyData =>
       bloodPressure != null ||
       bloodGlucose != null ||
       weight != null ||
       heartRate != null;
 
-  /// 是否有任何异常数据
-  bool get hasAbnormalData {
+  /// 是否有任何异常数�?  bool get hasAbnormalData {
     if (bloodPressure != null && (bloodPressure!.isHigh || bloodPressure!.isLow)) {
       return true;
     }
@@ -49,13 +47,13 @@ class HealthData {
     
     if (bloodPressure != null) {
       if (bloodPressure!.isHigh || bloodPressure!.isLow) {
-        descriptions.add('血压${bloodPressure!.statusDescription}');
+        descriptions.add('血�?{bloodPressure!.statusDescription}');
       }
     }
     
     if (bloodGlucose != null) {
       if (bloodGlucose!.isHigh || bloodGlucose!.isLow) {
-        descriptions.add('血糖${bloodGlucose!.statusDescription}');
+        descriptions.add('血�?{bloodGlucose!.statusDescription}');
       }
     }
     
@@ -109,8 +107,7 @@ class HealthData {
     };
   }
 
-  /// 复制并修改
-  HealthData copyWith({
+  /// 复制并修�?  HealthData copyWith({
     BloodPressureData? bloodPressure,
     BloodGlucoseData? bloodGlucose,
     WeightData? weight,
@@ -128,6 +125,5 @@ class HealthData {
     );
   }
 
-  /// 空数据
-  static const empty = HealthData(lastUpdated: DateTime(1970));
+  /// 空数�?  static const empty = HealthData(lastUpdated: DateTime(1970));
 }

@@ -92,15 +92,14 @@ class MedicalRecordDetailScreen extends ConsumerWidget {
               
               const SizedBox(height: 16),
               
-              // 现病史
-              Card(
+              // 现病�?              Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '现病史',
+                        '现病�?,
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -115,8 +114,7 @@ class MedicalRecordDetailScreen extends ConsumerWidget {
                 ),
               ),
               
-              // 既往史
-              if (record.pastHistory != null && record.pastHistory!.isNotEmpty) ...[
+              // 既往�?              if (record.pastHistory != null && record.pastHistory!.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Card(
                   child: Padding(
@@ -125,7 +123,7 @@ class MedicalRecordDetailScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '既往史',
+                          '既往�?,
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -306,7 +304,7 @@ class MedicalRecordDetailScreen extends ConsumerWidget {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    '医嘱：${record.prescription!.advice}',
+                                    '医嘱�?{record.prescription!.advice}',
                                     style: TextStyle(
                                       fontSize: 13,
                                       color: Colors.blue.shade900,
@@ -377,8 +375,7 @@ class MedicalRecordDetailScreen extends ConsumerWidget {
     );
   }
   
-  /// 构建信息行
-  Widget _buildInfoRow(BuildContext context, String label, String value) {
+  /// 构建信息�?  Widget _buildInfoRow(BuildContext context, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(

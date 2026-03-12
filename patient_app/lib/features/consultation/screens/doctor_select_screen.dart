@@ -37,8 +37,7 @@ class _DoctorSelectScreenState extends ConsumerState<DoctorSelectScreen> {
       ),
       body: Column(
         children: [
-          // 筛选条件
-          Container(
+          // 筛选条�?          Container(
             height: 50,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListView(
@@ -47,7 +46,7 @@ class _DoctorSelectScreenState extends ConsumerState<DoctorSelectScreen> {
                 _buildFilterChip('全部', '全部'),
                 _buildFilterChip('在线', '在线'),
                 _buildFilterChip('好评优先', '好评优先'),
-                _buildFilterChip('价格最低', '价格最低'),
+                _buildFilterChip('价格最�?, '价格最�?),
               ],
             ),
           ),
@@ -60,7 +59,7 @@ class _DoctorSelectScreenState extends ConsumerState<DoctorSelectScreen> {
                 
                 if (filteredDoctors.isEmpty) {
                   return const Center(
-                    child: Text('暂无符合条件的医生'),
+                    child: Text('暂无符合条件的医�?),
                   );
                 }
                 
@@ -131,7 +130,7 @@ class _DoctorSelectScreenState extends ConsumerState<DoctorSelectScreen> {
       case '好评优先':
         return List.from(doctors)
           ..sort((a, b) => (b.rating ?? 0).compareTo(a.rating ?? 0));
-      case '价格最低':
+      case '价格最�?:
         return List.from(doctors)
           ..sort((a, b) => (a.price ?? 0).compareTo(b.price ?? 0));
       default:
@@ -143,12 +142,11 @@ class _DoctorSelectScreenState extends ConsumerState<DoctorSelectScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('筛选医生'),
+        title: const Text('筛选医�?),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // TODO: 添加更多筛选条件
-          ],
+            // TODO: 添加更多筛选条�?          ],
         ),
         actions: [
           TextButton(

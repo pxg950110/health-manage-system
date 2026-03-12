@@ -1,11 +1,8 @@
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
 
-/// 血压数据模型
-class BloodPressureData {
+/// 血压数据模�?class BloodPressureData {
   final String id;
-  final int systolic; // 收缩压
-  final int diastolic; // 舒张压
-  final int? pulse; // 脉搏
+  final int systolic; // 收缩�?  final int diastolic; // 舒张�?  final int? pulse; // 脉搏
   final DateTime recordedAt;
   final String? note;
   final String? arm; // 左臂/右臂
@@ -34,15 +31,13 @@ class BloodPressureData {
   /// 是否偏低
   bool get isLow => systolic < 90 || diastolic < 60;
 
-  /// 获取状态描述
-  String get statusDescription {
+  /// 获取状态描�?  String get statusDescription {
     if (isHigh) return '偏高';
     if (isLow) return '偏低';
     return '正常';
   }
 
-  /// 格式化显示值
-  String get displayValue => '$systolic/$diastolic';
+  /// 格式化显示�?  String get displayValue => '$systolic/$diastolic';
 
   /// 从JSON创建
   factory BloodPressureData.fromJson(Map<String, dynamic> json) {
@@ -74,8 +69,7 @@ class BloodPressureData {
     };
   }
 
-  /// 复制并修改
-  BloodPressureData copyWith({
+  /// 复制并修�?  BloodPressureData copyWith({
     String? id,
     int? systolic,
     int? diastolic,

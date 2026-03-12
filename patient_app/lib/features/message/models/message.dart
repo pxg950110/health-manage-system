@@ -53,13 +53,13 @@ class Message extends Equatable {
     if (difference.inMinutes < 1) {
       return '刚刚';
     } else if (difference.inHours < 1) {
-      return '${difference.inMinutes}分钟前';
+      return '${difference.inMinutes}分钟�?;
     } else if (difference.inDays < 1) {
-      return '${difference.inHours}小时前';
+      return '${difference.inHours}小时�?;
     } else if (difference.inDays < 7) {
       return '${difference.inDays}天前';
     } else {
-      return '${createdAt.month}月${createdAt.day}日';
+      return '${createdAt.month}�?{createdAt.day}�?;
     }
   }
 

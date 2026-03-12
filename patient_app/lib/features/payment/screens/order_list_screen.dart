@@ -47,7 +47,7 @@ class _OrderListScreenState extends ConsumerState<OrderListScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('筛选订单'),
+        title: const Text('筛选订�?),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: OrderStatus.values.map((status) {
@@ -98,12 +98,12 @@ class _OrderListScreenState extends ConsumerState<OrderListScreen> {
                 });
                 _loadOrders();
               },
-              tooltip: '清除筛选',
+              tooltip: '清除筛�?,
             ),
           IconButton(
             icon: const Icon(Icons.filter_list),
             onPressed: _showFilterDialog,
-            tooltip: '筛选订单',
+            tooltip: '筛选订�?,
           ),
         ],
       ),

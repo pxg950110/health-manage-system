@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:cloudcare/features/monitoring/models/health_trend_data.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/models/health_trend_data.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
 
 /// 健康趋势图表组件
 class HealthTrendChart extends StatefulWidget {
@@ -48,11 +48,10 @@ class _HealthTrendChartState extends State<HealthTrendChart> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            // 标题行
-            Row(
+            // 标题�?            Row(
               children: [
                 Text(
-                  '最近${widget.daysToShow}天趋势',
+                  '最�?{widget.daysToShow}天趋�?,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),

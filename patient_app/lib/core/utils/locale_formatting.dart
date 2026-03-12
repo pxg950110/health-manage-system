@@ -3,26 +3,22 @@ import 'package:flutter/material.dart';
 
 /// 地区格式化工具类
 /// 
-/// 提供日期、时间、数字、货币等的本地化格式化功能
-class LocaleFormatting {
+/// 提供日期、时间、数字、货币等的本地化格式化功�?class LocaleFormatting {
   LocaleFormatting._();
   
-  // ==================== 日期格式化 ====================
+  // ==================== 日期格式�?====================
   
   /// 格式化日期（年月日）
   /// 
-  /// [date] - 要格式化的日期
-  /// [locale] - 语言区域设置
+  /// [date] - 要格式化的日�?  /// [locale] - 语言区域设置
   /// 返回格式化后的日期字符串
   static String formatDate(DateTime date, Locale locale) {
     final format = DateFormat.yMMMd(locale.toString());
     return format.format(date);
   }
   
-  /// 格式化日期（年月日，完整格式）
-  /// 
-  /// [date] - 要格式化的日期
-  /// [locale] - 语言区域设置
+  /// 格式化日期（年月日，完整格式�?  /// 
+  /// [date] - 要格式化的日�?  /// [locale] - 语言区域设置
   static String formatDateLong(DateTime date, Locale locale) {
     final format = DateFormat.yMMMMd(locale.toString());
     return format.format(date);
@@ -30,28 +26,25 @@ class LocaleFormatting {
   
   /// 格式化日期（短格式）
   /// 
-  /// [date] - 要格式化的日期
-  /// [locale] - 语言区域设置
+  /// [date] - 要格式化的日�?  /// [locale] - 语言区域设置
   static String formatDateShort(DateTime date, Locale locale) {
     final format = DateFormat.yMd(locale.toString());
     return format.format(date);
   }
   
-  // ==================== 时间格式化 ====================
+  // ==================== 时间格式�?====================
   
-  /// 格式化时间（时:分）
+  /// 格式化时间（�?分）
   /// 
-  /// [time] - 要格式化的时间
-  /// [locale] - 语言区域设置
+  /// [time] - 要格式化的时�?  /// [locale] - 语言区域设置
   static String formatTime(DateTime time, Locale locale) {
     final format = DateFormat.Hm(locale.toString());
     return format.format(time);
   }
   
-  /// 格式化时间（时:分:秒）
+  /// 格式化时间（�?�?秒）
   /// 
-  /// [time] - 要格式化的时间
-  /// [locale] - 语言区域设置
+  /// [time] - 要格式化的时�?  /// [locale] - 语言区域设置
   static String formatTimeWithSeconds(DateTime time, Locale locale) {
     final format = DateFormat.Hms(locale.toString());
     return format.format(time);
@@ -59,28 +52,23 @@ class LocaleFormatting {
   
   /// 格式化时间（12小时制）
   /// 
-  /// [time] - 要格式化的时间
-  /// [locale] - 语言区域设置
+  /// [time] - 要格式化的时�?  /// [locale] - 语言区域设置
   static String formatTime12Hour(DateTime time, Locale locale) {
     final format = DateFormat.jm(locale.toString());
     return format.format(time);
   }
   
-  // ==================== 日期时间格式化 ====================
+  // ==================== 日期时间格式�?====================
   
-  /// 格式化日期时间
-  /// 
-  /// [dateTime] - 要格式化的日期时间
-  /// [locale] - 语言区域设置
+  /// 格式化日期时�?  /// 
+  /// [dateTime] - 要格式化的日期时�?  /// [locale] - 语言区域设置
   static String formatDateTime(DateTime dateTime, Locale locale) {
     final format = DateFormat.yMMMd(locale.toString()).add_Hm();
     return format.format(dateTime);
   }
   
-  /// 格式化日期时间（完整格式）
-  /// 
-  /// [dateTime] - 要格式化的日期时间
-  /// [locale] - 语言区域设置
+  /// 格式化日期时间（完整格式�?  /// 
+  /// [dateTime] - 要格式化的日期时�?  /// [locale] - 语言区域设置
   static String formatDateTimeLong(DateTime dateTime, Locale locale) {
     final format = DateFormat.yMMMMd(locale.toString()).add_Hms();
     return format.format(dateTime);
@@ -88,10 +76,8 @@ class LocaleFormatting {
   
   /// 格式化日期时间（自定义格式）
   /// 
-  /// [dateTime] - 要格式化的日期时间
-  /// [locale] - 语言区域设置
-  /// [pattern] - 自定义格式模式
-  static String formatDateTimeCustom(
+  /// [dateTime] - 要格式化的日期时�?  /// [locale] - 语言区域设置
+  /// [pattern] - 自定义格式模�?  static String formatDateTimeCustom(
     DateTime dateTime,
     Locale locale,
     String pattern,
@@ -100,12 +86,11 @@ class LocaleFormatting {
     return format.format(dateTime);
   }
   
-  // ==================== 相对时间格式化 ====================
+  // ==================== 相对时间格式�?====================
   
-  /// 格式化相对时间（例如：3天前、2小时后）
+  /// 格式化相对时间（例如�?天前�?小时后）
   /// 
-  /// [dateTime] - 要格式化的日期时间
-  /// [locale] - 语言区域设置
+  /// [dateTime] - 要格式化的日期时�?  /// [locale] - 语言区域设置
   /// [reference] - 参考时间（默认为当前时间）
   static String formatRelative(
     DateTime dateTime,
@@ -135,19 +120,19 @@ class LocaleFormatting {
       // 今天
       if (difference.inHours > 0) {
         return locale.languageCode == 'zh'
-            ? '${difference.inHours}小时后'
+            ? '${difference.inHours}小时�?
             : 'In ${difference.inHours} hours';
       } else if (difference.inHours < 0) {
         return locale.languageCode == 'zh'
-            ? '${-difference.inHours}小时前'
+            ? '${-difference.inHours}小时�?
             : '${-difference.inHours} hours ago';
       } else if (difference.inMinutes > 0) {
         return locale.languageCode == 'zh'
-            ? '${difference.inMinutes}分钟后'
+            ? '${difference.inMinutes}分钟�?
             : 'In ${difference.inMinutes} minutes';
       } else if (difference.inMinutes < 0) {
         return locale.languageCode == 'zh'
-            ? '${-difference.inMinutes}分钟前'
+            ? '${-difference.inMinutes}分钟�?
             : '${-difference.inMinutes} minutes ago';
       } else {
         return locale.languageCode == 'zh' ? '刚刚' : 'Just now';
@@ -158,10 +143,9 @@ class LocaleFormatting {
     return formatDate(dateTime, locale);
   }
   
-  // ==================== 星期格式化 ====================
+  // ==================== 星期格式�?====================
   
-  /// 格式化星期
-  /// 
+  /// 格式化星�?  /// 
   /// [date] - 日期
   /// [locale] - 语言区域设置
   static String formatWeekday(DateTime date, Locale locale) {
@@ -178,21 +162,17 @@ class LocaleFormatting {
     return format.format(date);
   }
   
-  // ==================== 数字格式化 ====================
+  // ==================== 数字格式�?====================
   
-  /// 格式化数字（带千位分隔符）
-  /// 
-  /// [number] - 要格式化的数字
-  /// [locale] - 语言区域设置
+  /// 格式化数字（带千位分隔符�?  /// 
+  /// [number] - 要格式化的数�?  /// [locale] - 语言区域设置
   static String formatNumber(num number, Locale locale) {
     final format = NumberFormat.decimalPattern(locale.toString());
     return format.format(number);
   }
   
-  /// 格式化数字（指定小数位数）
-  /// 
-  /// [number] - 要格式化的数字
-  /// [locale] - 语言区域设置
+  /// 格式化数字（指定小数位数�?  /// 
+  /// [number] - 要格式化的数�?  /// [locale] - 语言区域设置
   /// [decimalDigits] - 小数位数
   static String formatNumberWithDecimals(
     num number,
@@ -206,23 +186,19 @@ class LocaleFormatting {
     return format.format(number);
   }
   
-  /// 格式化紧凑数字（例如：1.2K, 3.5M）
-  /// 
-  /// [number] - 要格式化的数字
-  /// [locale] - 语言区域设置
+  /// 格式化紧凑数字（例如�?.2K, 3.5M�?  /// 
+  /// [number] - 要格式化的数�?  /// [locale] - 语言区域设置
   static String formatCompactNumber(num number, Locale locale) {
     final format = NumberFormat.compact(locale.toString());
     return format.format(number);
   }
   
-  // ==================== 货币格式化 ====================
+  // ==================== 货币格式�?====================
   
-  /// 格式化货币
-  /// 
+  /// 格式化货�?  /// 
   /// [amount] - 金额
   /// [locale] - 语言区域设置
-  /// [symbol] - 货币符号（默认为¥）
-  static String formatCurrency(
+  /// [symbol] - 货币符号（默认为¥�?  static String formatCurrency(
     num amount,
     Locale locale, {
     String symbol = '¥',
@@ -234,8 +210,7 @@ class LocaleFormatting {
     return format.format(amount);
   }
   
-  /// 格式化货币（指定小数位数）
-  /// 
+  /// 格式化货币（指定小数位数�?  /// 
   /// [amount] - 金额
   /// [locale] - 语言区域设置
   /// [symbol] - 货币符号
@@ -262,8 +237,7 @@ class LocaleFormatting {
     return formatCurrency(amount, locale, symbol: '¥');
   }
   
-  /// 格式化美元
-  /// 
+  /// 格式化美�?  /// 
   /// [amount] - 金额
   /// [locale] - 语言区域设置
   static String formatUSD(num amount, Locale locale) {
@@ -298,12 +272,10 @@ class LocaleFormatting {
     return format.format(value);
   }
   
-  // ==================== 特殊格式化 ====================
+  // ==================== 特殊格式�?====================
   
-  /// 格式化文件大小
-  /// 
-  /// [bytes] - 字节数
-  /// [locale] - 语言区域设置
+  /// 格式化文件大�?  /// 
+  /// [bytes] - 字节�?  /// [locale] - 语言区域设置
   static String formatFileSize(num bytes, Locale locale) {
     if (bytes < 1024) {
       return '$bytes B';
@@ -316,22 +288,21 @@ class LocaleFormatting {
     }
   }
   
-  /// 格式化手机号码（带分隔符）
-  /// 
+  /// 格式化手机号码（带分隔符�?  /// 
   /// [phone] - 手机号码
   /// [locale] - 语言区域设置
   static String formatPhoneNumber(String phone, Locale locale) {
     if (locale.languageCode == 'zh') {
-      // 中文格式：138 8888 8888
+      // 中文格式�?38 8888 8888
       if (phone.length == 11) {
         return '${phone.substring(0, 3)} ${phone.substring(3, 7)} ${phone.substring(7)}';
       }
     }
-    // 默认格式：+1 (888) 888-8888
+    // 默认格式�?1 (888) 888-8888
     return phone;
   }
   
-  /// 格式化银行卡号（每4位一组）
+  /// 格式化银行卡号（�?位一组）
   /// 
   /// [cardNumber] - 银行卡号
   static String formatBankCard(String cardNumber) {
@@ -345,8 +316,7 @@ class LocaleFormatting {
     return buffer.toString();
   }
   
-  /// 格式化身份证号（带分隔符）
-  /// 
+  /// 格式化身份证号（带分隔符�?  /// 
   /// [idCard] - 身份证号
   static String formatIdCard(String idCard) {
     if (idCard.length == 18) {
@@ -368,8 +338,7 @@ class LocaleFormatting {
     return format.format(date);
   }
   
-  /// 格式化年份
-  /// 
+  /// 格式化年�?  /// 
   /// [date] - 日期
   /// [locale] - 语言区域设置
   static String formatYear(DateTime date, Locale locale) {
@@ -379,10 +348,8 @@ class LocaleFormatting {
   
   // ==================== 解析函数 ====================
   
-  /// 解析日期字符串
-  /// 
-  /// [dateString] - 日期字符串
-  /// [locale] - 语言区域设置
+  /// 解析日期字符�?  /// 
+  /// [dateString] - 日期字符�?  /// [locale] - 语言区域设置
   /// [pattern] - 格式模式
   static DateTime? parseDate(
     String dateString,
@@ -401,10 +368,8 @@ class LocaleFormatting {
     }
   }
   
-  /// 解析数字字符串
-  /// 
-  /// [numberString] - 数字字符串
-  /// [locale] - 语言区域设置
+  /// 解析数字字符�?  /// 
+  /// [numberString] - 数字字符�?  /// [locale] - 语言区域设置
   static num? parseNumber(String numberString, Locale locale) {
     try {
       final format = NumberFormat.decimalPattern(locale.toString());

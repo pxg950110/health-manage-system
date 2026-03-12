@@ -27,25 +27,24 @@ class _AppointmentListScreenState extends ConsumerState<AppointmentListScreen> {
           IconButton(
             icon: const Icon(Icons.filter_list),
             onPressed: _showFilterDialog,
-            tooltip: '筛选',
+            tooltip: '筛�?,
           ),
         ],
       ),
       body: Column(
         children: [
-          // 状态筛选标签
-          Container(
+          // 状态筛选标�?          Container(
             height: 50,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
                 _buildFilterChip('全部', AppointmentFilter.all),
                 const SizedBox(width: 8),
-                _buildFilterChip('待就诊', AppointmentFilter.pending),
+                _buildFilterChip('待就�?, AppointmentFilter.pending),
                 const SizedBox(width: 8),
-                _buildFilterChip('已完成', AppointmentFilter.completed),
+                _buildFilterChip('已完�?, AppointmentFilter.completed),
                 const SizedBox(width: 8),
-                _buildFilterChip('已取消', AppointmentFilter.cancelled),
+                _buildFilterChip('已取�?, AppointmentFilter.cancelled),
               ],
             ),
           ),
@@ -165,11 +164,11 @@ class _AppointmentListScreenState extends ConsumerState<AppointmentListScreen> {
   String _getEmptyMessage(AppointmentFilter filter) {
     switch (filter) {
       case AppointmentFilter.pending:
-        return '暂无待就诊预约';
+        return '暂无待就诊预�?;
       case AppointmentFilter.completed:
-        return '暂无已完成预约';
+        return '暂无已完成预�?;
       case AppointmentFilter.cancelled:
-        return '暂无已取消预约';
+        return '暂无已取消预�?;
       case AppointmentFilter.all:
         return '暂无预约记录';
     }
@@ -180,7 +179,7 @@ class _AppointmentListScreenState extends ConsumerState<AppointmentListScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('筛选预约'),
+          title: const Text('筛选预�?),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: AppointmentFilter.values.map((filter) {
@@ -209,11 +208,11 @@ class _AppointmentListScreenState extends ConsumerState<AppointmentListScreen> {
       case AppointmentFilter.all:
         return '全部';
       case AppointmentFilter.pending:
-        return '待就诊';
+        return '待就�?;
       case AppointmentFilter.completed:
-        return '已完成';
+        return '已完�?;
       case AppointmentFilter.cancelled:
-        return '已取消';
+        return '已取�?;
     }
   }
 

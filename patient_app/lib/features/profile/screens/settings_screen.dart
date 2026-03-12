@@ -59,7 +59,7 @@ class SettingsScreen extends ConsumerWidget {
                 [
                   _buildSwitchTile(
                     icon: Icons.visibility_outlined,
-                    title: '显示在线状态',
+                    title: '显示在线状�?,
                     value: settings.showOnlineStatus,
                     onChanged: (value) => _updateSettings(
                       ref,
@@ -208,7 +208,7 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('清除缓存'),
-        content: const Text('确定要清除缓存吗？'),
+        content: const Text('确定要清除缓存吗�?),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -227,7 +227,7 @@ class SettingsScreen extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(success ? '缓存已清除' : '清除缓存失败'),
+            content: Text(success ? '缓存已清�? : '清除缓存失败'),
           ),
         );
       }
@@ -242,7 +242,7 @@ class SettingsScreen extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              title: const Text('简体中文'),
+              title: const Text('简体中�?),
               trailing: settings.language == 'zh_CN'
                   ? const Icon(Icons.check, color: Colors.blue)
                   : null,
@@ -285,7 +285,7 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
             ListTile(
-              title: const Text('开启'),
+              title: const Text('开�?),
               trailing: settings.darkMode == 'on'
                   ? const Icon(Icons.check, color: Colors.blue)
                   : null,
@@ -318,7 +318,7 @@ class SettingsScreen extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              title: const Text('小'),
+              title: const Text('�?),
               trailing: settings.fontSize == 'small'
                   ? const Icon(Icons.check, color: Colors.blue)
                   : null,
@@ -338,7 +338,7 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
             ListTile(
-              title: const Text('大'),
+              title: const Text('�?),
               trailing: settings.fontSize == 'large'
                   ? const Icon(Icons.check, color: Colors.blue)
                   : null,
@@ -356,11 +356,11 @@ class SettingsScreen extends ConsumerWidget {
   String _getLanguageName(String code) {
     switch (code) {
       case 'zh_CN':
-        return '简体中文';
+        return '简体中�?;
       case 'en_US':
         return 'English';
       default:
-        return '简体中文';
+        return '简体中�?;
     }
   }
   
@@ -369,7 +369,7 @@ class SettingsScreen extends ConsumerWidget {
       case 'auto':
         return '跟随系统';
       case 'on':
-        return '开启';
+        return '开�?;
       case 'off':
         return '关闭';
       default:
@@ -380,11 +380,11 @@ class SettingsScreen extends ConsumerWidget {
   String _getFontSizeName(String size) {
     switch (size) {
       case 'small':
-        return '小';
+        return '�?;
       case 'normal':
         return '标准';
       case 'large':
-        return '大';
+        return '�?;
       default:
         return '标准';
     }

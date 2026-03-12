@@ -59,8 +59,7 @@ class BackupService {
     bool includeCache = false,
   }) async {
     try {
-      // 1. 收集所有数据
-      final data = await _collectData(includeCache: includeCache);
+      // 1. 收集所有数�?      final data = await _collectData(includeCache: includeCache);
       
       // 2. 创建备份数据结构
       final backup = BackupData(
@@ -73,8 +72,7 @@ class BackupService {
       // 3. 转换为JSON
       final json = const JsonEncoder.withIndent('  ').convert(backup.toJson());
       
-      // 4. 保存到文件
-      final directory = await getApplicationDocumentsDirectory();
+      // 4. 保存到文�?      final directory = await getApplicationDocumentsDirectory();
       final backupDir = Directory('${directory.path}/backups');
       if (!await backupDir.exists()) {
         await backupDir.create(recursive: true);
@@ -109,8 +107,7 @@ class BackupService {
     );
   }
   
-  /// 创建并分享备份
-  Future<BackupResult> createAndShareBackup({String? deviceId}) async {
+  /// 创建并分享备�?  Future<BackupResult> createAndShareBackup({String? deviceId}) async {
     final result = await createBackup(deviceId: deviceId);
     if (result.success && result.file != null) {
       await shareBackup(result.file!);
@@ -292,8 +289,7 @@ class BackupService {
           .cast<File>()
           .toList();
       
-      // 按修改时间降序排序
-      files.sort((a, b) {
+      // 按修改时间降序排�?      files.sort((a, b) {
         final statA = a.statSync();
         final statB = b.statSync();
         return statB.modified.compareTo(statA.modified);

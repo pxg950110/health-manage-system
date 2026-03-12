@@ -1,11 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/models/health_data.dart';
-import 'package:cloudcare/features/monitoring/models/health_trend_data.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/core/network/api/health_data_api.dart';
+import 'package:patient_app/features/monitoring/models/health_data.dart';
+import 'package:patient_app/features/monitoring/models/health_trend_data.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/core/network/api/health_data_api.dart';
 
-/// 健康数据状态
-class HealthDataState {
+/// 健康数据状�?class HealthDataState {
   final HealthData todayData;
   final List<HealthTrendData> weeklyTrend;
   final bool isLoading;
@@ -63,8 +62,7 @@ class HealthDataNotifier extends StateNotifier<AsyncValue<HealthDataState>> {
     await loadHealthData();
   }
 
-  /// 记录血压数据
-  Future<bool> recordBloodPressure({
+  /// 记录血压数�?  Future<bool> recordBloodPressure({
     required int systolic,
     required int diastolic,
     int? pulse,
@@ -88,8 +86,7 @@ class HealthDataNotifier extends StateNotifier<AsyncValue<HealthDataState>> {
     }
   }
 
-  /// 记录血糖数据
-  Future<bool> recordBloodGlucose({
+  /// 记录血糖数�?  Future<bool> recordBloodGlucose({
     required double value,
     String? measurementType,
     String? note,
@@ -149,8 +146,7 @@ class HealthDataNotifier extends StateNotifier<AsyncValue<HealthDataState>> {
     }
   }
 
-  /// 获取指定指标的趋势数据
-  Future<List<HealthTrendData>> getTrendData(
+  /// 获取指定指标的趋势数�?  Future<List<HealthTrendData>> getTrendData(
     MetricType metricType, {
     int days = 7,
   }) async {

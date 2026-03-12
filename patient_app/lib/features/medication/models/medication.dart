@@ -2,11 +2,9 @@ import 'package:equatable/equatable.dart';
 
 /// 用药频率枚举
 enum MedicationFrequency {
-  once,        // 每天一次
-  twice,       // 每天两次
+  once,        // 每天一�?  twice,       // 每天两次
   threeTimes,  // 每天三次
-  custom,      // 自定义
-}
+  custom,      // 自定�?}
 
 /// 用药提醒模型
 class Medication extends Equatable {
@@ -15,8 +13,7 @@ class Medication extends Equatable {
   final String dosage;         // 剂量
   final MedicationFrequency frequency;  // 用药频率
   final List<ReminderTime> reminderTimes;  // 提醒时间列表
-  final DateTime startDate;    // 开始日期
-  final DateTime? endDate;     // 结束日期
+  final DateTime startDate;    // 开始日�?  final DateTime? endDate;     // 结束日期
   final String? notes;         // 备注
   final bool isActive;         // 是否启用
   final List<CheckInRecord> checkInRecords;  // 打卡记录
@@ -53,7 +50,7 @@ class Medication extends Equatable {
 
   /// 获取下次提醒时间
   String get nextReminderTime {
-    if (reminderTimes.isEmpty) return '无提醒';
+    if (reminderTimes.isEmpty) return '无提�?;
     
     final now = DateTime.now();
     for (final time in reminderTimes) {
@@ -69,21 +66,20 @@ class Medication extends Equatable {
       }
     }
     
-    // 如果今天的提醒时间都过了，返回明天的第一个提醒
-    return '明天 ${reminderTimes.first.hour.toString().padLeft(2, '0')}:${reminderTimes.first.minute.toString().padLeft(2, '0')}';
+    // 如果今天的提醒时间都过了，返回明天的第一个提�?    return '明天 ${reminderTimes.first.hour.toString().padLeft(2, '0')}:${reminderTimes.first.minute.toString().padLeft(2, '0')}';
   }
 
   /// 获取频率显示文本
   String get frequencyText {
     switch (frequency) {
       case MedicationFrequency.once:
-        return '每天一次';
+        return '每天一�?;
       case MedicationFrequency.twice:
         return '每天两次';
       case MedicationFrequency.threeTimes:
         return '每天三次';
       case MedicationFrequency.custom:
-        return '自定义';
+        return '自定�?;
     }
   }
 

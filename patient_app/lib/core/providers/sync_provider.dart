@@ -5,8 +5,7 @@ import '../services/backup_service.dart';
 import '../services/restore_service.dart';
 import '../services/conflict_resolver.dart';
 
-/// 缓存服务提供者
-final cacheServiceProvider = Provider<CacheService>((ref) {
+/// 缓存服务提供�?final cacheServiceProvider = Provider<CacheService>((ref) {
   final service = CacheService();
   
   ref.onDispose(() {
@@ -16,8 +15,7 @@ final cacheServiceProvider = Provider<CacheService>((ref) {
   return service;
 });
 
-/// 同步服务提供者
-final syncServiceProvider = Provider<SyncService>((ref) {
+/// 同步服务提供�?final syncServiceProvider = Provider<SyncService>((ref) {
   final cacheService = ref.watch(cacheServiceProvider);
   final service = SyncService(ref, cacheService);
   
@@ -28,19 +26,16 @@ final syncServiceProvider = Provider<SyncService>((ref) {
   return service;
 });
 
-/// 同步状态提供者
-final syncStatusProvider = StateNotifierProvider<SyncStatusNotifier, SyncStatus>((ref) {
+/// 同步状态提供�?final syncStatusProvider = StateNotifierProvider<SyncStatusNotifier, SyncStatus>((ref) {
   return SyncStatusNotifier(ref);
 });
 
-/// 同步状态通知器
-class SyncStatusNotifier extends StateNotifier<SyncStatus> {
+/// 同步状态通知�?class SyncStatusNotifier extends StateNotifier<SyncStatus> {
   final Ref _ref;
   
   SyncStatusNotifier(this._ref) : super(SyncStatus.idle);
   
-  /// 更新同步状态
-  void updateStatus(SyncStatus status) {
+  /// 更新同步状�?  void updateStatus(SyncStatus status) {
     state = status;
   }
   
@@ -56,49 +51,40 @@ class SyncStatusNotifier extends StateNotifier<SyncStatus> {
   }
 }
 
-/// 上次同步时间提供者
-final lastSyncTimeProvider = StateProvider<DateTime?>((ref) {
+/// 上次同步时间提供�?final lastSyncTimeProvider = StateProvider<DateTime?>((ref) {
   return null;
 });
 
-/// 待同步数据数量提供者
-final pendingSyncCountProvider = StateProvider<int>((ref) {
+/// 待同步数据数量提供�?final pendingSyncCountProvider = StateProvider<int>((ref) {
   return 0;
 });
 
-/// 同步进度提供者
-final syncProgressProvider = StateProvider<double>((ref) {
+/// 同步进度提供�?final syncProgressProvider = StateProvider<double>((ref) {
   return 0.0;
 });
 
-/// 冲突解决器提供者
-final conflictResolverProvider = Provider<ConflictResolver>((ref) {
+/// 冲突解决器提供�?final conflictResolverProvider = Provider<ConflictResolver>((ref) {
   return ConflictResolver();
 });
 
-/// 备份服务提供者
-final backupServiceProvider = Provider<BackupService>((ref) {
+/// 备份服务提供�?final backupServiceProvider = Provider<BackupService>((ref) {
   return BackupService();
 });
 
-/// 恢复服务提供者
-final restoreServiceProvider = Provider<RestoreService>((ref) {
+/// 恢复服务提供�?final restoreServiceProvider = Provider<RestoreService>((ref) {
   return RestoreService();
 });
 
-/// 备份文件列表提供者
-final backupFilesProvider = FutureProvider<List<dynamic>>((ref) async {
+/// 备份文件列表提供�?final backupFilesProvider = FutureProvider<List<dynamic>>((ref) async {
   final backupService = ref.watch(backupServiceProvider);
   return await backupService.getBackupFiles();
 });
 
-/// 是否在线提供者
-final isOnlineProvider = StateProvider<bool>((ref) {
+/// 是否在线提供�?final isOnlineProvider = StateProvider<bool>((ref) {
   return true;
 });
 
-/// 同步设置提供者
-final syncSettingsProvider = StateNotifierProvider<SyncSettingsNotifier, SyncSettings>((ref) {
+/// 同步设置提供�?final syncSettingsProvider = StateNotifierProvider<SyncSettingsNotifier, SyncSettings>((ref) {
   return SyncSettingsNotifier();
 });
 
@@ -135,8 +121,7 @@ class SyncSettings {
   }
 }
 
-/// 同步设置通知器
-class SyncSettingsNotifier extends StateNotifier<SyncSettings> {
+/// 同步设置通知�?class SyncSettingsNotifier extends StateNotifier<SyncSettings> {
   SyncSettingsNotifier() : super(SyncSettings());
   
   /// 更新自动同步设置
@@ -164,14 +149,12 @@ class SyncSettingsNotifier extends StateNotifier<SyncSettings> {
     state = state.copyWith(defaultConflictStrategy: strategy);
   }
   
-  /// 重置为默认设置
-  void reset() {
+  /// 重置为默认设�?  void reset() {
     state = SyncSettings();
   }
 }
 
-/// 缓存统计信息提供者
-final cacheStatsProvider = Provider<Map<String, dynamic>>((ref) {
+/// 缓存统计信息提供�?final cacheStatsProvider = Provider<Map<String, dynamic>>((ref) {
   final cacheService = ref.watch(cacheServiceProvider);
   return cacheService.getStats();
 });

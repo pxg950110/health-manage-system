@@ -102,7 +102,6 @@ class ScreenReaderHintsNotifier extends StateNotifier<bool> {
 
 /// 屏幕阅读器启用状态Provider
 final screenReaderEnabledProvider = Provider<bool>((ref) {
-  // 这个值通常由系统决定，这里提供一个占位
-  // 实际应用中可能需要通过platform channel获取系统设置
+  // 这个值通常由系统决定，这里提供一个占�?  // 实际应用中可能需要通过platform channel获取系统设置
   return false;
 });

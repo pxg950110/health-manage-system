@@ -1,4 +1,4 @@
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
 
 /// 健康统计数据模型
 class HealthStatistics {
@@ -9,10 +9,7 @@ class HealthStatistics {
   final int recordCount;
   final DateTime startDate;
   final DateTime endDate;
-  final double? standardDeviation; // 标准差
-  final double? median; // 中位数
-  final double? trendPercentage; // 趋势变化百分比
-
+  final double? standardDeviation; // 标准�?  final double? median; // 中位�?  final double? trendPercentage; // 趋势变化百分�?
   const HealthStatistics({
     required this.metricType,
     required this.average,
@@ -45,14 +42,11 @@ class HealthStatistics {
     return '稳定';
   }
 
-  /// 格式化平均值
-  String get averageDisplay => average.toStringAsFixed(1);
+  /// 格式化平均�?  String get averageDisplay => average.toStringAsFixed(1);
 
-  /// 格式化最大值
-  String get maxDisplay => max.toStringAsFixed(1);
+  /// 格式化最大�?  String get maxDisplay => max.toStringAsFixed(1);
 
-  /// 格式化最小值
-  String get minDisplay => min.toStringAsFixed(1);
+  /// 格式化最小�?  String get minDisplay => min.toStringAsFixed(1);
 
   /// 从JSON创建
   factory HealthStatistics.fromJson(Map<String, dynamic> json) {
@@ -96,8 +90,7 @@ class HealthStatistics {
   }
 }
 
-/// 血压专用统计数据
-class BloodPressureStatistics {
+/// 血压专用统计数�?class BloodPressureStatistics {
   final double systolicAverage;
   final double diastolicAverage;
   final int systolicMax;

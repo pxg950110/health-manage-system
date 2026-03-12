@@ -52,26 +52,26 @@ class ProfileInfoScreen extends ConsumerWidget {
               _buildInfoTile('姓名', profile.name),
               _buildInfoTile('性别', profile.gender),
               _buildInfoTile('出生日期', profile.birthDate),
-              _buildInfoTile('手机号', profile.phone),
+              _buildInfoTile('手机�?, profile.phone),
               _buildInfoTile('身份证号', profile.idCard),
-              _buildInfoTile('邮箱', profile.email ?? '未设置'),
+              _buildInfoTile('邮箱', profile.email ?? '未设�?),
               
               const Divider(),
               
               // 健康信息
               _buildSection('健康信息'),
-              _buildInfoTile('血型', profile.bloodType ?? '未设置'),
+              _buildInfoTile('血�?, profile.bloodType ?? '未设�?),
               _buildInfoTile('身高', '${profile.height ?? '-'} cm'),
               _buildInfoTile('体重', '${profile.weight ?? '-'} kg'),
-              _buildInfoTile('过敏史', profile.allergyHistory ?? '无'),
-              _buildInfoTile('既往病史', profile.medicalHistory ?? '无'),
+              _buildInfoTile('过敏�?, profile.allergyHistory ?? '�?),
+              _buildInfoTile('既往病史', profile.medicalHistory ?? '�?),
               
               const Divider(),
               
               // 紧急联系人
               _buildSection('紧急联系人'),
-              _buildInfoTile('紧急联系人', profile.emergencyContact ?? '未设置'),
-              _buildInfoTile('联系电话', profile.emergencyPhone ?? '未设置'),
+              _buildInfoTile('紧急联系人', profile.emergencyContact ?? '未设�?),
+              _buildInfoTile('联系电话', profile.emergencyPhone ?? '未设�?),
               
               const SizedBox(height: 20),
             ],

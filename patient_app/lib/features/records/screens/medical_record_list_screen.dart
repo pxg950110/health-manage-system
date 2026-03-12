@@ -40,8 +40,7 @@ class _MedicalRecordListScreenState extends ConsumerState<MedicalRecordListScree
       ),
       body: Column(
         children: [
-          // 筛选标签
-          Container(
+          // 筛选标�?          Container(
             height: 50,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListView.builder(
@@ -74,8 +73,7 @@ class _MedicalRecordListScreenState extends ConsumerState<MedicalRecordListScree
           Expanded(
             child: recordsAsync.when(
               data: (records) {
-                // 根据筛选条件过滤
-                final filteredRecords = _selectedFilter == '全部'
+                // 根据筛选条件过�?                final filteredRecords = _selectedFilter == '全部'
                     ? records
                     : records.where((record) => record.visitType == _selectedFilter).toList();
                 
@@ -154,7 +152,7 @@ class _MedicalRecordListScreenState extends ConsumerState<MedicalRecordListScree
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('筛选病历'),
+        title: const Text('筛选病�?),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: _filters.map((filter) {
@@ -175,8 +173,7 @@ class _MedicalRecordListScreenState extends ConsumerState<MedicalRecordListScree
     );
   }
   
-  /// 显示搜索对话框
-  void _showSearchDialog() {
+  /// 显示搜索对话�?  void _showSearchDialog() {
     final controller = TextEditingController();
     
     showDialog(
@@ -186,7 +183,7 @@ class _MedicalRecordListScreenState extends ConsumerState<MedicalRecordListScree
         content: TextField(
           controller: controller,
           decoration: const InputDecoration(
-            hintText: '输入关键词搜索',
+            hintText: '输入关键词搜�?,
             prefixIcon: Icon(Icons.search),
             border: OutlineInputBorder(),
           ),

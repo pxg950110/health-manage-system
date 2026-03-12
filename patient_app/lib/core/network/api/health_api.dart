@@ -33,8 +33,7 @@ class HealthApi {
     }
   }
 
-  /// 获取最近健康记录
-  Future<ApiResponse<List<HealthRecord>>> getRecentRecords({
+  /// 获取最近健康记�?  Future<ApiResponse<List<HealthRecord>>> getRecentRecords({
     int limit = 10,
   }) async {
     try {

@@ -8,10 +8,8 @@ import 'package:patient_app/core/providers/accessibility_provider.dart';
 import 'package:patient_app/core/providers/text_scale_provider.dart';
 import 'package:patient_app/core/theme/high_contrast_theme.dart';
 
-/// 患者端健康管理应用主入口
-/// 
-/// 支持多语言、主题切换、无障碍等功能
-class PatientApp extends ConsumerWidget {
+/// 患者端健康管理应用主入�?/// 
+/// 支持多语言、主题切换、无障碍等功�?class PatientApp extends ConsumerWidget {
   const PatientApp({super.key});
 
   @override
@@ -35,21 +33,18 @@ class PatientApp extends ConsumerWidget {
       darkTheme: darkTheme,
       themeMode: themeMode,
       
-      // 国际化配置
-      locale: locale,
+      // 国际化配�?      locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
-        // Flutter内置的Material和Cupertino本地化
-        // 这些委托会自动处理Material和Cupertino组件的本地化
+        // Flutter内置的Material和Cupertino本地�?        // 这些委托会自动处理Material和Cupertino组件的本地化
         // 如日期选择器、时间选择器等
       ],
       
       // 路由配置
       routerConfig: AppRouter.router,
       
-      // 构建器，用于添加全局UI覆盖层和无障碍支持
-      builder: (context, child) {
+      // 构建器，用于添加全局UI覆盖层和无障碍支�?      builder: (context, child) {
         // 设置全局文本方向和无障碍支持
         return MediaQuery(
           // 应用文本缩放因子
@@ -66,14 +61,11 @@ class PatientApp extends ConsumerWidget {
   }
 }
 
-/// 应用本地化扩展
-/// 
-/// 提供便捷的翻译方法
-extension AppLocalizationsExtension on BuildContext {
+/// 应用本地化扩�?/// 
+/// 提供便捷的翻译方�?extension AppLocalizationsExtension on BuildContext {
   /// 获取翻译文本
   /// 
-  /// [key] - 翻译键
-  String tr(String key) {
+  /// [key] - 翻译�?  String tr(String key) {
     final localizations = AppLocalizations.of(this);
     return localizations?.translate(key) ?? key;
   }
@@ -83,13 +75,11 @@ extension AppLocalizationsExtension on BuildContext {
     return Localizations.localeOf(this);
   }
   
-  /// 判断是否为中文
-  bool get isChinese {
+  /// 判断是否为中�?  bool get isChinese {
     return currentLocale.languageCode == 'zh';
   }
   
-  /// 判断是否为英文
-  bool get isEnglish {
+  /// 判断是否为英�?  bool get isEnglish {
     return currentLocale.languageCode == 'en';
   }
   
@@ -104,8 +94,7 @@ extension AppLocalizationsExtension on BuildContext {
   }
 }
 
-/// 无障碍扩展
-/// 
+/// 无障碍扩�?/// 
 /// 提供便捷的无障碍相关方法
 extension AccessibilityExtension on BuildContext {
   /// 获取当前文本缩放因子
@@ -113,13 +102,11 @@ extension AccessibilityExtension on BuildContext {
     return MediaQuery.textScalerOf(this).scale(1.0);
   }
   
-  /// 判断是否使用大字体
-  bool get isLargeText {
+  /// 判断是否使用大字�?  bool get isLargeText {
     return textScaleFactor > 1.0;
   }
   
-  /// 获取适合当前缩放的字体大小
-  double scaledFontSize(double baseSize) {
+  /// 获取适合当前缩放的字体大�?  double scaledFontSize(double baseSize) {
     return MediaQuery.textScalerOf(this).scale(baseSize);
   }
 }

@@ -1,5 +1,5 @@
 import '../dio_client.dart';
-import '../../features/records/models/personal_info.dart';
+import '../../../features/records/models/personal_info.dart';
 
 /// 个人信息API
 class PersonalInfoApi {

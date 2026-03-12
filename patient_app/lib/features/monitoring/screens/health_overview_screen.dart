@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/providers/health_data_provider.dart';
-import 'package:cloudcare/features/monitoring/providers/iot_device_provider.dart';
-import 'package:cloudcare/features/monitoring/widgets/health_metric_card.dart';
-import 'package:cloudcare/features/monitoring/widgets/health_trend_chart.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/features/monitoring/screens/blood_pressure_screen.dart';
-import 'package:cloudcare/features/monitoring/screens/blood_glucose_screen.dart';
-import 'package:cloudcare/features/monitoring/screens/heart_rate_screen.dart';
-import 'package:cloudcare/features/monitoring/screens/weight_screen.dart';
+import 'package:patient_app/features/monitoring/providers/health_data_provider.dart';
+import 'package:patient_app/features/monitoring/providers/iot_device_provider.dart';
+import 'package:patient_app/features/monitoring/widgets/health_metric_card.dart';
+import 'package:patient_app/features/monitoring/widgets/health_trend_chart.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/screens/blood_pressure_screen.dart';
+import 'package:patient_app/features/monitoring/screens/blood_glucose_screen.dart';
+import 'package:patient_app/features/monitoring/screens/heart_rate_screen.dart';
+import 'package:patient_app/features/monitoring/screens/weight_screen.dart';
 
 /// 健康数据概览页面
 class HealthOverviewScreen extends ConsumerWidget {
@@ -23,8 +23,7 @@ class HealthOverviewScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('健康监测'),
         actions: [
-          // IoT设备状态指示
-          if (iotState.connectionStatus == IoTDeviceStatus.connected)
+          // IoT设备状态指�?          if (iotState.connectionStatus == IoTDeviceStatus.connected)
             IconButton(
               icon: const Icon(Icons.bluetooth_connected, color: Colors.blue),
               onPressed: () => _showIoTStatus(context, ref),
@@ -88,9 +87,8 @@ class HealthOverviewScreen extends ConsumerWidget {
             crossAxisSpacing: 12,
             childAspectRatio: 1.0,
             children: [
-              // 血压卡片
-              HealthMetricCard(
-                title: '血压',
+              // 血压卡�?              HealthMetricCard(
+                title: '血�?,
                 value: data.bloodPressure?.displayValue ?? '--',
                 unit: 'mmHg',
                 icon: Icons.favorite,
@@ -102,9 +100,8 @@ class HealthOverviewScreen extends ConsumerWidget {
                   const BloodPressureScreen(),
                 ),
               ),
-              // 血糖卡片
-              HealthMetricCard(
-                title: '血糖',
+              // 血糖卡�?              HealthMetricCard(
+                title: '血�?,
                 value: data.bloodGlucose?.displayValue ?? '--',
                 unit: 'mmol/L',
                 icon: Icons.water_drop,
@@ -171,9 +168,8 @@ class HealthOverviewScreen extends ConsumerWidget {
 
           const SizedBox(height: 24),
 
-          // 快速操作
-          Text(
-            '快速记录',
+          // 快速操�?          Text(
+            '快速记�?,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -221,7 +217,7 @@ class HealthOverviewScreen extends ConsumerWidget {
         Expanded(
           child: _QuickActionButton(
             icon: Icons.favorite,
-            label: '血压',
+            label: '血�?,
             color: MetricType.bloodPressure.color,
             onTap: () => _navigateToScreen(
               context,
@@ -233,7 +229,7 @@ class HealthOverviewScreen extends ConsumerWidget {
         Expanded(
           child: _QuickActionButton(
             icon: Icons.water_drop,
-            label: '血糖',
+            label: '血�?,
             color: MetricType.bloodGlucose.color,
             onTap: () => _navigateToScreen(
               context,
@@ -309,7 +305,7 @@ class HealthOverviewScreen extends ConsumerWidget {
               children: [
                 _DataTypeButton(
                   icon: Icons.favorite,
-                  label: '血压',
+                  label: '血�?,
                   color: MetricType.bloodPressure.color,
                   onTap: () {
                     Navigator.pop(context);
@@ -321,7 +317,7 @@ class HealthOverviewScreen extends ConsumerWidget {
                 ),
                 _DataTypeButton(
                   icon: Icons.water_drop,
-                  label: '血糖',
+                  label: '血�?,
                   color: MetricType.bloodGlucose.color,
                   onTap: () {
                     Navigator.pop(context);
@@ -380,8 +376,8 @@ class HealthOverviewScreen extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('已连接: ${iotState.connectedDevice?.name ?? "未知"}'),
-            Text('状态: ${iotState.connectionStatus.name}'),
+            Text('已连�? ${iotState.connectedDevice?.name ?? "未知"}'),
+            Text('状�? ${iotState.connectionStatus.name}'),
           ],
         ),
         actions: [
@@ -399,8 +395,7 @@ class HealthOverviewScreen extends ConsumerWidget {
   }
 }
 
-/// 快速操作按钮
-class _QuickActionButton extends StatelessWidget {
+/// 快速操作按�?class _QuickActionButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color color;
@@ -520,7 +515,7 @@ class _IoTDeviceSheet extends ConsumerWidget {
                   Icon(Icons.bluetooth_disabled, color: Colors.grey.shade400),
                   const SizedBox(height: 8),
                   Text(
-                    '未发现设备',
+                    '未发现设�?,
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 16),

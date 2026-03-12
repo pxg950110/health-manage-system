@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloudcare/features/monitoring/providers/health_data_provider.dart';
-import 'package:cloudcare/features/monitoring/widgets/health_trend_chart.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/features/monitoring/screens/health_statistics_screen.dart';
+import 'package:patient_app/features/monitoring/providers/health_data_provider.dart';
+import 'package:patient_app/features/monitoring/widgets/health_trend_chart.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/features/monitoring/screens/health_statistics_screen.dart';
 
 /// 心率记录页面
 class HeartRateScreen extends ConsumerStatefulWidget {
@@ -69,8 +69,7 @@ class _HeartRateScreenState extends ConsumerState<HeartRateScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 心率值输入
-          Card(
+          // 心率值输�?          Card(
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -82,7 +81,7 @@ class _HeartRateScreenState extends ConsumerState<HeartRateScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '心率值',
+                    '心率�?,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -116,7 +115,7 @@ class _HeartRateScreenState extends ConsumerState<HeartRateScreen> {
                   
                   // 活动状态选择
                   Text(
-                    '活动状态',
+                    '活动状�?,
                     style: TextStyle(
                       fontSize: 14,
                       color: Colors.grey.shade600,
@@ -181,8 +180,7 @@ class _HeartRateScreenState extends ConsumerState<HeartRateScreen> {
           
           const SizedBox(height: 16),
           
-          // 心率区間可视化
-          Card(
+          // 心率区間可视�?          Card(
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -283,11 +281,11 @@ class _HeartRateScreenState extends ConsumerState<HeartRateScreen> {
   Widget _buildHeartRateZones() {
     return Column(
       children: [
-        _buildZoneItem('休息区', '< 60', Colors.blue, 0.2),
-        _buildZoneItem('燃脂区', '60 - 70%', Colors.green, 0.4),
-        _buildZoneItem('有氧区', '70 - 80%', Colors.yellow, 0.6),
-        _buildZoneItem('无氧区', '80 - 90%', Colors.orange, 0.8),
-        _buildZoneItem('极限区', '> 90%', Colors.red, 1.0),
+        _buildZoneItem('休息�?, '< 60', Colors.blue, 0.2),
+        _buildZoneItem('燃脂�?, '60 - 70%', Colors.green, 0.4),
+        _buildZoneItem('有氧�?, '70 - 80%', Colors.yellow, 0.6),
+        _buildZoneItem('无氧�?, '80 - 90%', Colors.orange, 0.8),
+        _buildZoneItem('极限�?, '> 90%', Colors.red, 1.0),
       ],
     );
   }
@@ -360,7 +358,7 @@ class _HeartRateScreenState extends ConsumerState<HeartRateScreen> {
     
     if (value == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请输入心率值')),
+        const SnackBar(content: Text('请输入心率�?)),
       );
       return;
     }

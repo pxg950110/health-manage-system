@@ -1,10 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-/// 无障碍服务
-/// 
-/// 提供大字体模式、高对比度模式、屏幕阅读器支持、触觉反馈等无障碍功能
-class AccessibilityService {
+/// 无障碍服�?/// 
+/// 提供大字体模式、高对比度模式、屏幕阅读器支持、触觉反馈等无障碍功�?class AccessibilityService {
   static const String _settingsBox = 'accessibility_settings';
   static const String _largeTextKey = 'large_text_enabled';
   static const String _highContrastKey = 'high_contrast_enabled';
@@ -30,14 +28,12 @@ class AccessibilityService {
     return box.get(_largeTextKey, defaultValue: false) as bool;
   }
 
-  /// 设置大字体模式
-  Future<void> setLargeTextEnabled(bool enabled) async {
+  /// 设置大字体模�?  Future<void> setLargeTextEnabled(bool enabled) async {
     final box = await _getSettingsBox();
     await box.put(_largeTextKey, enabled);
   }
 
-  /// 检查高对比度模式是否启用
-  Future<bool> isHighContrastEnabled() async {
+  /// 检查高对比度模式是否启�?  Future<bool> isHighContrastEnabled() async {
     final box = await _getSettingsBox();
     return box.get(_highContrastKey, defaultValue: false) as bool;
   }
@@ -54,20 +50,17 @@ class AccessibilityService {
     return box.get(_screenReaderKey, defaultValue: false) as bool;
   }
 
-  /// 设置屏幕阅读器模式
-  Future<void> setScreenReaderEnabled(bool enabled) async {
+  /// 设置屏幕阅读器模�?  Future<void> setScreenReaderEnabled(bool enabled) async {
     final box = await _getSettingsBox();
     await box.put(_screenReaderKey, enabled);
   }
 
-  /// 检查触觉反馈是否启用
-  Future<bool> isHapticFeedbackEnabled() async {
+  /// 检查触觉反馈是否启�?  Future<bool> isHapticFeedbackEnabled() async {
     final box = await _getSettingsBox();
     return box.get(_hapticFeedbackKey, defaultValue: true) as bool;
   }
 
-  /// 设置触觉反馈开关
-  Future<void> setHapticFeedbackEnabled(bool enabled) async {
+  /// 设置触觉反馈开�?  Future<void> setHapticFeedbackEnabled(bool enabled) async {
     final box = await _getSettingsBox();
     await box.put(_hapticFeedbackKey, enabled);
   }
@@ -111,8 +104,7 @@ class AccessibilityService {
     return largeText || highContrast || screenReader;
   }
 
-  /// 重置所有无障碍设置为默认值
-  Future<void> resetToDefaults() async {
+  /// 重置所有无障碍设置为默认�?  Future<void> resetToDefaults() async {
     final box = await _getSettingsBox();
     await box.delete(_largeTextKey);
     await box.delete(_highContrastKey);

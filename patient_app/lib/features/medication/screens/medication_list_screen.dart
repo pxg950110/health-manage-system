@@ -103,7 +103,7 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
                       ),
                     ),
                     const Text(
-                      '已完成次数',
+                      '已完成次�?,
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 12,
@@ -188,7 +188,7 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            '点击下方按钮添加您的第一个提醒',
+            '点击下方按钮添加您的第一个提�?,
             style: TextStyle(
               fontSize: 12,
               color: Colors.grey.shade400,
@@ -256,7 +256,7 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('确认删除'),
-        content: Text('确定要删除"${medication.name}"吗？'),
+        content: Text('确定要删�?${medication.name}"吗？'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),

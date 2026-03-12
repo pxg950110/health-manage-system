@@ -54,13 +54,12 @@ class HealthRecord {
   /// 获取显示值（带单位）
   String get displayValue => '$value $unit';
 
-  /// 获取默认的最近记录（用于演示）
-  static List<HealthRecord> getDefaultRecords() {
+  /// 获取默认的最近记录（用于演示�?  static List<HealthRecord> getDefaultRecords() {
     return [
       HealthRecord(
         id: '1',
         type: 'blood_pressure',
-        title: '血压记录',
+        title: '血压记�?,
         value: '120/80',
         unit: 'mmHg',
         recordedAt: DateTime.now().subtract(const Duration(hours: 2)),
@@ -69,7 +68,7 @@ class HealthRecord {
       HealthRecord(
         id: '2',
         type: 'blood_sugar',
-        title: '血糖记录',
+        title: '血糖记�?,
         value: '5.6',
         unit: 'mmol/L',
         recordedAt: DateTime.now().subtract(const Duration(hours: 5)),
@@ -88,8 +87,7 @@ class HealthRecord {
   }
 }
 
-/// 记录状态枚举
-enum RecordStatus {
+/// 记录状态枚�?enum RecordStatus {
   normal,    // 正常
   warning,   // 警告
   danger,    // 危险
@@ -110,21 +108,18 @@ extension RecordStatusExtension on RecordStatus {
 
 /// 记录类型枚举
 enum RecordType {
-  bloodPressure,  // 血压
-  bloodSugar,     // 血糖
-  heartRate,      // 心率
+  bloodPressure,  // 血�?  bloodSugar,     // 血�?  heartRate,      // 心率
   weight,         // 体重
   temperature,    // 体温
-  oxygenSaturation, // 血氧
-}
+  oxygenSaturation, // 血�?}
 
 extension RecordTypeExtension on RecordType {
   String get label {
     switch (this) {
       case RecordType.bloodPressure:
-        return '血压';
+        return '血�?;
       case RecordType.bloodSugar:
-        return '血糖';
+        return '血�?;
       case RecordType.heartRate:
         return '心率';
       case RecordType.weight:
@@ -132,7 +127,7 @@ extension RecordTypeExtension on RecordType {
       case RecordType.temperature:
         return '体温';
       case RecordType.oxygenSaturation:
-        return '血氧';
+        return '血�?;
     }
   }
 

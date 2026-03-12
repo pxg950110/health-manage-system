@@ -123,13 +123,13 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
       controller: _nameController,
       decoration: const InputDecoration(
         labelText: '药品名称 *',
-        hintText: '例如：阿司匹林',
+        hintText: '例如：阿司匹�?,
         border: OutlineInputBorder(),
         prefixIcon: Icon(Icons.medication),
       ),
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
-          return '请输入药品名称';
+          return '请输入药品名�?;
         }
         return null;
       },
@@ -141,13 +141,13 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
       controller: _dosageController,
       decoration: const InputDecoration(
         labelText: '剂量 *',
-        hintText: '例如：每次1片',
+        hintText: '例如：每�?�?,
         border: OutlineInputBorder(),
         prefixIcon: Icon(Icons.science),
       ),
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
-          return '请输入剂量';
+          return '请输入剂�?;
         }
         return null;
       },
@@ -165,7 +165,7 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
       items: const [
         DropdownMenuItem(
           value: MedicationFrequency.once,
-          child: Text('每天一次'),
+          child: Text('每天一�?),
         ),
         DropdownMenuItem(
           value: MedicationFrequency.twice,
@@ -177,7 +177,7 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
         ),
         DropdownMenuItem(
           value: MedicationFrequency.custom,
-          child: Text('自定义'),
+          child: Text('自定�?),
         ),
       ],
       onChanged: (value) {
@@ -216,8 +216,7 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
         ];
         break;
       case MedicationFrequency.custom:
-        // 保持当前的提醒时间
-        break;
+        // 保持当前的提醒时�?        break;
     }
   }
 
@@ -302,7 +301,7 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ListTile(
-          title: const Text('开始日期'),
+          title: const Text('开始日�?),
           subtitle: Text(
             '${_startDate.year}-${_startDate.month.toString().padLeft(2, '0')}-${_startDate.day.toString().padLeft(2, '0')}',
           ),
@@ -319,7 +318,7 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
           subtitle: Text(
             _endDate != null
                 ? '${_endDate!.year}-${_endDate!.month.toString().padLeft(2, '0')}-${_endDate!.day.toString().padLeft(2, '0')}'
-                : '不设置',
+                : '不设�?,
           ),
           leading: const Icon(Icons.event),
           shape: RoundedRectangleBorder(
@@ -376,7 +375,7 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
       controller: _notesController,
       decoration: const InputDecoration(
         labelText: '备注（可选）',
-        hintText: '例如：饭后服用',
+        hintText: '例如：饭后服�?,
         border: OutlineInputBorder(),
         prefixIcon: Icon(Icons.note),
       ),
@@ -416,7 +415,7 @@ class _MedicationFormScreenState extends ConsumerState<MedicationFormScreen> {
 
     if (_reminderTimes.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请至少设置一个提醒时间')),
+        const SnackBar(content: Text('请至少设置一个提醒时�?)),
       );
       return;
     }

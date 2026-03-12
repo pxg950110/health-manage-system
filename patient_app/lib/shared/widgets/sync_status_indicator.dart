@@ -129,16 +129,16 @@ class SyncStatusIndicator extends ConsumerWidget {
           if (diff.inMinutes < 1) {
             return '刚刚同步';
           } else if (diff.inHours < 1) {
-            return '${diff.inMinutes}分钟前同步';
+            return '${diff.inMinutes}分钟前同�?;
           } else if (diff.inDays < 1) {
-            return '${diff.inHours}小时前同步';
+            return '${diff.inHours}小时前同�?;
           } else {
             return '${diff.inDays}天前同步';
           }
         }
-        return '未同步';
+        return '未同�?;
       case SyncStatus.syncing:
-        return '同步中...';
+        return '同步�?..';
       case SyncStatus.success:
         return '同步成功';
       case SyncStatus.error:
@@ -178,7 +178,7 @@ class SyncDetailsSheet extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '同步状态',
+                '同步状�?,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               IconButton(
@@ -190,14 +190,14 @@ class SyncDetailsSheet extends ConsumerWidget {
           const SizedBox(height: 16),
           _buildStatusTile(
             context,
-            '网络状态',
-            isOnline ? '已连接' : '未连接',
+            '网络状�?,
+            isOnline ? '已连�? : '未连�?,
             isOnline ? Icons.wifi : Icons.wifi_off,
             isOnline ? Colors.green : Colors.orange,
           ),
           _buildStatusTile(
             context,
-            '同步状态',
+            '同步状�?,
             _getStatusName(status),
             _getStatusIcon(status),
             _getStatusColor(status),
@@ -213,8 +213,8 @@ class SyncDetailsSheet extends ConsumerWidget {
           if (pendingCount > 0)
             _buildStatusTile(
               context,
-              '待同步',
-              '$pendingCount 条数据',
+              '待同�?,
+              '$pendingCount 条数�?,
               Icons.pending,
               Colors.blue,
             ),
@@ -241,7 +241,7 @@ class SyncDetailsSheet extends ConsumerWidget {
                       await notifier.sync();
                     },
               icon: const Icon(Icons.sync),
-              label: Text(status == SyncStatus.syncing ? '同步中...' : '立即同步'),
+              label: Text(status == SyncStatus.syncing ? '同步�?..' : '立即同步'),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
@@ -251,8 +251,7 @@ class SyncDetailsSheet extends ConsumerWidget {
           TextButton(
             onPressed: () {
               Navigator.pop(context);
-              // 跳转到同步设置页面
-            },
+              // 跳转到同步设置页�?            },
             child: const Center(child: Text('同步设置')),
           ),
         ],
@@ -286,7 +285,7 @@ class SyncDetailsSheet extends ConsumerWidget {
       case SyncStatus.idle:
         return '空闲';
       case SyncStatus.syncing:
-        return '同步中';
+        return '同步�?;
       case SyncStatus.success:
         return '成功';
       case SyncStatus.error:

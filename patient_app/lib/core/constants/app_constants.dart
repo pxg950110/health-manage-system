@@ -7,8 +7,7 @@ class AppConstants {
   static const String apiBaseUrl = 'https://api.health-manager.com';
   static const int apiTimeout = 30000;
   
-  // 存储键
-  static const String tokenKey = 'auth_token';
+  // 存储�?  static const String tokenKey = 'auth_token';
   static const String refreshTokenKey = 'refresh_token';
   static const String userInfoKey = 'user_info';
   static const String themeKey = 'app_theme';

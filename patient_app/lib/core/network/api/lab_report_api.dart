@@ -8,8 +8,7 @@ class LabReportApi {
   LabReportApi({DioClient? dioClient})
       : _dioClient = dioClient ?? DioClient();
   
-  /// 获取检验报告列表
-  Future<List<LabReport>> getLabReports({
+  /// 获取检验报告列�?  Future<List<LabReport>> getLabReports({
     String? testName,
     String? status,
     int? page,
@@ -34,8 +33,7 @@ class LabReportApi {
     }
   }
   
-  /// 获取检验报告详情
-  Future<LabReport> getLabReportById(String reportId) async {
+  /// 获取检验报告详�?  Future<LabReport> getLabReportById(String reportId) async {
     try {
       final response = await _dioClient.get('/patient/lab-reports/$reportId');
       return LabReport.fromJson(response.data);
@@ -44,8 +42,7 @@ class LabReportApi {
     }
   }
   
-  /// 下载检验报告
-  Future<String> downloadLabReport(String reportId) async {
+  /// 下载检验报�?  Future<String> downloadLabReport(String reportId) async {
     try {
       final response = await _dioClient.get(
         '/patient/lab-reports/$reportId/download',

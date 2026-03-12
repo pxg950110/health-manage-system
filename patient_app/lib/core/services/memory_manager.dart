@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 
 /// 内存管理服务
 /// 
-/// 提供缓存管理、内存压力监听和内存使用统计功能，
-/// 帮助应用在内存受限的设备上稳定运行。
-class MemoryManager {
+/// 提供缓存管理、内存压力监听和内存使用统计功能�?/// 帮助应用在内存受限的设备上稳定运行�?class MemoryManager {
   static final MemoryManager _instance = MemoryManager._internal();
   factory MemoryManager() => _instance;
   MemoryManager._internal();
@@ -20,14 +18,12 @@ class MemoryManager {
   /// 最大缓存条目数
   static const int _maxCacheSize = 100;
 
-  /// 最大缓存内存（字节）
-  static const int _maxCacheMemory = 50 * 1024 * 1024; // 50MB
+  /// 最大缓存内存（字节�?  static const int _maxCacheMemory = 50 * 1024 * 1024; // 50MB
 
   /// 当前缓存内存使用
   int _currentCacheMemory = 0;
 
-  /// 内存压力观察者
-  _MemoryPressureObserver? _observer;
+  /// 内存压力观察�?  _MemoryPressureObserver? _observer;
 
   /// 是否已初始化
   bool _initialized = false;
@@ -46,9 +42,7 @@ class MemoryManager {
 
   /// 添加缓存
   /// 
-  /// [key] 缓存键
-  /// [value] 缓存值
-  /// [expiry] 过期时间（可选）
+  /// [key] 缓存�?  /// [value] 缓存�?  /// [expiry] 过期时间（可选）
   /// [size] 数据大小（字节，可选）
   void addToCache(
     String key,
@@ -56,14 +50,12 @@ class MemoryManager {
     Duration? expiry,
     int? size,
   }) {
-    // 检查是否需要清理缓存
-    if (_cache.length >= _maxCacheSize || 
+    // 检查是否需要清理缓�?    if (_cache.length >= _maxCacheSize || 
         (size != null && _currentCacheMemory + size > _maxCacheMemory)) {
       _evictLRU();
     }
 
-    // 移除旧缓存（如果存在）
-    if (_cache.containsKey(key)) {
+    // 移除旧缓存（如果存在�?    if (_cache.containsKey(key)) {
       final oldEntry = _cache[key];
       if (oldEntry?.size != null) {
         _currentCacheMemory -= oldEntry!.size!;
@@ -89,11 +81,9 @@ class MemoryManager {
     final entry = _cache[key];
     if (entry == null) return null;
 
-    // 更新访问时间（LRU）
-    entry.lastAccessed = DateTime.now();
+    // 更新访问时间（LRU�?    entry.lastAccessed = DateTime.now();
 
-    // 检查过期
-    if (entry.expiry != null &&
+    // 检查过�?    if (entry.expiry != null &&
         DateTime.now().difference(entry.timestamp) > entry.expiry!) {
       _removeCacheEntry(key);
       return null;
@@ -111,13 +101,11 @@ class MemoryManager {
     return null;
   }
 
-  /// 检查缓存是否存在
-  bool hasCache(String key) {
+  /// 检查缓存是否存�?  bool hasCache(String key) {
     final entry = _cache[key];
     if (entry == null) return false;
 
-    // 检查过期
-    if (entry.expiry != null &&
+    // 检查过�?    if (entry.expiry != null &&
         DateTime.now().difference(entry.timestamp) > entry.expiry!) {
       _removeCacheEntry(key);
       return false;
@@ -148,8 +136,7 @@ class MemoryManager {
     }
   }
 
-  /// 清除所有缓存
-  void clearAllCache() {
+  /// 清除所有缓�?  void clearAllCache() {
     _cache.clear();
     _imageCacheRefs.clear();
     _currentCacheMemory = 0;
@@ -167,8 +154,7 @@ class MemoryManager {
     _cache.remove(key);
   }
 
-  /// 驱逐最近最少使用的缓存（LRU）
-  void _evictLRU() {
+  /// 驱逐最近最少使用的缓存（LRU�?  void _evictLRU() {
     if (_cache.isEmpty) return;
 
     String? lruKey;
@@ -187,8 +173,7 @@ class MemoryManager {
     }
   }
 
-  /// 驱逐最旧的缓存（FIFO）
-  void _evictOldest() {
+  /// 驱逐最旧的缓存（FIFO�?  void _evictOldest() {
     if (_cache.isEmpty) return;
 
     String? oldestKey;
@@ -258,8 +243,7 @@ class MemoryManager {
 
   /// 启动定期清理
   void _startPeriodicCleanup() {
-    // 每5分钟清理一次过期缓存
-    Future.delayed(const Duration(minutes: 5), () {
+    // �?分钟清理一次过期缓�?    Future.delayed(const Duration(minutes: 5), () {
       if (_initialized) {
         clearExpiredCache();
         _startPeriodicCleanup();
@@ -308,8 +292,7 @@ class _CacheEntry {
   });
 }
 
-/// 内存压力观察者
-class _MemoryPressureObserver extends WidgetsBindingObserver {
+/// 内存压力观察�?class _MemoryPressureObserver extends WidgetsBindingObserver {
   final MemoryManager _manager;
 
   _MemoryPressureObserver(this._manager);
@@ -322,16 +305,14 @@ class _MemoryPressureObserver extends WidgetsBindingObserver {
 
 /// 内存感知Widget基类
 /// 
-/// 继承此类的Widget会自动响应内存压力事件
-mixin MemoryAware<T extends StatefulWidget> on State<T> {
+/// 继承此类的Widget会自动响应内存压力事�?mixin MemoryAware<T extends StatefulWidget> on State<T> {
   @override
   void initState() {
     super.initState();
     MemoryManager().initialize();
   }
 
-  /// 当内存压力时调用，子类可重写以释放资源
-  @protected
+  /// 当内存压力时调用，子类可重写以释放资�?  @protected
   void onMemoryPressure() {
     // 默认实现：空
   }

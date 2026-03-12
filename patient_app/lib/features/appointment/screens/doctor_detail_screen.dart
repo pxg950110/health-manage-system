@@ -88,7 +88,7 @@ class _DoctorDetailScreenState extends ConsumerState<DoctorDetailScreen> {
                                 ),
                                 const SizedBox(width: 16),
                                 Text(
-                                  '接诊量: ${doctor.patientCount}',
+                                  '接诊�? ${doctor.patientCount}',
                                   style: const TextStyle(fontSize: 14),
                                 ),
                               ],
@@ -187,7 +187,7 @@ class _DoctorDetailScreenState extends ConsumerState<DoctorDetailScreen> {
                           if (_selectedDate != null) ...[
                             const SizedBox(height: 16),
                             const Text(
-                              '选择时间段',
+                              '选择时间�?,
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
@@ -260,7 +260,7 @@ class _DoctorDetailScreenState extends ConsumerState<DoctorDetailScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '挂号费',
+                    '挂号�?,
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.grey.shade600,
@@ -309,7 +309,7 @@ class _DoctorDetailScreenState extends ConsumerState<DoctorDetailScreen> {
   void _handleAppointment() {
     if (_selectedDate == null || _selectedTimeSlot == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请选择就诊日期和时间')),
+        const SnackBar(content: Text('请选择就诊日期和时�?)),
       );
       return;
     }

@@ -4,8 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../providers/exam_report_provider.dart';
 import '../widgets/exam_report_card.dart';
 
-/// 检查报告列表页面
-class ExamReportListScreen extends ConsumerStatefulWidget {
+/// 检查报告列表页�?class ExamReportListScreen extends ConsumerStatefulWidget {
   const ExamReportListScreen({super.key});
   
   @override
@@ -14,7 +13,7 @@ class ExamReportListScreen extends ConsumerStatefulWidget {
 
 class _ExamReportListScreenState extends ConsumerState<ExamReportListScreen> {
   String _selectedFilter = '全部';
-  final List<String> _filters = ['全部', 'X光', 'CT', 'MRI', '超声', '心电图', '内镜'];
+  final List<String> _filters = ['全部', 'X�?, 'CT', 'MRI', '超声', '心电�?, '内镜'];
   
   @override
   Widget build(BuildContext context) {
@@ -22,7 +21,7 @@ class _ExamReportListScreenState extends ConsumerState<ExamReportListScreen> {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('检查报告'),
+        title: const Text('检查报�?),
         actions: [
           IconButton(
             icon: const Icon(Icons.filter_list),
@@ -34,8 +33,7 @@ class _ExamReportListScreenState extends ConsumerState<ExamReportListScreen> {
       ),
       body: Column(
         children: [
-          // 筛选标签
-          Container(
+          // 筛选标�?          Container(
             height: 50,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListView.builder(
@@ -68,8 +66,7 @@ class _ExamReportListScreenState extends ConsumerState<ExamReportListScreen> {
           Expanded(
             child: reportsAsync.when(
               data: (reports) {
-                // 根据筛选条件过滤
-                final filteredReports = _selectedFilter == '全部'
+                // 根据筛选条件过�?                final filteredReports = _selectedFilter == '全部'
                     ? reports
                     : reports.where((report) => report.examName.contains(_selectedFilter)).toList();
                 
@@ -85,7 +82,7 @@ class _ExamReportListScreenState extends ConsumerState<ExamReportListScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          '暂无检查报告',
+                          '暂无检查报�?,
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.grey.shade600,
@@ -148,7 +145,7 @@ class _ExamReportListScreenState extends ConsumerState<ExamReportListScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('筛选检查报告'),
+        title: const Text('筛选检查报�?),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: _filters.map((filter) {

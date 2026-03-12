@@ -62,11 +62,11 @@ class PrescriptionDetailScreen extends ConsumerWidget {
                       const Divider(height: 24),
                       _buildInfoRow('处方编号', prescription.id),
                       const SizedBox(height: 8),
-                      _buildInfoRow('开具时间', _formatDateTime(prescription.createdAt)),
+                      _buildInfoRow('开具时�?, _formatDateTime(prescription.createdAt)),
                       const SizedBox(height: 8),
                       _buildInfoRow('医生', prescription.doctorName),
                       const SizedBox(height: 8),
-                      _buildInfoRow('患者', prescription.patientName),
+                      _buildInfoRow('患�?, prescription.patientName),
                       if (prescription.validUntil != null) ...[
                         const SizedBox(height: 8),
                         _buildInfoRow('有效期至', _formatDateTime(prescription.validUntil!)),
@@ -234,7 +234,7 @@ class PrescriptionDetailScreen extends ConsumerWidget {
                       '1. 请按医嘱用药，不要自行调整剂量\n'
                       '2. 如有不良反应，请立即停药并就医\n'
                       '3. 处方有效期内可到药房取药\n'
-                      '4. 如有疑问请咨询医生',
+                      '4. 如有疑问请咨询医�?,
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.blue.shade700,

@@ -18,8 +18,7 @@ class _MessageCenterScreenState extends ConsumerState<MessageCenterScreen> {
   @override
   void initState() {
     super.initState();
-    // 加载消息列表和统计数据
-    Future.microtask(() {
+    // 加载消息列表和统计数�?    Future.microtask(() {
       ref.read(messageListProvider.notifier).loadMessages();
       ref.refresh(messageCategoryStatsProvider);
     });
@@ -96,13 +95,12 @@ class _MessageCenterScreenState extends ConsumerState<MessageCenterScreen> {
 
               const Divider(height: 1),
 
-              // 最近消息列表标签
-              Padding(
+              // 最近消息列表标�?              Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: Row(
                   children: [
                     const Text(
-                      '最近消息',
+                      '最近消�?,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -118,8 +116,7 @@ class _MessageCenterScreenState extends ConsumerState<MessageCenterScreen> {
                 ),
               ),
 
-              // 最近消息列表
-              messagesAsync.when(
+              // 最近消息列�?              messagesAsync.when(
                 data: (state) {
                   if (state.messages.isEmpty) {
                     return _buildEmptyState();

@@ -1,6 +1,6 @@
-import 'package:cloudcare/features/monitoring/models/health_statistics.dart';
-import 'package:cloudcare/features/monitoring/models/metric_type.dart';
-import 'package:cloudcare/core/network/api_client.dart';
+import 'package:patient_app/features/monitoring/models/health_statistics.dart';
+import 'package:patient_app/features/monitoring/models/metric_type.dart';
+import 'package:patient_app/core/network/api_client.dart';
 
 /// 健康统计数据API
 class HealthStatisticsApi {
@@ -20,13 +20,11 @@ class HealthStatisticsApi {
       });
       return HealthStatistics.fromJson(response.data as Map<String, dynamic>);
     } catch (e) {
-      // 返回模拟数据用于开发
-      return _getMockStatistics(metricType, days);
+      // 返回模拟数据用于开�?      return _getMockStatistics(metricType, days);
     }
   }
 
-  /// 获取血压统计数据
-  Future<BloodPressureStatistics?> getBloodPressureStatistics({
+  /// 获取血压统计数�?  Future<BloodPressureStatistics?> getBloodPressureStatistics({
     int days = 7,
   }) async {
     try {
@@ -35,8 +33,7 @@ class HealthStatisticsApi {
       });
       return BloodPressureStatistics.fromJson(response.data as Map<String, dynamic>);
     } catch (e) {
-      // 返回模拟数据用于开发
-      return _getMockBloodPressureStatistics(days);
+      // 返回模拟数据用于开�?      return _getMockBloodPressureStatistics(days);
     }
   }
 
@@ -73,8 +70,7 @@ class HealthStatisticsApi {
       });
       return (response.data as List).cast<Map<String, dynamic>>();
     } catch (e) {
-      // 返回空列表
-      return [];
+      // 返回空列�?      return [];
     }
   }
 

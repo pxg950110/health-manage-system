@@ -3,9 +3,7 @@ import 'sync_service.dart';
 /// 冲突解决策略
 enum ConflictStrategy {
   localWins,    // 本地优先
-  serverWins,   // 服务器优先
-  merge,        // 合并（以时间戳较新的为准）
-  manual,       // 手动解决
+  serverWins,   // 服务器优�?  merge,        // 合并（以时间戳较新的为准�?  manual,       // 手动解决
 }
 
 /// 冲突解决结果
@@ -23,26 +21,22 @@ class ConflictResolution {
   });
 }
 
-/// 冲突解决器
-/// 处理本地和服务器数据同步时的冲突
+/// 冲突解决�?/// 处理本地和服务器数据同步时的冲突
 class ConflictResolver {
   /// 默认解决策略
   final ConflictStrategy defaultStrategy;
   
-  /// 特定类型的解决策略
-  final Map<String, ConflictStrategy> _typeStrategies = {};
+  /// 特定类型的解决策�?  final Map<String, ConflictStrategy> _typeStrategies = {};
   
   ConflictResolver({
     this.defaultStrategy = ConflictStrategy.merge,
   });
   
-  /// 设置特定类型的解决策略
-  void setStrategyForType(String type, ConflictStrategy strategy) {
+  /// 设置特定类型的解决策�?  void setStrategyForType(String type, ConflictStrategy strategy) {
     _typeStrategies[type] = strategy;
   }
   
-  /// 获取特定类型的解决策略
-  ConflictStrategy getStrategyForType(String type) {
+  /// 获取特定类型的解决策�?  ConflictStrategy getStrategyForType(String type) {
     return _typeStrategies[type] ?? defaultStrategy;
   }
   
@@ -55,13 +49,11 @@ class ConflictResolver {
     return resolution.resolvedItem;
   }
   
-  /// 解决冲突并返回详细信息
-  Future<ConflictResolution> resolveWithDetails(
+  /// 解决冲突并返回详细信�?  Future<ConflictResolution> resolveWithDetails(
     SyncConflict conflict,
     ConflictStrategy strategy,
   ) async {
-    // 获取该类型的特定策略（如果有）
-    final effectiveStrategy = getStrategyForType(conflict.local.type);
+    // 获取该类型的特定策略（如果有�?    final effectiveStrategy = getStrategyForType(conflict.local.type);
     final useStrategy = strategy == ConflictStrategy.merge 
         ? effectiveStrategy 
         : strategy;
@@ -96,8 +88,7 @@ class ConflictResolver {
     final localData = conflict.local.data;
     final serverData = conflict.server.data;
     
-    // 收集所有字段
-    final allKeys = <String>{
+    // 收集所有字�?    final allKeys = <String>{
       ...localData.keys,
       ...serverData.keys,
     };
@@ -109,19 +100,16 @@ class ConflictResolver {
       if (localValue == null && serverValue == null) {
         continue;
       } else if (localValue == null) {
-        // 字段只存在于服务器
-        mergedData[key] = serverValue;
+        // 字段只存在于服务�?        mergedData[key] = serverValue;
         mergedFields.add(key);
       } else if (serverValue == null) {
         // 字段只存在于本地
         mergedData[key] = localValue;
         mergedFields.add(key);
       } else if (localValue == serverValue) {
-        // 两边值相同
-        mergedData[key] = localValue;
+        // 两边值相�?        mergedData[key] = localValue;
       } else {
-        // 两边都有值但不同，选择较新的
-        if (conflict.local.timestamp.isAfter(conflict.server.timestamp)) {
+        // 两边都有值但不同，选择较新�?        if (conflict.local.timestamp.isAfter(conflict.server.timestamp)) {
           mergedData[key] = localValue;
           mergedFields.add(key);
         } else {
@@ -188,8 +176,7 @@ class ConflictResolver {
             mergedData[key] = serverValue;
           }
         } else {
-          // 回退到全局时间戳
-          if (conflict.local.timestamp.isAfter(conflict.server.timestamp)) {
+          // 回退到全局时间�?          if (conflict.local.timestamp.isAfter(conflict.server.timestamp)) {
             mergedData[key] = localValue;
           } else {
             mergedData[key] = serverValue;
@@ -224,8 +211,7 @@ class ConflictResolver {
         final resolution = await resolveWithDetails(conflict, strategy);
         results.add(resolution);
       } on ManualResolutionRequiredException {
-        // 手动解决的冲突暂时跳过
-        continue;
+        // 手动解决的冲突暂时跳�?        continue;
       }
     }
     
@@ -287,5 +273,5 @@ class ManualResolutionRequiredException implements Exception {
   ManualResolutionRequiredException(this.conflict);
   
   @override
-  String toString() => '需要手动解决冲突: ${conflict.local.id}';
+  String toString() => '需要手动解决冲�? ${conflict.local.id}';
 }

@@ -4,13 +4,11 @@ import 'package:patient_app/core/models/health_record.dart';
 import 'package:patient_app/core/network/api/health_api.dart';
 import 'package:patient_app/features/home/models/home_state.dart';
 
-/// 健康API提供者
-final healthApiProvider = Provider<HealthApi>((ref) {
+/// 健康API提供�?final healthApiProvider = Provider<HealthApi>((ref) {
   return HealthApi();
 });
 
-/// 首页状态提供者
-final homeStateProvider =
+/// 首页状态提供�?final homeStateProvider =
     StateNotifierProvider<HomeNotifier, HomeState>((ref) {
   return HomeNotifier(ref);
 });
@@ -32,8 +30,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
     ]);
   }
 
-  /// 刷新所有数据
-  Future<void> refresh() async {
+  /// 刷新所有数�?  Future<void> refresh() async {
     state = state.copyWith(
       isLoadingOverview: true,
       isLoadingRecords: true,
@@ -75,8 +72,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
     }
   }
 
-  /// 加载最近健康记录
-  Future<void> loadRecentRecords() async {
+  /// 加载最近健康记�?  Future<void> loadRecentRecords() async {
     state = state.copyWith(isLoadingRecords: true);
 
     try {
@@ -108,8 +104,7 @@ class HomeNotifier extends StateNotifier<HomeState> {
   Future<bool> addHealthRecord(HealthRecord record) async {
     try {
       final newRecords = [record, ...state.recentRecords];
-      // 保持最多5条记录
-      if (newRecords.length > 5) {
+      // 保持最�?条记�?      if (newRecords.length > 5) {
         newRecords.removeRange(5, newRecords.length);
       }
       state = state.copyWith(recentRecords: newRecords);
@@ -126,20 +121,17 @@ class HomeNotifier extends StateNotifier<HomeState> {
   }
 }
 
-/// 健康评分提供者（便捷访问）
-final healthScoreProvider = Provider<int>((ref) {
+/// 健康评分提供者（便捷访问�?final healthScoreProvider = Provider<int>((ref) {
   final homeState = ref.watch(homeStateProvider);
   return homeState.healthOverview?.score ?? 0;
 });
 
-/// 最近记录提供者（便捷访问）
-final recentRecordsProvider = Provider<List<HealthRecord>>((ref) {
+/// 最近记录提供者（便捷访问�?final recentRecordsProvider = Provider<List<HealthRecord>>((ref) {
   final homeState = ref.watch(homeStateProvider);
   return homeState.recentRecords;
 });
 
-/// 是否正在加载提供者
-final isHomeLoadingProvider = Provider<bool>((ref) {
+/// 是否正在加载提供�?final isHomeLoadingProvider = Provider<bool>((ref) {
   final homeState = ref.watch(homeStateProvider);
   return homeState.isLoading;
 });

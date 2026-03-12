@@ -4,8 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../providers/lab_report_provider.dart';
 import '../widgets/lab_report_card.dart';
 
-/// 检验报告列表页面
-class LabReportListScreen extends ConsumerStatefulWidget {
+/// 检验报告列表页�?class LabReportListScreen extends ConsumerStatefulWidget {
   const LabReportListScreen({super.key});
   
   @override
@@ -14,7 +13,7 @@ class LabReportListScreen extends ConsumerStatefulWidget {
 
 class _LabReportListScreenState extends ConsumerState<LabReportListScreen> {
   String _selectedFilter = '全部';
-  final List<String> _filters = ['全部', '血常规', '尿常规', '生化', '免疫'];
+  final List<String> _filters = ['全部', '血常规', '尿常�?, '生化', '免疫'];
   
   @override
   Widget build(BuildContext context) {
@@ -22,7 +21,7 @@ class _LabReportListScreenState extends ConsumerState<LabReportListScreen> {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('检验报告'),
+        title: const Text('检验报�?),
         actions: [
           IconButton(
             icon: const Icon(Icons.filter_list),
@@ -34,8 +33,7 @@ class _LabReportListScreenState extends ConsumerState<LabReportListScreen> {
       ),
       body: Column(
         children: [
-          // 筛选标签
-          Container(
+          // 筛选标�?          Container(
             height: 50,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListView.builder(
@@ -68,8 +66,7 @@ class _LabReportListScreenState extends ConsumerState<LabReportListScreen> {
           Expanded(
             child: reportsAsync.when(
               data: (reports) {
-                // 根据筛选条件过滤
-                final filteredReports = _selectedFilter == '全部'
+                // 根据筛选条件过�?                final filteredReports = _selectedFilter == '全部'
                     ? reports
                     : reports.where((report) => report.testName.contains(_selectedFilter)).toList();
                 
@@ -85,7 +82,7 @@ class _LabReportListScreenState extends ConsumerState<LabReportListScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          '暂无检验报告',
+                          '暂无检验报�?,
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.grey.shade600,
@@ -148,7 +145,7 @@ class _LabReportListScreenState extends ConsumerState<LabReportListScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('筛选检验报告'),
+        title: const Text('筛选检验报�?),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: _filters.map((filter) {

@@ -3,13 +3,11 @@ import 'package:patient_app/core/network/api/profile_api.dart';
 import '../models/profile.dart';
 import '../models/user_settings.dart';
 
-/// 个人中心API提供者
-final profileApiProvider = Provider<ProfileApi>((ref) {
+/// 个人中心API提供�?final profileApiProvider = Provider<ProfileApi>((ref) {
   return ProfileApi();
 });
 
-/// 个人信息状态
-class ProfileState {
+/// 个人信息状�?class ProfileState {
   final Profile? profile;
   final bool isLoading;
   final String? error;
@@ -118,8 +116,7 @@ final profileProvider =
   return ProfileNotifier(api);
 });
 
-/// 用户设置状态
-class UserSettingsState {
+/// 用户设置状�?class UserSettingsState {
   final UserSettings? settings;
   final bool isLoading;
   final String? error;
@@ -208,7 +205,7 @@ class UserSettingsNotifier extends StateNotifier<UserSettingsState> {
   Future<bool> clearCache() async {
     try {
       await _api.clearCache();
-      // 更新缓存大小为0
+      // 更新缓存大小�?
       if (state.settings != null) {
         state = state.copyWith(
           settings: state.settings!.copyWith(cacheSize: 0),

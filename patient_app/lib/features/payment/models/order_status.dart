@@ -1,26 +1,19 @@
-/// 订单状态枚举
-enum OrderStatus {
-  unpaid,    // 待支付
-  paid,      // 已支付
-  cancelled, // 已取消
-  refunded,  // 已退款
-  expired,   // 已过期
-}
+/// 订单状态枚�?enum OrderStatus {
+  unpaid,    // 待支�?  paid,      // 已支�?  cancelled, // 已取�?  refunded,  // 已退�?  expired,   // 已过�?}
 
 extension OrderStatusExtension on OrderStatus {
-  /// 获取状态文本
-  String get text {
+  /// 获取状态文�?  String get text {
     switch (this) {
       case OrderStatus.unpaid:
-        return '待支付';
+        return '待支�?;
       case OrderStatus.paid:
-        return '已支付';
+        return '已支�?;
       case OrderStatus.cancelled:
-        return '已取消';
+        return '已取�?;
       case OrderStatus.refunded:
-        return '已退款';
+        return '已退�?;
       case OrderStatus.expired:
-        return '已过期';
+        return '已过�?;
     }
   }
 

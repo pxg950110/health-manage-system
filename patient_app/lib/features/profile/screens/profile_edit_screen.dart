@@ -116,7 +116,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               icon: Icons.person,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return '请输入姓名';
+                  return '请输入姓�?;
                 }
                 return null;
               },
@@ -125,7 +125,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               value: _selectedGender,
               label: '性别',
               icon: Icons.wc,
-              items: ['男', '女'],
+              items: ['�?, '�?],
               onChanged: (value) {
                 setState(() {
                   _selectedGender = value;
@@ -141,7 +141,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
             ),
             _buildTextField(
               controller: _phoneController,
-              label: '手机号',
+              label: '手机�?,
               icon: Icons.phone,
               keyboardType: TextInputType.phone,
               validator: (value) {
@@ -149,7 +149,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                   return '请输入手机号';
                 }
                 if (!RegExp(r'^1[3-9]\d{9}$').hasMatch(value)) {
-                  return '请输入正确的手机号';
+                  return '请输入正确的手机�?;
                 }
                 return null;
               },
@@ -160,7 +160,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               icon: Icons.badge,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return '请输入身份证号';
+                  return '请输入身份证�?;
                 }
                 if (!RegExp(r'^\d{17}[\dXx]$').hasMatch(value)) {
                   return '请输入正确的身份证号';
@@ -189,9 +189,9 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
             _buildSection('健康信息'),
             _buildDropdownField(
               value: _selectedBloodType,
-              label: '血型',
+              label: '血�?,
               icon: Icons.bloodtype,
-              items: ['A型', 'B型', 'AB型', 'O型'],
+              items: ['A�?, 'B�?, 'AB�?, 'O�?],
               onChanged: (value) {
                 setState(() {
                   _selectedBloodType = value;
@@ -212,7 +212,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
             ),
             _buildTextField(
               controller: _allergyController,
-              label: '过敏史',
+              label: '过敏�?,
               icon: Icons.warning_amber,
               maxLines: 2,
             ),

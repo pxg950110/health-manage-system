@@ -43,8 +43,7 @@ class ChatApi {
     }
   }
   
-  /// 发送消息
-  Future<void> sendMessage(ChatMessage message) async {
+  /// 发送消�?  Future<void> sendMessage(ChatMessage message) async {
     try {
       await _dio.post(
         '/chat/message',

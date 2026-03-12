@@ -28,7 +28,7 @@ class SecurityScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.email),
             title: const Text('绑定邮箱'),
-            subtitle: const Text('未绑定'),
+            subtitle: const Text('未绑�?),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _showBindEmailDialog(context),
           ),
@@ -39,7 +39,7 @@ class SecurityScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.devices),
             title: const Text('当前设备'),
-            subtitle: const Text('最后登录: 2026-03-10 15:30'),
+            subtitle: const Text('最后登�? 2026-03-10 15:30'),
             trailing: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
@@ -55,7 +55,7 @@ class SecurityScreen extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.devices),
             title: const Text('Chrome - Windows'),
-            subtitle: const Text('最后登录: 2026-03-09 10:20'),
+            subtitle: const Text('最后登�? 2026-03-09 10:20'),
             trailing: TextButton(
               onPressed: () => _confirmRemoveDevice(context),
               child: const Text('移除'),
@@ -68,7 +68,7 @@ class SecurityScreen extends StatelessWidget {
           SwitchListTile(
             secondary: const Icon(Icons.fingerprint),
             title: const Text('指纹登录'),
-            subtitle: const Text('使用指纹快速登录'),
+            subtitle: const Text('使用指纹快速登�?),
             value: true,
             onChanged: (value) {
               // TODO: 更新设置
@@ -77,7 +77,7 @@ class SecurityScreen extends StatelessWidget {
           SwitchListTile(
             secondary: const Icon(Icons.face),
             title: const Text('面容登录'),
-            subtitle: const Text('使用面容快速登录'),
+            subtitle: const Text('使用面容快速登�?),
             value: false,
             onChanged: (value) {
               // TODO: 更新设置
@@ -95,7 +95,7 @@ class SecurityScreen extends StatelessWidget {
                 side: const BorderSide(color: Colors.red),
                 minimumSize: const Size(double.infinity, 50),
               ),
-              child: const Text('退出所有设备'),
+              child: const Text('退出所有设�?),
             ),
           ),
         ],
@@ -133,7 +133,7 @@ class SecurityScreen extends StatelessWidget {
               controller: oldPasswordController,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: '旧密码',
+                labelText: '旧密�?,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -142,7 +142,7 @@ class SecurityScreen extends StatelessWidget {
               controller: newPasswordController,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: '新密码',
+                labelText: '新密�?,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -151,7 +151,7 @@ class SecurityScreen extends StatelessWidget {
               controller: confirmPasswordController,
               obscureText: true,
               decoration: const InputDecoration(
-                labelText: '确认新密码',
+                labelText: '确认新密�?,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -169,8 +169,7 @@ class SecurityScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () {
-              // TODO: 验证并修改密码
-              Navigator.pop(context);
+              // TODO: 验证并修改密�?              Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('密码修改成功')),
               );
@@ -200,7 +199,7 @@ class SecurityScreen extends StatelessWidget {
               controller: phoneController,
               keyboardType: TextInputType.phone,
               decoration: const InputDecoration(
-                labelText: '手机号',
+                labelText: '手机�?,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -212,7 +211,7 @@ class SecurityScreen extends StatelessWidget {
                     controller: codeController,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
-                      labelText: '验证码',
+                      labelText: '验证�?,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -222,7 +221,7 @@ class SecurityScreen extends StatelessWidget {
                   onPressed: () {
                     // TODO: 发送验证码
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('验证码已发送')),
+                      const SnackBar(content: Text('验证码已发�?)),
                     );
                   },
                   child: const Text('发送验证码'),
@@ -242,8 +241,7 @@ class SecurityScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () {
-              // TODO: 验证并绑定手机
-              Navigator.pop(context);
+              // TODO: 验证并绑定手�?              Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('手机绑定成功')),
               );
@@ -284,7 +282,7 @@ class SecurityScreen extends StatelessWidget {
                     controller: codeController,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
-                      labelText: '验证码',
+                      labelText: '验证�?,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -294,7 +292,7 @@ class SecurityScreen extends StatelessWidget {
                   onPressed: () {
                     // TODO: 发送验证码
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('验证码已发送')),
+                      const SnackBar(content: Text('验证码已发�?)),
                     );
                   },
                   child: const Text('发送验证码'),
@@ -314,8 +312,7 @@ class SecurityScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () {
-              // TODO: 验证并绑定邮箱
-              Navigator.pop(context);
+              // TODO: 验证并绑定邮�?              Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('邮箱绑定成功')),
               );
@@ -334,7 +331,7 @@ class SecurityScreen extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('移除设备'),
-        content: const Text('确定要移除该设备吗？移除后该设备需要重新登录。'),
+        content: const Text('确定要移除该设备吗？移除后该设备需要重新登录�?),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -344,7 +341,7 @@ class SecurityScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('设备已移除')),
+                const SnackBar(content: Text('设备已移�?)),
               );
             },
             child: const Text('确定'),
@@ -358,8 +355,8 @@ class SecurityScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('退出所有设备'),
-        content: const Text('确定要退出所有设备吗？退出后所有设备都需要重新登录。'),
+        title: const Text('退出所有设�?),
+        content: const Text('确定要退出所有设备吗？退出后所有设备都需要重新登录�?),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -369,7 +366,7 @@ class SecurityScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('已退出所有设备')),
+                const SnackBar(content: Text('已退出所有设�?)),
               );
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),

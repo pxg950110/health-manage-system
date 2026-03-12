@@ -90,8 +90,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
       ),
       body: Column(
         children: [
-          // 问诊状态提示
-          if (chatState.consultation?.status == ConsultationStatus.waiting)
+          // 问诊状态提�?          if (chatState.consultation?.status == ConsultationStatus.waiting)
             Container(
               color: Colors.orange.shade50,
               padding: const EdgeInsets.all(8),
@@ -101,7 +100,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '等待医生回复中...',
+                      '等待医生回复�?..',
                       style: TextStyle(fontSize: 12, color: Colors.orange),
                     ),
                   ),
@@ -109,8 +108,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
               ),
             ),
           
-          // 连接状态提示
-          if (!chatState.isConnected)
+          // 连接状态提�?          if (!chatState.isConnected)
             Container(
               color: Colors.red.shade50,
               padding: const EdgeInsets.all(8),
@@ -120,7 +118,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '网络连接已断开，正在重连...',
+                      '网络连接已断开，正在重�?..',
                       style: TextStyle(fontSize: 12, color: Colors.red),
                     ),
                   ),
@@ -164,8 +162,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
                       ),
           ),
           
-          // 消息输入框
-          MessageInput(
+          // 消息输入�?          MessageInput(
             onSend: (text) {
               ref.read(consultationChatProvider(widget.doctorId).notifier).sendMessage(text);
               _scrollToBottom();
@@ -195,8 +192,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
   }
   
   void _sendImage() async {
-    // TODO: 实现图片选择和发送
-    // final picker = ImagePicker();
+    // TODO: 实现图片选择和发�?    // final picker = ImagePicker();
     // final image = await picker.pickImage(source: ImageSource.gallery);
     // if (image != null) {
     //   ref.read(consultationChatProvider(widget.doctorId).notifier).sendImage(image.path);
@@ -204,8 +200,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
   }
   
   void _sendVoice() async {
-    // TODO: 实现语音录制和发送
-  }
+    // TODO: 实现语音录制和发�?  }
   
   void _showMoreOptions() {
     showModalBottomSheet(
@@ -219,16 +214,14 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
               title: const Text('查看处方'),
               onTap: () {
                 Navigator.pop(context);
-                // TODO: 跳转到处方页面
-              },
+                // TODO: 跳转到处方页�?              },
             ),
             ListTile(
               leading: const Icon(Icons.history),
               title: const Text('问诊记录'),
               onTap: () {
                 Navigator.pop(context);
-                // TODO: 跳转到问诊记录页面
-              },
+                // TODO: 跳转到问诊记录页�?              },
             ),
             ListTile(
               leading: const Icon(Icons.cancel),
@@ -249,7 +242,7 @@ class _ConsultationChatScreenState extends ConsumerState<ConsultationChatScreen>
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('结束问诊'),
-        content: const Text('确定要结束本次问诊吗？'),
+        content: const Text('确定要结束本次问诊吗�?),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),

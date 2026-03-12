@@ -109,7 +109,7 @@ class HospitalCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          '${hospital.doctorCount}位医生',
+                          '${hospital.doctorCount}位医�?,
                           style: const TextStyle(fontSize: 14),
                         ),
                       ],

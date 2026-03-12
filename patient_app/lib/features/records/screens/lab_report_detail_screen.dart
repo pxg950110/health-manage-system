@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/lab_report_provider.dart';
 
-/// 检验报告详情页面
-class LabReportDetailScreen extends ConsumerWidget {
+/// 检验报告详情页�?class LabReportDetailScreen extends ConsumerWidget {
   final String reportId;
   
   const LabReportDetailScreen({
@@ -17,7 +16,7 @@ class LabReportDetailScreen extends ConsumerWidget {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('检验报告详情'),
+        title: const Text('检验报告详�?),
         actions: [
           IconButton(
             icon: const Icon(Icons.download),
@@ -55,11 +54,11 @@ class LabReportDetailScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       _buildInfoRow(context, '报告编号', report.id),
-                      _buildInfoRow(context, '检验项目', report.testName),
-                      _buildInfoRow(context, '检验日期', report.testDate),
+                      _buildInfoRow(context, '检验项�?, report.testName),
+                      _buildInfoRow(context, '检验日�?, report.testDate),
                       _buildInfoRow(context, '送检医生', report.doctorName),
                       if (report.institution != null)
-                        _buildInfoRow(context, '检验机构', report.institution!),
+                        _buildInfoRow(context, '检验机�?, report.institution!),
                       if (report.specimenType != null)
                         _buildInfoRow(context, '标本类型', report.specimenType!),
                     ],
@@ -69,15 +68,14 @@ class LabReportDetailScreen extends ConsumerWidget {
               
               const SizedBox(height: 16),
               
-              // 检验结果
-              Card(
+              // 检验结�?              Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '检验结果',
+                        '检验结�?,
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -122,7 +120,7 @@ class LabReportDetailScreen extends ConsumerWidget {
                               child: Padding(
                                 padding: EdgeInsets.only(right: 12),
                                 child: Text(
-                                  '参考范围',
+                                  '参考范�?,
                                   style: TextStyle(
                                     fontWeight: FontWeight.w500,
                                     fontSize: 13,
@@ -137,8 +135,7 @@ class LabReportDetailScreen extends ConsumerWidget {
                       
                       const Divider(height: 1),
                       
-                      // 检验项目列表
-                      ...report.items.map((item) {
+                      // 检验项目列�?                      ...report.items.map((item) {
                         return _buildResultItem(context, item);
                       }),
                     ],
@@ -146,8 +143,7 @@ class LabReportDetailScreen extends ConsumerWidget {
                 ),
               ),
               
-              // 检验结论
-              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
+              // 检验结�?              if (report.conclusion != null && report.conclusion!.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Card(
                   child: Padding(
@@ -156,7 +152,7 @@ class LabReportDetailScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '检验结论',
+                          '检验结�?,
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -196,7 +192,7 @@ class LabReportDetailScreen extends ConsumerWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            '有 ${report.items.where((item) => item.isAbnormal).length} 项指标异常，请咨询医生',
+                            '�?${report.items.where((item) => item.isAbnormal).length} 项指标异常，请咨询医�?,
                             style: TextStyle(
                               color: Colors.red.shade900,
                               fontWeight: FontWeight.w500,
@@ -237,8 +233,7 @@ class LabReportDetailScreen extends ConsumerWidget {
     );
   }
   
-  /// 构建信息行
-  Widget _buildInfoRow(BuildContext context, String label, String value) {
+  /// 构建信息�?  Widget _buildInfoRow(BuildContext context, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -263,8 +258,7 @@ class LabReportDetailScreen extends ConsumerWidget {
     );
   }
   
-  /// 构建结果项
-  Widget _buildResultItem(BuildContext context, item) {
+  /// 构建结果�?  Widget _buildResultItem(BuildContext context, item) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
@@ -331,18 +325,17 @@ class LabReportDetailScreen extends ConsumerWidget {
     );
   }
   
-  /// 构建状态标签
-  Widget _buildStatusChip(BuildContext context, String status) {
+  /// 构建状态标�?  Widget _buildStatusChip(BuildContext context, String status) {
     Color statusColor;
     
     switch (status) {
-      case '已完成':
+      case '已完�?:
         statusColor = Colors.green;
         break;
-      case '待审核':
+      case '待审�?:
         statusColor = Colors.orange;
         break;
-      case '进行中':
+      case '进行�?:
         statusColor = Colors.blue;
         break;
       default:

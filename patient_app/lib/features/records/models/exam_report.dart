@@ -3,8 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'exam_report.freezed.dart';
 part 'exam_report.g.dart';
 
-/// 检查报告模型
-@freezed
+/// 检查报告模�?@freezed
 class ExamReport with _$ExamReport {
   const factory ExamReport({
     /// 报告ID
@@ -13,32 +12,24 @@ class ExamReport with _$ExamReport {
     /// 患者ID
     @JsonKey(name: 'patient_id') required String patientId,
     
-    /// 检查项目名称
-    @JsonKey(name: 'exam_name') required String examName,
+    /// 检查项目名�?    @JsonKey(name: 'exam_name') required String examName,
     
-    /// 检查日期
-    @JsonKey(name: 'exam_date') required String examDate,
+    /// 检查日�?    @JsonKey(name: 'exam_date') required String examDate,
     
     /// 送检医生
     @JsonKey(name: 'doctor_name') required String doctorName,
     
-    /// 报告状态
-    required String status,
+    /// 报告状�?    required String status,
     
-    /// 检查所见
-    required String findings,
+    /// 检查所�?    required String findings,
     
-    /// 检查结论
-    String? conclusion,
+    /// 检查结�?    String? conclusion,
     
-    /// 检查机构
-    String? institution,
+    /// 检查机�?    String? institution,
     
-    /// 检查部位
-    @JsonKey(name: 'exam_part') String? examPart,
+    /// 检查部�?    @JsonKey(name: 'exam_part') String? examPart,
     
-    /// 检查设备
-    @JsonKey(name: 'exam_equipment') String? examEquipment,
+    /// 检查设�?    @JsonKey(name: 'exam_equipment') String? examEquipment,
     
     /// 影像图片URL列表
     @JsonKey(name: 'image_urls') List<String>? imageUrls,
@@ -54,10 +45,8 @@ class ExamReport with _$ExamReport {
       _$ExamReportFromJson(json);
 }
 
-/// 检查报告类型枚举
-enum ExamReportType {
-  /// X光
-  xray,
+/// 检查报告类型枚�?enum ExamReportType {
+  /// X�?  xray,
   
   /// CT
   ct,
@@ -68,8 +57,7 @@ enum ExamReportType {
   /// 超声
   ultrasound,
   
-  /// 心电图
-  ecg,
+  /// 心电�?  ecg,
   
   /// 内镜
   endoscopy,
@@ -82,7 +70,7 @@ extension ExamReportTypeExtension on ExamReportType {
   String get displayName {
     switch (this) {
       case ExamReportType.xray:
-        return 'X光';
+        return 'X�?;
       case ExamReportType.ct:
         return 'CT';
       case ExamReportType.mri:
@@ -90,7 +78,7 @@ extension ExamReportTypeExtension on ExamReportType {
       case ExamReportType.ultrasound:
         return '超声';
       case ExamReportType.ecg:
-        return '心电图';
+        return '心电�?;
       case ExamReportType.endoscopy:
         return '内镜';
       case ExamReportType.other:

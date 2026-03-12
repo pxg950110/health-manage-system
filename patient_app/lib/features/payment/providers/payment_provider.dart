@@ -4,23 +4,19 @@ import 'package:patient_app/features/payment/models/payment_method.dart';
 import 'package:patient_app/features/payment/services/alipay_service.dart';
 import 'package:patient_app/features/payment/services/wechat_payment_service.dart';
 
-/// 支付API提供者
-final paymentApiProvider = Provider<PaymentApi>((ref) {
+/// 支付API提供�?final paymentApiProvider = Provider<PaymentApi>((ref) {
   return PaymentApi();
 });
 
-/// 微信支付服务提供者
-final weChatPaymentServiceProvider = Provider<WeChatPaymentService>((ref) {
+/// 微信支付服务提供�?final weChatPaymentServiceProvider = Provider<WeChatPaymentService>((ref) {
   return WeChatPaymentService();
 });
 
-/// 支付宝服务提供者
-final alipayServiceProvider = Provider<AlipayService>((ref) {
+/// 支付宝服务提供�?final alipayServiceProvider = Provider<AlipayService>((ref) {
   return AlipayService();
 });
 
-/// 支付状态
-class PaymentState {
+/// 支付状�?class PaymentState {
   final bool isProcessing;
   final String? error;
   final String? transactionId;
@@ -92,8 +88,7 @@ class PaymentNotifier extends StateNotifier<PaymentState> {
       }
 
       if (paymentSuccess) {
-        // 3. 查询支付状态确认
-        final queryResult = await _api.queryPaymentStatus(orderId);
+        // 3. 查询支付状态确�?        final queryResult = await _api.queryPaymentStatus(orderId);
         
         state = state.copyWith(
           isProcessing: false,
@@ -137,15 +132,14 @@ class PaymentNotifier extends StateNotifier<PaymentState> {
     }
   }
 
-  /// 支付宝支付
-  Future<bool> _payWithAlipay(Map<String, dynamic> paymentData) async {
+  /// 支付宝支�?  Future<bool> _payWithAlipay(Map<String, dynamic> paymentData) async {
     try {
       final orderInfo = paymentData['orderInfo'] as String;
       final success = await _alipayService.pay(orderInfo: orderInfo);
 
       return success;
     } catch (e) {
-      state = state.copyWith(error: '支付宝支付失败: $e');
+      state = state.copyWith(error: '支付宝支付失�? $e');
       return false;
     }
   }
@@ -178,8 +172,7 @@ class PaymentNotifier extends StateNotifier<PaymentState> {
     }
   }
 
-  /// 申请退款
-  Future<bool> requestRefund({
+  /// 申请退�?  Future<bool> requestRefund({
     required String orderId,
     required double amount,
     String? reason,
@@ -192,13 +185,12 @@ class PaymentNotifier extends StateNotifier<PaymentState> {
       );
       return true;
     } catch (e) {
-      state = state.copyWith(error: '申请退款失败: $e');
+      state = state.copyWith(error: '申请退款失�? $e');
       return false;
     }
   }
 
-  /// 清空状态
-  void clearState() {
+  /// 清空状�?  void clearState() {
     state = const PaymentState();
   }
 
