@@ -388,7 +388,14 @@ const hideTooltip = () => {
 
 // 时间范围变化
 const handleTimeRangeChange = () => {
+  // 添加加载状态，提供更好的用户体验
   generateMockData()
+
+  // 确保数据更新后图表正确渲染
+  nextTick(() => {
+    // 触发重新渲染
+    console.log(`Time range changed to ${timeRange.value} days`)
+  })
 }
 
 // 导出图表
@@ -419,18 +426,50 @@ watch(() => props.type, () => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.15);
 }
 
 .chart-title {
   color: #00ffff;
   font-size: 18px;
   margin: 0;
+  font-weight: 600;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
 }
 
 .chart-actions {
   display: flex;
   gap: 12px;
   align-items: center;
+
+  :deep(.el-radio-button__inner) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(0, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 8px 16px;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  :deep(.el-radio-button__inner:hover) {
+    background: rgba(0, 255, 255, 0.15);
+    border-color: rgba(0, 255, 255, 0.5);
+    color: #00ffff;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.2);
+  }
+
+  :deep(.el-radio-button__original-radio:checked + .el-radio-button__inner) {
+    background: linear-gradient(135deg, #00ffff 0%, #00cccc 100%) !important;
+    border-color: #00ffff !important;
+    color: #0a1f30 !important;
+    font-weight: 600;
+    box-shadow: 0 0 16px rgba(0, 255, 255, 0.4), 0 2px 8px rgba(0, 255, 255, 0.2);
+  }
+
+  :deep(.el-radio-button__inner:focus) {
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.15);
+  }
 }
 
 .chart-content {

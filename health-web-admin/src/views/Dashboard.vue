@@ -674,6 +674,19 @@ watch(() => themeStore.currentTheme, () => {
   })
 })
 
+// 监听时间周期变化，更新图表数据
+watch(trendPeriod, (newPeriod) => {
+  loading.value = true
+
+  // 模拟数据加载延迟，确保平滑过渡
+  setTimeout(() => {
+    nextTick(() => {
+      initTrendChart()
+      loading.value = false
+    })
+  }, 300)
+})
+
 onUnmounted(() => {
   trendChart?.dispose()
   pieChart?.dispose()
@@ -883,6 +896,37 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
+
+  :deep(.el-radio-button__inner) {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-light);
+    color: var(--color-text-secondary);
+    padding: 8px 16px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    min-width: 60px;
+  }
+
+  :deep(.el-radio-button__inner:hover) {
+    background: var(--color-bg-tertiary);
+    border-color: var(--color-primary-light);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+  }
+
+  :deep(.el-radio-button__original-radio:checked + .el-radio-button__inner) {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%) !important;
+    border-color: var(--color-primary) !important;
+    color: #fff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    transform: translateY(-1px);
+  }
+
+  :deep(.el-radio-button__inner:focus) {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  }
 }
 
 .card-header .card-title {

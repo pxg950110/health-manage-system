@@ -822,6 +822,112 @@ pre,
   color: var(--color-text-secondary);
 }
 
+/* Radio Button Group */
+.el-radio-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.el-radio-button {
+  position: relative;
+  display: inline-block;
+}
+
+.el-radio-button__inner {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  font-weight: 500;
+  border-left: 0;
+  color: var(--color-text-secondary);
+  text-align: center;
+  box-sizing: border-box;
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  outline: none;
+  font-size: 13px;
+  border-radius: 0;
+  padding: 8px 16px;
+}
+
+.el-radio-button__inner:first-child {
+  border-radius: 4px 0 0 4px;
+  border-left: 1px solid var(--color-border-light);
+}
+
+.el-radio-button__inner:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.el-radio-button:first-child:last-child .el-radio-button__inner {
+  border-radius: 4px;
+  border-left: 1px solid var(--color-border-light);
+}
+
+/* Hover state */
+.el-radio-button__inner:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary-light);
+  background: var(--color-bg-tertiary);
+}
+
+/* Active/Checked state */
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* Focus state */
+.el-radio-button__inner:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* Disabled state */
+.el-radio-button__original-radio:disabled + .el-radio-button__inner {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-border-light);
+}
+
+/* Small size */
+.el-radio-button--small .el-radio-button__inner {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Large size */
+.el-radio-button--large .el-radio-button__inner {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+/* Dark mode adjustments */
+[data-theme='dark'] .el-radio-button__inner {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-light);
+  color: var(--color-text-secondary);
+}
+
+[data-theme='dark'] .el-radio-button__inner:hover {
+  background: var(--color-bg-tertiary);
+  border-color: var(--color-primary-light);
+}
+
+[data-theme='dark'] .el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+}
+
 /* Checkbox */
 .el-checkbox {
   color: var(--color-text-secondary);
