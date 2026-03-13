@@ -48,6 +48,9 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/login").permitAll()
                 .requestMatchers("/api/auth/register").permitAll()
                 .requestMatchers("/api/auth/refresh").permitAll()
+                .requestMatchers("/auth/login").permitAll()
+                .requestMatchers("/auth/register").permitAll()
+                .requestMatchers("/auth/refresh").permitAll()
                 
                 // Swagger/OpenAPI 文档
                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
@@ -78,8 +81,10 @@ public class SecurityConfig {
         // 允许的源
         configuration.setAllowedOrigins(Arrays.asList(
             "http://localhost:3000",
+            "http://localhost:3001",
             "http://localhost:8080",
-            "http://127.0.0.1:3000"
+            "http://127.0.0.1:3000",
+            "http://127.0.0.1:3001"
         ));
         
         // 允许的方法

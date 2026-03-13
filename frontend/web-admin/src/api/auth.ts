@@ -41,7 +41,7 @@ export const authApi = {
     newPassword: string
     confirmPassword: string
   }): Promise<{ data: { success: boolean } }> => {
-    return request.put('/auth/password', data)
+    return request.put('/auth/change-password', data)
   },
 
   /**
