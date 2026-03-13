@@ -72,7 +72,7 @@ Thumbs.db
 # Test coverage
 coverage/
 .nyc_output/
-health-web-admin/coverage/
+frontend/web-admin/coverage/
 
 # Temporary files
 nul
@@ -80,10 +80,10 @@ nul
 *.temp
 
 # Custom
-health-parent/health-ai-service/pip-*
-health-parent/health-ai-service/tmp**
-health-web-admin/node_modules
-health-mobile/health-app/node_modules
+health-parent/health-intelligence/ai-service/pip-*
+health-parent/health-intelligence/ai-service/tmp**
+frontend/web-admin/node_modules
+frontend/mobile/health-app/node_modules
 .github
 .claude
 .idea
