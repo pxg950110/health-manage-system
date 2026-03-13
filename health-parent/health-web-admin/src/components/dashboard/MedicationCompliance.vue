@@ -1,27 +1,23 @@
 <template>
   <div class="medication-compliance">
-    <div class="compliance-header">
-      <span class="compliance-title">用药依从性</span>
-      <span class="compliance-rate">{{ rate }}%</span>
-    </div>
-    <div class="compliance-circle">
+    <div class="compliance-ring">
       <svg :width="size" :height="size" viewBox="0 0 100 100">
-        <!-- 背景圆 -->
+        <!-- 背景圆环 -->
         <circle
           cx="50"
           cy="50"
           :r="radius"
           fill="none"
-          stroke="#f0f0f0"
+          :stroke="backgroundColor"
           :stroke-width="strokeWidth"
         />
-        <!-- 进度圆 -->
+        <!-- 进度圆环 -->
         <circle
           cx="50"
           cy="50"
           :r="radius"
           fill="none"
-          :stroke="color"
+          :stroke="strokeColor"
           :stroke-width="strokeWidth"
           stroke-linecap="round"
           :stroke-dasharray="circumference"
@@ -30,18 +26,25 @@
           class="progress-circle"
         />
       </svg>
-      <div class="compliance-center">
-        <el-icon :size="32" :color="color"><component :is="icon" /></el-icon>
+      <div class="compliance-content">
+        <div class="compliance-value" :style="{ color: strokeColor }">
+          {{ percentage }}%
+        </div>
+        <div class="compliance-label">{{ label }}</div>
       </div>
     </div>
-    <div class="compliance-detail">
-      <div class="detail-item">
-        <span class="detail-label">已服用</span>
-        <span class="detail-value">{{ taken }}次</span>
+    <div v-if="showLegend" class="compliance-legend">
+      <div class="legend-item">
+        <span class="legend-dot" :style="{ backgroundColor: getColor('good') }"></span>
+        <span class="legend-text">优 (≥80%)</span>
       </div>
-      <div class="detail-item">
-        <span class="detail-label">应服用</span>
-        <span class="detail-value">{{ total }}次</span>
+      <div class="legend-item">
+        <span class="legend-dot" :style="{ backgroundColor: getColor('fair') }"></span>
+        <span class="legend-text">良 (60-79%)</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" :style="{ backgroundColor: getColor('poor') }"></span>
+        <span class="legend-text">差 (&lt;60%)</span>
       </div>
     </div>
   </div>
@@ -49,99 +52,107 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { CircleCheck, CircleClose, Warning } from '@element-plus/icons-vue'
 
 interface Props {
-  taken: number
-  total: number
+  percentage: number
+  label?: string
   size?: number
   strokeWidth?: number
+  showLegend?: boolean
+  customColors?: {
+    good: string
+    fair: string
+    poor: string
+  }
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  label: '依从性',
   size: 120,
-  strokeWidth: 8
+  strokeWidth: 8,
+  showLegend: true
 })
 
-const rate = computed(() => {
-  if (props.total === 0) return 0
-  return Math.round((props.taken / props.total) * 100)
+const radius = 40
+const circumference = 2 * Math.PI * radius
+
+const dashOffset = computed(() => {
+  const progress = Math.max(0, Math.min(100, props.percentage))
+  return circumference * (1 - progress / 100)
 })
 
-const radius = computed(() => (props.size - props.strokeWidth) / 2)
-const circumference = computed(() => 2 * Math.PI * radius.value)
-const dashOffset = computed(() => circumference.value * (1 - rate.value / 100))
+const backgroundColor = '#EBEEF5'
 
-const color = computed(() => {
-  if (rate.value >= 80) return '#67c23a'
-  if (rate.value >= 60) return '#e6a23c'
-  return '#f56c6c'
+const strokeColor = computed(() => {
+  return getColorByLevel(props.percentage)
 })
 
-const icon = computed(() => {
-  if (rate.value >= 80) return CircleCheck
-  if (rate.value >= 60) return Warning
-  return CircleClose
-})
+function getColorByLevel(value: number): string {
+  if (value >= 80) return props.customColors?.good || '#67C23A'
+  if (value >= 60) return props.customColors?.fair || '#E6A23C'
+  return props.customColors?.poor || '#F56C6C'
+}
+
+function getColor(level: 'good' | 'fair' | 'poor'): string {
+  return props.customColors?.[level] || getColorByLevel(level === 'good' ? 90 : level === 'fair' ? 70 : 40)
+}
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .medication-compliance {
-  .compliance-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
 
-    .compliance-title {
-      font-size: 14px;
-      color: $text-secondary;
-    }
+.compliance-ring {
+  position: relative;
+}
 
-    .compliance-rate {
-      font-size: 20px;
-      font-weight: bold;
-      color: $text-primary;
-    }
-  }
+.compliance-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
 
-  .compliance-circle {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 16px;
+.compliance-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
 
-    .progress-circle {
-      transition: stroke-dashoffset 0.5s ease;
-    }
+.compliance-label {
+  font-size: 12px;
+  color: #909399;
+  margin-top: 4px;
+}
 
-    .compliance-center {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-  }
+.progress-circle {
+  transition: stroke-dashoffset 0.6s ease;
+}
 
-  .compliance-detail {
-    display: flex;
-    justify-content: space-around;
+.compliance-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
 
-    .detail-item {
-      text-align: center;
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 
-      .detail-label {
-        font-size: 12px;
-        color: $text-secondary;
-      }
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
 
-      .detail-value {
-        font-size: 16px;
-        font-weight: 500;
-        color: $text-primary;
-      }
-    }
-  }
+.legend-text {
+  color: #606266;
 }
 </style>

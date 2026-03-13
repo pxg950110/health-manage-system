@@ -189,7 +189,9 @@
       "Bash(sleep 2 && cd \"E:/appData/health-manager-system/health-parent\" && rm -rf health-user-service health-data-service health-questionnaire-service health-management-service health-alert-service health-knowledge-service health-gamification-service health-metadata-service health-integration-service 2>/dev/null && echo \"旧模块完全删除\" || echo \"部分文件仍被占用（主要是日志），将在重启后可完全删除\")",
       "Bash(cd \"E:/appData/health-manager-system/health-parent\" && find health-data-service health-questionnaire-service -type f -delete 2>/dev/null && find health-data-service health-questionnaire-service -type d -delete 2>/dev/null && rm -rf health-data-service health-questionnaire-service 2>/dev/null; echo \"旧模块清理完成\")",
       "Bash(cd \"E:/appData/health-manager-system/health-parent\" && mv health-data-service .DELETED_health-data-service 2>/dev/null && mv health-questionnaire-service .DELETED_health-questionnaire-service 2>/dev/null && echo \"旧模块目录已重命名为 .DELETED_*，可安全删除\")",
-      "Bash(sleep 3 && echo \"=== 清理旧模块残留目录 ===\" && cd \"E:/appData/health-manager-system/health-parent\" && rm -rf health-data-service health-questionnaire-service 2>/dev/null && echo \"旧模块目录已清理\" || echo \"清理完成\")"
+      "Bash(sleep 3 && echo \"=== 清理旧模块残留目录 ===\" && cd \"E:/appData/health-manager-system/health-parent\" && rm -rf health-data-service health-questionnaire-service 2>/dev/null && echo \"旧模块目录已清理\" || echo \"清理完成\")",
+      "Bash(git restore:*)",
+      "Bash(rm -rf /e/appData/health-manager-system/health-parent/health-web-admin && cp -r /e/appData/health-manager-system/health-web-admin /e/appData/health-manager-system/health-parent/)"
     ]
   }
 }

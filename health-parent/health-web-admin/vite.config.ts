@@ -1,35 +1,9 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    AutoImport({
-      resolvers: [ElementPlusResolver()],
-      imports: [
-        'vue',
-        'vue-router',
-        'pinia',
-        {
-          '@/utils/request': ['useRequest'],
-          '@/hooks/useWebSocket': ['useWebSocket']
-        }
-      ],
-      dts: 'src/auto-imports.d.ts',
-      eslintrc: {
-        enabled: true
-      }
-    }),
-    Components({
-      resolvers: [ElementPlusResolver()],
-      dts: 'src/components.d.ts'
-    })
-  ],
+  plugins: [vue()],
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src')
@@ -37,45 +11,35 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    host: '0.0.0.0',
-    open: true,
+    host: '0.0.0.0', // 允许局域网访问
+    strictPort: false, // 端口被占用时自动尝试下一个
+    open: false, // 不自动打开浏览器
+    // 热更新配置
+    hmr: {
+      overlay: true // 显示错误覆盖层
+    },
+    watch: {
+      usePolling: false, // Windows 下如果热更新不生效可设为 true
+      ignored: ['**/node_modules/**', '**/.git/**', '**/dist/**']
+    },
     proxy: {
+      '/api/metadata': {
+        target: 'http://localhost:8089',
+        changeOrigin: true,
+        rewrite: (path) => path
+      },
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '/api')
-      },
-      '/ws': {
-        target: 'ws://localhost:8080',
-        ws: true,
-        changeOrigin: true
+        rewrite: (path) => path
       }
     }
   },
-  build: {
-    target: 'es2015',
-    outDir: 'dist',
-    assetsDir: 'assets',
-    sourcemap: false,
-    chunkSizeWarningLimit: 1500,
-    rollupOptions: {
-      output: {
-        chunkFileNames: 'js/[name]-[hash].js',
-        entryFileNames: 'js/[name]-[hash].js',
-        assetFileNames: '[ext]/[name]-[hash].[ext]',
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            return id.toString().split('node_modules/')[1].split('/')[0].toString()
-          }
-        }
-      }
-    }
+  // 构建优化
+  optimizeDeps: {
+    include: ['vue', 'vue-router', 'pinia', 'element-plus', 'axios', 'echarts'],
+    exclude: []
   },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `@use "@/styles/variables.scss" as *;`
-      }
-    }
-  }
+  // 缓存配置
+  cacheDir: 'node_modules/.vite'
 })
