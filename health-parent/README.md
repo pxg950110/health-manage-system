@@ -23,17 +23,25 @@ health-gateway (8080)
 | health-auth-service | 8081 | 认证授权 | Spring Security + JWT |
 | health-user-center | 8082 | 用户中心 | Spring Boot + JPA |
 | health-data-center | 8083 | 数据中心 | Spring Boot + JPA + Kafka |
-| health-intelligence | 8084 | 智能中心 | Spring Boot + AI/ML |
+| health-intelligence | 8084/8086 | 智能中心 | Spring Boot + Neo4j + Python/FastAPI |
 | health-support | 8085 | 支持服务 | Spring Boot + Utils |
+
+> **注意**: health-intelligence 采用混合架构：
+> - **8084**: Java 服务（知识图谱、Neo4j）
+> - **8086**: Python 子服务（智谱AI、智能分析）
+> - 使用 `./health-intelligence/start-all.ps1` 一键启动
 
 ## 技术栈
 
 ### 后端
 - Java 17
+- Python 3.9+
 - Spring Boot 3.x
 - Spring Cloud 2022.x
 - Spring Security + JWT
 - Spring Data JPA
+- FastAPI (Python)
+- Neo4j (图数据库)
 - PostgreSQL 14
 - Redis 7
 - Nacos 2.2
@@ -60,9 +68,11 @@ health-gateway (8080)
 
 ### 环境要求
 - Java 17+
+- Python 3.9+ (AI服务)
 - Maven 3.8+
 - PostgreSQL 14+
 - Redis 7+
+- Neo4j 4.4+ (知识图谱)
 - Nacos 2.2+
 - Node.js 16+ (前端)
 
@@ -92,7 +102,15 @@ mvn spring-boot:run -pl health-gateway
 mvn spring-boot:run -pl health-auth-service
 mvn spring-boot:run -pl health-user-center
 mvn spring-boot:run -pl health-data-center
+
+# 启动智能中心（包含 Java + Python 子服务）
+cd health-intelligence
+./start-all.ps1
+
+# 或分别启动
 mvn spring-boot:run -pl health-intelligence
+# 然后手动启动 Python AI 服务（详见 health-intelligence/README.md）
+
 mvn spring-boot:run -pl health-support
 ```
 
@@ -109,6 +127,8 @@ npm run dev
 - **前端**: http://localhost:3000
 - **API文档**: http://localhost:8080/swagger-ui.html
 - **Nacos控制台**: http://localhost:8848/nacos (nacos/nacos)
+- **智能中心 (Java)**: http://localhost:8084/swagger-ui.html
+- **智能中心 (Python)**: http://localhost:8086/docs
 
 ## 项目结构
 
@@ -119,7 +139,9 @@ health-manager-system/
 │   ├── health-auth-service/    # 认证服务
 │   ├── health-user-center/     # 用户中心
 │   ├── health-data-center/     # 数据中心
-│   ├── health-intelligence/    # 智能中心
+│   ├── health-intelligence/    # 智能中心（混合架构）
+│   │   ├── src/                # Java 服务（知识图谱）
+│   │   └── ai-service/         # Python 子服务（智谱AI）
 │   ├── health-support/         # 支持服务
 │   └── health-common/          # 公共模块
 ├── health-frontend/            # 前端项目
@@ -238,6 +260,11 @@ mvn test -pl health-user-center
 
 ## 更新日志
 
+### v2.1.0 (2026-03-13)
+- 合并 health-ai-service 到 health-intelligence
+- health-intelligence 采用混合架构（Java + Python）
+- 新增智谱AI集成和智能分析功能
+
 ### v2.0.0 (2026-03-11)
 - 完成微服务合并，从12个服务合并为6个
 - 优化系统架构，提升性能
@@ -266,5 +293,5 @@ mvn test -pl health-user-center
 
 ---
 
-**当前版本**: v2.0.0
-**最后更新**: 2026-03-11
+**当前版本**: v2.1.0
+**最后更新**: 2026-03-13
