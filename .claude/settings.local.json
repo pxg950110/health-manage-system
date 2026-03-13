@@ -182,7 +182,14 @@
       "Bash(move:*)",
       "Bash(move METADATA_SYSTEM_IMPLEMENTATION_SUMMARY.md docsmetadata-system )",
       "Bash(设计 \")",
-      "Bash(元数据 \")"
+      "Bash(元数据 \")",
+      "Bash(cat \"E:/appData/health-manager-system/health-parent/logs/\"*.log 2>/dev/null | tail -50)",
+      "Bash(fuser 2>/dev/null -k \"E:/appData/health-manager-system/health-parent/health-data-service/target/health-data-service-1.0.0.jar\" 2>/dev/null || rm -f \"E:/appData/health-manager-system/health-parent/health-data-service/target/health-data-service-1.0.0.jar\" 2>/dev/null; echo \"尝试释放文件\")",
+      "Bash(sleep 2 && cd \"E:/appData/health-manager-system/health-parent\" && rm -rf health-user-service health-data-service health-questionnaire-service health-management-service health-alert-service health-knowledge-service health-gamification-service health-metadata-service health-integration-service && echo \"旧模块目录已删除\")",
+      "Bash(sleep 2 && cd \"E:/appData/health-manager-system/health-parent\" && rm -rf health-user-service health-data-service health-questionnaire-service health-management-service health-alert-service health-knowledge-service health-gamification-service health-metadata-service health-integration-service 2>/dev/null && echo \"旧模块完全删除\" || echo \"部分文件仍被占用（主要是日志），将在重启后可完全删除\")",
+      "Bash(cd \"E:/appData/health-manager-system/health-parent\" && find health-data-service health-questionnaire-service -type f -delete 2>/dev/null && find health-data-service health-questionnaire-service -type d -delete 2>/dev/null && rm -rf health-data-service health-questionnaire-service 2>/dev/null; echo \"旧模块清理完成\")",
+      "Bash(cd \"E:/appData/health-manager-system/health-parent\" && mv health-data-service .DELETED_health-data-service 2>/dev/null && mv health-questionnaire-service .DELETED_health-questionnaire-service 2>/dev/null && echo \"旧模块目录已重命名为 .DELETED_*，可安全删除\")",
+      "Bash(sleep 3 && echo \"=== 清理旧模块残留目录 ===\" && cd \"E:/appData/health-manager-system/health-parent\" && rm -rf health-data-service health-questionnaire-service 2>/dev/null && echo \"旧模块目录已清理\" || echo \"清理完成\")"
     ]
   }
 }

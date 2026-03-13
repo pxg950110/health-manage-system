@@ -14,26 +14,16 @@
     <description>Microservices-based Health Management System</description>
 
     <modules>
+        <!-- 基础模块 -->
         <module>health-common</module>
         <module>health-gateway</module>
         <module>health-auth-service</module>
-        
-        <!-- 新模块（合并后的服务） -->
+
+        <!-- 核心业务模块（合并后的服务） -->
         <module>health-user-center</module>
         <module>health-data-center</module>
         <module>health-intelligence</module>
         <module>health-support</module>
-        
-        <!-- 旧模块（暂时保留，迁移完成后删除） -->
-        <module>health-user-service</module>
-        <module>health-data-service</module>
-        <module>health-questionnaire-service</module>
-        <module>health-management-service</module>
-        <module>health-alert-service</module>
-        <module>health-knowledge-service</module>
-        <module>health-gamification-service</module>
-        <module>health-metadata-service</module>
-        <module>health-integration-service</module>
     </modules>
 
     <properties>

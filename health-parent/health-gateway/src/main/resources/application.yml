@@ -40,51 +40,35 @@ spring:
           filters:
             - StripPrefix=1
 
-        # 用户服务路由
-        - id: health-user-service
-          uri: lb://health-user-service
-          predicates:
-            - Path=/api/user/**
-          filters:
-            - StripPrefix=1
-
-        # 健康管理服务路由
-        - id: health-data-service
-          uri: lb://health-data-service
-          predicates:
-            - Path=/api/health/**
-          filters:
-            - StripPrefix=1
-
-        # 问卷服务路由
-        - id: health-questionnaire-service
-          uri: lb://health-questionnaire-service
-          predicates:
-            - Path=/api/questionnaire/**
-          filters:
-            - StripPrefix=1
-
-        # 管理服务路由 - 路由到health-user-center (8082端口)
-        - id: health-management-service
+        # 用户中心路由 (合并后)
+        - id: health-user-center
           uri: lb://health-user-center
           predicates:
-            - Path=/api/management/**
+            - Path=/api/user/**,/api/management/**,/api/dashboard/**
           filters:
             - StripPrefix=1
 
-        # Dashboard路由 - 直接映射到user-center的dashboard
-        - id: dashboard-route
-          uri: lb://health-user-center
+        # 数据中心路由 (合并后)
+        - id: health-data-center
+          uri: lb://health-data-center
           predicates:
-            - Path=/api/dashboard/**
+            - Path=/api/health/**,/api/questionnaire/**,/api/records/**
           filters:
             - StripPrefix=1
 
-        # AI服务路由
-        - id: health-ai-service
-          uri: lb://health-ai-service
+        # AI智能服务路由 (合并后)
+        - id: health-intelligence
+          uri: lb://health-intelligence
           predicates:
-            - Path=/api/ai/**
+            - Path=/api/ai/**,/api/analyze/**
+          filters:
+            - StripPrefix=1
+
+        # 支持服务路由
+        - id: health-support
+          uri: lb://health-support
+          predicates:
+            - Path=/api/support/**,/api/alert/**,/api/notification/**
           filters:
             - StripPrefix=1
 
@@ -156,15 +140,18 @@ springdoc:
     - group: health-auth-service
       paths-to-match: /api/auth/**
       display-name: 认证服务
-    - group: health-user-service
-      paths-to-match: /api/user/**
-      display-name: 用户服务
-    - group: health-data-service
-      paths-to-match: /api/health/**
-      display-name: 健康数据服务
-    - group: health-questionnaire-service
-      paths-to-match: /api/questionnaire/**
-      display-name: 问卷服务
+    - group: health-user-center
+      paths-to-match: /api/user/**,/api/management/**,/api/dashboard/**
+      display-name: 用户中心
+    - group: health-data-center
+      paths-to-match: /api/health/**,/api/questionnaire/**,/api/records/**
+      display-name: 数据中心
+    - group: health-intelligence
+      paths-to-match: /api/ai/**,/api/analyze/**
+      display-name: AI智能服务
+    - group: health-support
+      paths-to-match: /api/support/**,/api/alert/**,/api/notification/**
+      display-name: 支持服务
   # 配置各个服务的OpenAPI文档地址
   webjars:
     prefix: /webjars

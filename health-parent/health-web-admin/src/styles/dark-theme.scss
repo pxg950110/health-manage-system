@@ -1,0 +1,558 @@
+// 暗色主题样式
+// Clinical Modern - 暗色模式专为医疗专业人员长时间工作设计
+
+// 暗色模式颜色变量
+:root {
+  // 主色调 - 在暗色模式下稍微降低亮度
+  --dark-primary-color: #5b8cff;
+  --dark-success-color: #5db975;
+  --dark-warning-color: #e6a23c;
+  --dark-danger-color: #f56c6c;
+  --dark-info-color: #909399;
+
+  // 文字颜色 - 优化对比度以减轻眼疲劳
+  --dark-text-primary: #e5eaf3;
+  --dark-text-regular: #cfd3dc;
+  --dark-text-secondary: #a3a6ad;
+  --dark-text-placeholder: #6e7185;
+
+  // 边框颜色
+  --dark-border-base: #4c4d4f;
+  --dark-border-light: #414243;
+  --dark-border-lighter: #363637;
+  --dark-border-extra-light: #2b2b2c;
+
+  // 背景颜色 - 深色背景，减轻眼睛疲劳
+  --dark-bg-color: #1d1e1f;
+  --dark-bg-page: #141414;
+  --dark-bg-overlay: rgba(0, 0, 0, 0.8);
+
+  // 阴影 - 暗色模式下使用更深邃的阴影
+  --dark-box-shadow-base: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --dark-box-shadow-light: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --dark-box-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+// 暗色主题应用
+html.dark {
+  color-scheme: dark;
+
+  // 全局颜色覆盖
+  --el-text-color-primary: var(--dark-text-primary);
+  --el-text-color-regular: var(--dark-text-regular);
+  --el-text-color-secondary: var(--dark-text-secondary);
+  --el-text-color-placeholder: var(--dark-text-placeholder);
+
+  --el-border-color: var(--dark-border-base);
+  --el-border-color-light: var(--dark-border-light);
+  --el-border-color-lighter: var(--dark-border-lighter);
+  --el-border-color-extra-light: var(--dark-border-extra-light);
+  --el-border-color-dark: var(--dark-border-base);
+  --el-border-color-darker: var(--dark-border-light);
+
+  --el-bg-color: var(--dark-bg-color);
+  --el-bg-color-page: var(--dark-bg-page);
+  --el-bg-color-overlay: var(--dark-bg-overlay);
+
+  --el-box-shadow: var(--dark-box-shadow-base);
+  --el-box-shadow-light: var(--dark-box-shadow-light);
+  --el-box-shadow-dark: var(--dark-box-shadow-lg);
+  --el-box-shadow-base: var(--dark-box-shadow-base);
+
+  // 滚动条样式优化
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  // 表格样式优化
+  .el-table {
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-current-row-bg-color: rgba(91, 140, 255, 0.1);
+    --el-table-header-bg-color: rgba(255, 255, 255, 0.05);
+    --el-table-fixed-column-bg-color: transparent;
+
+    th.el-table__cell {
+      background: var(--el-table-header-bg-color) !important;
+      color: var(--dark-text-primary) !important;
+      border-color: var(--dark-border-lighter) !important;
+    }
+
+    td.el-table__cell {
+      border-color: var(--dark-border-lighter) !important;
+    }
+
+    .el-table__row {
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.03) !important;
+      }
+
+      &.current-row {
+        background: var(--el-table-current-row-bg-color) !important;
+      }
+    }
+
+    // 表格边框
+    &.el-table--border {
+      &::after,
+      &::before {
+        background-color: var(--dark-border-lighter);
+      }
+
+      th,
+      td {
+        border-color: var(--dark-border-lighter) !important;
+      }
+    }
+  }
+
+  // 卡片样式优化
+  .el-card {
+    background-color: var(--dark-bg-color);
+    border-color: var(--dark-border-lighter);
+    color: var(--dark-text-primary);
+
+    .el-card__header {
+      border-color: var(--dark-border-lighter);
+      color: var(--dark-text-primary);
+    }
+
+    .el-card__body {
+      color: var(--dark-text-regular);
+    }
+  }
+
+  // 按钮样式优化
+  .el-button {
+    &.is-plain {
+      &:hover,
+      &:focus {
+        background-color: rgba(91, 140, 255, 0.1);
+        border-color: var(--dark-primary-color);
+        color: var(--dark-primary-color);
+      }
+    }
+
+    // 默认按钮
+    &:not(.is-text):not(.is-link) {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: var(--dark-border-base);
+      color: var(--dark-text-primary);
+
+      &:hover,
+      &:focus {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: var(--dark-border-light);
+      }
+
+      &:active {
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+    }
+  }
+
+  // 输入框样式优化
+  .el-input {
+    --el-input-bg-color: rgba(255, 255, 255, 0.05);
+    --el-input-border-color: var(--dark-border-base);
+    --el-input-text-color: var(--dark-text-primary);
+    --el-input-placeholder-color: var(--dark-text-placeholder);
+
+    .el-input__wrapper {
+      background-color: var(--el-input-bg-color);
+      border-color: var(--el-input-border-color);
+      box-shadow: 0 0 0 1px var(--el-input-border-color) inset;
+
+      &:hover {
+        border-color: var(--dark-border-light);
+      }
+
+      &.is-focus {
+        border-color: var(--dark-primary-color);
+        box-shadow: 0 0 0 1px var(--dark-primary-color) inset;
+      }
+
+      .el-input__inner {
+        color: var(--el-input-text-color);
+
+        &::placeholder {
+          color: var(--el-input-placeholder-color);
+        }
+      }
+    }
+  }
+
+  // Select 选择器
+  .el-select {
+    .el-select__wrapper {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: var(--dark-border-base);
+      box-shadow: 0 0 0 1px var(--dark-border-base) inset;
+
+      &:hover {
+        border-color: var(--dark-border-light);
+      }
+
+      &.is-focus {
+        border-color: var(--dark-primary-color);
+        box-shadow: 0 0 0 1px var(--dark-primary-color) inset;
+      }
+    }
+
+    .el-select__input {
+      color: var(--dark-text-primary);
+    }
+
+    .el-select__placeholder {
+      color: var(--dark-text-placeholder);
+    }
+  }
+
+  // 下拉菜单
+  .el-select-dropdown,
+  .el-dropdown-menu {
+    background-color: var(--dark-bg-color);
+    border-color: var(--dark-border-lighter);
+
+    .el-select-dropdown__item,
+    .el-dropdown-menu__item {
+      color: var(--dark-text-regular);
+
+      &:hover,
+      &:focus {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      &.is-selected {
+        color: var(--dark-primary-color);
+        background-color: rgba(91, 140, 255, 0.1);
+      }
+    }
+  }
+
+  // 标签 Tag
+  .el-tag {
+    --el-tag-bg-color: rgba(255, 255, 255, 0.05);
+    --el-tag-border-color: var(--dark-border-base);
+    --el-tag-text-color: var(--dark-text-regular);
+
+    &.el-tag--dark {
+      opacity: 0.9;
+    }
+  }
+
+  // 菜单
+  .el-menu {
+    background-color: var(--dark-bg-color);
+    border-color: var(--dark-border-lighter);
+
+    .el-menu-item,
+    .el-sub-menu__title {
+      color: var(--dark-text-secondary);
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: var(--dark-text-primary);
+      }
+
+      &.is-active {
+        background-color: rgba(91, 140, 255, 0.15);
+        color: var(--dark-primary-color);
+      }
+    }
+
+    .el-sub-menu {
+      .el-menu {
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+
+  // 对话框
+  .el-dialog {
+    background-color: var(--dark-bg-color);
+    border: 1px solid var(--dark-border-lighter);
+
+    .el-dialog__header {
+      border-color: var(--dark-border-lighter);
+      color: var(--dark-text-primary);
+    }
+
+    .el-dialog__title {
+      color: var(--dark-text-primary);
+    }
+
+    .el-dialog__body {
+      color: var(--dark-text-regular);
+    }
+
+    .el-dialog__footer {
+      border-color: var(--dark-border-lighter);
+    }
+  }
+
+  // 抽屉 Drawer
+  .el-drawer {
+    --el-drawer-bg-color: var(--dark-bg-color);
+
+    .el-drawer__header {
+      color: var(--dark-text-primary);
+      border-color: var(--dark-border-lighter);
+    }
+
+    .el-drawer__body {
+      color: var(--dark-text-regular);
+    }
+  }
+
+  // 分页
+  .el-pagination {
+    .el-pagination__total,
+    .el-pagination__jump {
+      color: var(--dark-text-regular);
+    }
+
+    button {
+      background-color: transparent;
+      color: var(--dark-text-regular);
+
+      &:hover {
+        color: var(--dark-primary-color);
+      }
+
+      &.is-active {
+        background-color: var(--dark-primary-color);
+        color: #fff;
+      }
+
+      &:disabled {
+        color: var(--dark-text-placeholder);
+      }
+    }
+
+    .el-pager li {
+      background-color: transparent;
+      color: var(--dark-text-regular);
+
+      &:hover {
+        color: var(--dark-primary-color);
+      }
+
+      &.is-active {
+        background-color: var(--dark-primary-color);
+        color: #fff;
+      }
+    }
+  }
+
+  // 面包屑
+  .el-breadcrumb {
+    .el-breadcrumb__item {
+      .el-breadcrumb__inner {
+        color: var(--dark-text-secondary);
+
+        &:hover {
+          color: var(--dark-primary-color);
+        }
+
+        &.is-link {
+          color: var(--dark-text-secondary);
+        }
+      }
+
+      &:last-child {
+        .el-breadcrumb__inner {
+          color: var(--dark-text-primary);
+        }
+      }
+    }
+
+    .el-breadcrumb__separator {
+      color: var(--dark-text-placeholder);
+    }
+  }
+
+  // 消息提示
+  .el-message {
+    background-color: var(--dark-bg-color);
+    border-color: var(--dark-border-lighter);
+    box-shadow: var(--dark-box-shadow-lg);
+
+    .el-message__content {
+      color: var(--dark-text-primary);
+    }
+
+    &.el-message--success {
+      .el-message__icon {
+        color: var(--dark-success-color);
+      }
+    }
+
+    &.el-message--warning {
+      .el-message__icon {
+        color: var(--dark-warning-color);
+      }
+    }
+
+    &.el-message--error {
+      .el-message__icon {
+        color: var(--dark-danger-color);
+      }
+    }
+  }
+
+  // 通知 Notification
+  .el-notification {
+    background-color: var(--dark-bg-color);
+    border-color: var(--dark-border-lighter);
+    box-shadow: var(--dark-box-shadow-lg);
+
+    .el-notification__title {
+      color: var(--dark-text-primary);
+    }
+
+    .el-notification__content {
+      color: var(--dark-text-regular);
+    }
+  }
+
+  // 加载 Loading
+  .el-loading-mask {
+    background-color: rgba(0, 0, 0, 0.7);
+
+    .el-loading-text {
+      color: var(--dark-text-primary);
+    }
+  }
+
+  // 气泡确认框
+  .el-popconfirm {
+    .el-popconfirm__main {
+      color: var(--dark-text-primary);
+    }
+
+    .el-popconfirm__action {
+      border-color: var(--dark-border-lighter);
+    }
+  }
+
+  // Radio 单选框
+  .el-radio {
+    color: var(--dark-text-regular);
+
+    .el-radio__label {
+      color: var(--dark-text-regular);
+    }
+
+    .el-radio__input {
+      &.is-checked {
+        .el-radio__inner {
+          background-color: var(--dark-primary-color);
+          border-color: var(--dark-primary-color);
+        }
+      }
+    }
+  }
+
+  // 头像 Avatar
+  .el-avatar {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--dark-text-primary);
+  }
+
+  // 分割线
+  .el-divider {
+    border-color: var(--dark-border-lighter);
+
+    .el-divider__text {
+      background-color: var(--dark-bg-color);
+      color: var(--dark-text-secondary);
+    }
+  }
+
+  // 链接
+  .el-link {
+    color: var(--dark-primary-color);
+
+    &:hover {
+      color: var(--dark-primary-color);
+    }
+  }
+}
+
+// 暗色模式下的侧边栏特殊处理
+html.dark .sidebar {
+  background-color: #1a1b1e;
+  border-color: var(--dark-border-lighter);
+
+  .logo {
+    color: var(--dark-text-primary);
+    border-color: var(--dark-border-lighter);
+  }
+
+  .el-menu {
+    background-color: transparent;
+
+    .el-menu-item,
+    .el-sub-menu__title {
+      color: var(--dark-text-secondary);
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      &.is-active {
+        background-color: rgba(91, 140, 255, 0.15);
+        color: var(--dark-primary-color);
+      }
+    }
+  }
+}
+
+// 暗色模式下的头部特殊处理
+html.dark .header {
+  background-color: var(--dark-bg-color);
+  border-color: var(--dark-border-lighter);
+
+  .toggle-icon {
+    color: var(--dark-text-regular);
+
+    &:hover {
+      color: var(--dark-primary-color);
+    }
+  }
+}
+
+// 暗色模式下的主内容区
+html.dark .main-content {
+  background-color: var(--dark-bg-page);
+}
+
+// 暗色模式过渡动画
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+// 排除不需要过渡的元素
+img,
+video,
+canvas {
+  transition: none;
+}
