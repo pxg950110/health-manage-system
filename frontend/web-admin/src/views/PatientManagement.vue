@@ -6,10 +6,6 @@
         <p class="subtitle">{{ $t('management.patientManagementDesc') }}</p>
       </div>
       <div class="header-actions">
-        <button class="btn-chat" @click="startChatSearch">
-          <el-icon><ChatDotRound /></el-icon>
-          {{ $t('management.chatSearch') || '对话式检索' }}
-        </button>
         <button class="btn-primary" @click="handleAddPatient">
           <el-icon><Plus /></el-icon>
           {{ $t('management.addPatient') }}
@@ -486,7 +482,7 @@ import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { managementApi, type Patient, type ChronicDisease } from '@/api/management'
 import { patientApi, type AISearchRequest, type PatientMatch, type QueryIntent, type PatientMatchHighlight, type ChatSession, type ChatMessage } from '@/api/patient'
 import { departmentApi, type Department } from '@/api/department'
-import { User, House, Notebook, FirstAidKit, DocumentChecked, MagicStick, QuestionFilled, Search, ChatDotRound, Service, Promotion, Plus, Edit, View, Document, More } from '@element-plus/icons-vue'
+import { User, House, Notebook, FirstAidKit, DocumentChecked, MagicStick, QuestionFilled, Search, Service, Promotion, Plus, Edit, View, Document, More } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
 const router = useRouter()

@@ -66,7 +66,6 @@
       <template #header>
         <div class="card-header">
           <div class="card-header-background">
-            <div class="header-glow"></div>
             <div class="header-grid"></div>
             <div class="header-border-bottom"></div>
             <div class="header-decorative-dots">
@@ -642,27 +641,6 @@ onMounted(() => {
   right: 0;
   bottom: 0;
   pointer-events: none;
-}
-
-/* 头部发光效果 */
-.header-glow {
-  position: absolute;
-  top: -50%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200%;
-  height: 100%;
-  background: radial-gradient(ellipse at center top,
-    rgba(0, 255, 255, 0.2) 0%,
-    rgba(0, 128, 255, 0.1) 30%,
-    transparent 70%);
-  filter: blur(30px);
-  animation: headerGlowPulse 4s ease-in-out infinite;
-}
-
-@keyframes headerGlowPulse {
-  0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
-  50% { opacity: 0.8; transform: translateX(-50%) scale(1.1); }
 }
 
 /* 头部网格 */
