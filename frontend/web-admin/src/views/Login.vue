@@ -47,19 +47,39 @@
 
     <!-- 左上角标题 -->
     <div class="corner-title">
-      <h1>智慧健康管理平台</h1>
-      <div class="subtitle">SMART HEALTH MANAGEMENT SYSTEM</div>
+      <div class="title-background">
+        <div class="title-glow"></div>
+        <div class="title-grid"></div>
+        <div class="title-border-top"></div>
+        <div class="title-border-left"></div>
+        <div class="title-corner-bracket top-left"></div>
+        <div class="title-corner-bracket bottom-right"></div>
+      </div>
+      <div class="title-content">
+        <h1>智慧健康管理平台</h1>
+        <div class="subtitle">SMART HEALTH MANAGEMENT SYSTEM</div>
+      </div>
     </div>
 
     <!-- 登录卡片 -->
     <el-card class="login-card">
       <template #header>
         <div class="card-header">
+          <div class="card-header-background">
+            <div class="header-glow"></div>
+            <div class="header-grid"></div>
+            <div class="header-border-bottom"></div>
+            <div class="header-decorative-dots">
+              <span class="dot" v-for="i in 8" :key="i"></span>
+            </div>
+          </div>
           <div class="language-switcher-wrapper">
             <LanguageSwitcher />
           </div>
-          <h2 class="title">{{ $t('common.appName') }}</h2>
-          <p class="subtitle">{{ $t('auth.welcomeBack') }}</p>
+          <div class="header-content">
+            <h2 class="title">{{ $t('common.appName') }}</h2>
+            <p class="subtitle">{{ $t('auth.welcomeBack') }}</p>
+          </div>
         </div>
       </template>
 
@@ -409,17 +429,159 @@ onMounted(() => {
   z-index: 5;
 }
 
+/* 标题背景容器 */
+.title-background {
+  position: absolute;
+  top: -15px;
+  left: -20px;
+  right: -20px;
+  bottom: -10px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 发光背景 */
+.title-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left,
+    rgba(0, 255, 255, 0.15) 0%,
+    rgba(0, 128, 255, 0.08) 40%,
+    transparent 70%);
+  filter: blur(20px);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* 网格背景 */
+.title-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(135deg, transparent 0%, black 30%, black 100%);
+  -webkit-mask-image: linear-gradient(135deg, transparent 0%, black 30%, black 100%);
+}
+
+/* 顶部边框线 */
+.title-border-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 255, 255, 0.8) 20%,
+    rgba(0, 255, 255, 0.3) 100%);
+}
+
+.title-border-top::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100%;
+  background: linear-gradient(90deg, #00ffff, transparent);
+  box-shadow: 0 0 10px #00ffff;
+  animation: borderScan 3s ease-in-out infinite;
+}
+
+@keyframes borderScan {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(100px); opacity: 0.5; }
+}
+
+/* 左侧边框线 */
+.title-border-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg,
+    rgba(0, 255, 255, 0.8) 0%,
+    rgba(0, 255, 255, 0.3) 100%);
+}
+
+.title-border-left::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(180deg, #00ffff, transparent);
+  box-shadow: 0 0 10px #00ffff;
+  animation: borderScanVertical 2.5s ease-in-out infinite;
+}
+
+@keyframes borderScanVertical {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(30px); opacity: 0.5; }
+}
+
+/* 角落括号装饰 */
+.title-corner-bracket {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0, 255, 255, 0.4);
+}
+
+.title-corner-bracket.top-left {
+  top: 5px;
+  left: 5px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.title-corner-bracket.bottom-right {
+  bottom: 5px;
+  right: 5px;
+  border-left: none;
+  border-top: none;
+}
+
+/* 标题内容 */
+.title-content {
+  position: relative;
+  z-index: 1;
+}
+
 .corner-title h1 {
   font-size: 32px;
-  color: #fff;
-  margin-bottom: 5px;
-  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #00ffff 0%, #b0ffff 50%, #00ffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5));
+  animation: titleShine 3s linear infinite;
+  background-size: 200% auto;
+}
+
+@keyframes titleShine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
 }
 
 .corner-title .subtitle {
-  color: #00ffff;
-  font-size: 14px;
-  letter-spacing: 5px;
+  color: #80f0ff;
+  font-size: 13px;
+  letter-spacing: 6px;
+  font-weight: 500;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  opacity: 0.9;
 }
 
 /* ========== 登录卡片 ========== */
@@ -461,31 +623,163 @@ onMounted(() => {
 
 :deep(.el-card__header) {
   background: transparent;
-  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
-  padding: 30px 30px 10px;
+  border-bottom: none;
+  padding: 30px 30px 15px;
+  position: relative;
 }
 
 .card-header {
   text-align: center;
   position: relative;
+  overflow: hidden;
+}
+
+/* 卡片头部背景 */
+.card-header-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+/* 头部发光效果 */
+.header-glow {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200%;
+  height: 100%;
+  background: radial-gradient(ellipse at center top,
+    rgba(0, 255, 255, 0.2) 0%,
+    rgba(0, 128, 255, 0.1) 30%,
+    transparent 70%);
+  filter: blur(30px);
+  animation: headerGlowPulse 4s ease-in-out infinite;
+}
+
+@keyframes headerGlowPulse {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.8; transform: translateX(-50%) scale(1.1); }
+}
+
+/* 头部网格 */
+.header-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(180deg, black 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, black 50%, transparent 100%);
+}
+
+/* 头部底部分隔线 */
+.header-border-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 255, 255, 0.6) 20%,
+    rgba(0, 255, 255, 0.8) 50%,
+    rgba(0, 255, 255, 0.6) 80%,
+    transparent 100%);
+}
+
+.header-border-bottom::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00ffff, transparent);
+  box-shadow: 0 0 15px #00ffff;
+  animation: headerLinePulse 2s ease-in-out infinite;
+}
+
+@keyframes headerLinePulse {
+  0%, 100% { width: 60px; opacity: 1; }
+  50% { width: 100px; opacity: 0.7; }
+}
+
+/* 装饰点阵 */
+.header-decorative-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.header-decorative-dots .dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(0, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+.header-decorative-dots .dot:nth-child(odd) {
+  animation-delay: 0.2s;
+}
+
+.header-decorative-dots .dot:nth-child(3n) {
+  background: rgba(255, 0, 255, 0.4);
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+/* 头部内容 */
+.header-content {
+  position: relative;
+  z-index: 1;
 }
 
 .language-switcher-wrapper {
   position: absolute;
   top: -8px;
   right: 0;
+  z-index: 10;
 }
 
 .card-header .title {
   margin: 0 0 8px 0;
   font-size: 28px;
-  color: #00ffff;
-  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  font-weight: 600;
+  background: linear-gradient(135deg, #00ffff 0%, #80f0ff 50%, #00ffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.6));
+  animation: titleGlow 3s ease-in-out infinite;
+  background-size: 200% auto;
+}
+
+@keyframes titleGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.6)); }
+  50% { filter: drop-shadow(0 0 25px rgba(0, 255, 255, 0.9)); }
 }
 
 .card-header .subtitle {
   margin: 0;
-  color: #888;
+  color: #b0e0ff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
 }
 
 /* ========== 表单样式 ========== */

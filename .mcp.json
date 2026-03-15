@@ -3,6 +3,13 @@
     "chrome-devtools": {
       "command": "npx",
       "args": ["-y", "@mcp-b/chrome-devtools-mcp@latest"]
+    },
+    "zai-mcp-server": {
+      "command": "npx",
+      "args": ["-y", "@z_ai/mcp-server@latest"],
+      "env": {
+        "ZAI_API_KEY": "9f03c13c7f1542178ae9b1f3c5ce70af.moluH7A6tp9NOemZ"
+      }
     }
   }
 }
