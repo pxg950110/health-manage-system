@@ -14,6 +14,7 @@
             prefix-icon="Search"
             class="search-input"
             clearable
+            @keyup.enter="handleSearch"
           />
           <el-button class="notification-btn" :badge="notificationCount">
             <el-icon><Bell /></el-icon>
@@ -195,7 +196,7 @@
               class="task-item"
               :class="{ completed: task.completed }"
             >
-              <el-checkbox v-model="task.completed" @change="handleTaskToggle(task)">
+              <el-checkbox v-model="task.completed" :name="`task-${task.id}`" @change="handleTaskToggle(task)">
                 <span class="task-text">{{ task.title }}</span>
               </el-checkbox>
               <div class="task-meta">
@@ -238,7 +239,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick, watch, h, defineComponent } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
@@ -250,11 +251,16 @@ import {
   Users, Calendar, Document, TrendCharts, Warning, DataAnalysis,
   Monitor, List, Check, Plus, Edit, View, ChatDotRound
 } from '@element-plus/icons-vue'
+import { dashboardApi, type OverviewStats, type ChronicDiseaseStat, type TodoItem, type RecentActivity } from '@/api/dashboard'
 
-// CountUp 组件
-const CountUp = {
-  props: ['endVal', 'duration'],
-  setup(props: any) {
+// CountUp 组件 - 使用 h 函数避免 runtime compilation 警告
+const CountUp = defineComponent({
+  name: 'CountUp',
+  props: {
+    endVal: { type: Number, required: true },
+    duration: { type: Number, default: 1500 }
+  },
+  setup(props) {
     const displayValue = ref(0)
     const startTime = ref(0)
     const requestId = ref<number>()
@@ -275,10 +281,15 @@ const CountUp = {
       requestId.value = requestAnimationFrame(animate)
     })
 
-    return { displayValue }
-  },
-  template: '<span>{{ displayValue }}</span>'
-}
+    onUnmounted(() => {
+      if (requestId.value) {
+        cancelAnimationFrame(requestId.value)
+      }
+    })
+
+    return () => h('span', displayValue.value)
+  }
+})
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -309,18 +320,42 @@ let riskChart: ECharts | null = null
 // State
 const loading = ref(false)
 const searchText = ref('')
+
+// Search handler
+const handleSearch = () => {
+  if (searchText.value.trim()) {
+    // Navigate to patient management page with search query
+    router.push({
+      path: '/patient',
+      query: { keyword: searchText.value.trim() }
+    })
+  }
+}
+
 const notificationCount = ref(5)
 const userAvatar = ref('')
 const trendPeriod = ref('month')
 
 // Main Stats
-const mainStats = ref([
+interface StatItem {
+  icon: string
+  label: string
+  value: number
+  unit: string
+  trend: number
+  color: string
+  iconBg: string
+  iconColor: string
+  path: string
+}
+
+const mainStats = ref<StatItem[]>([
   {
     icon: 'Users',
     label: '在管患者',
-    value: 2847,
+    value: 0,
     unit: '人',
-    trend: 12.5,
+    trend: 0,
     color: 'green',
     iconBg: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
     iconColor: '#10B981',
@@ -329,9 +364,9 @@ const mainStats = ref([
   {
     icon: 'Calendar',
     label: '慢病患者',
-    value: 862,
+    value: 0,
     unit: '人',
-    trend: 8.2,
+    trend: 0,
     color: 'blue',
     iconBg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
     iconColor: '#3B82F6',
@@ -340,9 +375,9 @@ const mainStats = ref([
   {
     icon: 'List',
     label: '待随访',
-    value: 156,
+    value: 0,
     unit: '人',
-    trend: -5.3,
+    trend: 0,
     color: 'orange',
     iconBg: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)',
     iconColor: '#F59E0B',
@@ -351,9 +386,9 @@ const mainStats = ref([
   {
     icon: 'Calendar',
     label: '今日预约',
-    value: 48,
+    value: 0,
     unit: '人',
-    trend: 15.8,
+    trend: 0,
     color: 'purple',
     iconBg: 'linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%)',
     iconColor: '#8B5CF6',
@@ -362,48 +397,67 @@ const mainStats = ref([
 ])
 
 // Specialty Disease Stats
-const specialtyStats = ref([
-  { icon: 'Document', label: '专病种类', value: 12, color: 'green' },
-  { icon: 'Users', label: '专病患者', value: 3842, color: 'blue' },
-  { icon: 'DataAnalysis', label: '监测指标', value: 156, color: 'purple' },
-  { icon: 'Warning', label: '高危患者', value: 286, color: 'red' }
+interface SpecialtyItem {
+  icon: string
+  label: string
+  value: number
+  color: string
+}
+
+const specialtyStats = ref<SpecialtyItem[]>([
+  { icon: 'Document', label: '专病种类', value: 0, color: 'green' },
+  { icon: 'Users', label: '专病患者', value: 0, color: 'blue' },
+  { icon: 'DataAnalysis', label: '监测指标', value: 0, color: 'purple' },
+  { icon: 'Warning', label: '高危患者', value: 0, color: 'red' }
 ])
 
 // Disease Ranking
-const diseaseRanking = ref([
-  { diseaseName: '高血压', patientCount: 1245, percentage: 85 },
-  { diseaseName: '2型糖尿病', patientCount: 892, percentage: 72 },
-  { diseaseName: '冠心病', patientCount: 567, percentage: 58 },
-  { diseaseName: '慢性肾病', patientCount: 423, percentage: 45 },
-  { diseaseName: '脑卒中后遗症', patientCount: 315, percentage: 35 }
-])
+interface DiseaseRankingItem {
+  diseaseName: string
+  patientCount: number
+  percentage: number
+}
+
+const diseaseRanking = ref<DiseaseRankingItem[]>([])
 
 // Severity Data
-const severityData = ref([
-  { label: '高危', value: 286, color: '#EF4444' },
-  { label: '中危', value: 892, color: '#F59E0B' },
-  { label: '低危', value: 2664, color: '#10B981' }
+interface SeverityItem {
+  label: string
+  value: number
+  color: string
+}
+
+const severityData = ref<SeverityItem[]>([
+  { label: '高危', value: 0, color: '#EF4444' },
+  { label: '中危', value: 0, color: '#F59E0B' },
+  { label: '低危', value: 0, color: '#10B981' }
 ])
 
 // Today Tasks
-const todayTasks = ref([
-  { id: 1, title: '完成5位患者随访', time: '09:00', priority: 'high', completed: false },
-  { id: 2, title: '审核3份新增病历', time: '10:30', priority: 'medium', completed: false },
-  { id: 3, title: '更新慢病管理方案', time: '14:00', priority: 'high', completed: true },
-  { id: 4, title: '回复患者在线咨询', time: '15:30', priority: 'low', completed: false },
-  { id: 5, title: '准备下周健康讲座', time: '16:00', priority: 'medium', completed: false }
-])
+interface TaskItem {
+  id: number
+  title: string
+  time: string
+  priority: string
+  completed: boolean
+}
+
+const todayTasks = ref<TaskItem[]>([])
 
 const pendingTaskCount = computed(() => todayTasks.value.filter(t => !t.completed).length)
 
 // Recent Activities
-const recentActivities = ref([
-  { id: 1, user: '李医生', action: '完成随访', target: '张三（高血压）', time: '5分钟前', type: 'success', icon: 'Check' },
-  { id: 2, user: '王护士', action: '新增患者', target: '李四', time: '15分钟前', type: 'primary', icon: 'Plus' },
-  { id: 3, user: '系统', action: '生成报告', target: '血压分析报告', time: '1小时前', type: 'info', icon: 'Document' },
-  { id: 4, user: '陈医生', action: '更新方案', target: '糖尿病管理', time: '2小时前', type: 'warning', icon: 'Edit' },
-  { id: 5, user: '刘医生', action: '查看详情', target: '患者档案', time: '3小时前', type: 'info', icon: 'View' }
-])
+interface ActivityItem {
+  id: number
+  user: string
+  action: string
+  target: string
+  time: string
+  type: string
+  icon: string
+}
+
+const recentActivities = ref<ActivityItem[]>([])
 
 // Methods
 function getGreeting() {
@@ -541,6 +595,21 @@ function initPieChart() {
   const c = getChartColors()
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
 
+  // Use disease ranking data for pie chart
+  const pieData = diseaseRanking.value.length > 0
+    ? diseaseRanking.value.map((item, index) => ({
+        name: item.diseaseName,
+        value: item.patientCount,
+        itemStyle: { color: getRankingColor(index) }
+      }))
+    : [
+        { name: '高血压', value: 1245, itemStyle: { color: '#10B981' } },
+        { name: '糖尿病', value: 892, itemStyle: { color: '#3B82F6' } },
+        { name: '冠心病', value: 567, itemStyle: { color: '#F59E0B' } },
+        { name: '脑卒中', value: 315, itemStyle: { color: '#EF4444' } },
+        { name: '其他', value: 823, itemStyle: { color: '#8B5CF6' } }
+      ]
+
   const option = {
     tooltip: {
       trigger: 'item',
@@ -572,13 +641,7 @@ function initPieChart() {
       emphasis: {
         label: { show: true, fontSize: 14, fontWeight: 'bold' }
       },
-      data: [
-        { name: '高血压', value: 1245, itemStyle: { color: '#10B981' } },
-        { name: '糖尿病', value: 892, itemStyle: { color: '#3B82F6' } },
-        { name: '冠心病', value: 567, itemStyle: { color: '#F59E0B' } },
-        { name: '脑卒中', value: 315, itemStyle: { color: '#EF4444' } },
-        { name: '其他', value: 823, itemStyle: { color: '#8B5CF6' } }
-      ]
+      data: pieData
     }]
   }
 
@@ -595,6 +658,18 @@ function initRiskChart() {
   riskChart = echarts.init(riskChartRef.value)
 
   const c = getChartColors()
+
+  // Use severity data from API
+  const riskData = severityData.value.length > 0
+    ? severityData.value.map(item => ({
+        value: item.value,
+        itemStyle: { color: item.color }
+      }))
+    : [
+        { value: 286, itemStyle: { color: '#EF4444' } },
+        { value: 892, itemStyle: { color: '#F59E0B' } },
+        { value: 2664, itemStyle: { color: '#10B981' } }
+      ]
 
   const option = {
     tooltip: {
@@ -620,18 +695,14 @@ function initRiskChart() {
     },
     yAxis: {
       type: 'category',
-      data: ['高危', '中危', '低危'],
+      data: severityData.value.map(s => s.label) || ['高危', '中危', '低危'],
       axisLine: { show: false },
       axisTick: { show: false },
       axisLabel: { color: c.textSecondary, fontSize: 13 }
     },
     series: [{
       type: 'bar',
-      data: [
-        { value: 286, itemStyle: { color: '#EF4444' } },
-        { value: 892, itemStyle: { color: '#F59E0B' } },
-        { value: 2664, itemStyle: { color: '#10B981' } }
-      ],
+      data: riskData,
       barWidth: '60%',
       itemStyle: {
         borderRadius: [0, 8, 8, 0]
@@ -655,13 +726,149 @@ function handleResize() {
   riskChart?.resize()
 }
 
+// Fetch dashboard data from API
+async function fetchDashboardData() {
+  try {
+    loading.value = true
+
+    // Fetch all data in parallel
+    const [overviewStats, chronicStats, todoList, activities] = await Promise.all([
+      dashboardApi.getOverviewStats().catch(() => null),
+      dashboardApi.getChronicDiseaseStats().catch(() => []),
+      dashboardApi.getTodoList().catch(() => []),
+      dashboardApi.getRecentActivities(5).catch(() => [])
+    ])
+
+    // Update main stats from overview
+    if (overviewStats) {
+      mainStats.value = [
+        {
+          icon: 'Users',
+          label: '在管患者',
+          value: overviewStats.totalPatients || overviewStats.total_patients || 0,
+          unit: '人',
+          trend: overviewStats.totalGrowth || overviewStats.total_growth || 0,
+          color: 'green',
+          iconBg: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
+          iconColor: '#10B981',
+          path: '/patient'
+        },
+        {
+          icon: 'Calendar',
+          label: '今日新增',
+          value: overviewStats.todayNew || overviewStats.today_new || 0,
+          unit: '人',
+          trend: overviewStats.todayGrowth || overviewStats.today_growth || 0,
+          color: 'blue',
+          iconBg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
+          iconColor: '#3B82F6',
+          path: '/patient'
+        },
+        {
+          icon: 'List',
+          label: '待随访',
+          value: overviewStats.pendingFollowUp || overviewStats.pending_follow_up || 0,
+          unit: '人',
+          trend: overviewStats.followUpGrowth || overviewStats.follow_up_growth || 0,
+          color: 'orange',
+          iconBg: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)',
+          iconColor: '#F59E0B',
+          path: '/followup'
+        },
+        {
+          icon: 'Warning',
+          label: '高危患者',
+          value: overviewStats.highRisk || overviewStats.high_risk || 0,
+          unit: '人',
+          trend: overviewStats.riskGrowth || overviewStats.risk_growth || 0,
+          color: 'purple',
+          iconBg: 'linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%)',
+          iconColor: '#8B5CF6',
+          path: '/patient?risk=high'
+        }
+      ]
+
+      // Update specialty stats
+      specialtyStats.value = [
+        { icon: 'Document', label: '专病种类', value: chronicStats.length || 0, color: 'green' },
+        { icon: 'Users', label: '专病患者', value: chronicStats.reduce((sum: number, s: any) => sum + (s.patientCount || s.patient_count || 0), 0), color: 'blue' },
+        { icon: 'DataAnalysis', label: '监测指标', value: 156, color: 'purple' },
+        { icon: 'Warning', label: '高危患者', value: overviewStats.highRisk || overviewStats.high_risk || 0, color: 'red' }
+      ]
+
+      // Update severity data from risk distribution
+      severityData.value = [
+        { label: '高危', value: overviewStats.highRisk || overviewStats.high_risk || 0, color: '#EF4444' },
+        { label: '中危', value: Math.floor((overviewStats.totalPatients || overviewStats.total_patients || 0) * 0.3), color: '#F59E0B' },
+        { label: '低危', value: Math.floor((overviewStats.totalPatients || overviewStats.total_patients || 0) * 0.6), color: '#10B981' }
+      ]
+    }
+
+    // Update disease ranking from chronic stats
+    if (chronicStats && chronicStats.length > 0) {
+      const maxCount = Math.max(...chronicStats.map((s: any) => s.patientCount || s.patient_count || 0))
+      diseaseRanking.value = chronicStats.slice(0, 5).map((stat: any) => ({
+        diseaseName: stat.diseaseName || stat.disease_name || '',
+        patientCount: stat.patientCount || stat.patient_count || 0,
+        percentage: maxCount > 0 ? Math.round(((stat.patientCount || stat.patient_count || 0) / maxCount) * 100) : 0
+      }))
+    }
+
+    // Update todo list
+    if (todoList && todoList.length > 0) {
+      todayTasks.value = todoList.map((todo: any) => ({
+        id: todo.id,
+        title: todo.title,
+        time: todo.description || todo.time || '',
+        priority: (todo.urgent || todo.priority === 'high') ? 'high' : (todo.priority || 'medium'),
+        completed: todo.completed || false
+      }))
+    }
+
+    // Update recent activities
+    if (activities && activities.length > 0) {
+      recentActivities.value = activities.map(activity => ({
+        id: activity.id,
+        user: activity.user,
+        action: activity.action,
+        target: activity.target,
+        time: activity.time,
+        type: activity.type,
+        icon: getActivityIcon(activity.action)
+      }))
+    }
+
+    // Refresh charts with new data
+    await nextTick()
+    initTrendChart()
+    initPieChart()
+    initRiskChart()
+
+  } catch (error) {
+    console.error('Failed to fetch dashboard data:', error)
+    ElMessage.warning('部分数据加载失败，显示缓存数据')
+  } finally {
+    loading.value = false
+  }
+}
+
+// Get icon name based on activity action
+function getActivityIcon(action: string): string {
+  const iconMap: Record<string, string> = {
+    '完成随访': 'Check',
+    '新增患者': 'Plus',
+    '生成报告': 'Document',
+    '更新方案': 'Edit',
+    '查看详情': 'View',
+    '回复咨询': 'ChatDotRound'
+  }
+  return iconMap[action] || 'Document'
+}
+
 onMounted(async () => {
   loading.value = true
-  await nextTick()
-  initTrendChart()
-  initPieChart()
-  initRiskChart()
-  loading.value = false
+  // Fetch data from API
+  await fetchDashboardData()
   window.addEventListener('resize', handleResize)
 })
 

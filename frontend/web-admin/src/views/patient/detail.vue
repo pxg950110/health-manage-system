@@ -494,8 +494,8 @@ function getAssessmentLabel(assessment: string) {
 async function loadPatient() {
   loading.value = true
   try {
-    const response = await patientApi.getById(patientId)
-    patient.value = response.data
+    const data = await patientApi.getById(patientId)
+    patient.value = data
   } catch (error) {
     console.error('Failed to load patient:', error)
     ElMessage.error(t('messages.loadFailed'))
@@ -508,8 +508,8 @@ async function loadPatient() {
 async function loadChronicDiseases() {
   chronicLoading.value = true
   try {
-    const response = await patientApi.getChronicDiseases(patientId)
-    chronicDiseases.value = response.data || []
+    const data = await patientApi.getChronicDiseases(patientId)
+    chronicDiseases.value = data || []
   } catch (error) {
     console.error('Failed to load chronic diseases:', error)
   } finally {
@@ -521,8 +521,8 @@ async function loadChronicDiseases() {
 async function loadFollowUps() {
   followUpLoading.value = true
   try {
-    const response = await patientApi.getFollowUps(patientId)
-    followUps.value = response.data?.data || []
+    const data = await patientApi.getFollowUps(patientId)
+    followUps.value = data?.data || data || []
   } catch (error) {
     console.error('Failed to load follow-ups:', error)
   } finally {
@@ -534,8 +534,8 @@ async function loadFollowUps() {
 async function loadHealthRecords() {
   healthLoading.value = true
   try {
-    const response = await patientApi.getHealthRecords(patientId)
-    healthRecords.value = response.data?.data || []
+    const data = await patientApi.getHealthRecords(patientId)
+    healthRecords.value = data?.data || data || []
   } catch (error) {
     console.error('Failed to load health records:', error)
   } finally {
@@ -579,8 +579,8 @@ async function loadCdrDiagnoses() {
   if (!patient.value?.externalId) return
   cdrDiagnosisLoading.value = true
   try {
-    const response = await cdrApi.getDiagnoses({ empi: patient.value.externalId })
-    cdrDiagnoses.value = response.data.list || []
+    const data = await cdrApi.getDiagnoses({ empi: patient.value.externalId })
+    cdrDiagnoses.value = data?.list || []
   } catch (error) {
     console.error('Failed to load CDR diagnoses:', error)
   } finally {
@@ -593,8 +593,8 @@ async function loadCdrLabReports() {
   if (!patient.value?.externalId) return
   cdrLabLoading.value = true
   try {
-    const response = await cdrApi.getLabReports({ empi: patient.value.externalId })
-    cdrLabReports.value = response.data.list || []
+    const data = await cdrApi.getLabReports({ empi: patient.value.externalId })
+    cdrLabReports.value = data?.list || []
   } catch (error) {
     console.error('Failed to load CDR lab reports:', error)
   } finally {

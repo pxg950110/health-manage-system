@@ -40,6 +40,7 @@ const i18n = createI18n({
   messages: {
     'zh-CN': zhCNMerged,
     'en-US': enUS,
+    'en': enUS, // 添加 en 别名以消除警告
   },
 })
 

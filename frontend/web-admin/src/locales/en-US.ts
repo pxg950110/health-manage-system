@@ -68,14 +68,12 @@ export default {
     to: 'To',
     print: 'Print',
     comingSoon: 'Coming Soon',
-    collapse: 'Collapse Menu',
-    expand: 'Expand Menu',
+    collapse: 'Collapse',
+    expand: 'Expand',
     loadFailed: 'Failed to load',
     loadError: 'Failed to load, please try again later',
     copy: 'Copy',
     close: 'Close',
-    collapse: 'Collapse',
-    expand: 'Expand',
   },
   nav: {
     mainMenu: 'Main Menu',
@@ -835,7 +833,6 @@ export default {
     noDataFound: 'No Data Found',
     pleaseWait: 'Please Wait...',
     processing: 'Processing...',
-    loadFailed: 'Failed to load data',
     copySuccess: 'Copied successfully',
     copyFailed: 'Copy failed',
     codeGenerated: 'Code generated successfully',
@@ -1121,7 +1118,6 @@ export default {
     importTable: 'Import Table',
     exportTable: 'Export DDL',
     generateCode: 'Generate Code',
-    // Statistics
     totalTables: 'Total Tables',
     publishedTables: 'Published',
     draftTables: 'Draft',
@@ -1216,7 +1212,6 @@ export default {
     modifiedFields: 'Modified Fields',
     // Code Generation
     codePreview: 'Code Preview',
-    generateCode: 'Generate Code',
     selectModules: 'Select Modules',
     generateEntity: 'Generate Entity',
     generateRepository: 'Generate Repository',
@@ -1230,8 +1225,6 @@ export default {
     moduleName: 'Module Name',
     downloadCode: 'Download Code',
     // Actions
-    createTable: 'Create Table',
-    editTable: 'Edit Table',
     deleteTable: 'Delete Table',
     addField: 'Add Field',
     editField: 'Edit Field',
@@ -1277,8 +1270,6 @@ export default {
     logicalTableTip: 'Logical tables do not correspond to actual database tables',
     relationManagement: 'Relation Management',
     // Additional translations
-    tableNamePlaceholder: 'e.g. User Info',
-    tableCodePlaceholder: 'e.g. UserInfo',
     description: 'Description',
     noRelations: 'No relations yet',
     noVersions: 'No version history yet',
@@ -1301,7 +1292,6 @@ export default {
     relatedTable: 'Related Table',
     foreignKey: 'Foreign Key',
     localKey: 'Local Key',
-    joinTable: 'Join Table',
     cascadeDelete: 'Cascade Delete',
     deleteRelationConfirm: 'Are you sure to delete this relation?',
     relationNameRequired: 'Please enter relation name',
@@ -1437,9 +1427,7 @@ export default {
     typeMultiple: 'Multiple Choice',
     typeText: 'Text',
     typeScale: 'Scale',
-    typeNumber: 'Number'
-  },
-  nav: {
+    typeNumber: 'Number',
     templateGenerate: 'Generate Template',
     templateManagement: 'Template Management'
   }

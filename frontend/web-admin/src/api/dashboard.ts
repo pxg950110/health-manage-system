@@ -2,10 +2,19 @@ import apiClient from './client'
 
 // 仪表盘相关类型定义
 export interface OverviewStats {
-  total_patients: number
-  today_new: number
-  pending_follow_up: number
-  high_risk: number
+  totalPatients: number
+  todayNew: number
+  pendingFollowUp: number
+  highRisk: number
+  totalGrowth?: number
+  todayGrowth?: number
+  followUpGrowth?: number
+  riskGrowth?: number
+  // 兼容snake_case
+  total_patients?: number
+  today_new?: number
+  pending_follow_up?: number
+  high_risk?: number
   total_growth?: number
   today_growth?: number
   follow_up_growth?: number
@@ -20,12 +29,18 @@ export interface PatientDistribution {
 }
 
 export interface ChronicDiseaseStat {
-  disease_name: string
-  patient_count: number
-  controlled_count: number
-  uncontrolled_count: number
-  control_rate: number
-  color: string
+  diseaseName?: string
+  patientCount?: number
+  controlledCount?: number
+  uncontrolledCount?: number
+  controlRate?: number
+  color?: string
+  // 兼容snake_case
+  disease_name?: string
+  patient_count?: number
+  controlled_count?: number
+  uncontrolled_count?: number
+  control_rate?: number
 }
 
 export interface TodoItem {
@@ -37,6 +52,9 @@ export interface TodoItem {
   urgent: boolean
   path: string
   icon?: string  // 前端使用的图标名称
+  time?: string
+  priority?: string
+  completed?: boolean
 }
 
 export interface HealthAlert {
@@ -74,57 +92,50 @@ export const dashboardApi = {
    * 获取仪表盘完整数据
    */
   getDashboardData: async (): Promise<DashboardData> => {
-    const response = await apiClient.get('/dashboard')
-    return response.data
+    return await apiClient.get('/dashboard')
   },
 
   /**
    * 获取概览统计
    */
   getOverviewStats: async (): Promise<OverviewStats> => {
-    const response = await apiClient.get('/dashboard/overview')
-    return response.data
+    return await apiClient.get('/dashboard/overview')
   },
 
   /**
    * 获取患者分布
    */
   getPatientDistribution: async (): Promise<PatientDistribution> => {
-    const response = await apiClient.get('/dashboard/patient-distribution')
-    return response.data
+    return await apiClient.get('/dashboard/patient-distribution')
   },
 
   /**
    * 获取慢病统计
    */
   getChronicDiseaseStats: async (): Promise<ChronicDiseaseStat[]> => {
-    const response = await apiClient.get('/dashboard/chronic-stats')
-    return response.data
+    return await apiClient.get('/dashboard/chronic-stats')
   },
 
   /**
    * 获取待办事项
    */
   getTodoList: async (): Promise<TodoItem[]> => {
-    const response = await apiClient.get('/dashboard/todos')
-    return response.data
+    return await apiClient.get('/dashboard/todos')
   },
 
   /**
    * 获取健康预警
    */
   getHealthAlerts: async (): Promise<HealthAlert[]> => {
-    const response = await apiClient.get('/dashboard/alerts')
-    return response.data
+    return await apiClient.get('/dashboard/alerts')
   },
 
   /**
    * 获取最近活动
    */
   getRecentActivities: async (limit = 10): Promise<RecentActivity[]> => {
-    const response = await apiClient.get('/dashboard/activities', {
+    return await apiClient.get('/dashboard/activities', {
       params: { limit }
     })
-    return response.data
   }
 }

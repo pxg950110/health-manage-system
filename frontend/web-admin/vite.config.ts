@@ -6,7 +6,8 @@ export default defineConfig({
   plugins: [vue()],
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src')
+      '@': resolve(__dirname, 'src'),
+      'vue': 'vue/dist/vue.esm-bundler.js'
     }
   },
   server: {
@@ -44,6 +45,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace('/api', '')
       },
+      '/api/dashboard': {
+        target: 'http://localhost:8082',
+        changeOrigin: true,
+        rewrite: (path) => path.replace('/api', '')
+      },
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
@@ -60,6 +66,11 @@ export default defineConfig({
   cacheDir: 'node_modules/.vite',
   // 全局样式优化
   css: {
-    devSourcemap: true // 开发环境下启用 CSS source map
+    devSourcemap: true, // 开发环境下启用 CSS source map
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler' // 使用新的 Sass API 以消除弃用警告
+      }
+    }
   }
 })

@@ -242,7 +242,7 @@
           {{ $t('tabs.close') }}
         </div>
         <div class="context-menu-item" @click="handleContextAction('closeOther')">
-          <el-icon><FolderClose /></el-icon>
+          <el-icon><FolderOpened /></el-icon>
           {{ $t('tabs.closeOther') }}
         </div>
         <div class="context-menu-item" @click="handleContextAction('closeRight')">
