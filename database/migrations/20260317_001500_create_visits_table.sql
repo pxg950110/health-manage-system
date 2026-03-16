@@ -1,6 +1,6 @@
 -- =====================================================
--- 患者详情页重新设计 - 数据库迁移
--- 创建时间: 2026-03-17 00:15
+-- 患者详情页重新设计 - 数据库迁移（简化版）
+-- 创建时间: 2026-03-17 00:25
 -- 说明: 分离患者属性和就诊属性
 -- =====================================================
 
@@ -47,69 +47,29 @@ CREATE INDEX idx_visits_patient_id ON visits(patient_id);
 CREATE INDEX idx_visits_status ON visits(status);
 CREATE INDEX idx_visits_visit_date ON visits(visit_date);
 CREATE INDEX idx_visits_visit_type ON visits(visit_type);
-CREATE INDEX idx_visits_department_id ON visits(department_id);
 
 -- 4. 添加表注释
 COMMENT ON TABLE visits IS '患者就诊记录表';
-COMMENT ON COLUMN visits.id IS '就诊记录ID';
-COMMENT ON COLUMN visits.patient_id IS '患者ID';
-COMMENT ON COLUMN visits.visit_no IS '就诊号（唯一）';
-COMMENT ON COLUMN visits.visit_type IS '就诊类型：outpatient-门诊，inpatient-住院';
-COMMENT ON COLUMN visits.visit_date IS '就诊日期';
-COMMENT ON COLUMN visits.discharge_date IS '出院日期（仅住院患者）';
-COMMENT ON COLUMN visits.department_id IS '科室ID';
-COMMENT ON COLUMN visits.department_name IS '科室名称';
-COMMENT ON COLUMN visits.doctor_id IS '主治医生ID';
-COMMENT ON COLUMN visits.doctor_name IS '主治医生姓名';
-COMMENT ON COLUMN visits.nurse_id IS '责任护士ID';
-COMMENT ON COLUMN visits.nurse_name IS '责任护士姓名';
-COMMENT ON COLUMN visits.status IS '就诊状态：active-进行中，hospitalized-住院中，discharged-已出院，archived-已归档';
-COMMENT ON COLUMN visits.risk_level IS '风险等级：low-低风险，medium-中风险，high-高风险，critical-危重';
-COMMENT ON COLUMN visits.diagnosis IS '诊断信息';
-COMMENT ON COLUMN visits.chief_complaint IS '主诉';
-COMMENT ON COLUMN visits.notes IS '备注信息';
-COMMENT ON COLUMN visits.created_at IS '创建时间';
-COMMENT ON COLUMN visits.updated_at IS '更新时间';
 
--- 5. 迁移现有数据（从patients表）
+-- 5. 为每个患者创建一个就诊记录（迁移status和risk_level）
 INSERT INTO visits (
   patient_id,
   visit_no,
   visit_type,
   visit_date,
-  department_id,
-  department_name,
-  doctor_id,
-  doctor_name,
-  nurse_id,
-  nurse_name,
   status,
   risk_level,
   created_at
 )
 SELECT 
-  id,
+  id as patient_id,
   'V' || LPAD(id::TEXT, 8, '0') as visit_no,
-  CASE 
-    WHEN status = 'hospitalized' THEN 'inpatient'
-    ELSE 'outpatient'
-  END as visit_type,
+  'outpatient' as visit_type,
   COALESCE(created_at::DATE, CURRENT_DATE) as visit_date,
-  department_id,
-  department_name,
-  doctor_id,
-  (SELECT name FROM users WHERE id = p.doctor_id LIMIT 1) as doctor_name,
-  nurse_id,
-  (SELECT name FROM users WHERE id = p.nurse_id LIMIT 1) as nurse_name,
   COALESCE(status, 'active') as status,
   COALESCE(risk_level, 'low') as risk_level,
   created_at
-FROM patients p
-WHERE department_id IS NOT NULL 
-   OR doctor_id IS NOT NULL 
-   OR nurse_id IS NOT NULL
-   OR status IS NOT NULL
-   OR risk_level IS NOT NULL;
+FROM patients;
 
 -- 6. 创建更新触发器
 CREATE OR REPLACE FUNCTION update_visits_updated_at()
@@ -145,8 +105,6 @@ SELECT
   v.visit_no,
   v.visit_type,
   v.visit_date,
-  v.department_name,
-  v.doctor_name,
   v.status,
   v.risk_level,
   p.patient_no,

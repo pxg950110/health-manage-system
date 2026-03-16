@@ -29,14 +29,6 @@
               </span>
               <span class="info-item">{{ patient.age ? `${patient.age}${$t('patient.ageUnit')}` : '-' }}</span>
             </div>
-            <div class="status-tags">
-              <el-tag :type="getStatusType(patient.status)" effect="dark">
-                {{ getStatusLabel(patient.status) }}
-              </el-tag>
-              <el-tag :type="getRiskType(patient.riskLevel)" effect="dark">
-                {{ getRiskLabel(patient.riskLevel) }}
-              </el-tag>
-            </div>
           </div>
           <div class="quick-actions">
             <el-button type="primary" @click="handleAddFollowUp">
@@ -55,13 +47,10 @@
           <el-descriptions-item :label="$t('patient.idCard')">{{ patient.idCard || '-' }}</el-descriptions-item>
           <el-descriptions-item :label="$t('patient.birthDate')">{{ patient.birthDate || '-' }}</el-descriptions-item>
           <el-descriptions-item :label="$t('patient.bloodType')">{{ patient.bloodType || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('patient.department')">{{ patient.departmentName || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('patient.primaryDoctor')">{{ patient.primaryDoctorName || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('patient.primaryNurse')">{{ patient.primaryNurseName || '-' }}</el-descriptions-item>
           <el-descriptions-item :label="$t('patient.emergencyContact')">
             {{ patient.emergencyContact }} {{ patient.emergencyPhone ? `(${patient.emergencyPhone})` : '' }}
           </el-descriptions-item>
-          <el-descriptions-item :label="$t('patient.address')" :span="4">{{ patient.address || '-' }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('patient.address')" :span="3">{{ patient.address || '-' }}</el-descriptions-item>
           <el-descriptions-item :label="$t('patient.allergies')" :span="4">
             <template v-if="patient.allergies?.length">
               <el-tag v-for="allergy in patient.allergies" :key="allergy" type="danger" size="small" class="mr-1">
@@ -87,9 +76,114 @@
         </el-descriptions>
       </el-card>
 
+      <!-- 当前就诊信息卡片 -->
+      <el-card class="current-visit-card" v-if="currentVisit" shadow="never">
+        <template #header>
+          <div class="card-header">
+            <span>当前就诊</span>
+            <el-button type="primary" link @click="viewVisitDetail(currentVisit)">
+              查看详情
+            </el-button>
+          </div>
+        </template>
+        
+        <el-descriptions :column="4" border>
+          <el-descriptions-item label="就诊号">
+            {{ currentVisit.visitNo }}
+          </el-descriptions-item>
+          <el-descriptions-item label="就诊类型">
+            <el-tag :type="currentVisit.visitType === 'outpatient' ? 'success' : 'warning'">
+              {{ currentVisit.visitTypeLabel || (currentVisit.visitType === 'outpatient' ? '门诊' : '住院') }}
+            </el-tag>
+          </el-descriptions-item>
+          <el-descriptions-item label="就诊日期">
+            {{ currentVisit.visitDate }}
+          </el-descriptions-item>
+          <el-descriptions-item label="状态">
+            <el-tag :type="getVisitStatusType(currentVisit.status)">
+              {{ currentVisit.statusLabel || getStatusLabel(currentVisit.status) }}
+            </el-tag>
+          </el-descriptions-item>
+          <el-descriptions-item label="风险等级">
+            <el-tag :type="getRiskType(currentVisit.riskLevel)">
+              {{ currentVisit.riskLevelLabel || getRiskLabel(currentVisit.riskLevel) }}
+            </el-tag>
+          </el-descriptions-item>
+          <el-descriptions-item label="科室">
+            {{ currentVisit.departmentName || '-' }}
+          </el-descriptions-item>
+          <el-descriptions-item label="主治医生">
+            {{ currentVisit.doctorName || '-' }}
+          </el-descriptions-item>
+          <el-descriptions-item label="责任护士">
+            {{ currentVisit.nurseName || '-' }}
+          </el-descriptions-item>
+          <el-descriptions-item label="诊断" :span="4">
+            {{ currentVisit.diagnosis || '-' }}
+          </el-descriptions-item>
+        </el-descriptions>
+        
+        <div class="visit-actions">
+          <el-button type="primary" size="small" @click="addFollowUpForVisit(currentVisit)">
+            添加随访
+          </el-button>
+          <el-button size="small" @click="updateVisitStatus(currentVisit)">
+            更新状态
+          </el-button>
+        </div>
+      </el-card>
+
       <!-- Tab 页签 -->
       <el-card shadow="never" class="tab-card">
         <el-tabs v-model="activeTab">
+          <!-- 就诊历史 -->
+          <el-tab-pane name="visits" label="就诊历史">
+            <div class="tab-header">
+              <el-button type="primary" size="small" @click="handleNewVisit">
+                <el-icon><Plus /></el-icon>
+                新建就诊
+              </el-button>
+            </div>
+            
+            <el-table :data="visits" v-loading="visitLoading" stripe>
+              <el-table-column prop="visitNo" label="就诊号" width="140" />
+              <el-table-column label="类型" width="80">
+                <template #default="{ row }">
+                  <el-tag :type="row.visitType === 'outpatient' ? 'success' : 'warning'" size="small">
+                    {{ row.visitTypeLabel || (row.visitType === 'outpatient' ? '门诊' : '住院') }}
+                  </el-tag>
+                </template>
+              </el-table-column>
+              <el-table-column prop="visitDate" label="就诊日期" width="120" />
+              <el-table-column prop="departmentName" label="科室" width="120" />
+              <el-table-column prop="doctorName" label="医生" width="100" />
+              <el-table-column label="状态" width="100">
+                <template #default="{ row }">
+                  <el-tag :type="getVisitStatusType(row.status)" size="small">
+                    {{ row.statusLabel || getStatusLabel(row.status) }}
+                  </el-tag>
+                </template>
+              </el-table-column>
+              <el-table-column label="风险" width="100">
+                <template #default="{ row }">
+                  <el-tag :type="getRiskType(row.riskLevel)" size="small">
+                    {{ row.riskLevelLabel || getRiskLabel(row.riskLevel) }}
+                  </el-tag>
+                </template>
+              </el-table-column>
+              <el-table-column label="操作" width="150">
+                <template #default="{ row }">
+                  <el-button type="primary" link size="small" @click="viewVisitDetail(row)">
+                    查看
+                  </el-button>
+                  <el-button type="primary" link size="small" @click="addFollowUpForVisit(row)">
+                    随访
+                  </el-button>
+                </template>
+              </el-table-column>
+            </el-table>
+          </el-tab-pane>
+
           <!-- 慢病记录 -->
           <el-tab-pane name="chronic" :label="$t('patient.chronicDiseases')">
             <div class="tab-header">
@@ -348,6 +442,7 @@ import { patientApi, type Patient } from '@/api/patient'
 import { chronicApi, type ChronicDisease } from '@/api/chronic'
 import { followUpApi, type FollowUpRecord } from '@/api/followup'
 import { cdrApi, type CdrDiagnosis, type CdrLabReport, type CdrPrescription, type CdrInpatientRecord, type CdrLabResult } from '@/api/cdr'
+import { visitApi, type Visit } from '@/api/visit'
 import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
@@ -375,6 +470,11 @@ const cdrDiagnoses = ref<CdrDiagnosis[]>([])
 const cdrLabReports = ref<CdrLabReport[]>([])
 const cdrPrescriptions = ref<CdrPrescription[]>([])
 const cdrInpatientRecords = ref<CdrInpatientRecord[]>([])
+
+// 就诊相关状态
+const currentVisit = ref<Visit | null>(null)
+const visits = ref<Visit[]>([])
+const visitLoading = ref(false)
 
 // 获取患者ID
 const patientId = Number(route.params.id)
@@ -725,9 +825,69 @@ function viewHealthRecord(row: any) {
   ElMessage.info(t('common.comingSoon'))
 }
 
+// 就诊相关方法
+// 获取当前就诊
+async function loadCurrentVisit() {
+  try {
+    const { data } = await visitApi.getCurrentVisit(patientId)
+    currentVisit.value = data
+  } catch (error) {
+    console.error('获取当前就诊失败:', error)
+  }
+}
+
+// 获取就诊历史
+async function loadVisits() {
+  visitLoading.value = true
+  try {
+    const { records } = await visitApi.getVisitsByPatientId(patientId)
+    visits.value = records
+  } catch (error) {
+    console.error('获取就诊历史失败:', error)
+  } finally {
+    visitLoading.value = false
+  }
+}
+
+// 新建就诊
+function handleNewVisit() {
+  // TODO: 打开新建就诊对话框
+  ElMessage.info(t('common.comingSoon'))
+}
+
+// 查看就诊详情
+function viewVisitDetail(visit: Visit) {
+  // TODO: 打开就诊详情对话框
+  ElMessage.info(t('common.comingSoon'))
+}
+
+// 为就诊添加随访
+function addFollowUpForVisit(visit: Visit) {
+  router.push({ path: '/followup', query: { visitId: visit.id, patientId, action: 'create' } })
+}
+
+// 更新就诊状态
+function updateVisitStatus(visit: Visit) {
+  // TODO: 打开更新状态对话框
+  ElMessage.info(t('common.comingSoon'))
+}
+
+// 就诊状态类型映射
+function getVisitStatusType(status: string) {
+  const map: Record<string, string> = {
+    active: 'success',
+    hospitalized: 'warning',
+    discharged: 'info',
+    archived: 'info'
+  }
+  return map[status] || 'info'
+}
+
 onMounted(async () => {
   await loadPatient()
   await Promise.all([
+    loadCurrentVisit(),
+    loadVisits(),
     loadChronicDiseases(),
     loadFollowUps(),
     loadHealthRecords(),
@@ -748,6 +908,23 @@ onMounted(async () => {
 .info-card {
   margin-bottom: 16px;
   border-radius: 12px;
+}
+
+.current-visit-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.visit-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
 }
 
 .patient-header {
