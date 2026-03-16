@@ -112,7 +112,7 @@ export const patientApi = {
    * 获取患者列表 - 别名方法
    */
   getList: async (params: PatientQuery): Promise<PageResult<Patient>> => {
-    return request.get('/patients', { params })
+    return request.get('/management/patients/search', { params })
   },
 
   /**
@@ -126,7 +126,7 @@ export const patientApi = {
    * 获取患者详情
    */
   getById: async (id: number | string): Promise<{ data: Patient }> => {
-    return request.get(`/patients/${id}`)
+    return request.get(`/management/patients/${id}`)
   },
 
   /**
@@ -140,7 +140,7 @@ export const patientApi = {
    * 创建患者 - 别名方法
    */
   create: async (data: PatientFormData | any): Promise<any> => {
-    return request.post('/patients', data)
+    return request.post('/management/patients', data)
   },
 
   /**
@@ -154,7 +154,7 @@ export const patientApi = {
    * 更新患者 - 别名方法
    */
   update: async (id: string | number, data: any): Promise<any> => {
-    return request.put(`/patients/${id}`, data)
+    return request.put(`/management/patients/${id}`, data)
   },
 
   /**
@@ -170,14 +170,14 @@ export const patientApi = {
    * 删除患者
    */
   delete: async (id: number | string): Promise<{ data: void } | undefined> => {
-    return request.delete(`/patients/${id}`)
+    return request.delete(`/management/patients/${id}`)
   },
 
   /**
    * 批量删除患者
    */
   batchDelete: async (ids: number[] | string[]): Promise<{ data: void }> => {
-    return request.post('/patients/batch-delete', { ids })
+    return request.post('/management/patients/batch-delete', { ids })
   },
 
   /**
@@ -193,7 +193,7 @@ export const patientApi = {
    * 导出患者列表
    */
   export: async (params: PatientQuery): Promise<Blob> => {
-    return request.get('/patients/export', {
+    return request.get('/management/patients/export', {
       params,
       responseType: 'blob'
     })
@@ -205,7 +205,7 @@ export const patientApi = {
   import: async (file: File): Promise<{ data: void }> => {
     const formData = new FormData()
     formData.append('file', file)
-    return request.post('/patients/import', formData, {
+    return request.post('/management/patients/import', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
   },
