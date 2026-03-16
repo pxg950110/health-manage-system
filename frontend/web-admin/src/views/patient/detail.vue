@@ -494,7 +494,7 @@ function getAssessmentLabel(assessment: string) {
 async function loadPatient() {
   loading.value = true
   try {
-    const response = await patientApi.getPatient(patientId)
+    const response = await patientApi.getById(patientId)
     patient.value = response.data
   } catch (error) {
     console.error('Failed to load patient:', error)

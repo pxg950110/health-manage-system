@@ -2,8 +2,10 @@ package com.health.usercenter.management.service.impl;
 
 import com.health.usercenter.management.entity.ChronicDiseaseRecord;
 import com.health.usercenter.management.entity.FollowUpRecord;
+import com.health.usercenter.management.entity.Patient;
 import com.health.usercenter.management.repository.ChronicDiseaseRecordRepository;
 import com.health.usercenter.management.repository.FollowUpRecordRepository;
+import com.health.usercenter.management.repository.PatientRepository;
 import com.health.usercenter.management.service.FollowUpService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,8 +23,12 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * 随访管理服务实现
@@ -34,6 +40,7 @@ public class FollowUpServiceImpl implements FollowUpService {
 
     private final FollowUpRecordRepository followUpRecordRepository;
     private final ChronicDiseaseRecordRepository chronicRecordRepository;
+    private final PatientRepository patientRepository;
 
     @Override
     @Transactional
@@ -101,10 +108,10 @@ public class FollowUpServiceImpl implements FollowUpService {
                                          LocalDate startDate, LocalDate endDate) {
         int adjustedPage = Math.max(page - 1, 0);
         Pageable pageable = PageRequest.of(adjustedPage, size, Sort.by(Sort.Direction.DESC, "followUpDate"));
-        
+
         Specification<FollowUpRecord> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
-            
+
             if (patientId != null) {
                 predicates.add(cb.equal(root.get("patientId"), patientId));
             }
@@ -123,11 +130,74 @@ public class FollowUpServiceImpl implements FollowUpService {
             if (conditionAssessment != null && !conditionAssessment.isEmpty()) {
                 predicates.add(cb.equal(root.get("conditionAssessment"), conditionAssessment));
             }
-            
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
-        
-        return followUpRecordRepository.findAll(spec, pageable);
+
+        Page<FollowUpRecord> result = followUpRecordRepository.findAll(spec, pageable);
+
+        // 填充患者和疾病信息
+        fillFollowUpInfo(result.getContent());
+
+        return result;
+    }
+
+    /**
+     * 填充随访记录的患者和疾病信息
+     */
+    private void fillFollowUpInfo(List<FollowUpRecord> records) {
+        if (records == null || records.isEmpty()) {
+            return;
+        }
+
+        // 收集需要查询的患者ID和慢病记录ID
+        Set<Long> patientIds = new HashSet<>();
+        Set<Long> chronicRecordIds = new HashSet<>();
+
+        for (FollowUpRecord record : records) {
+            if (record.getPatientId() != null) {
+                patientIds.add(record.getPatientId());
+            }
+            if (record.getChronicRecordId() != null) {
+                chronicRecordIds.add(record.getChronicRecordId());
+            }
+        }
+
+        // 批量查询患者信息
+        Map<Long, Patient> patientMap = new HashMap<>();
+        if (!patientIds.isEmpty()) {
+            List<Patient> patients = patientRepository.findAllById(patientIds);
+            patientMap = patients.stream()
+                .collect(Collectors.toMap(Patient::getId, java.util.function.Function.identity()));
+        }
+
+        // 批量查询慢病记录信息
+        Map<Long, ChronicDiseaseRecord> chronicMap = new HashMap<>();
+        if (!chronicRecordIds.isEmpty()) {
+            List<ChronicDiseaseRecord> chronicRecords = chronicRecordRepository.findAllById(chronicRecordIds);
+            chronicMap = chronicRecords.stream()
+                .collect(Collectors.toMap(ChronicDiseaseRecord::getId, java.util.function.Function.identity()));
+        }
+
+        // 填充信息
+        for (FollowUpRecord record : records) {
+            // 填充患者信息
+            if (record.getPatientId() != null) {
+                Patient patient = patientMap.get(record.getPatientId());
+                if (patient != null) {
+                    record.setPatientName(patient.getName());
+                    record.setPatientNo(patient.getPatientNo());
+                }
+            }
+
+            // 填充疾病信息
+            if (record.getChronicRecordId() != null) {
+                ChronicDiseaseRecord chronic = chronicMap.get(record.getChronicRecordId());
+                if (chronic != null) {
+                    record.setDiseaseName(chronic.getDiseaseName());
+                }
+            }
+        }
     }
 
     @Override

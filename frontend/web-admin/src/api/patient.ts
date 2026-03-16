@@ -257,5 +257,32 @@ export const patientApi = {
     return request.post('/management/patients/test-data/generate', null, {
       params: { count, ...options }
     })
+  },
+
+  /**
+   * 获取患者慢病记录
+   */
+  getChronicDiseases: async (patientId: number | string): Promise<{ data: any[] }> => {
+    // TODO: 后端接口待实现，暂时返回空数组
+    return Promise.resolve({ data: [] })
+    // return request.get(`/management/patients/${patientId}/chronic-diseases`)
+  },
+
+  /**
+   * 获取患者随访记录
+   */
+  getFollowUps: async (patientId: number | string): Promise<{ data: any[] }> => {
+    // TODO: 后端接口待实现，暂时返回空数组
+    return Promise.resolve({ data: [] })
+    // return request.get(`/management/patients/${patientId}/follow-ups`)
+  },
+
+  /**
+   * 获取患者健康档案
+   */
+  getHealthRecords: async (patientId: number | string): Promise<{ data: any[] }> => {
+    // TODO: 后端接口待实现，暂时返回空数组
+    return Promise.resolve({ data: [] })
+    // return request.get(`/management/patients/${patientId}/health-records`)
   }
 }

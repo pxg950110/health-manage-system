@@ -3,9 +3,11 @@ package com.health.usercenter.management.service.impl;
 import com.health.usercenter.management.entity.ChronicDiseaseRecord;
 import com.health.usercenter.management.entity.DiseaseType;
 import com.health.usercenter.management.entity.FollowUpRecord;
+import com.health.usercenter.management.entity.Patient;
 import com.health.usercenter.management.repository.ChronicDiseaseRecordRepository;
 import com.health.usercenter.management.repository.DiseaseTypeRepository;
 import com.health.usercenter.management.repository.FollowUpRecordRepository;
+import com.health.usercenter.management.repository.PatientRepository;
 import com.health.usercenter.management.service.ChronicDiseaseService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,8 +23,12 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * 慢病管理服务实现
@@ -35,6 +41,7 @@ public class ChronicDiseaseServiceImpl implements ChronicDiseaseService {
     private final ChronicDiseaseRecordRepository chronicRecordRepository;
     private final FollowUpRecordRepository followUpRecordRepository;
     private final DiseaseTypeRepository diseaseTypeRepository;
+    private final PatientRepository patientRepository;
 
     @Override
     @Transactional
@@ -128,7 +135,52 @@ public class ChronicDiseaseServiceImpl implements ChronicDiseaseService {
             return cb.and(predicates.toArray(new Predicate[0]));
         };
 
-        return chronicRecordRepository.findAll(spec, pageable);
+        Page<ChronicDiseaseRecord> result = chronicRecordRepository.findAll(spec, pageable);
+
+        // 填充患者信息
+        fillPatientInfo(result.getContent());
+
+        return result;
+    }
+
+    /**
+     * 填充患者信息到慢病记录列表
+     */
+    private void fillPatientInfo(List<ChronicDiseaseRecord> records) {
+        if (records == null || records.isEmpty()) {
+            return;
+        }
+
+        // 收集需要查询的患者ID
+        Set<Long> patientIds = records.stream()
+            .map(ChronicDiseaseRecord::getPatientId)
+            .filter(id -> id != null)
+            .collect(Collectors.toSet());
+
+        if (patientIds.isEmpty()) {
+            return;
+        }
+
+        // 批量查询患者信息
+        List<Patient> patients = patientRepository.findAllById(patientIds);
+        Map<Long, Patient> patientMap = patients.stream()
+            .collect(Collectors.toMap(Patient::getId, Function.identity()));
+
+        // 填充患者信息
+        for (ChronicDiseaseRecord record : records) {
+            if (record.getPatientId() != null) {
+                Patient patient = patientMap.get(record.getPatientId());
+                if (patient != null) {
+                    // 只有当字段为空时才填充
+                    if (record.getPatientName() == null || record.getPatientName().isEmpty()) {
+                        record.setPatientName(patient.getName());
+                    }
+                    if (record.getPatientNo() == null || record.getPatientNo().isEmpty()) {
+                        record.setPatientNo(patient.getPatientNo());
+                    }
+                }
+            }
+        }
     }
 
     @Override
