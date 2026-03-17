@@ -25,6 +25,10 @@ const routes: MenuRoute[] = [
     meta: { showInMenu: false }
   },
   {
+    path: '/follow-up',
+    redirect: '/followup'
+  },
+  {
     path: '/',
     component: () => import('@/views/Layout.vue'),
     meta: { requiresAuth: true },
