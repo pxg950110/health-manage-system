@@ -1,0 +1,87 @@
+<!--pages/special-disease/assessment/assessment.wxml-->
+<view class="assessment-page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <block wx:else>
+    <view class="form-section">
+      <!-- 评估类型 -->
+      <view class="form-item">
+        <view class="form-label">评估类型</view>
+        <picker mode="selector" range="{{['综合评估', '并发症筛查', '风险评分', '生活质量评估']}}" value="{{formData.assessmentType}}" bindchange="onTypeChange">
+          <view class="picker-display">{{formData.assessmentType}}</view>
+        </picker>
+      </view>
+
+      <!-- 评估日期 -->
+      <view class="form-item">
+        <view class="form-label">评估日期</view>
+        <picker mode="date" value="{{formData.assessmentDate}}" bindchange="onDateChange">
+          <view class="picker-display">{{formData.assessmentDate || '请选择日期'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 评估项列表 -->
+    <view class="assessment-items" wx:if="{{assessmentItems.length > 0}}">
+      <view class="item-card" wx:for="{{assessmentItems}}" wx:key="code">
+        <view class="item-header">
+          <text class="item-name">{{item.name}}</text>
+        </view>
+        <view class="item-options" wx:if="{{item.type === 'select'}}">
+          <radio-group bindchange="onScoreChange" data-code="{{item.code}}">
+            <label class="option-item" wx:for="{{item.options}}" wx:key="index" wx:for-index="idx">
+              <radio value="{{idx}}" checked="{{formData.items[item.code] == idx}}" />
+              <text>{{item}}</text>
+            </label>
+          </radio-group>
+        </view>
+        <view class="item-scale" wx:elif="{{item.type === 'scale'}}">
+          <slider
+            min="{{item.min || 0}}"
+            max="{{item.max || 10}}"
+            value="{{formData.items[item.code] || 0}}"
+            data-code="{{item.code}}"
+            bindchange="onScoreChange"
+            show-value
+          />
+          <view class="scale-value">{{formData.items[item.code] || 0}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 总分显示 -->
+    <view class="score-section">
+      <view class="score-display">
+        <text class="score-label">评估得分</text>
+        <text class="score-value">{{formData.totalScore}}</text>
+      </view>
+    </view>
+
+    <!-- 备注输入 -->
+    <view class="notes-section">
+      <view class="form-label">评估备注</view>
+      <textarea
+        class="notes-input"
+        placeholder="请输入评估备注或建议..."
+        value="{{formData.notes}}"
+        bindinput="onNotesInput"
+        maxlength="500"
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <button
+        class="submit-btn {{submitting ? 'disabled' : ''}}"
+        bindtap="submitAssessment"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '提交中...' : '提交评估'}}
+      </button>
+      </view>
+  </block>
+</view>

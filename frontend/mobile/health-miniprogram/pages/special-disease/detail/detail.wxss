@@ -1,0 +1,430 @@
+/* pages/special-disease/detail/detail.wxss */
+.detail-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 40rpx;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 0;
+  color: #999;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e0e0e0;
+  border-top-color: #00d4aa;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 头部卡片 */
+.header-card {
+  padding: 40rpx 30rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.disease-icon {
+  font-size: 80rpx;
+  margin-right: 24rpx;
+}
+
+.disease-info {
+  flex: 1;
+}
+
+.disease-name {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.patient-info {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.header-tags {
+  display: flex;
+  gap: 16rpx;
+}
+
+.tag {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tag.severity-mild { background: rgba(103, 194, 58, 0.8); }
+.tag.severity-moderate { background: rgba(230, 162, 60, 0.8); }
+.tag.severity-severe { background: rgba(245, 108, 108, 0.8); }
+.tag.risk-low { background: rgba(103, 194, 58, 0.8); }
+.tag.risk-medium { background: rgba(230, 162, 60, 0.8); }
+.tag.risk-high, .tag.risk-very_high { background: rgba(245, 108, 108, 0.8); }
+
+/* 统计卡片 */
+.stats-row {
+  display: flex;
+  margin: -30rpx 20rpx 20rpx;
+  gap: 16rpx;
+}
+
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* Tab栏 */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab-item.active {
+  color: #00d4aa;
+  font-weight: 500;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background: #00d4aa;
+  border-radius: 3rpx;
+}
+
+/* Tab内容 */
+.tab-content {
+  padding: 0 20rpx;
+}
+
+/* 信息区块 */
+.info-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #00d4aa;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 并发症标签 */
+.complication-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.comp-tag {
+  padding: 8rpx 20rpx;
+  background: #fff3e0;
+  color: #e6a23c;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+/* 管理方案 */
+.plan-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 目标值 */
+.indicator-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.target-item {
+  padding: 16rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.target-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.target-values {
+  display: flex;
+  gap: 24rpx;
+  font-size: 24rpx;
+}
+
+.target-values .normal {
+  color: #999;
+}
+
+.target-values .target {
+  color: #00d4aa;
+  font-weight: 500;
+}
+
+/* 操作栏 */
+.action-bar {
+  margin-bottom: 20rpx;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 评估列表 */
+.assessment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.assessment-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.assessment-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.assessment-date {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.assessment-type {
+  font-size: 24rpx;
+  color: #666;
+  background: #f0f0f0;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.risk-tag {
+  margin-left: auto;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.risk-tag.risk-low { background: #f0f9eb; color: #67c23a; }
+.risk-tag.risk-medium { background: #fdf6ec; color: #e6a23c; }
+.risk-tag.risk-high { background: #fef0f0; color: #f56c6c; }
+
+.assessment-body {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.assessment-footer {
+  font-size: 26rpx;
+  color: #666;
+  background: #f9f9f9;
+  padding: 16rpx;
+  border-radius: 12rpx;
+}
+
+/* 指标列表 */
+.indicator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.indicator-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.indicator-item.abnormal {
+  border-left: 6rpx solid #f56c6c;
+}
+
+.indicator-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.indicator-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.indicator-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.indicator-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.indicator-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.indicator-value .unit {
+  font-size: 24rpx;
+  font-weight: normal;
+  color: #999;
+  margin-left: 4rpx;
+}
+
+.indicator-status {
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+}
+
+.indicator-status.normal {
+  background: #f0f9eb;
+  color: #67c23a;
+}
+
+.indicator-status.abnormal {
+  background: #fef0f0;
+  color: #f56c6c;
+}
+
+.indicator-range {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+/* 管理指南 */
+.guide-section {
+  margin: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.guide-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}

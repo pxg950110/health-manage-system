@@ -1,0 +1,188 @@
+<!--pages/special-disease/detail/detail.wxml-->
+<view class="detail-page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <block wx:if="{{record}}">
+    <!-- 头部信息卡片 -->
+    <view class="header-card" style="background: {{record.diseaseColor || '#667eea'}}">
+      <view class="header-content">
+        <view class="disease-icon">{{record.diseaseEmoji}}</view>
+        <view class="disease-info">
+          <view class="disease-name">{{record.diseaseName}}</view>
+          <view class="patient-info">
+            <text>诊断日期: {{record.diagnosisDateText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="header-tags">
+        <view class="tag severity-{{record.severity}}">{{record.severityText}}</view>
+        <view class="tag risk-{{record.riskLevel}}">{{record.riskLevelText}}</view>
+        <view class="tag status-{{record.status}}">{{record.statusText}}</view>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-row">
+      <view class="stat-card">
+        <view class="stat-value">{{record.assessmentScore || '-'}}</view>
+        <view class="stat-label">评估得分</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{record.nextFollowUp || '-'}}</view>
+        <view class="stat-label">下次随访</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{record.followUpFrequency || '-'}}天</view>
+        <view class="stat-label">随访频率</view>
+      </view>
+    </view>
+
+    <!-- Tab栏 -->
+    <view class="tab-bar">
+      <view
+        class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-tab="{{item.key}}"
+        bindtap="switchTab"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <!-- 基本信息 Tab -->
+    <view class="tab-content" wx:if="{{activeTab === 'info'}}">
+      <view class="info-section">
+        <view class="section-title">诊断信息</view>
+        <view class="info-list">
+          <view class="info-item">
+            <text class="info-label">ICD编码</text>
+            <text class="info-value">{{record.icdCode || '-'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">疾病分期</text>
+            <text class="info-value">{{record.stage || '-'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">诊断医院</text>
+            <text class="info-value">{{record.diagnosisHospital || '-'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">诊断医生</text>
+            <text class="info-value">{{record.diagnosisDoctor || '-'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 并发症 -->
+      <view class="info-section" wx:if="{{record.complications.length > 0}}">
+        <view class="section-title">并发症</view>
+        <view class="complication-tags">
+          <view class="comp-tag" wx:for="{{record.complications}}" wx:key="*this">{{item}}</view>
+        </view>
+      </view>
+
+      <!-- 管理方案 -->
+      <view class="info-section" wx:if="{{record.managementPlan}}">
+        <view class="section-title">管理方案</view>
+        <view class="plan-content">{{record.managementPlan}}</view>
+      </view>
+
+      <!-- 目标值配置 -->
+      <view class="info-section" wx:if="{{coreIndicators.length > 0}}">
+        <view class="section-title">监测指标目标</view>
+        <view class="indicator-targets">
+          <view class="target-item" wx:for="{{coreIndicators}}" wx:key="code">
+            <view class="target-name">{{item.name}} ({{item.unit}})</view>
+            <view class="target-values">
+              <text class="normal">正常: {{item.normalRange}}</text>
+              <text class="target">目标: {{item.targetRange}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评估记录 Tab -->
+    <view class="tab-content" wx:if="{{activeTab === 'assessment'}}">
+      <view class="action-bar">
+        <button class="action-btn" bindtap="goToAssessment">
+          <text class="btn-icon">+</text>
+          <text>新建评估</text>
+        </button>
+      </view>
+
+      <view wx:if="{{assessments.length === 0}}" class="empty-tip">
+        <text>暂无评估记录</text>
+      </view>
+
+      <view class="assessment-list" wx:else>
+        <view
+          class="assessment-item"
+          wx:for="{{assessments}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="viewAssessment"
+        >
+          <view class="assessment-header">
+            <view class="assessment-date">{{item.assessmentDateText}}</view>
+            <view class="assessment-type">{{item.assessmentType || '综合评估'}}</view>
+            <view class="risk-tag risk-{{item.riskLevel}}">{{item.riskLevelText}}</view>
+          </view>
+          <view class="assessment-body">
+            <view class="score">得分: {{item.totalScore || '-'}}</view>
+            <view class="assessor">评估人: {{item.assessorName || '-'}}</view>
+          </view>
+          <view class="assessment-footer" wx:if="{{item.recommendations}}">
+            {{item.recommendations}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 指标监测 Tab -->
+    <view class="tab-content" wx:if="{{activeTab === 'indicator'}}">
+      <view class="action-bar">
+        <button class="action-btn" bindtap="goToIndicator">
+          <text class="btn-icon">+</text>
+          <text>记录指标</text>
+        </button>
+      </view>
+
+      <view wx:if="{{indicators.length === 0}}" class="empty-tip">
+        <text>暂无指标记录</text>
+      </view>
+
+      <view class="indicator-list" wx:else>
+        <view class="indicator-item {{item.isAbnormal ? 'abnormal' : ''}}" wx:for="{{indicators}}" wx:key="id">
+          <view class="indicator-header">
+            <view class="indicator-name">{{item.indicatorName}}</view>
+            <view class="indicator-time">{{item.measureDateText}}</view>
+          </view>
+          <view class="indicator-value-row">
+            <view class="indicator-value">
+              {{item.indicatorValue}}
+              <text class="unit">{{item.unit}}</text>
+            </view>
+            <view class="indicator-status {{item.isAbnormal ? 'abnormal' : 'normal'}}">
+              {{item.isAbnormal ? '异常' : '正常'}}
+            </view>
+          </view>
+          <view class="indicator-range" wx:if="{{item.referenceRange}}">
+            参考范围: {{item.referenceRange}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 管理指南 -->
+    <view class="guide-section" wx:if="{{diseaseType.managementGuidelines}}">
+      <view class="section-title">健康指导</view>
+      <view class="guide-content">{{diseaseType.managementGuidelines}}</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,76 @@
+<!--pages/special-disease/indicator/indicator.wxml-->
+<view class="indicator-page">
+  <!-- 选择指标 -->
+  <view class="form-section">
+    <view class="form-item">
+      <view class="form-label">选择指标</view>
+      <picker mode="selector" range="{{coreIndicators}}" range-key="name" bindchange="onIndicatorChange">
+        <view class="picker-display {{formData.indicatorCode ? 'selected' : ''}}">
+          {{formData.indicatorName || '请选择指标'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 指标值输入 -->
+    <view class="form-item" wx:if="{{selectedIndicator}}">
+      <view class="form-label">{{selectedIndicator.name}} ({{selectedIndicator.unit}})</view>
+      <view class="value-input-wrapper">
+        <input
+          class="value-input"
+          type="digit"
+          placeholder="请输入数值"
+          value="{{formData.indicatorValue}}"
+          bindinput="onValueInput"
+        />
+        <text class="unit">{{selectedIndicator.unit}}</text>
+      </view>
+      <view class="reference-range">
+        <text>正常范围: {{selectedIndicator.normalRange}}</text>
+        <text>目标范围: {{selectedIndicator.targetRange}}</text>
+      </view>
+    </view>
+
+    <!-- 测量时间 -->
+    <view class="form-item">
+      <view class="form-label">测量时间</view>
+      <picker mode="date" value="{{formData.measureDate}}" bindchange="onDateTimeChange">
+        <view class="picker-display">{{formData.measureDate || '请选择时间'}}</view>
+      </picker>
+    </view>
+
+    <!-- 测量方法 -->
+    <view class="form-item">
+      <view class="form-label">测量方法</view>
+      <picker mode="selector" range="{{['仪器测量', '自我感觉', '医院检查', '家庭自测']}}" bindchange="onMethodChange">
+        <view class="picker-display">{{formData.measureMethod}}</view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <textarea
+        class="notes-input"
+        placeholder="请输入备注信息..."
+        value="{{formData.notes}}"
+        bindinput="onNotesInput"
+        maxlength="200"
+      />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button
+      class="submit-btn {{submitting ? 'disabled' : ''}}"
+      bindtap="submitIndicator"
+      disabled="{{submitting}}"
+    >
+      {{submitting ? '提交中...' : '保存记录'}}
+    </button>
+
+    <button class="history-btn" bindtap="viewHistory">
+      查看历史记录
+    </button>
+  </view>
+</view>

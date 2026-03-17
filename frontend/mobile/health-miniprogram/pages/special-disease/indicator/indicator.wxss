@@ -1,0 +1,108 @@
+/* pages/special-disease/indicator/indicator.wxss */
+.indicator-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 40rpx;
+}
+
+.form-section {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.picker-display {
+  font-size: 28rpx;
+  color: #666;
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.picker-display.selected {
+  color: #00d4aa;
+}
+
+.value-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+}
+
+.value-input {
+  flex: 1;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 20rpx 0;
+}
+
+.value-input-wrapper .unit {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.reference-range {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+}
+
+.reference-range text {
+  color: #999;
+}
+
+.notes-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.submit-section {
+  padding: 20rpx;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  color: #fff;
+  border-radius: 50rpx;
+  margin-bottom: 20rpx;
+}
+
+.submit-btn.disabled {
+  opacity: 0.6;
+}
+
+.history-btn {
+  background: #fff;
+  color: #00d4aa;
+  border: 2rpx solid #00d4aa;
+  border-radius: 50rpx;
+}

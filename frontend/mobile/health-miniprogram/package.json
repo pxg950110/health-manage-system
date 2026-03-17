@@ -10,5 +10,8 @@
     "wechat"
   ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  }
 }

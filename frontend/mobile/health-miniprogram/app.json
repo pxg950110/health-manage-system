@@ -11,7 +11,12 @@
     "pages/questionnaire/list",
     "pages/questionnaire/fill",
     "pages/consult/index",
-    "pages/report/list"
+    "pages/report/list",
+    "pages/special-disease/list",
+    "pages/special-disease/detail/detail",
+    "pages/special-disease/assessment/assessment",
+    "pages/special-disease/indicator/indicator",
+    "pages/special-disease/education/education"
   ],
   "window": {
     "backgroundTextStyle": "light",

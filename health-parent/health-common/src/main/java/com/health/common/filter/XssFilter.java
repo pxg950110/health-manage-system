@@ -236,8 +236,6 @@ class XssJsonRequestWrapper extends HttpServletRequestWrapper {
         
         // 清理 JSON 中的 XSS
         if (!jsonBody.isEmpty()) {
-            jsonBody = XssFilter.stripXss(jsonBody);
-        } else {
             try {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> map = objectMapper.readValue(jsonBody, Map.class);

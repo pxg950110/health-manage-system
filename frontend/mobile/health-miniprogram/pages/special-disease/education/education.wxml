@@ -1,0 +1,107 @@
+<!--pages/special-disease/education/education.wxml-->
+<view class="education-page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <block wx:if="{{diseaseType}}">
+    <!-- 头部卡片 -->
+    <view class="header-card" style="background: {{diseaseType.color || '#667eea'}}">
+      <view class="header-icon">{{diseaseType.emoji || '🏥'}}</view>
+      <view class="header-info">
+        <view class="header-name">{{diseaseType.diseaseName}}</view>
+        <view class="header-desc">{{diseaseType.description}}</view>
+      </view>
+    </view>
+
+    <!-- Tab栏 -->
+    <view class="tab-bar">
+      <view
+        class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-tab="{{item.key}}"
+        bindtap="switchTab"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <!-- 健康指南 Tab -->
+    <view class="tab-content" wx:if="{{activeTab === 'guide'}}">
+      <view class="guide-section" wx:if="{{diseaseType.managementGuidelines}}">
+        <view class="guide-content">{{diseaseType.managementGuidelines}}</view>
+      </view>
+
+      <view class="guide-section" wx:if="{{diseaseType.inclusionCriteria}}">
+        <view class="section-title">纳入标准</view>
+        <view class="criteria-content">{{diseaseType.inclusionCriteria}}</view>
+      </view>
+
+      <view class="guide-section" wx:if="{{diseaseType.exclusionCriteria}}">
+        <view class="section-title">排除标准</view>
+        <view class="criteria-content">{{diseaseType.exclusionCriteria}}</view>
+      </view>
+
+      <!-- 快捷操作 -->
+      <view class="quick-actions">
+        <view class="action-card" bindtap="startAssessment">
+          <view class="action-icon">📋</view>
+          <view class="action-name">自我评估</view>
+        </view>
+        <view class="action-card" bindtap="recordIndicator">
+          <view class="action-icon">📊</view>
+          <view class="action-name">记录指标</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 监测指标 Tab -->
+    <view class="tab-content" wx:if="{{activeTab === 'indicators'}}">
+      <view wx:if="{{diseaseType.coreIndicators.length > 0}}">
+        <view class="indicator-card" wx:for="{{diseaseType.coreIndicators}}" wx:key="code">
+          <view class="indicator-header">
+            <view class="indicator-name">{{item.name}}</view>
+            <view class="indicator-unit">{{item.unit}}</view>
+          </view>
+          <view class="indicator-ranges">
+            <view class="range-item">
+              <text class="range-label">正常范围</text>
+              <text class="range-value">{{item.normalRange}}</text>
+            </view>
+            <view class="range-item">
+              <text class="range-label">目标范围</text>
+              <text class="range-value target">{{item.targetRange}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-tip">
+        <text>暂无监测指标配置</text>
+      </view>
+    </view>
+
+    <!-- 评估量表 Tab -->
+    <view class="tab-content" wx:if="{{activeTab === 'assessment'}}">
+      <view wx:if="{{diseaseType.assessmentTemplate.length > 0}}">
+        <view class="assessment-template" wx:for="{{diseaseType.assessmentTemplate}}" wx:key="code">
+          <view class="template-header">
+            <view class="template-name">{{item.name}}</view>
+          </view>
+          <view class="template-items">
+            <view class="template-item" wx:for="{{item.items}}" wx:key="code">
+              <view class="item-code">{{item.code}}</view>
+              <view class="item-name">{{item.name}}</view>
+              <view class="item-type">({{item.type}})</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-tip">
+        <text>暂无评估量表配置</text>
+      </view>
+    </view>
+  </block>
+</view>

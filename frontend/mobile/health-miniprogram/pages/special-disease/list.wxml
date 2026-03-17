@@ -1,0 +1,108 @@
+<!--pages/special-disease/list.wxml-->
+<view class="special-disease-page">
+  <!-- 顶部筛选 -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{activeFilter === item.key ? 'active' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="switchFilter"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 专病类型快捷入口 -->
+  <view class="disease-types-section">
+    <view class="section-title">专病类型</view>
+    <scroll-view class="type-scroll" scroll-x>
+      <view class="type-list">
+        <view
+          class="type-card"
+          wx:for="{{diseaseTypes}}"
+          wx:key="id"
+          style="--type-color: {{item.color}}"
+          data-code="{{item.diseaseCode}}"
+          bindtap="goToEducation"
+        >
+          <view class="type-icon">{{item.emoji || '🏥'}}</view>
+          <view class="type-name">{{item.diseaseName}}</view>
+          <view class="type-count">{{item.patientCount || 0}}人</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 专病档案列表 -->
+  <view class="disease-list-section">
+    <view class="section-title">我的专病档案</view>
+
+    <view wx:if="{{loading}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{specialDiseaseList.length === 0}}" class="empty-container">
+      <image class="empty-icon" src="/assets/images/empty-health.png" mode="aspectFit" />
+      <text class="empty-text">暂无专病档案</text>
+      <text class="empty-tip">请到医疗机构建立专病档案</text>
+    </view>
+
+    <view wx:else class="disease-list">
+      <view
+        class="disease-card"
+        wx:for="{{specialDiseaseList}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goToDetail"
+      >
+        <!-- 卡片头部 -->
+        <view class="card-header" style="background: {{item.diseaseColor}}">
+          <view class="disease-icon">{{item.diseaseEmoji}}</view>
+          <view class="disease-info">
+            <view class="disease-name">{{item.diseaseName}}</view>
+            <view class="diagnosis-date">诊断日期: {{item.diagnosisDateText}}</view>
+          </view>
+          <view class="risk-badge risk-{{item.riskLevel}}">
+            {{item.riskLevelText}}
+          </view>
+        </view>
+
+        <!-- 卡片内容 -->
+        <view class="card-body">
+          <view class="info-row">
+            <view class="info-item">
+              <text class="label">严重程度</text>
+              <text class="value">{{item.severityText}}</text>
+            </view>
+            <view class="info-item">
+              <text class="label">状态</text>
+              <text class="value">{{item.statusText}}</text>
+            </view>
+            <view class="info-item {{item.isOverdue ? 'overdue' : ''}}">
+              <text class="label">下次随访</text>
+              <text class="value">{{item.nextFollowUpText}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 快捷操作 -->
+        <view class="card-actions">
+          <view class="action-btn" data-id="{{item.id}}" catchtap="goToAssessment">
+            <text class="action-icon">📋</text>
+            <text>评估</text>
+          </view>
+          <view class="action-btn" data-id="{{item.id}}" catchtap="goToIndicator">
+            <text class="action-icon">📊</text>
+            <text>记录指标</text>
+          </view>
+          <view class="action-btn" data-id="{{item.id}}" catchtap="goToDetail">
+            <text class="action-icon">📄</text>
+            <text>详情</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
