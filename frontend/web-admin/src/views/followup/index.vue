@@ -316,7 +316,6 @@ import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
 import { followUpApi, type FollowUpRecord, type FollowUpFormData, type FollowUpStatistics } from '@/api/followup'
 import { patientApi, type Patient } from '@/api/patient'
-import { chronicApi, type ChronicDisease } from '@/api/chronic'
 import PageActions from '@/components/common/PageActions.vue'
 
 const { t } = useI18n()
@@ -331,7 +330,7 @@ const isEdit = ref(false)
 const currentFollowUp = ref<FollowUpRecord | null>(null)
 const tableData = ref<FollowUpRecord[]>([])
 const patientOptions = ref<Patient[]>([])
-const chronicOptions = ref<ChronicDisease[]>([])
+const chronicOptions = ref<any[]>([])
 const dateRange = ref<string[]>([])
 
 // 统计

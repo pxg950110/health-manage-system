@@ -184,46 +184,6 @@
             </el-table>
           </el-tab-pane>
 
-          <!-- 慢病记录 -->
-          <el-tab-pane name="chronic" :label="$t('patient.chronicDiseases')">
-            <div class="tab-header">
-              <el-button type="primary" size="small" @click="handleAddChronic">
-                <el-icon><Plus /></el-icon>
-                {{ $t('patient.addChronic') }}
-              </el-button>
-            </div>
-            <el-table :data="chronicDiseases" v-loading="chronicLoading" stripe>
-              <el-table-column prop="diseaseName" :label="$t('chronic.diseaseName')" />
-              <el-table-column :label="$t('chronic.severity')" width="100">
-                <template #default="{ row }">
-                  <el-tag :type="getSeverityType(row.severity)" size="small">
-                    {{ getSeverityLabel(row.severity) }}
-                  </el-tag>
-                </template>
-              </el-table-column>
-              <el-table-column prop="diagnosisDate" :label="$t('chronic.diagnosisDate')" width="120" />
-              <el-table-column :label="$t('chronic.status')" width="100">
-                <template #default="{ row }">
-                  <el-tag :type="getChronicStatusType(row.status)" size="small">
-                    {{ getChronicStatusLabel(row.status) }}
-                  </el-tag>
-                </template>
-              </el-table-column>
-              <el-table-column prop="followUpCount" :label="$t('chronic.followUpCount')" width="100" />
-              <el-table-column prop="lastFollowUpDate" :label="$t('chronic.lastFollowUp')" width="120" />
-              <el-table-column :label="$t('common.operation')" width="150">
-                <template #default="{ row }">
-                  <el-button type="primary" link size="small" @click="viewChronicDetail(row)">
-                    {{ $t('common.view') }}
-                  </el-button>
-                  <el-button type="primary" link size="small" @click="addFollowUpForChronic(row)">
-                    {{ $t('patient.addFollowUp') }}
-                  </el-button>
-                </template>
-              </el-table-column>
-            </el-table>
-          </el-tab-pane>
-
           <!-- 随访记录 -->
           <el-tab-pane name="followup" :label="$t('patient.followUpRecords')">
             <el-table :data="followUps" v-loading="followUpLoading" stripe>
@@ -439,7 +399,6 @@ import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { ArrowLeft, Edit, User, Calendar, FirstAidKit, Plus, TrendCharts } from '@element-plus/icons-vue'
 import { patientApi, type Patient } from '@/api/patient'
-import { chronicApi, type ChronicDisease } from '@/api/chronic'
 import { followUpApi, type FollowUpRecord } from '@/api/followup'
 import { cdrApi, type CdrDiagnosis, type CdrLabReport, type CdrPrescription, type CdrInpatientRecord, type CdrLabResult } from '@/api/cdr'
 import { visitApi, type Visit } from '@/api/visit'
@@ -451,12 +410,10 @@ const router = useRouter()
 
 // 状态
 const loading = ref(false)
-const chronicLoading = ref(false)
 const followUpLoading = ref(false)
 const healthLoading = ref(false)
 const patient = ref<Patient | null>(null)
-const activeTab = ref('chronic')
-const chronicDiseases = ref<ChronicDisease[]>([])
+const activeTab = ref('followup')
 const followUps = ref<FollowUpRecord[]>([])
 const healthRecords = ref<any[]>([])
 const timeline = ref<any[]>([])
@@ -520,46 +477,6 @@ function getRiskLabel(risk: string) {
   return map[risk] || risk
 }
 
-function getSeverityType(severity: string) {
-  const map: Record<string, string> = {
-    mild: 'success',
-    moderate: 'warning',
-    severe: 'danger'
-  }
-  return map[severity] || 'info'
-}
-
-function getSeverityLabel(severity: string) {
-  const map: Record<string, string> = {
-    mild: t('chronic.severityMild'),
-    moderate: t('chronic.severityModerate'),
-    severe: t('chronic.severitySevere')
-  }
-  return map[severity] || severity
-}
-
-function getChronicStatusType(status: string) {
-  const map: Record<string, string> = {
-    active: 'danger',
-    stable: 'success',
-    controlled: 'primary',
-    worsening: 'warning',
-    resolved: 'info'
-  }
-  return map[status] || 'info'
-}
-
-function getChronicStatusLabel(status: string) {
-  const map: Record<string, string> = {
-    active: t('chronic.statusActive'),
-    stable: t('chronic.statusStable'),
-    controlled: t('chronic.statusControlled'),
-    worsening: t('chronic.statusWorsening'),
-    resolved: t('chronic.statusResolved')
-  }
-  return map[status] || status
-}
-
 function getFollowUpTypeLabel(type: string) {
   const map: Record<string, string> = {
     outpatient: t('followup.typeOutpatient'),
@@ -604,19 +521,6 @@ async function loadPatient() {
   }
 }
 
-// 加载慢病记录
-async function loadChronicDiseases() {
-  chronicLoading.value = true
-  try {
-    const data = await patientApi.getChronicDiseases(patientId)
-    chronicDiseases.value = data || []
-  } catch (error) {
-    console.error('Failed to load chronic diseases:', error)
-  } finally {
-    chronicLoading.value = false
-  }
-}
-
 // 加载随访记录
 async function loadFollowUps() {
   followUpLoading.value = true
@@ -646,18 +550,7 @@ async function loadHealthRecords() {
 // 生成时间线
 function generateTimeline() {
   const events: any[] = []
-  
-  // 添加慢病诊断事件
-  chronicDiseases.value.forEach(cd => {
-    events.push({
-      id: `chronic-${cd.id}`,
-      timestamp: cd.diagnosisDate || cd.createdAt,
-      type: 'primary',
-      title: t('patient.diagnosedDisease', { disease: cd.diseaseName }),
-      content: cd.diagnosisHospital ? `${t('patient.diagnosisHospital')}: ${cd.diagnosisHospital}` : ''
-    })
-  })
-  
+
   // 添加随访事件
   followUps.value.forEach(fu => {
     events.push({
@@ -800,22 +693,6 @@ function handleAddFollowUp() {
   router.push({ path: '/followup', query: { patientId, action: 'create' } })
 }
 
-function handleViewChronic() {
-  router.push({ path: '/chronic', query: { patientId } })
-}
-
-function handleAddChronic() {
-  router.push({ path: '/chronic', query: { patientId, action: 'create' } })
-}
-
-function viewChronicDetail(row: ChronicDisease) {
-  router.push(`/chronic/${row.id}`)
-}
-
-function addFollowUpForChronic(row: ChronicDisease) {
-  router.push({ path: '/followup', query: { chronicId: row.id, patientId, action: 'create' } })
-}
-
 function viewFollowUpDetail(row: FollowUpRecord) {
   router.push(`/followup/${row.id}`)
 }
@@ -888,7 +765,6 @@ onMounted(async () => {
   await Promise.all([
     loadCurrentVisit(),
     loadVisits(),
-    loadChronicDiseases(),
     loadFollowUps(),
     loadHealthRecords(),
     loadCdrDiagnoses(),

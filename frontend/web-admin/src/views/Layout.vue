@@ -33,10 +33,10 @@
                   placement="right"
                   :show-after="300"
                 >
-                  <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                  <el-icon class="nav-icon"><component :is="resolveIcon(item.icon)" /></el-icon>
                 </el-tooltip>
                 <template v-else>
-                  <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                  <el-icon class="nav-icon"><component :is="resolveIcon(item.icon)" /></el-icon>
                   <Transition name="fade">
                     <span class="nav-text">{{ $t(item.title) }}</span>
                   </Transition>
@@ -60,7 +60,7 @@
                       class="nav-item nav-parent"
                       :class="{ active: isGroupActive(item) }"
                     >
-                      <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                      <el-icon class="nav-icon"><component :is="resolveIcon(item.icon)" /></el-icon>
                     </div>
                   </template>
                   <div class="popover-submenu">
@@ -72,7 +72,7 @@
                       :class="{ active: isActiveMenu(child.path) }"
                       @click="handleMenuClick(child)"
                     >
-                      <el-icon class="nav-icon"><component :is="child.icon" /></el-icon>
+                      <el-icon class="nav-icon"><component :is="resolveIcon(child.icon)" /></el-icon>
                       <span class="nav-text">{{ $t(child.title) }}</span>
                     </div>
                   </div>
@@ -85,7 +85,7 @@
                     :class="{ active: isGroupActive(item) }"
                     @click="toggleSubMenu(item)"
                   >
-                    <el-icon class="nav-icon"><component :is="item.icon" /></el-icon>
+                    <el-icon class="nav-icon"><component :is="resolveIcon(item.icon)" /></el-icon>
                     <Transition name="fade">
                       <span class="nav-text">{{ $t(item.title) }}</span>
                     </Transition>
@@ -102,7 +102,7 @@
                         :class="{ active: isActiveMenu(child.path) }"
                         @click="handleMenuClick(child)"
                       >
-                        <el-icon class="nav-icon"><component :is="child.icon" /></el-icon>
+                        <el-icon class="nav-icon"><component :is="resolveIcon(child.icon)" /></el-icon>
                         <span class="nav-text">{{ $t(child.title) }}</span>
                       </li>
                     </ul>
@@ -258,6 +258,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { Menu } from '@element-plus/icons-vue'
 import { useRouter, useRoute, RouteLocationNormalized } from 'vue-router'
+import { getIconComponent } from '@/composables/useIcon'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
@@ -295,6 +296,11 @@ const pageTitle = computed(() => {
   const basePath = '/' + route.path.split('/')[1]
   return routeTitleMap[route.path] || routeTitleMap[basePath] || 'common.appName'
 })
+
+// 解析图标组件
+function resolveIcon(iconName: string) {
+  return getIconComponent(iconName) || Menu
+}
 
 function isActiveMenu(path: string) {
   if (path === '/') {
@@ -630,6 +636,13 @@ onUnmounted(() => {
 .nav-icon {
   font-size: 20px;
   flex-shrink: 0;
+}
+
+// 自定义 SVG 图标样式
+.custom-svg-icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
 }
 
 .nav-text {

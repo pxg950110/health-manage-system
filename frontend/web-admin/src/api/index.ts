@@ -6,10 +6,6 @@ export * from './client'
 export * from './patient'
 export { default as patientApi } from './patient'
 
-// 慢病 API
-export * from './chronic'
-export { default as chronicApi } from './chronic'
-
 // 随访 API
 export * from './followup'
 export { default as followUpApi } from './followup'

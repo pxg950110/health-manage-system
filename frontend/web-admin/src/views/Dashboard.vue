@@ -362,17 +362,6 @@ const mainStats = ref<StatItem[]>([
     path: '/patient'
   },
   {
-    icon: 'Calendar',
-    label: '慢病患者',
-    value: 0,
-    unit: '人',
-    trend: 0,
-    color: 'blue',
-    iconBg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
-    iconColor: '#3B82F6',
-    path: '/chronic'
-  },
-  {
     icon: 'List',
     label: '待随访',
     value: 0,

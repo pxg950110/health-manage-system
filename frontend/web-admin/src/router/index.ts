@@ -64,26 +64,6 @@ const routes: MenuRoute[] = [
           showInMenu: false
         }
       },
-      {
-        path: 'chronic',
-        name: 'ChronicList',
-        component: () => import('@/views/chronic/index.vue'),
-        meta: {
-          title: 'nav.chronicManagement',
-          icon: 'FirstAidKit',
-          showInMenu: true,
-          order: 3
-        }
-      },
-      {
-        path: 'chronic/:id',
-        name: 'ChronicDetail',
-        component: () => import('@/views/chronic/detail.vue'),
-        meta: {
-          title: 'chronic.detailTitle',
-          showInMenu: false
-        }
-      },
       // 专病管理 - 父菜单
       {
         path: 'special-disease',
