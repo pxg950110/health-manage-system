@@ -12,3 +12,20 @@ export interface ApiResponse<T> {
 export interface ApiError {
   detail: string
 }
+
+// Specialized disease types
+export {
+  ComponentType,
+  ComponentConfig,
+  DiseaseInfo,
+  SpecialDiseaseRecord,
+  SpecialDiseaseType,
+  IndicatorDefinition,
+  FollowUpPlan,
+  FollowUpItem,
+  ReminderRule,
+  SpecialDiseaseAssessment,
+  SpecialDiseaseIndicator,
+  RegistryStats,
+  ComponentQueryParams
+} from './specialized'

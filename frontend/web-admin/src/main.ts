@@ -8,6 +8,7 @@ import App from './App.vue'
 import router from './router'
 import i18n from './locales'
 import { useThemeStore } from './stores/theme'
+import { initSpecializedComponents } from './components/specialized'
 
 // Import theme styles
 import './styles/theme.css'
@@ -26,6 +27,9 @@ app.use(pinia)
 app.use(router)
 app.use(ElementPlus)
 app.use(i18n)
+
+// Initialize specialized components
+initSpecializedComponents()
 
 // Initialize theme
 app.mount('#app')
