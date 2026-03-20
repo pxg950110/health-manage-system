@@ -73,7 +73,7 @@
         </el-col>
         <el-col :span="12">
           <div class="prevention-item">
-            <el-icon><Walking /></el-icon>
+            <el-icon><User /></el-icon>
             <div class="prevention-content">
               <div class="prevention-title">深静脉血栓预防</div>
               <ul>
@@ -177,7 +177,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Plus, FirstAidKit, Walking, Opportunity, Drinking } from '@element-plus/icons-vue'
+import { Plus, FirstAidKit, User, Timer, Coffee } from '@element-plus/icons-vue'
 
 interface ComplicationRecord {
   id: string
@@ -364,3 +364,4 @@ onMounted(() => {
   line-height: 1.8;
 }
 </style>
+

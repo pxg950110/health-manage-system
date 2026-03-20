@@ -5,7 +5,7 @@
         <div class="card-header">
           <span class="title">骨折风险评估(FRAX)</span>
           <el-button type="primary" size="small" @click="showAssessDialog = true">
-            <el-icon><Calculator /></el-icon>
+            <el-icon><DataAnalysis /></el-icon>
             重新评估
           </el-button>
         </div>
@@ -152,7 +152,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Calculator, Warning, User, Smoking, Medicine } from '@element-plus/icons-vue'
+import { Calculator, Warning, User, Cigarette, FirstAidKit } from '@element-plus/icons-vue'
 
 interface RiskFactor {
   name: string
@@ -183,8 +183,8 @@ const assessForm = ref({
 
 const riskFactors = ref<RiskFactor[]>([
   { name: '既往骨折', icon: Warning, present: true },
-  { name: '糖皮质激素', icon: Medicine, present: true },
-  { name: '吸烟', icon: Smoking, present: false },
+  { name: '糖皮质激素', icon: FirstAidKit, present: true },
+  { name: '吸烟', icon: Goods, present: false },
   { name: '家族史', icon: User, present: false }
 ])
 

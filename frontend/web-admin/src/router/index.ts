@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import chronicDiseaseRoutes from './modules/chronic-disease'
 
 export interface MenuRoute extends RouteRecordRaw {
   meta?: {
@@ -154,6 +155,8 @@ const routes: MenuRoute[] = [
           }
         ]
       },
+      // 慢性病管理
+      ...chronicDiseaseRoutes,
       {
         path: 'followup',
         name: 'FollowUpList',
