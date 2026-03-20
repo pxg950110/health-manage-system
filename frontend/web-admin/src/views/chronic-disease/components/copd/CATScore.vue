@@ -1,9 +1,12 @@
 <template>
   <div class="cat-score">
-    <el-card>
+    <el-card class="score-card">
       <template #header>
         <div class="card-header">
-          <span class="title">CAT评分</span>
+          <div class="header-title">
+            <el-icon class="title-icon"><DataAnalysis /></el-icon>
+            <span>CAT评分</span>
+          </div>
           <el-button type="primary" size="small" @click="showAddDialog = true">
             <el-icon><Plus /></el-icon>
             添加评分
@@ -12,30 +15,38 @@
       </template>
 
       <!-- CAT评分概览 -->
-      <el-row :gutter="20" class="cat-metrics">
-        <el-col :span="12">
-          <div class="metric-card total">
+      <div class="cat-metrics">
+        <div class="metric-card total">
+          <div class="metric-icon">
+            <el-icon><TrendCharts /></el-icon>
+          </div>
+          <div class="metric-content">
             <div class="metric-label">CAT总分</div>
             <div class="metric-value">{{ latestScore?.total || '--' }}</div>
             <div class="metric-unit">分</div>
-            <div class="metric-level" :class="impactLevel">{{ impactText }}</div>
           </div>
-        </el-col>
-        <el-col :span="12">
-          <div class="metric-card impact">
+          <div class="metric-level" :class="impactLevel">{{ impactText }}</div>
+        </div>
+        <div class="metric-card impact">
+          <div class="metric-icon">
+            <el-icon><InfoFilled /></el-icon>
+          </div>
+          <div class="metric-content">
             <div class="metric-label">影响程度</div>
             <div class="metric-value">{{ impactText }}</div>
-            <div class="metric-unit">--</div>
             <div class="metric-desc">{{ impactDescription }}</div>
           </div>
-        </el-col>
-      </el-row>
+        </div>
+      </div>
 
       <!-- CAT评分项目 -->
-      <el-divider content-position="left">CAT评分项目</el-divider>
-      <el-row :gutter="20">
-        <el-col :span="12" v-for="item in catItems" :key="item.id">
-          <div class="cat-item">
+      <div class="cat-items-section">
+        <h3 class="section-title">
+          <el-icon><List /></el-icon>
+          CAT评分项目
+        </h3>
+        <div class="cat-items-grid">
+          <div class="cat-item" v-for="item in catItems" :key="item.id">
             <div class="cat-label">{{ item.label }}</div>
             <el-rate
               v-model="item.score"
@@ -45,30 +56,41 @@
               disabled
             />
           </div>
-        </el-col>
-      </el-row>
+        </div>
+      </div>
 
       <!-- 评分趋势 -->
-      <el-divider content-position="left">评分趋势</el-divider>
-      <el-table :data="scoreHistory" style="width: 100%">
-        <el-table-column prop="date" label="评估日期" width="120" />
-        <el-table-column prop="total" label="总分" width="80" />
-        <el-table-column label="影响程度" width="120">
-          <template #default="{ row }">
-            <el-tag :type="getImpactType(row.total)">
-              {{ getImpactText(row.total) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="cough" label="咳嗽" width="80" />
-        <el-table-column prop="phlegm" label="咳痰" width="80" />
-        <el-table-column prop="chest" label="胸闷" width="80" />
-        <el-table-column prop="exercise" label="运动" width="80" />
-        <el-table-column prop="home" label="家务" width="80" />
-        <el-table-column prop="confidence" label="信心" width="80" />
-        <el-table-column prop="sleep" label="睡眠" width="80" />
-        <el-table-column prop="energy" label="精力" width="80" />
-      </el-table>
+      <div class="score-trend-section">
+        <h3 class="section-title">
+          <el-icon><TrendCharts /></el-icon>
+          评分趋势
+        </h3>
+        <el-table :data="scoreHistory" style="width: 100%" stripe>
+          <el-table-column prop="date" label="评估日期" width="120" />
+          <el-table-column prop="total" label="总分" width="80">
+            <template #default="{ row }">
+              <span class="score-value" :class="getScoreClass(row.total)">
+                {{ row.total }}
+              </span>
+            </template>
+          </el-table-column>
+          <el-table-column label="影响程度" width="120">
+            <template #default="{ row }">
+              <el-tag :type="getImpactType(row.total)" effect="plain">
+                {{ getImpactText(row.total) }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="cough" label="咳嗽" width="70" />
+          <el-table-column prop="phlegm" label="咳痰" width="70" />
+          <el-table-column prop="chest" label="胸闷" width="70" />
+          <el-table-column prop="exercise" label="运动" width="70" />
+          <el-table-column prop="home" label="家务" width="70" />
+          <el-table-column prop="confidence" label="信心" width="70" />
+          <el-table-column prop="sleep" label="睡眠" width="70" />
+          <el-table-column prop="energy" label="精力" width="70" />
+        </el-table>
+      </div>
 
       <!-- 提示 -->
       <el-alert
@@ -77,12 +99,12 @@
         :description="catAlert.description"
         show-icon
         :closable="false"
-        style="margin: 20px 0"
+        class="cat-alert"
       />
     </el-card>
 
     <!-- 添加评分对话框 -->
-    <el-dialog v-model="showAddDialog" title="添加CAT评分" width="800px">
+    <el-dialog v-model="showAddDialog" title="添加CAT评分" width="800px" class="cat-dialog">
       <el-form :model="form" label-width="200px">
         <el-form-item label="咳嗽">
           <el-rate v-model="form.cough" :max="5" :texts="['从不', '很少', '有时', '经常', '总是']" show-text />
@@ -109,7 +131,9 @@
           <el-rate v-model="form.energy" :max="5" :texts="['充沛', '较好', '一般', '较差', '很差']" show-text />
         </el-form-item>
         <el-form-item label="总分">
-          <div style="font-size: 32px; font-weight: bold; color: #409EFF;">{{ calculatedTotal }}</div>
+          <div class="calculated-score" :class="getScoreClass(calculatedTotal)">
+            {{ calculatedTotal }}
+          </div>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -123,7 +147,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Plus } from '@element-plus/icons-vue'
+import { Plus, DataAnalysis, TrendCharts, InfoFilled, List } from '@element-plus/icons-vue'
 
 interface CATScore {
   id: string
@@ -237,6 +261,13 @@ const getImpactText = (total: number) => {
   return '非常高'
 }
 
+const getScoreClass = (total: number) => {
+  if (total < 10) return 'score-low'
+  if (total < 20) return 'score-medium'
+  if (total < 30) return 'score-high'
+  return 'score-very-high'
+}
+
 const addScore = async () => {
   try {
     const newScore: CATScore = {
@@ -252,7 +283,7 @@ const addScore = async () => {
       sleep: form.value.sleep,
       energy: form.value.energy
     }
-    
+
     scoreHistory.value.unshift(newScore)
     ElMessage.success('添加成功')
     showAddDialog.value = false
@@ -280,9 +311,18 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .cat-score {
-  padding: 20px;
+  --disease-color: var(--disease-copd);
+}
+
+.score-card {
+  border: 1px solid var(--color-border-light);
+
+  :deep(.el-card__header) {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border-light);
+  }
 }
 
 .card-header {
@@ -291,63 +331,180 @@ onMounted(() => {
   align-items: center;
 }
 
-.title {
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 600;
+  color: var(--color-text-primary);
+
+  .title-icon {
+    color: var(--disease-color);
+    font-size: 22px;
+  }
 }
 
+/* 指标卡片 */
 .cat-metrics {
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .metric-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
   color: white;
-  padding: 30px;
-  border-radius: 8px;
-  text-align: center;
+
+  &.total {
+    background: var(--metric-info);
+  }
+
+  &.impact {
+    background: var(--metric-cyan);
+  }
 }
 
-.metric-card.total { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.metric-card.impact { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .el-icon {
+    font-size: 24px;
+  }
+}
+
+.metric-content {
+  flex: 1;
+}
 
 .metric-label {
-  font-size: 16px;
+  font-size: 14px;
   opacity: 0.9;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
 }
 
 .metric-value {
-  font-size: 48px;
-  font-weight: bold;
-  margin-bottom: 10px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
 }
 
 .metric-unit {
-  font-size: 14px;
+  font-size: 13px;
   opacity: 0.8;
-  margin-bottom: 10px;
 }
 
-.metric-level,
 .metric-desc {
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 13px;
+  opacity: 0.9;
 }
 
-.level-low { color: #67C23A; }
-.level-medium { color: #E6A23C; }
-.level-high { color: #F56C6C; }
-.level-very-high { color: #F56C6C; font-weight: bold; }
+.metric-level {
+  padding: 6px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+
+  &.level-low { background: rgba(16, 185, 129, 0.4); }
+  &.level-medium { background: rgba(245, 158, 11, 0.4); }
+  &.level-high { background: rgba(239, 68, 68, 0.4); }
+  &.level-very-high { background: rgba(239, 68, 68, 0.6); }
+}
+
+/* 评分项目区域 */
+.cat-items-section,
+.score-trend-section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-light);
+
+  .el-icon {
+    color: var(--disease-color);
+  }
+}
+
+.cat-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
 
 .cat-item {
-  padding: 15px;
-  background: #f5f7fa;
-  border-radius: 8px;
-  margin-bottom: 15px;
+  padding: 16px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
 }
 
 .cat-label {
-  font-weight: bold;
-  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+
+/* 评分值样式 */
+.score-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 14px;
+
+  &.score-low {
+    background: var(--color-primary-bg);
+    color: var(--color-primary);
+  }
+
+  &.score-medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: #F59E0B;
+  }
+
+  &.score-high,
+  &.score-very-high {
+    background: rgba(239, 68, 68, 0.15);
+    color: #EF4444;
+  }
+}
+
+.calculated-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.cat-alert {
+  margin-top: 24px;
 }
 </style>

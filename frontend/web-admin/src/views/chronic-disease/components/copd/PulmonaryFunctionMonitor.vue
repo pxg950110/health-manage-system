@@ -1,9 +1,12 @@
 <template>
   <div class="pulmonary-function-monitor">
-    <el-card>
+    <el-card class="monitor-card">
       <template #header>
         <div class="card-header">
-          <span class="title">肺功能监测</span>
+          <div class="header-title">
+            <el-icon class="title-icon"><Odometer /></el-icon>
+            <span>肺功能监测</span>
+          </div>
           <el-button type="primary" size="small" @click="showAddDialog = true">
             <el-icon><Plus /></el-icon>
             添加记录
@@ -12,40 +15,52 @@
       </template>
 
       <!-- 肺功能指标概览 -->
-      <el-row :gutter="20" class="pulmonary-metrics">
-        <el-col :span="6">
-          <div class="metric-card fev1">
+      <div class="pulmonary-metrics">
+        <div class="metric-card fev1">
+          <div class="metric-icon">
+            <el-icon><TrendCharts /></el-icon>
+          </div>
+          <div class="metric-content">
             <div class="metric-label">FEV1</div>
             <div class="metric-value">{{ latestRecord?.fev1 || '--' }}</div>
             <div class="metric-unit">L</div>
             <div class="metric-percent">{{ latestRecord?.fev1Percent || '--' }}%预计</div>
           </div>
-        </el-col>
-        <el-col :span="6">
-          <div class="metric-card fvc">
+        </div>
+        <div class="metric-card fvc">
+          <div class="metric-icon">
+            <el-icon><DataLine /></el-icon>
+          </div>
+          <div class="metric-content">
             <div class="metric-label">FVC</div>
             <div class="metric-value">{{ latestRecord?.fvc || '--' }}</div>
             <div class="metric-unit">L</div>
             <div class="metric-percent">{{ latestRecord?.fvcPercent || '--' }}%预计</div>
           </div>
-        </el-col>
-        <el-col :span="6">
-          <div class="metric-card ratio">
+        </div>
+        <div class="metric-card ratio">
+          <div class="metric-icon">
+            <el-icon><DataAnalysis /></el-icon>
+          </div>
+          <div class="metric-content">
             <div class="metric-label">FEV1/FVC</div>
             <div class="metric-value">{{ latestRecord?.fev1FvcRatio || '--' }}</div>
             <div class="metric-unit">%</div>
             <div class="metric-status" :class="ratioClass">{{ ratioStatus }}</div>
           </div>
-        </el-col>
-        <el-col :span="6">
-          <div class="metric-card grade">
+        </div>
+        <div class="metric-card grade">
+          <div class="metric-icon">
+            <el-icon><Medal /></el-icon>
+          </div>
+          <div class="metric-content">
             <div class="metric-label">GOLD分级</div>
             <div class="metric-value">{{ goldGrade }}</div>
             <div class="metric-unit">级</div>
             <div class="metric-desc">{{ goldDesc }}</div>
           </div>
-        </el-col>
-      </el-row>
+        </div>
+      </div>
 
       <!-- 气流受限评估 -->
       <el-alert
@@ -54,66 +69,98 @@
         :description="airflowAlert.description"
         show-icon
         :closable="false"
-        style="margin: 20px 0"
+        class="airflow-alert"
       />
 
       <!-- 肺功能记录表 -->
-      <el-table :data="records" style="width: 100%">
-        <el-table-column prop="testDate" label="检查日期" width="120" />
-        <el-table-column prop="fev1" label="FEV1(L)" width="100" />
-        <el-table-column prop="fev1Percent" label="FEV1%预计" width="100" />
-        <el-table-column prop="fvc" label="FVC(L)" width="100" />
-        <el-table-column prop="fvcPercent" label="FVC%预计" width="100" />
-        <el-table-column prop="fev1FvcRatio" label="FEV1/FVC(%)" width="120" />
-        <el-table-column prop="dlco" label="DLCO" width="100" />
-        <el-table-column label="气流受限" width="120">
-          <template #default="{ row }">
-            <el-tag :type="getAirflowType(row.airflowLimitation)">
-              {{ row.airflowLimitation }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" width="150">
-          <template #default="{ row }">
-            <el-button size="small" @click="viewDetail(row)">查看</el-button>
-            <el-button size="small" type="danger" @click="deleteRecord(row)">删除</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="records-section">
+        <h3 class="section-title">
+          <el-icon><Document /></el-icon>
+          检查记录
+        </h3>
+        <el-table :data="records" style="width: 100%" stripe>
+          <el-table-column prop="testDate" label="检查日期" width="120" />
+          <el-table-column prop="fev1" label="FEV1(L)" width="100" />
+          <el-table-column prop="fev1Percent" label="FEV1%预计" width="100">
+            <template #default="{ row }">
+              <span class="percent-value" :class="getPercentClass(row.fev1Percent)">
+                {{ row.fev1Percent }}%
+              </span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="fvc" label="FVC(L)" width="100" />
+          <el-table-column prop="fvcPercent" label="FVC%预计" width="100" />
+          <el-table-column prop="fev1FvcRatio" label="FEV1/FVC(%)" width="120">
+            <template #default="{ row }">
+              <span :class="{ 'ratio-warning': row.fev1FvcRatio < 70 }">
+                {{ row.fev1FvcRatio }}%
+              </span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="dlco" label="DLCO" width="100" />
+          <el-table-column label="气流受限" width="120">
+            <template #default="{ row }">
+              <el-tag :type="getAirflowType(row.airflowLimitation)" effect="plain">
+                {{ row.airflowLimitation }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" width="150" fixed="right">
+            <template #default="{ row }">
+              <el-button size="small" text type="primary" @click="viewDetail(row)">
+                <el-icon><View /></el-icon>
+              </el-button>
+              <el-button size="small" text type="danger" @click="deleteRecord(row)">
+                <el-icon><Delete /></el-icon>
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
     </el-card>
 
     <!-- 添加记录对话框 -->
-    <el-dialog v-model="showAddDialog" title="添加肺功能检查记录" width="600px">
+    <el-dialog v-model="showAddDialog" title="添加肺功能检查记录" width="600px" class="record-dialog">
       <el-form :model="form" label-width="120px">
         <el-form-item label="检查日期">
-          <el-date-picker v-model="form.testDate" type="date" placeholder="选择日期" />
+          <el-date-picker v-model="form.testDate" type="date" placeholder="选择日期" style="width: 100%" />
         </el-form-item>
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="FEV1">
-              <el-input v-model="form.fev1" placeholder="实际值(L)" />
+              <el-input v-model="form.fev1" placeholder="实际值(L)">
+                <template #append>L</template>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="FEV1%预计">
-              <el-input v-model="form.fev1Percent" placeholder="占预计值%" />
+              <el-input v-model="form.fev1Percent" placeholder="占预计值%">
+                <template #append>%</template>
+              </el-input>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="FVC">
-              <el-input v-model="form.fvc" placeholder="实际值(L)" />
+              <el-input v-model="form.fvc" placeholder="实际值(L)">
+                <template #append>L</template>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="FVC%预计">
-              <el-input v-model="form.fvcPercent" placeholder="占预计值%" />
+              <el-input v-model="form.fvcPercent" placeholder="占预计值%">
+                <template #append>%</template>
+              </el-input>
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item label="FEV1/FVC">
-          <el-input v-model="form.fev1FvcRatio" placeholder="比值(%)" />
+          <el-input v-model="form.fev1FvcRatio" placeholder="比值(%)">
+            <template #append>%</template>
+          </el-input>
         </el-form-item>
         <el-form-item label="DLCO">
           <el-input v-model="form.dlco" placeholder="一氧化碳弥散量" />
@@ -140,7 +187,17 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Plus } from '@element-plus/icons-vue'
+import {
+  Plus,
+  Odometer,
+  TrendCharts,
+  DataLine,
+  DataAnalysis,
+  Medal,
+  Document,
+  View,
+  Delete
+} from '@element-plus/icons-vue'
 
 interface LungFunctionRecord {
   id: string
@@ -206,10 +263,10 @@ const airflowAlert = computed(() => {
   if (!latestRecord.value) {
     return { title: '待评估', type: 'info', description: '请添加肺功能检查记录' }
   }
-  
+
   const ratio = latestRecord.value.fev1FvcRatio
   const fev1Percent = latestRecord.value.fev1Percent
-  
+
   if (ratio >= 70) {
     return { title: '肺功能正常', type: 'success', description: 'FEV1/FVC正常，无气流受限' }
   }
@@ -230,6 +287,12 @@ const getAirflowType = (limitation: string) => {
   if (limitation.includes('轻度')) return ''
   if (limitation.includes('中度')) return 'warning'
   return 'danger'
+}
+
+const getPercentClass = (percent: number) => {
+  if (percent >= 80) return 'percent-good'
+  if (percent >= 50) return 'percent-moderate'
+  return 'percent-poor'
 }
 
 const loadRecords = async () => {
@@ -254,7 +317,7 @@ const addRecord = async () => {
   try {
     const fev1Percent = parseFloat(form.value.fev1Percent)
     const ratio = parseFloat(form.value.fev1FvcRatio)
-    
+
     let airflowLimitation = '无'
     if (ratio < 70) {
       if (fev1Percent >= 80) airflowLimitation = '轻度气流受限'
@@ -276,7 +339,7 @@ const addRecord = async () => {
       bronchodilatorTest: form.value.bronchodilatorTest,
       notes: form.value.notes
     }
-    
+
     records.value.unshift(newRecord)
     ElMessage.success('添加成功')
     showAddDialog.value = false
@@ -323,9 +386,18 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .pulmonary-function-monitor {
-  padding: 20px;
+  --disease-color: var(--disease-copd);
+}
+
+.monitor-card {
+  border: 1px solid var(--color-border-light);
+
+  :deep(.el-card__header) {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border-light);
+  }
 }
 
 .card-header {
@@ -334,52 +406,166 @@ onMounted(() => {
   align-items: center;
 }
 
-.title {
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 600;
+  color: var(--color-text-primary);
+
+  .title-icon {
+    color: var(--disease-color);
+    font-size: 22px;
+  }
 }
 
+/* 指标卡片 */
 .pulmonary-metrics {
-  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .metric-card {
-  color: white;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   padding: 20px;
-  border-radius: 8px;
-  text-align: center;
+  border-radius: var(--radius-lg);
+  color: white;
+
+  &.fev1 {
+    background: var(--metric-info);
+  }
+
+  &.fvc {
+    background: var(--metric-purple);
+  }
+
+  &.ratio {
+    background: var(--metric-cyan);
+  }
+
+  &.grade {
+    background: var(--metric-success);
+  }
 }
 
-.metric-card.fev1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.metric-card.fvc { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-.metric-card.ratio { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
-.metric-card.grade { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  .el-icon {
+    font-size: 20px;
+  }
+}
+
+.metric-content {
+  flex: 1;
+  min-width: 0;
+}
 
 .metric-label {
-  font-size: 14px;
+  font-size: 13px;
   opacity: 0.9;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .metric-value {
   font-size: 28px;
-  font-weight: bold;
-  margin-bottom: 5px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
 }
 
 .metric-unit {
   font-size: 12px;
   opacity: 0.8;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .metric-percent,
 .metric-status,
 .metric-desc {
-  font-size: 11px;
+  font-size: 12px;
   opacity: 0.9;
 }
 
-.status-normal { color: #67C23A; font-weight: bold; }
-.status-abnormal { color: #F56C6C; font-weight: bold; }
+.metric-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+
+  &.status-normal {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  &.status-abnormal {
+    background: rgba(239, 68, 68, 0.5);
+  }
+}
+
+.airflow-alert {
+  margin-bottom: 24px;
+}
+
+/* 记录区域 */
+.records-section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-light);
+
+  .el-icon {
+    color: var(--disease-color);
+  }
+}
+
+/* 百分比样式 */
+.percent-value {
+  font-weight: 600;
+
+  &.percent-good {
+    color: var(--color-success);
+  }
+
+  &.percent-moderate {
+    color: var(--color-warning);
+  }
+
+  &.percent-poor {
+    color: var(--color-danger);
+  }
+}
+
+.ratio-warning {
+  color: var(--color-danger);
+  font-weight: 600;
+}
 </style>
