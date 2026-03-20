@@ -61,6 +61,82 @@
   --popover-title-color: rgba(255, 255, 255, 0.5);
   --popover-item-color: rgba(255, 255, 255, 0.75);
   --popover-hover-bg: rgba(255, 255, 255, 0.1);
+
+  /* ============================================
+     专病模块颜色
+     ============================================ */
+
+  /* 呼吸系统 */
+  --disease-copd: #3B82F6;
+  --disease-copd-light: #60A5FA;
+  --disease-copd-gradient: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+
+  --disease-asthma: #06B6D4;
+  --disease-asthma-light: #22D3EE;
+  --disease-asthma-gradient: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+
+  --disease-chronic-bronchitis: #14B8A6;
+  --disease-chronic-bronchitis-light: #2DD4BF;
+  --disease-chronic-bronchitis-gradient: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+
+  /* 心血管系统 */
+  --disease-stroke: #EC4899;
+  --disease-stroke-light: #F472B6;
+  --disease-stroke-gradient: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+
+  --disease-cor-pulmonale: #6366F1;
+  --disease-cor-pulmonale-light: #818CF8;
+  --disease-cor-pulmonale-gradient: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+
+  --disease-pulmonary-embolism: #DC2626;
+  --disease-pulmonary-embolism-light: #EF4444;
+  --disease-pulmonary-embolism-gradient: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+
+  /* 代谢系统 */
+  --disease-hyperlipidemia: #F59E0B;
+  --disease-hyperlipidemia-light: #FBBF24;
+  --disease-hyperlipidemia-gradient: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+
+  --disease-gout: #EF4444;
+  --disease-gout-light: #F87171;
+  --disease-gout-gradient: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+
+  /* 骨骼系统 */
+  --disease-osteoporosis: #8B5CF6;
+  --disease-osteoporosis-light: #A78BFA;
+  --disease-osteoporosis-gradient: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+
+  --disease-rheumatoid-arthritis: #7C3AED;
+  --disease-rheumatoid-arthritis-light: #A78BFA;
+  --disease-rheumatoid-arthritis-gradient: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+
+  /* 消化系统 */
+  --disease-hepatitis-b: #F97316;
+  --disease-hepatitis-b-light: #FB923C;
+  --disease-hepatitis-b-gradient: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+
+  /* 内分泌系统 */
+  --disease-thyroid: #0EA5E9;
+  --disease-thyroid-light: #38BDF8;
+  --disease-thyroid-gradient: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+
+  /* 泌尿系统 */
+  --disease-kidney: #10B981;
+  --disease-kidney-light: #34D399;
+  --disease-kidney-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+
+  /* ============================================
+     指标卡片颜色
+     ============================================ */
+
+  --metric-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  --metric-info: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  --metric-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --metric-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  --metric-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --metric-purple: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  --metric-cyan: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+  --metric-pink: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
 }
 
 /* 暗色主题覆盖 */
@@ -108,6 +184,69 @@
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
   --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.6);
+
+  /* 专病模块颜色 - 暗色模式保持相同 */
+  --disease-copd: #3B82F6;
+  --disease-copd-light: #60A5FA;
+  --disease-copd-gradient: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+
+  --disease-asthma: #06B6D4;
+  --disease-asthma-light: #22D3EE;
+  --disease-asthma-gradient: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+
+  --disease-chronic-bronchitis: #14B8A6;
+  --disease-chronic-bronchitis-light: #2DD4BF;
+  --disease-chronic-bronchitis-gradient: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+
+  --disease-stroke: #EC4899;
+  --disease-stroke-light: #F472B6;
+  --disease-stroke-gradient: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+
+  --disease-cor-pulmonale: #6366F1;
+  --disease-cor-pulmonale-light: #818CF8;
+  --disease-cor-pulmonale-gradient: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+
+  --disease-pulmonary-embolism: #DC2626;
+  --disease-pulmonary-embolism-light: #EF4444;
+  --disease-pulmonary-embolism-gradient: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+
+  --disease-hyperlipidemia: #F59E0B;
+  --disease-hyperlipidemia-light: #FBBF24;
+  --disease-hyperlipidemia-gradient: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+
+  --disease-gout: #EF4444;
+  --disease-gout-light: #F87171;
+  --disease-gout-gradient: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+
+  --disease-osteoporosis: #8B5CF6;
+  --disease-osteoporosis-light: #A78BFA;
+  --disease-osteoporosis-gradient: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+
+  --disease-rheumatoid-arthritis: #7C3AED;
+  --disease-rheumatoid-arthritis-light: #A78BFA;
+  --disease-rheumatoid-arthritis-gradient: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+
+  --disease-hepatitis-b: #F97316;
+  --disease-hepatitis-b-light: #FB923C;
+  --disease-hepatitis-b-gradient: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+
+  --disease-thyroid: #0EA5E9;
+  --disease-thyroid-light: #38BDF8;
+  --disease-thyroid-gradient: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+
+  --disease-kidney: #10B981;
+  --disease-kidney-light: #34D399;
+  --disease-kidney-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+
+  /* 指标卡片颜色 - 暗色模式保持相同 */
+  --metric-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  --metric-info: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  --metric-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  --metric-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  --metric-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --metric-purple: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  --metric-cyan: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+  --metric-pink: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
 }
 
 /* ============================================

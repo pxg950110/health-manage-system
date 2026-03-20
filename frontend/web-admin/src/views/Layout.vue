@@ -282,7 +282,7 @@ const authStore = useAuthStore()
 const tabsStore = useTabsStore()
 const { t } = useI18n()
 
-const sidebarCollapsed = ref(true)
+const sidebarCollapsed = ref(false)
 const cachedViews = ref<string[]>([])
 const contextMenuVisible = ref(false)
 const contextMenuStyle = ref<Record<string, string>>({})
@@ -917,7 +917,7 @@ onUnmounted(() => {
 
 .app-main {
   flex: 1;
-  padding: 12px;
+  padding: 24px;
   overflow-y: auto;
   background: var(--color-bg-page);
 }
