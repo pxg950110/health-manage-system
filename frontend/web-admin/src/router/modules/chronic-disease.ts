@@ -1,17 +1,18 @@
 // 专病管理路由
 export default [
   {
-    path: '/chronic-disease',
+    path: 'chronic-disease',
     name: 'ChronicDisease',
+    redirect: '/chronic-disease/list',
     meta: {
       title: 'chronicDisease.title',
       icon: 'Stethoscope',
       order: 3
     },
     children: [
-      // 专病配置列表页（新增）
+      // 专病配置列表页
       {
-        path: '/chronic-disease/list',
+        path: 'list',
         name: 'ChronicDiseaseList',
         component: () => import('@/views/chronic-disease/list/index.vue'),
         meta: {
@@ -22,7 +23,7 @@ export default [
       },
       // 专病配置页（新增/编辑）
       {
-        path: '/chronic-disease/config/:id?',
+        path: 'config/:id?',
         name: 'ChronicDiseaseConfig',
         component: () => import('@/views/chronic-disease/config/index.vue'),
         meta: {
@@ -32,9 +33,9 @@ export default [
           hidden: true
         }
       },
-      // 组件库管理（新增）
+      // 组件库管理
       {
-        path: '/chronic-disease/component-library',
+        path: 'component-library',
         name: 'ComponentLibrary',
         component: () => import('@/views/chronic-disease/component-library/index.vue'),
         meta: {
@@ -45,7 +46,7 @@ export default [
       },
       // 旧的卡片视图（保留）
       {
-        path: '/chronic-disease-cards',
+        path: 'cards',
         name: 'ChronicDiseaseCards',
         component: () => import('@/views/chronic-disease/index.vue'),
         meta: {
@@ -57,7 +58,7 @@ export default [
       },
       // 脑卒中
       {
-        path: '/chronic-disease/stroke',
+        path: 'stroke',
         name: 'StrokeManagement',
         component: () => import('@/views/chronic-disease/stroke/index.vue'),
         meta: {
@@ -68,7 +69,7 @@ export default [
       },
       // 慢阻肺
       {
-        path: '/chronic-disease/copd',
+        path: 'copd',
         name: 'COPDManagement',
         component: () => import('@/views/chronic-disease/copd/index.vue'),
         meta: {
@@ -79,7 +80,7 @@ export default [
       },
       // 高脂血症
       {
-        path: '/chronic-disease/hyperlipidemia',
+        path: 'hyperlipidemia',
         name: 'HyperlipidemiaManagement',
         component: () => import('@/views/chronic-disease/hyperlipidemia/index.vue'),
         meta: {
@@ -90,7 +91,7 @@ export default [
       },
       // 痛风
       {
-        path: '/chronic-disease/gout',
+        path: 'gout',
         name: 'GoutManagement',
         component: () => import('@/views/chronic-disease/gout/index.vue'),
         meta: {
@@ -101,7 +102,7 @@ export default [
       },
       // 哮喘
       {
-        path: '/chronic-disease/asthma',
+        path: 'asthma',
         name: 'AsthmaManagement',
         component: () => import('@/views/chronic-disease/asthma/index.vue'),
         meta: {
@@ -112,7 +113,7 @@ export default [
       },
       // 慢性支气管炎
       {
-        path: '/chronic-disease/chronic-bronchitis',
+        path: 'chronic-bronchitis',
         name: 'ChronicBronchitisManagement',
         component: () => import('@/views/chronic-disease/chronic-bronchitis/index.vue'),
         meta: {
@@ -123,7 +124,7 @@ export default [
       },
       // 肺源性心脏病
       {
-        path: '/chronic-disease/cor-pulmonale',
+        path: 'cor-pulmonale',
         name: 'CorPulmonaleManagement',
         component: () => import('@/views/chronic-disease/cor-pulmonale/index.vue'),
         meta: {
@@ -134,7 +135,7 @@ export default [
       },
       // 肺栓塞
       {
-        path: '/chronic-disease/pulmonary-embolism',
+        path: 'pulmonary-embolism',
         name: 'PulmonaryEmbolismManagement',
         component: () => import('@/views/chronic-disease/pulmonary-embolism/index.vue'),
         meta: {
@@ -145,7 +146,7 @@ export default [
       },
       // 慢性乙型肝炎
       {
-        path: '/chronic-disease/hepatitis-b',
+        path: 'hepatitis-b',
         name: 'HepatitisBManagement',
         component: () => import('@/views/chronic-disease/hepatitis-b/index.vue'),
         meta: {
@@ -156,7 +157,7 @@ export default [
       },
       // 骨质疏松症
       {
-        path: '/chronic-disease/osteoporosis',
+        path: 'osteoporosis',
         name: 'OsteoporosisManagement',
         component: () => import('@/views/chronic-disease/osteoporosis/index.vue'),
         meta: {
@@ -167,7 +168,7 @@ export default [
       },
       // 类风湿关节炎
       {
-        path: '/chronic-disease/rheumatoid-arthritis',
+        path: 'rheumatoid-arthritis',
         name: 'RheumatoidArthritisManagement',
         component: () => import('@/views/chronic-disease/rheumatoid-arthritis/index.vue'),
         meta: {
@@ -178,7 +179,7 @@ export default [
       },
       // 甲状腺疾病
       {
-        path: '/chronic-disease/thyroid',
+        path: 'thyroid',
         name: 'ThyroidManagement',
         component: () => import('@/views/chronic-disease/thyroid/index.vue'),
         meta: {
@@ -189,7 +190,7 @@ export default [
       },
       // 慢性肾脏病
       {
-        path: '/chronic-disease/kidney',
+        path: 'kidney',
         name: 'KidneyManagement',
         component: () => import('@/views/chronic-disease/kidney/index.vue'),
         meta: {

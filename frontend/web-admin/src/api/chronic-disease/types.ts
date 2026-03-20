@@ -290,3 +290,258 @@ export interface OperationResult {
   data?: any
   errors?: ValidationError[]
 }
+
+// ==================== CDR 集成相关 (V2) ====================
+
+/** ICD 代码范围 */
+export interface IcdRange {
+  prefix: string
+  codes: string[]
+  description?: string
+}
+
+/** CDR 数据来源类型 */
+export type CdrDataSource = 'diagnosis' | 'lab_report' | 'prescription' | 'exam_report' | 'inpatient'
+
+/** CDR 数据绑定配置 */
+export interface CdrDataBinding {
+  source: CdrDataSource
+  icdRanges?: IcdRange[]
+  labItemCodes?: string[]
+  drugCategories?: string[]
+  examTypes?: string[]
+  isPrimary?: boolean
+}
+
+/** 指标数据来源 */
+export type IndicatorDataSource = 'lab' | 'exam' | 'calculated'
+
+/** 阈值比较操作符 */
+export type ThresholdOperator = '<' | '>' | '<=' | '>=' | '=='
+
+/** 阈值告警级别 */
+export type ThresholdLevel = 'warning' | 'critical'
+
+/** 指标阈值配置 */
+export interface IndicatorThreshold {
+  level: ThresholdLevel
+  operator: ThresholdOperator
+  value: number
+  message: string
+}
+
+/** 指标显示配置 */
+export interface IndicatorDisplay {
+  decimalPlaces: number
+  showTrend: boolean
+  chartType: 'line' | 'bar' | 'gauge' | 'none'
+  unitPosition?: 'suffix' | 'prefix' | 'none'
+}
+
+/** 指标定义 (V2) */
+export interface IndicatorDefinitionV2 {
+  id: string
+  name: string
+  code: string
+  description?: string
+  dataSource: IndicatorDataSource
+  labItemCode?: string
+  unit?: string
+  referenceRange: {
+    min?: number
+    max?: number
+    type: 'normal' | 'critical' | 'target'
+  }
+  thresholds?: IndicatorThreshold[]
+  display: IndicatorDisplay
+}
+
+/** 患者识别规则 */
+export interface PatientIdentificationRules {
+  primaryIcdRanges: string[]
+  labCriteria?: Array<{
+    itemCode: string
+    operator: ThresholdOperator
+    value: number
+    description?: string
+  }>
+  minCriteriaCount: number
+  matchLogic?: 'any' | 'all' | 'custom'
+  exclusionIcdCodes?: string[]
+  visitTypeRestriction?: ('outpatient' | 'inpatient')[]
+}
+
+/** 风险分层规则 */
+export interface RiskStratificationRules {
+  low: string[]
+  medium: string[]
+  high: string[]
+}
+
+/** 专病配置状态 (V2) */
+export type DiseaseConfigStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED'
+
+/** 专病配置 V2 (CDR驱动) */
+export interface ChronicDiseaseConfigV2 {
+  id: string
+  name: string
+  code: string
+  description: string
+  icon: string
+  color: string
+
+  // CDR 集成
+  cdrBindings: CdrDataBinding[]
+  indicators: IndicatorDefinitionV2[]
+  patientIdentification: PatientIdentificationRules
+  riskStratification?: RiskStratificationRules
+
+  // 显示组件
+  components: Array<{
+    id: string
+    componentId: string
+    name: string
+    props: Record<string, any>
+    order: number
+    visible: boolean
+  }>
+
+  // 状态与版本
+  status: DiseaseConfigStatus
+  version: string
+  createdAt: string
+  updatedAt: string
+  createdBy?: string
+  updatedBy?: string
+}
+
+/** 指标值状态 */
+export type IndicatorStatus = 'normal' | 'warning' | 'critical' | 'unknown'
+
+/** 趋势方向 */
+export type TrendDirection = 'up' | 'down' | 'stable' | 'unknown'
+
+/** 单个指标值 */
+export interface IndicatorValue {
+  code: string
+  name: string
+  value: number | string
+  date: string
+  status: IndicatorStatus
+  trend: TrendDirection
+  unit?: string
+  referenceRange?: {
+    min?: number
+    max?: number
+  }
+}
+
+/** 患者专病记录 (从CDR派生) */
+export interface PatientDiseaseRecordV2 {
+  id: string
+  empi: string
+  diseaseId: string
+  diseaseCode: string
+
+  // 患者基本信息
+  patientName: string
+  gender: 'male' | 'female' | 'unknown'
+  birthDate: string
+  phone?: string
+  idCard?: string
+
+  // 专病相关数据
+  diagnosisDate: string
+  latestDiagnosis?: {
+    diagnosisCode: string
+    diagnosisName: string
+    diagnosisDate: string
+    department?: string
+    doctor?: string
+  }
+
+  // 当前指标值
+  currentIndicators: Record<string, IndicatorValue>
+
+  // 风险等级
+  riskLevel: 'low' | 'medium' | 'high'
+
+  // 随访状态
+  followUpStatus?: {
+    lastFollowUpDate?: string
+    nextFollowUpDate?: string
+    complianceRate?: number
+  }
+
+  createdAt: string
+  updatedAt: string
+}
+
+/** 科研汇总视图 */
+export interface ResearchSummaryV2 {
+  diseaseId: string
+  period: {
+    start: string
+    end: string
+  }
+
+  // 人群统计
+  population: {
+    total: number
+    newPatients: number
+    byRiskLevel: Record<'low' | 'medium' | 'high', number>
+    byAgeGroup: Record<string, number>
+    byGender: {
+      male: number
+      female: number
+      unknown: number
+    }
+  }
+
+  // 指标统计
+  indicatorStats: Record<string, {
+    mean: number
+    median: number
+    stdDev: number
+    min: number
+    max: number
+    abnormalRate: number
+  }>
+
+  // 趋势数据
+  trends: {
+    patientCount: Array<{ date: string; count: number }>
+    indicatorAverages: Record<string, Array<{ date: string; value: number }>>
+  }
+}
+
+/** 专病列表项 (V2) */
+export interface DiseaseListItemV2 {
+  id: string
+  name: string
+  code: string
+  icon: string
+  color: string
+  description: string
+  status: DiseaseConfigStatus
+  patientCount: number
+  riskDistribution: Record<'low' | 'medium' | 'high', number>
+  keyIndicators: string[]
+}
+
+/** 仪表盘数据 */
+export interface DiseaseDashboardDataV2 {
+  config: ChronicDiseaseConfigV2
+  statistics: {
+    totalPatients: number
+    newPatientsThisMonth: number
+    highRiskCount: number
+    pendingFollowUp: number
+  }
+  indicatorSummary: Record<string, {
+    average: number
+    abnormalRate: number
+    trend: TrendDirection
+  }>
+  recentTrends: Array<{ date: string; value: number }>
+}

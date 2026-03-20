@@ -1561,8 +1561,8 @@ export default {
     selectExpand: '选择/展开'
   },
   chronicDisease: {
-    title: '慢性病管理',
-    subtitle: '慢性疾病专项管理和健康监测',
+    title: '专病管理',
+    subtitle: '专病专项管理和健康监测',
     stroke: '脑卒中',
     strokeDesc: '脑血管疾病的预防、诊断和管理',
     copd: '慢阻肺',

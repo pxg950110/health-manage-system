@@ -65,96 +65,6 @@ const routes: MenuRoute[] = [
           showInMenu: false
         }
       },
-      // 专病管理 - 父菜单
-      {
-        path: 'special-disease',
-        name: 'SpecialDisease',
-        meta: {
-          title: 'nav.specialDiseaseManagement',
-          icon: 'Stethoscope',
-          showInMenu: true,
-          order: 3.5
-        },
-        children: [
-          // 糖尿病
-          {
-            path: 'diabetes',
-            name: 'DiabetesManagement',
-            component: () => import('@/views/special-disease/index.vue'),
-            props: { diseaseCode: 'DIABETES' },
-            meta: {
-              title: 'nav.diabetesManagement',
-              icon: 'Syringe',
-              showInMenu: true,
-              order: 1
-            }
-          },
-          // 高血压
-          {
-            path: 'hypertension',
-            name: 'HypertensionManagement',
-            component: () => import('@/views/special-disease/index.vue'),
-            props: { diseaseCode: 'HYPERTENSION' },
-            meta: {
-              title: 'nav.hypertensionManagement',
-              icon: 'Heart',
-              showInMenu: true,
-              order: 2
-            }
-          },
-          // 冠心病
-          {
-            path: 'chd',
-            name: 'CHDManagement',
-            component: () => import('@/views/special-disease/index.vue'),
-            props: { diseaseCode: 'CHD' },
-            meta: {
-              title: 'nav.chdManagement',
-              icon: 'HeartFilled',
-              showInMenu: true,
-              order: 3
-            }
-          },
-          // 脑卒中
-          {
-            path: 'stroke',
-            name: 'StrokeManagement',
-            component: () => import('@/views/special-disease/index.vue'),
-            props: { diseaseCode: 'STROKE' },
-            meta: {
-              title: 'nav.strokeManagement',
-              icon: 'Brain',
-              showInMenu: true,
-              order: 4
-            }
-          },
-          // 慢阻肺
-          {
-            path: 'copd',
-            name: 'COPDManagement',
-            component: () => import('@/views/special-disease/index.vue'),
-            props: { diseaseCode: 'COPD' },
-            meta: {
-              title: 'nav.copdManagement',
-              icon: 'Lungs',
-              showInMenu: true,
-              order: 5
-            }
-          },
-          // 专病类型配置
-          {
-            path: 'types',
-            name: 'SpecialDiseaseTypes',
-            component: () => import('@/views/special-disease/types/index.vue'),
-            meta: {
-              title: 'nav.specialDiseaseTypes',
-              icon: 'SetUp',
-              showInMenu: true,
-              order: 6
-            }
-          }
-        ]
-      },
       // 慢性病管理
       ...chronicDiseaseRoutes,
       {
@@ -645,8 +555,11 @@ export function getMenuRoutes() {
     .sort((a, b) => (a.meta?.order || 999) - (b.meta?.order || 999))
 
   return menuRoutes.map(route => {
+    // 处理路径：如果已经是绝对路径，直接使用；否则添加前导斜杠
+    const routePath = route.path.startsWith('/') ? route.path : (route.path === '' ? '/' : `/${route.path}`)
+
     const result: any = {
-      path: route.path === '' ? '/' : `/${route.path}`,
+      path: routePath,
       title: route.meta?.title || '',
       icon: route.meta?.icon || 'Document'
     }
@@ -655,11 +568,24 @@ export function getMenuRoutes() {
       result.children = route.children
         .filter(child => child.meta?.showInMenu !== false)
         .sort((a, b) => (a.meta?.order || 999) - (b.meta?.order || 999))
-        .map(child => ({
-          path: `/${route.path}/${child.path}`,
-          title: child.meta?.title || '',
-          icon: child.meta?.icon || 'Document'
-        }))
+        .map(child => {
+          // 处理子路由路径
+          let childPath: string
+          if (child.path.startsWith('/')) {
+            // 子路由是绝对路径，直接使用
+            childPath = child.path
+          } else {
+            // 子路由是相对路径，拼接父路径
+            const basePath = route.path.startsWith('/') ? route.path : `/${route.path}`
+            childPath = `${basePath}/${child.path}`
+          }
+
+          return {
+            path: childPath,
+            title: child.meta?.title || '',
+            icon: child.meta?.icon || 'Document'
+          }
+        })
     }
 
     return result

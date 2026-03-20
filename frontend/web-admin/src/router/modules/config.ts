@@ -37,6 +37,15 @@ export default [
         }
       },
       {
+        path: '/config/chronic-disease',
+        name: 'ChronicDiseaseConfig',
+        component: () => import('@/views/config/ChronicDiseaseConfig/index.vue'),
+        meta: {
+          title: '专病配置',
+          icon: 'FirstAidKit'
+        }
+      },
+      {
         path: '/config/system',
         name: 'SystemConfig',
         component: () => import('@/views/config/SystemConfig/index.vue'),
