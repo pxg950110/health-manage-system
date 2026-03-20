@@ -5,8 +5,10 @@ import com.health.common.exception.BusinessException;
 import com.health.datacenter.chronicdisease.dto.*;
 import com.health.datacenter.chronicdisease.entity.ChronicDiseaseConfig;
 import com.health.datacenter.chronicdisease.entity.PatientChronicDiseaseRecord;
+import com.health.datacenter.chronicdisease.entity.FollowUpRecord;
 import com.health.datacenter.chronicdisease.repository.ChronicDiseaseConfigRepository;
 import com.health.datacenter.chronicdisease.repository.PatientChronicDiseaseRecordRepository;
+import com.health.datacenter.chronicdisease.repository.FollowUpRecordRepository;
 import com.health.datacenter.chronicdisease.service.PatientChronicDiseaseService;
 import com.health.datacenter.cdr.repository.CdrDiagnosisRepository;
 import com.health.datacenter.cdr.repository.CdrLabReportRepository;
@@ -24,7 +26,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -40,6 +41,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
     private final ChronicDiseaseConfigRepository configRepository;
     private final CdrDiagnosisRepository diagnosisRepository;
     private final CdrLabReportRepository labReportRepository;
+    private final FollowUpRecordRepository followUpRecordRepository;
 
     // ========== 患者识别 ==========
 
@@ -102,12 +104,12 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
             }
         }
 
-        int totalCount = (int) patientRecordRepository.countByDiseaseCode(diseaseCode);
+        long totalCount = patientRecordRepository.countByDiseaseCode(diseaseCode);
 
         log.info("扫描专病患者完成: diseaseCode={}, newCount={}, totalCount={}",
                 diseaseCode, newCount, totalCount);
 
-        return new ScanResultDTO(newCount, totalCount, LocalDateTime.now().toString());
+        return new ScanResultDTO(newCount, (int) totalCount, LocalDateTime.now().toString());
     }
 
     @Override
@@ -154,13 +156,6 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
     @Override
     public PageResult<PatientChronicDiseaseDTO> listPatients(PatientQueryRequest request) {
         Sort sort = Sort.by(Sort.Direction.DESC, "updatedAt");
-        if (request.getSortBy() != null) {
-            sort = Sort.by(
-                    "asc".equalsIgnoreCase(request.getSortOrder()) ? Sort.Direction.ASC : Sort.Direction.DESC,
-                    request.getSortBy()
-            );
-        }
-
         Pageable pageable = PageRequest.of(request.getPage() - 1, request.getPageSize(), sort);
 
         PatientChronicDiseaseRecord.RiskLevel riskLevel = null;
@@ -171,7 +166,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         }
 
         Page<PatientChronicDiseaseRecord> page = patientRecordRepository.searchPatientRecords(
-                request.getDiseaseCode(),
+                request.getDiseaseId(),
                 request.getKeyword(),
                 riskLevel,
                 pageable
@@ -202,16 +197,18 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         PatientChronicDiseaseRecord record = patientRecordRepository.findByEmpiAndDiseaseCode(empi, diseaseCode)
                 .orElseThrow(() -> new BusinessException("患者记录不存在"));
 
-        return PatientSummaryDTO.builder()
-                .empi(record.getEmpi())
-                .patientName(record.getPatientName())
-                .gender(record.getGender())
-                .birthDate(record.getBirthDate())
-                .phone(record.getPhone())
-                .diseaseCode(record.getDiseaseCode())
-                .diagnosisDate(record.getDiagnosisDate())
-                .riskLevel(record.getRiskLevel().name())
-                .build();
+        PatientSummaryDTO summary = new PatientSummaryDTO();
+        summary.setEmpi(record.getEmpi());
+        summary.setPatientName(record.getPatientName());
+        summary.setGender(record.getGender());
+        summary.setBirthDate(record.getBirthDate());
+        summary.setPhone(record.getPhone());
+        summary.setDiseaseCode(record.getDiseaseCode());
+        summary.setDiagnosisDate(record.getDiagnosisDate());
+        summary.setRiskLevel(record.getRiskLevel().name());
+        summary.setFollowUpStatus(record.getFollowUpStatus());
+
+        return summary;
     }
 
     // ========== 指标数据 ==========
@@ -259,13 +256,15 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         return labReports.stream()
                 .flatMap(report -> report.getResults().stream()
                         .filter(r -> indicatorDef.getLabItemCode().equals(r.getItemCode()))
-                        .map(r -> IndicatorHistoryDTO.builder()
-                                .date(report.getReportDate())
-                                .value(r.getResultValue())
-                                .status(determineStatus(r.getResultValue(), indicatorDef))
-                                .unit(r.getResultUnit())
-                                .reportId(String.valueOf(report.getId()))
-                                .build()))
+                        .map(r -> {
+                            IndicatorHistoryDTO dto = new IndicatorHistoryDTO();
+                            dto.setDate(report.getReportDate());
+                            dto.setValue(r.getResultValue());
+                            dto.setStatus(determineStatus(r.getResultValue(), indicatorDef));
+                            dto.setUnit(r.getResultUnit());
+                            dto.setReportId(String.valueOf(report.getId()));
+                            return dto;
+                        }))
                 .limit(limit)
                 .collect(Collectors.toList());
     }
@@ -293,15 +292,21 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
             } catch (NumberFormatException ignored) {}
         }
 
-        return IndicatorTrendDTO.builder()
-                .code(indicatorCode)
-                .trend(trend)
-                .changeRate(changeRate)
-                .data(history.stream()
-                        .map(h -> new TrendDataPoint(h.getDate(),
-                                parseDouble(h.getValue()), h.getStatus()))
-                        .collect(Collectors.toList()))
-                .build();
+        IndicatorTrendDTO dto = new IndicatorTrendDTO();
+        dto.setCode(indicatorCode);
+        dto.setTrend(trend);
+        dto.setChangeRate(changeRate);
+        dto.setData(history.stream()
+                .map(h -> {
+                    TrendPoint point = new TrendPoint();
+                    point.setDate(h.getDate());
+                    point.setValue(parseDouble(h.getValue()));
+                    point.setStatus(h.getStatus());
+                    return point;
+                })
+                .collect(Collectors.toList()));
+
+        return dto;
     }
 
     // ========== 历史数据 ==========
@@ -318,14 +323,16 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
             List<CdrDiagnosis> diagnoses = diagnosisRepository.findByEmpiOrderByDiagnosisDateDesc(empi);
             history.setDiagnoses(diagnoses.stream()
                     .limit(limit)
-                    .map(d -> DiagnosisHistoryItem.builder()
-                            .diagnosisCode(d.getDiagnosisCode())
-                            .diagnosisName(d.getDiagnosisName())
-                            .diagnosisDate(d.getDiagnosisDate())
-                            .department(d.getDeptName())
-                            .doctor(d.getDoctorName())
-                            .visitType(d.getVisitType())
-                            .build())
+                    .map(d -> {
+                        DiagnosisHistoryItem item = new DiagnosisHistoryItem();
+                        item.setDiagnosisCode(d.getDiagnosisCode());
+                        item.setDiagnosisName(d.getDiagnosisName());
+                        item.setDiagnosisDate(d.getDiagnosisDate());
+                        item.setDepartment(d.getDeptName());
+                        item.setDoctor(d.getDoctorName());
+                        item.setVisitType(d.getVisitType());
+                        return item;
+                    })
                     .collect(Collectors.toList()));
         }
 
@@ -333,24 +340,28 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
             List<CdrLabReport> labReports = labReportRepository.findByEmpiOrderByReportDateDesc(empi);
             history.setLabReports(labReports.stream()
                     .limit(limit)
-                    .map(r -> LabHistoryItem.builder()
-                            .reportId(String.valueOf(r.getId()))
-                            .reportNo(r.getReportNo())
-                            .examType(r.getExamType())
-                            .reportDate(r.getReportDate())
-                            .abnormalCount((int) r.getResults().stream().filter(s -> !"N".equals(s.getAbnormalFlag())).count())
-                            .totalCount(r.getResults().size())
-                            .results(r.getResults().stream()
-                                    .map(s -> LabResultItem.builder()
-                                            .itemCode(s.getItemCode())
-                                            .itemName(s.getItemName())
-                                            .resultValue(s.getResultValue())
-                                            .unit(s.getResultUnit())
-                                            .abnormalFlag(s.getAbnormalFlag())
-                                            .referenceRange(s.getReferenceRange())
-                                            .build())
-                                    .collect(Collectors.toList()))
-                            .build())
+                    .map(r -> {
+                        LabHistoryItem item = new LabHistoryItem();
+                        item.setReportId(String.valueOf(r.getId()));
+                        item.setReportNo(r.getReportNo());
+                        item.setExamType(r.getExamType());
+                        item.setReportDate(r.getReportDate());
+                        item.setAbnormalCount((int) r.getResults().stream().filter(s -> !"N".equals(s.getAbnormalFlag())).count());
+                        item.setTotalCount(r.getResults().size());
+                        item.setResults(r.getResults().stream()
+                                .map(s -> {
+                                    LabResultItem result = new LabResultItem();
+                                    result.setItemCode(s.getItemCode());
+                                    result.setItemName(s.getItemName());
+                                    result.setResultValue(s.getResultValue());
+                                    result.setUnit(s.getResultUnit());
+                                    result.setAbnormalFlag(s.getAbnormalFlag());
+                                    result.setReferenceRange(s.getReferenceRange());
+                                    return result;
+                                })
+                                .collect(Collectors.toList()));
+                        return item;
+                    })
                     .collect(Collectors.toList()));
         }
 
@@ -440,17 +451,140 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         List<PatientChronicDiseaseRecord> duePatients = patientRecordRepository.findOverdueFollowUpPatients(diseaseCode, today);
 
         List<PendingFollowUpDTO> dtos = duePatients.stream()
-                .map(r -> PendingFollowUpDTO.builder()
-                        .empi(r.getEmpi())
-                        .patientName(r.getPatientName())
-                        .riskLevel(r.getRiskLevel().name())
-                        .nextFollowUpDate(r.getFollowUpStatus() != null ? r.getFollowUpStatus().getNextFollowUpDate() : null)
-                        .overdue(true)
-                        .phone(r.getPhone())
-                        .build())
+                .map(r -> {
+                    PendingFollowUpDTO dto = new PendingFollowUpDTO();
+                    dto.setEmpi(r.getEmpi());
+                    dto.setPatientName(r.getPatientName());
+                    dto.setRiskLevel(r.getRiskLevel().name());
+                    dto.setNextFollowUpDate(r.getNextFollowUpDate());
+                    dto.setOverdue(true);
+                    dto.setPhone(r.getPhone());
+                    return dto;
+                })
                 .collect(Collectors.toList());
 
         return new PageResult<>(dtos, (long) dtos.size(), page, pageSize);
+    }
+
+    // ========== 随访管理 ==========
+
+    @Override
+    public PageResult<FollowUpRecordDTO> getFollowUps(String empi, String diseaseCode, int page, int pageSize) {
+        Pageable pageable = PageRequest.of(page - 1, pageSize, Sort.by(Sort.Direction.DESC, "followUpDate"));
+        Page<FollowUpRecord> records = followUpRecordRepository.findByEmpiAndDiseaseCode(empi, diseaseCode, pageable);
+
+        List<FollowUpRecordDTO> dtos = records.getContent().stream()
+                .map(this::convertToFollowUpDTO)
+                .collect(Collectors.toList());
+
+        return new PageResult<>(dtos, records.getTotalElements(), page, pageSize);
+    }
+
+    @Override
+    public FollowUpRecordDTO getFollowUpDetail(String empi, String diseaseCode, String followUpId) {
+        FollowUpRecord record = followUpRecordRepository.findByFollowUpId(followUpId)
+                .orElseThrow(() -> new BusinessException("随访记录不存在"));
+
+        if (!record.getEmpi().equals(empi) || !record.getDiseaseCode().equals(diseaseCode)) {
+            throw new BusinessException("随访记录不匹配");
+        }
+
+        return convertToFollowUpDTO(record);
+    }
+
+    @Override
+    @Transactional
+    public FollowUpRecordDTO createFollowUp(String empi, FollowUpCreateRequest request, String operator) {
+        // 验证患者记录存在
+        PatientChronicDiseaseRecord patientRecord = patientRecordRepository
+                .findByEmpiAndDiseaseCode(empi, request.getDiseaseCode())
+                .orElseThrow(() -> new BusinessException("患者记录不存在"));
+
+        FollowUpRecord record = new FollowUpRecord();
+        record.setFollowUpId(generateFollowUpId());
+        record.setEmpi(empi);
+        record.setDiseaseCode(request.getDiseaseCode());
+        record.setFollowUpDate(request.getFollowUpDate());
+        record.setFollowUpType(request.getFollowUpType());
+        record.setStatus(request.getStatus() != null ? request.getStatus() : "completed");
+        record.setFollowUpBy(request.getFollowUpBy());
+        record.setSummary(request.getSummary());
+        record.setChiefComplaint(request.getChiefComplaint());
+        record.setMedicationStatus(request.getMedicationStatus());
+        record.setLifestyleAssessment(request.getLifestyleAssessment());
+        record.setAdverseReactions(request.getAdverseReactions());
+        record.setHealthGuidance(request.getHealthGuidance());
+        record.setNextFollowUpDate(request.getNextFollowUpDate());
+        record.setReminderEnabled(request.getReminderEnabled() != null ? request.getReminderEnabled() : true);
+        record.setCreatedBy(operator);
+        record.setCreatedAt(LocalDateTime.now());
+
+        record = followUpRecordRepository.save(record);
+
+        // 更新患者随访状态
+        updatePatientFollowUpStatus(patientRecord, request.getNextFollowUpDate());
+
+        log.info("创建随访记录: followUpId={}, empi={}, diseaseCode={}",
+                record.getFollowUpId(), empi, request.getDiseaseCode());
+
+        return convertToFollowUpDTO(record);
+    }
+
+    @Override
+    @Transactional
+    public FollowUpRecordDTO updateFollowUp(String empi, String followUpId, FollowUpUpdateRequest request, String operator) {
+        FollowUpRecord record = followUpRecordRepository.findByFollowUpId(followUpId)
+                .orElseThrow(() -> new BusinessException("随访记录不存在"));
+
+        if (!record.getEmpi().equals(empi)) {
+            throw new BusinessException("随访记录不匹配");
+        }
+
+        record.setFollowUpDate(request.getFollowUpDate());
+        record.setFollowUpType(request.getFollowUpType());
+        record.setStatus(request.getStatus());
+        record.setFollowUpBy(request.getFollowUpBy());
+        record.setSummary(request.getSummary());
+        record.setChiefComplaint(request.getChiefComplaint());
+        record.setMedicationStatus(request.getMedicationStatus());
+        record.setLifestyleAssessment(request.getLifestyleAssessment());
+        record.setAdverseReactions(request.getAdverseReactions());
+        record.setHealthGuidance(request.getHealthGuidance());
+        record.setNextFollowUpDate(request.getNextFollowUpDate());
+        record.setReminderEnabled(request.getReminderEnabled());
+        record.setUpdatedBy(operator);
+        record.setUpdatedAt(LocalDateTime.now());
+
+        record = followUpRecordRepository.save(record);
+
+        // 更新患者随访状态
+        if (request.getNextFollowUpDate() != null) {
+            PatientChronicDiseaseRecord patientRecord = patientRecordRepository
+                    .findByEmpiAndDiseaseCode(empi, request.getDiseaseCode())
+                    .orElse(null);
+            if (patientRecord != null) {
+                updatePatientFollowUpStatus(patientRecord, request.getNextFollowUpDate());
+            }
+        }
+
+        log.info("更新随访记录: followUpId={}, empi={}", followUpId, empi);
+
+        return convertToFollowUpDTO(record);
+    }
+
+    @Override
+    @Transactional
+    public void deleteFollowUp(String empi, String diseaseCode, String followUpId) {
+        FollowUpRecord record = followUpRecordRepository.findByFollowUpId(followUpId)
+                .orElseThrow(() -> new BusinessException("随访记录不存在"));
+
+        if (!record.getEmpi().equals(empi) || !record.getDiseaseCode().equals(diseaseCode)) {
+            throw new BusinessException("随访记录不匹配");
+        }
+
+        followUpRecordRepository.delete(record);
+
+        log.info("删除随访记录: followUpId={}, empi={}", followUpId, empi);
     }
 
     // ========== 私有方法 ==========
@@ -497,22 +631,58 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         }
     }
 
+    private void updatePatientFollowUpStatus(PatientChronicDiseaseRecord patientRecord, String nextFollowUpDate) {
+        var followUpStatus = patientRecord.getFollowUpStatus();
+        if (followUpStatus == null) {
+            followUpStatus = new PatientChronicDiseaseRecord.FollowUpStatus();
+        }
+
+        followUpStatus.setLastFollowUpDate(LocalDate.now().toString());
+        followUpStatus.setNextFollowUpDate(nextFollowUpDate);
+        patientRecord.setFollowUpStatus(followUpStatus);
+
+        patientRecordRepository.save(patientRecord);
+    }
+
     private PatientChronicDiseaseDTO convertToDTO(PatientChronicDiseaseRecord record) {
-        return PatientChronicDiseaseDTO.builder()
-                .id(String.valueOf(record.getId()))
-                .recordId(record.getRecordId())
-                .empi(record.getEmpi())
-                .diseaseCode(record.getDiseaseCode())
-                .patientName(record.getPatientName())
-                .gender(record.getGender())
-                .birthDate(record.getBirthDate())
-                .phone(record.getPhone())
-                .diagnosisDate(record.getDiagnosisDate())
-                .riskLevel(record.getRiskLevel().name())
-                .riskScore(record.getRiskScore())
-                .createdAt(record.getCreatedAt())
-                .updatedAt(record.getUpdatedAt())
-                .build();
+        PatientChronicDiseaseDTO dto = new PatientChronicDiseaseDTO();
+        dto.setId(String.valueOf(record.getId()));
+        dto.setEmpi(record.getEmpi());
+        dto.setDiseaseCode(record.getDiseaseCode());
+        dto.setPatientName(record.getPatientName());
+        dto.setGender(record.getGender());
+        dto.setBirthDate(record.getBirthDate());
+        dto.setPhone(record.getPhone());
+        dto.setDiagnosisDate(record.getDiagnosisDate());
+        dto.setRiskLevel(record.getRiskLevel().name());
+        dto.setRiskScore(record.getRiskScore());
+        dto.setFollowUpStatus(record.getFollowUpStatus());
+        dto.setCreatedAt(record.getCreatedAt());
+        dto.setUpdatedAt(record.getUpdatedAt());
+        return dto;
+    }
+
+    private FollowUpRecordDTO convertToFollowUpDTO(FollowUpRecord record) {
+        FollowUpRecordDTO dto = new FollowUpRecordDTO();
+        dto.setId(String.valueOf(record.getId()));
+        dto.setFollowUpId(record.getFollowUpId());
+        dto.setEmpi(record.getEmpi());
+        dto.setDiseaseCode(record.getDiseaseCode());
+        dto.setFollowUpDate(record.getFollowUpDate());
+        dto.setFollowUpType(record.getFollowUpType());
+        dto.setStatus(record.getStatus());
+        dto.setFollowUpBy(record.getFollowUpBy());
+        dto.setSummary(record.getSummary());
+        dto.setChiefComplaint(record.getChiefComplaint());
+        dto.setMedicationStatus(record.getMedicationStatus());
+        dto.setLifestyleAssessment(record.getLifestyleAssessment());
+        dto.setAdverseReactions(record.getAdverseReactions());
+        dto.setHealthGuidance(record.getHealthGuidance());
+        dto.setNextFollowUpDate(record.getNextFollowUpDate());
+        dto.setReminderEnabled(record.getReminderEnabled());
+        dto.setCreatedAt(record.getCreatedAt());
+        dto.setUpdatedAt(record.getUpdatedAt());
+        return dto;
     }
 
     private IndicatorValueDTO extractLabIndicator(List<CdrLabReport> labReports, ChronicDiseaseConfig.IndicatorDefinition def) {
@@ -523,14 +693,14 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
 
             if (result.isPresent()) {
                 var r = result.get();
-                return IndicatorValueDTO.builder()
-                        .code(def.getCode())
-                        .name(def.getName())
-                        .value(r.getResultValue())
-                        .unit(r.getResultUnit())
-                        .date(report.getReportDate())
-                        .status(determineStatus(r.getResultValue(), def))
-                        .build();
+                IndicatorValueDTO dto = new IndicatorValueDTO();
+                dto.setCode(def.getCode());
+                dto.setName(def.getName());
+                dto.setValue(r.getResultValue());
+                dto.setUnit(r.getResultUnit());
+                dto.setDate(report.getReportDate());
+                dto.setStatus(determineStatus(r.getResultValue(), def));
+                return dto;
             }
         }
         return null;
@@ -582,5 +752,9 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
 
     private String generateRecordId() {
         return "PCD" + System.currentTimeMillis() + String.format("%04d", new Random().nextInt(10000));
+    }
+
+    private String generateFollowUpId() {
+        return "FU" + System.currentTimeMillis() + String.format("%04d", new Random().nextInt(10000));
     }
 }

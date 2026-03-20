@@ -146,6 +146,53 @@ export interface PatientSummary {
   }
 }
 
+/** 随访记录 */
+export interface FollowUpRecord {
+  id: string
+  empi: string
+  diseaseCode: string
+  followUpDate: string
+  followUpType: 'routine' | 'phone' | 'home_visit' | 'outpatient'
+  status: 'completed' | 'pending'
+  followUpBy: string
+  summary: string
+  chiefComplaint?: string
+  medicationStatus?: 'regular' | 'irregular' | 'stopped' | 'not_prescribed'
+  lifestyleAssessment?: string[]
+  adverseReactions?: string
+  healthGuidance?: string
+  indicatorValues?: Record<string, {
+    value: number
+    status: 'normal' | 'warning' | 'critical' | 'unknown'
+  }>
+  nextFollowUpDate?: string
+  reminderEnabled?: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+/** 创建/更新随访记录参数 */
+export interface FollowUpFormData {
+  empi: string
+  diseaseCode: string
+  followUpDate: string
+  followUpType: 'routine' | 'phone' | 'home_visit' | 'outpatient'
+  status: 'completed' | 'pending'
+  followUpBy: string
+  summary: string
+  chiefComplaint?: string
+  medicationStatus?: 'regular' | 'irregular' | 'stopped' | 'not_prescribed'
+  lifestyleAssessment?: string[]
+  adverseReactions?: string
+  healthGuidance?: string
+  indicatorValues?: Record<string, {
+    value: number | null
+    status: string
+  }>
+  nextFollowUpDate?: string
+  reminderEnabled?: boolean
+}
+
 // ==================== API 接口 ====================
 
 export const chronicDiseasePatientApi = {
@@ -380,6 +427,68 @@ export const chronicDiseasePatientApi = {
     apiClient.get<Blob>(
       `/api/chronic-disease/${diseaseId}/patients/export`,
       { params, responseType: 'blob' }
+    ),
+
+  // ========== 随访管理 ==========
+
+  /**
+   * 获取患者随访记录列表
+   */
+  getFollowUps: (empi: string, diseaseId: string, params?: PaginationParams) =>
+    apiClient.get<ApiResponse<PaginatedResponse<FollowUpRecord>>>(
+      `/api/chronic-disease-patients/${empi}/follow-ups`,
+      { params: { diseaseId, ...params } }
+    ),
+
+  /**
+   * 获取随访详情
+   */
+  getFollowUpDetail: (empi: string, diseaseId: string, followUpId: string) =>
+    apiClient.get<ApiResponse<FollowUpRecord>>(
+      `/api/chronic-disease-patients/${empi}/follow-ups/${followUpId}`,
+      { params: { diseaseId } }
+    ),
+
+  /**
+   * 创建随访记录
+   */
+  createFollowUp: (empi: string, diseaseId: string, data: FollowUpFormData) =>
+    apiClient.post<ApiResponse<FollowUpRecord>>(
+      `/api/chronic-disease-patients/${empi}/follow-ups`,
+      { ...data, diseaseId }
+    ),
+
+  /**
+   * 更新随访记录
+   */
+  updateFollowUp: (empi: string, diseaseId: string, followUpId: string, data: Partial<FollowUpFormData>) =>
+    apiClient.put<ApiResponse<FollowUpRecord>>(
+      `/api/chronic-disease-patients/${empi}/follow-ups/${followUpId}`,
+      { ...data, diseaseId }
+    ),
+
+  /**
+   * 删除随访记录
+   */
+  deleteFollowUp: (empi: string, diseaseId: string, followUpId: string) =>
+    apiClient.delete<ApiResponse<void>>(
+      `/api/chronic-disease-patients/${empi}/follow-ups/${followUpId}`,
+      { params: { diseaseId } }
+    ),
+
+  /**
+   * 获取当前指标值
+   */
+  getCurrentIndicators: (empi: string, diseaseId: string) =>
+    apiClient.get<ApiResponse<Record<string, {
+      value: number | string
+      date: string
+      status: 'normal' | 'warning' | 'critical' | 'unknown'
+      trend: TrendDirection
+      changeRate?: number
+    }>>>(
+      `/api/chronic-disease-patients/${empi}/indicators/current`,
+      { params: { diseaseId } }
     ),
 }
 

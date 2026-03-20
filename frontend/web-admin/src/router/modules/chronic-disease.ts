@@ -10,18 +10,65 @@ export default [
       order: 3
     },
     children: [
-      // 专病配置列表页
+      // 专病列表页（统一入口）
       {
         path: 'list',
         name: 'ChronicDiseaseList',
         component: () => import('@/views/chronic-disease/list/index.vue'),
         meta: {
-          title: '专病配置管理',
+          title: '专病管理',
           icon: 'List',
           showInMenu: true
         }
       },
-      // 专病配置页（新增/编辑）
+      // 动态专病详情页
+      {
+        path: ':code',
+        name: 'ChronicDiseaseDetail',
+        component: () => import('@/views/chronic-disease/disease/[code]/index.vue'),
+        meta: {
+          title: '专病详情',
+          icon: 'Document',
+          showInMenu: false,
+          hidden: true
+        }
+      },
+      // 动态专病患者列表
+      {
+        path: ':code/patients',
+        name: 'ChronicDiseasePatients',
+        component: () => import('@/views/chronic-disease/disease/[code]/patients.vue'),
+        meta: {
+          title: '患者列表',
+          icon: 'User',
+          showInMenu: false,
+          hidden: true
+        }
+      },
+      // 患者明细页
+      {
+        path: 'patient/:empi',
+        name: 'ChronicDiseasePatientDetail',
+        component: () => import('@/views/chronic-disease/patient/[empi]/index.vue'),
+        meta: {
+          title: '患者详情',
+          icon: 'UserFilled',
+          showInMenu: false,
+          hidden: true
+        }
+      },
+      // 科研汇总页
+      {
+        path: 'research',
+        name: 'ChronicDiseaseResearch',
+        component: () => import('@/views/chronic-disease/research/index.vue'),
+        meta: {
+          title: '科研汇总',
+          icon: 'DataAnalysis',
+          showInMenu: true
+        }
+      },
+      // 专病配置页（新增/编辑）- 保留向后兼容
       {
         path: 'config/:id?',
         name: 'ChronicDiseaseConfig',
@@ -64,7 +111,7 @@ export default [
         meta: {
           title: 'chronicDisease.stroke',
           icon: 'Brain',
-          showInMenu: true
+          showInMenu: false // 改为不在菜单显示，通过统一列表访问
         }
       },
       // 慢阻肺
@@ -75,7 +122,7 @@ export default [
         meta: {
           title: 'chronicDisease.copd',
           icon: 'Lungs',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 高脂血症
@@ -86,7 +133,7 @@ export default [
         meta: {
           title: 'chronicDisease.hyperlipidemia',
           icon: 'Cpu',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 痛风
@@ -97,7 +144,7 @@ export default [
         meta: {
           title: 'chronicDisease.gout',
           icon: 'Warning',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 哮喘
@@ -108,7 +155,7 @@ export default [
         meta: {
           title: 'chronicDisease.asthma',
           icon: 'WindPower',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 慢性支气管炎
@@ -119,7 +166,7 @@ export default [
         meta: {
           title: 'chronicDisease.chronicBronchitis',
           icon: 'Operation',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 肺源性心脏病
@@ -130,7 +177,7 @@ export default [
         meta: {
           title: 'chronicDisease.corPulmonale',
           icon: 'Heart',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 肺栓塞
@@ -141,7 +188,7 @@ export default [
         meta: {
           title: 'chronicDisease.pulmonaryEmbolism',
           icon: 'Promotion',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 慢性乙型肝炎
@@ -152,7 +199,7 @@ export default [
         meta: {
           title: 'chronicDisease.hepatitisB',
           icon: 'Operation',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 骨质疏松症
@@ -163,7 +210,7 @@ export default [
         meta: {
           title: 'chronicDisease.osteoporosis',
           icon: 'Trophy',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 类风湿关节炎
@@ -174,7 +221,7 @@ export default [
         meta: {
           title: 'chronicDisease.rheumatoidArthritis',
           icon: 'Pointer',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 甲状腺疾病
@@ -185,7 +232,7 @@ export default [
         meta: {
           title: 'chronicDisease.thyroid',
           icon: 'Connection',
-          showInMenu: true
+          showInMenu: false
         }
       },
       // 慢性肾脏病
@@ -196,7 +243,7 @@ export default [
         meta: {
           title: 'chronicDisease.kidney',
           icon: 'Filter',
-          showInMenu: true
+          showInMenu: false
         }
       }
     ]

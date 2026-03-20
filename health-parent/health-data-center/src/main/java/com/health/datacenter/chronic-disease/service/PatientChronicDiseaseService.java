@@ -101,6 +101,33 @@ public interface PatientChronicDiseaseService {
      */
     PageResult<PendingFollowUpDTO> getPendingFollowUps(String diseaseCode, int page, int pageSize);
 
+    // ========== 随访管理 ==========
+
+    /**
+     * 获取患者随访记录列表
+     */
+    PageResult<FollowUpRecordDTO> getFollowUps(String empi, String diseaseCode, int page, int pageSize);
+
+    /**
+     * 获取随访详情
+     */
+    FollowUpRecordDTO getFollowUpDetail(String empi, String diseaseCode, String followUpId);
+
+    /**
+     * 创建随访记录
+     */
+    FollowUpRecordDTO createFollowUp(String empi, FollowUpCreateRequest request, String operator);
+
+    /**
+     * 更新随访记录
+     */
+    FollowUpRecordDTO updateFollowUp(String empi, String followUpId, FollowUpUpdateRequest request, String operator);
+
+    /**
+     * 删除随访记录
+     */
+    void deleteFollowUp(String empi, String diseaseCode, String followUpId);
+
     // ========== DTO 定义 ==========
 
     record ScanResultDTO(

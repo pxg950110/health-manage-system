@@ -5,6 +5,7 @@ import com.health.common.dto.PageResult;
 import com.health.common.dto.Result;
 import com.health.datacenter.chronicdisease.dto.*;
 import com.health.datacenter.chronicdisease.entity.PatientChronicDiseaseRecord;
+import com.health.datacenter.chronicdisease.entity.FollowUpRecord;
 import com.health.datacenter.chronicdisease.service.PatientChronicDiseaseService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -85,7 +86,7 @@ public class PatientChronicDiseaseController {
             @Parameter(description = "每页数量") @RequestParam(defaultValue = "20") int pageSize) {
 
         PatientQueryRequest request = new PatientQueryRequest();
-        request.setDiseaseCode(diseaseCode);
+        request.setDiseaseId(diseaseCode);
         request.setKeyword(keyword);
         request.setRiskLevel(riskLevel);
         request.setPage(page);
@@ -134,6 +135,18 @@ public class PatientChronicDiseaseController {
 
         Map<String, IndicatorValueDTO> indicators = patientService.getCurrentIndicators(empi, diseaseCode);
         return Result.success(indicators);
+    }
+
+    /**
+     * 获取当前指标值（别名）
+     */
+    @GetMapping("/{empi}/indicators/current")
+    @Operation(summary = "获取当前指标值", description = "获取患者当前指标值（别名接口）")
+    public Result<Map<String, IndicatorValueDTO>> getCurrentIndicatorsAlias(
+            @Parameter(description = "患者EMPI") @PathVariable String empi,
+            @Parameter(description = "疾病代码") @RequestParam String diseaseCode) {
+
+        return getCurrentIndicators(empi, diseaseCode);
     }
 
     /**
@@ -259,24 +272,98 @@ public class PatientChronicDiseaseController {
         return Result.success(result);
     }
 
+    // ========== 随访管理 ==========
+
+    /**
+     * 获取患者随访记录列表
+     */
+    @GetMapping("/{empi}/follow-ups")
+    @Operation(summary = "获取随访列表", description = "获取患者随访记录列表")
+    public Result<PageResult<FollowUpRecordDTO>> getFollowUps(
+            @Parameter(description = "患者EMPI") @PathVariable String empi,
+            @Parameter(description = "疾病代码") @RequestParam String diseaseCode,
+            @Parameter(description = "页码") @RequestParam(defaultValue = "1") int page,
+            @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int pageSize) {
+
+        PageResult<FollowUpRecordDTO> result = patientService.getFollowUps(empi, diseaseCode, page, pageSize);
+        return Result.success(result);
+    }
+
+    /**
+     * 获取随访详情
+     */
+    @GetMapping("/{empi}/follow-ups/{followUpId}")
+    @Operation(summary = "获取随访详情", description = "获取单条随访记录详情")
+    public Result<FollowUpRecordDTO> getFollowUpDetail(
+            @Parameter(description = "患者EMPI") @PathVariable String empi,
+            @Parameter(description = "随访ID") @PathVariable String followUpId,
+            @Parameter(description = "疾病代码") @RequestParam String diseaseCode) {
+
+        FollowUpRecordDTO detail = patientService.getFollowUpDetail(empi, diseaseCode, followUpId);
+        return Result.success(detail);
+    }
+
+    /**
+     * 创建随访记录
+     */
+    @PostMapping("/{empi}/follow-ups")
+    @Operation(summary = "创建随访", description = "创建新的随访记录")
+    public Result<FollowUpRecordDTO> createFollowUp(
+            @Parameter(description = "患者EMPI") @PathVariable String empi,
+            @Valid @RequestBody FollowUpCreateRequest request) {
+
+        String operator = UserContext.getCurrentUserId();
+        FollowUpRecordDTO record = patientService.createFollowUp(empi, request, operator);
+        return Result.success("随访记录创建成功", record);
+    }
+
+    /**
+     * 更新随访记录
+     */
+    @PutMapping("/{empi}/follow-ups/{followUpId}")
+    @Operation(summary = "更新随访", description = "更新随访记录")
+    public Result<FollowUpRecordDTO> updateFollowUp(
+            @Parameter(description = "患者EMPI") @PathVariable String empi,
+            @Parameter(description = "随访ID") @PathVariable String followUpId,
+            @Valid @RequestBody FollowUpUpdateRequest request) {
+
+        String operator = UserContext.getCurrentUserId();
+        FollowUpRecordDTO record = patientService.updateFollowUp(empi, followUpId, request, operator);
+        return Result.success("随访记录更新成功", record);
+    }
+
+    /**
+     * 删除随访记录
+     */
+    @DeleteMapping("/{empi}/follow-ups/{followUpId}")
+    @Operation(summary = "删除随访", description = "删除随访记录")
+    public Result<Void> deleteFollowUp(
+            @Parameter(description = "患者EMPI") @PathVariable String empi,
+            @Parameter(description = "随访ID") @PathVariable String followUpId,
+            @Parameter(description = "疾病代码") @RequestParam String diseaseCode) {
+
+        patientService.deleteFollowUp(empi, diseaseCode, followUpId);
+        return Result.success("随访记录删除成功");
+    }
+
     // ========== 私有方法 ==========
 
     private PatientChronicDiseaseDTO convertToDTO(PatientChronicDiseaseRecord record) {
-        return PatientChronicDiseaseDTO.builder()
-                .id(String.valueOf(record.getId()))
-                .recordId(record.getRecordId())
-                .empi(record.getEmpi())
-                .diseaseCode(record.getDiseaseCode())
-                .patientName(record.getPatientName())
-                .gender(record.getGender())
-                .birthDate(record.getBirthDate())
-                .phone(record.getPhone())
-                .diagnosisDate(record.getDiagnosisDate())
-                .riskLevel(record.getRiskLevel().name())
-                .riskScore(record.getRiskScore())
-                .createdAt(record.getCreatedAt())
-                .updatedAt(record.getUpdatedAt())
-                .build();
+        PatientChronicDiseaseDTO dto = new PatientChronicDiseaseDTO();
+        dto.setId(String.valueOf(record.getId()));
+        dto.setEmpi(record.getEmpi());
+        dto.setDiseaseCode(record.getDiseaseCode());
+        dto.setPatientName(record.getPatientName());
+        dto.setGender(record.getGender());
+        dto.setBirthDate(record.getBirthDate());
+        dto.setPhone(record.getPhone());
+        dto.setDiagnosisDate(record.getDiagnosisDate());
+        dto.setRiskLevel(record.getRiskLevel().name());
+        dto.setRiskScore(record.getRiskScore());
+        dto.setFollowUpStatus(record.getFollowUpStatus());
+        dto.setCreatedAt(record.getCreatedAt());
+        dto.setUpdatedAt(record.getUpdatedAt());
+        return dto;
     }
 
     // ========== 请求DTO ==========
