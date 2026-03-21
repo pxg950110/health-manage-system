@@ -194,7 +194,8 @@
       "Bash(rm -rf /e/appData/health-manager-system/health-parent/health-web-admin && cp -r /e/appData/health-manager-system/health-web-admin /e/appData/health-manager-system/health-parent/)",
       "Bash(mv /e/appData/health-manager-system/test-results/*.md /e/appData/health-manager-system/tests/reports/ 2>/dev/null; mv /e/appData/health-manager-system/test-results/*.log /e/appData/health-manager-system/tests/reports/ 2>/dev/null; mv /e/appData/health-manager-system/test-results/*.sh /e/appData/health-manager-system/tests/ 2>/dev/null; mv /e/appData/health-manager-system/test-results/*.json /e/appData/health-manager-system/tests/reports/ 2>/dev/null)",
       "mcp__chrome-devtools__new_page",
-      "mcp__chrome-devtools__type_text"
+      "mcp__chrome-devtools__type_text",
+      "Bash(cd E:/appData/health-manager-system/frontend/web-admin && npm run test:unit 2>&1)"
     ]
   }
 }

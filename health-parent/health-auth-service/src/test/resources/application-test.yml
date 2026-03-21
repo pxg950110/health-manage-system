@@ -1,0 +1,63 @@
+server:
+  port: 0  # 随机端口
+
+spring:
+  application:
+    name: health-auth-service-test
+
+  # 禁用 Nacos
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+      config:
+        enabled: false
+    openfeign:
+      enabled: false
+
+  # 使用 H2 内存数据库
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: false
+
+  # JPA 配置
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        format_sql: true
+
+  # 禁用 Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# JWT配置
+jwt:
+  secret: test-secret-key-for-unit-testing-only
+  expiration: 3600000
+  refresh-expiration: 7200000
+
+# 日志配置
+logging:
+  level:
+    root: WARN
+    com.health.auth: DEBUG
+    org.springframework.test: WARN
+
+# OpenAPI配置
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

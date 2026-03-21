@@ -30,7 +30,7 @@ describe('Patient API - 完整测试', () => {
 
       const result = await patientApi.getList({ page: 1, size: 10 })
 
-      expect(request.get).toHaveBeenCalledWith('/patients', {
+      expect(request.get).toHaveBeenCalledWith('/management/patients/search', {
         params: { page: 1, size: 10 }
       })
       expect(result).toEqual(mockData)
@@ -52,7 +52,7 @@ describe('Patient API - 完整测试', () => {
         name: '张三' 
       })
 
-      expect(request.get).toHaveBeenCalledWith('/patients', {
+      expect(request.get).toHaveBeenCalledWith('/management/patients/search', {
         params: { page: 1, size: 10, name: '张三' }
       })
       expect(result.data).toHaveLength(1)
@@ -94,7 +94,7 @@ describe('Patient API - 完整测试', () => {
         endDate: '2024-12-31'
       })
 
-      expect(request.get).toHaveBeenCalledWith('/patients', {
+      expect(request.get).toHaveBeenCalledWith('/management/patients/search', {
         params: expect.objectContaining({
           name: '张三',
           phone: '13800138000',
@@ -116,7 +116,7 @@ describe('Patient API - 完整测试', () => {
 
       const result = await patientApi.getById('1')
 
-      expect(request.get).toHaveBeenCalledWith('/patients/1')
+      expect(request.get).toHaveBeenCalledWith('/management/patients/1')
       expect(result).toEqual(mockPatient)
     })
 
@@ -126,7 +126,7 @@ describe('Patient API - 完整测试', () => {
 
       const result = await patientApi.getById('999')
 
-      expect(request.get).toHaveBeenCalledWith('/patients/999')
+      expect(request.get).toHaveBeenCalledWith('/management/patients/999')
       expect(result.id).toBe('999')
     })
   })
@@ -143,7 +143,7 @@ describe('Patient API - 完整测试', () => {
 
       const result = await patientApi.create(newPatient)
 
-      expect(request.post).toHaveBeenCalledWith('/patients', newPatient)
+      expect(request.post).toHaveBeenCalledWith('/management/patients', newPatient)
       expect(result).toEqual(mockResult)
     })
 
@@ -165,7 +165,7 @@ describe('Patient API - 完整测试', () => {
 
       const result = await patientApi.create(newPatient)
 
-      expect(request.post).toHaveBeenCalledWith('/patients', newPatient)
+      expect(request.post).toHaveBeenCalledWith('/management/patients', newPatient)
       expect(result.name).toBe('王五')
     })
   })
@@ -183,7 +183,7 @@ describe('Patient API - 完整测试', () => {
 
       const result = await patientApi.update('1', updateData)
 
-      expect(request.put).toHaveBeenCalledWith('/patients/1', updateData)
+      expect(request.put).toHaveBeenCalledWith('/management/patients/1', updateData)
       expect(result).toEqual(mockResult)
     })
 
@@ -194,7 +194,7 @@ describe('Patient API - 完整测试', () => {
 
       await patientApi.update('1', updateData)
 
-      expect(request.put).toHaveBeenCalledWith('/patients/1', updateData)
+      expect(request.put).toHaveBeenCalledWith('/management/patients/1', updateData)
     })
   })
 
@@ -204,7 +204,7 @@ describe('Patient API - 完整测试', () => {
 
       await patientApi.delete('1')
 
-      expect(request.delete).toHaveBeenCalledWith('/patients/1')
+      expect(request.delete).toHaveBeenCalledWith('/management/patients/1')
     })
 
     it('应该处理删除成功', async () => {
@@ -223,7 +223,7 @@ describe('Patient API - 完整测试', () => {
 
       await patientApi.batchDelete(ids)
 
-      expect(request.post).toHaveBeenCalledWith('/patients/batch-delete', { ids })
+      expect(request.post).toHaveBeenCalledWith('/management/patients/batch-delete', { ids })
     })
 
     it('应该支持单个ID', async () => {
@@ -232,7 +232,7 @@ describe('Patient API - 完整测试', () => {
 
       await patientApi.batchDelete(ids)
 
-      expect(request.post).toHaveBeenCalledWith('/patients/batch-delete', { ids: ['1'] })
+      expect(request.post).toHaveBeenCalledWith('/management/patients/batch-delete', { ids: ['1'] })
     })
   })
 
@@ -243,7 +243,7 @@ describe('Patient API - 完整测试', () => {
 
       const result = await patientApi.export({ page: 1, size: 100 })
 
-      expect(request.get).toHaveBeenCalledWith('/patients/export', {
+      expect(request.get).toHaveBeenCalledWith('/management/patients/export', {
         params: { page: 1, size: 100 },
         responseType: 'blob'
       })
@@ -259,7 +259,7 @@ describe('Patient API - 完整测试', () => {
       await patientApi.import(file)
 
       expect(request.post).toHaveBeenCalledWith(
-        '/patients/import',
+        '/management/patients/import',
         expect.any(FormData),
         { headers: { 'Content-Type': 'multipart/form-data' } }
       )

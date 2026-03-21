@@ -555,3 +555,55 @@ public class PendingFollowUpDTO {
     private Integer overdueDays;
     private String phone;
 }
+
+/**
+ * 指标值 DTO
+ */
+@Data
+public class IndicatorValueDTO {
+    private String code;
+    private String name;
+    private Object value;
+    private String date;
+    private String status;
+    private String trend;
+    private String unit;
+    private Double referenceMin;
+    private Double referenceMax;
+}
+
+/**
+ * 指标趋势 DTO
+ */
+@Data
+public class IndicatorTrendDTO {
+    private String code;
+    private String name;
+    private String unit;
+    private List<TrendPoint> data;
+    private String trend;
+    private Double changeRate;
+    private Double referenceMin;
+    private Double referenceMax;
+}
+
+@Data
+public class TrendPoint {
+    private String date;
+    private Double value;
+    private String status;
+}
+
+/**
+ * 待随访患者 DTO
+ */
+@Data
+public class PendingFollowUpDTO {
+    private String empi;
+    private String patientName;
+    private String riskLevel;
+    private String nextFollowUpDate;
+    private Boolean overdue;
+    private Integer overdueDays;
+    private String phone;
+}

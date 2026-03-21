@@ -55,6 +55,13 @@
             <artifactId>postgresql</artifactId>
         </dependency>
 
+        <!-- H2 Database for Testing -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Druid Connection Pool -->
         <dependency>
             <groupId>com.alibaba</groupId>
@@ -120,11 +127,12 @@
                 <version>3.0.0</version>
                 <configuration>
                     <argLine>
-                        @{argLine}
+                        -Xmx512m
                         -Djdk.attach.allowAttachSelf=true
                         --add-opens=java.base/java.lang=ALL-UNNAMED
                         --add-opens=java.base/java.util=ALL-UNNAMED
                     </argLine>
+                    <forkCount>0</forkCount>
                 </configuration>
             </plugin>
             <!-- JaCoCo Maven Plugin for Code Coverage -->

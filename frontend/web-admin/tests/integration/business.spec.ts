@@ -69,7 +69,7 @@ describe('复杂业务场景集成测试', () => {
       vi.mocked(request.delete).mockResolvedValueOnce(undefined)
       
       await patientApi.delete('2')
-      expect(request.delete).toHaveBeenCalledWith('/patients/2')
+      expect(request.delete).toHaveBeenCalledWith('/management/patients/2')
     })
 
     it('应该正确处理并发请求', async () => {
