@@ -54,6 +54,13 @@ public class Result<T> {
     }
 
     /**
+     * 成功响应（仅消息，无数据）
+     */
+    public static <T> Result<T> success(String message) {
+        return new Result<>(200, message, null, System.currentTimeMillis());
+    }
+
+    /**
      * 失败响应
      */
     public static <T> Result<T> error(String message) {

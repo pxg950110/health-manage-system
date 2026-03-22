@@ -30,6 +30,13 @@ public class UserContext {
     }
 
     /**
+     * 获取当前用户ID (别名方法)
+     */
+    public static Long getCurrentUserId() {
+        return getUserId();
+    }
+
+    /**
      * 获取当前用户名
      */
     public static String getUsername() {

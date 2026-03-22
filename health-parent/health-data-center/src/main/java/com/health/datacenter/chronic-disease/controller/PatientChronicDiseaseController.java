@@ -226,7 +226,7 @@ public class PatientChronicDiseaseController {
             @Parameter(description = "患者EMPI") @PathVariable String empi,
             @RequestBody RiskLevelUpdateRequest request) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         patientService.updateRiskLevel(empi, request.getDiseaseCode(), request.getRiskLevel(), request.getReason());
         return Result.success("风险等级更新成功");
     }
@@ -312,7 +312,7 @@ public class PatientChronicDiseaseController {
             @Parameter(description = "患者EMPI") @PathVariable String empi,
             @Valid @RequestBody FollowUpCreateRequest request) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         FollowUpRecordDTO record = patientService.createFollowUp(empi, request, operator);
         return Result.success("随访记录创建成功", record);
     }
@@ -327,7 +327,7 @@ public class PatientChronicDiseaseController {
             @Parameter(description = "随访ID") @PathVariable String followUpId,
             @Valid @RequestBody FollowUpUpdateRequest request) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         FollowUpRecordDTO record = patientService.updateFollowUp(empi, followUpId, request, operator);
         return Result.success("随访记录更新成功", record);
     }

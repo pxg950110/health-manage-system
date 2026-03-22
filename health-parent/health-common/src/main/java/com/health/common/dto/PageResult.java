@@ -55,6 +55,20 @@ public class PageResult<T> {
     }
 
     /**
+     * 便捷构造函数
+     */
+    public PageResult(List<T> records, Long total, Integer page, Integer size) {
+        this.page = page;
+        this.size = size;
+        this.total = total;
+        this.records = records;
+        int totalPages = size > 0 ? (int) Math.ceil((double) total / size) : 0;
+        this.totalPages = totalPages;
+        this.hasNext = page < totalPages;
+        this.hasPrevious = page > 1;
+    }
+
+    /**
      * 构建分页结果
      */
     public static <T> PageResult<T> of(Integer page, Integer size, Long total, List<T> records) {

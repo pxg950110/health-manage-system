@@ -88,7 +88,7 @@ public class ChronicDiseaseConfigController {
     public Result<ChronicDiseaseConfigDTO> createConfig(
             @Valid @RequestBody CreateChronicDiseaseConfigRequest request) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         ChronicDiseaseConfigDTO config = configService.createConfig(request, operator);
         return Result.success("专病配置创建成功", config);
     }
@@ -102,7 +102,7 @@ public class ChronicDiseaseConfigController {
             @Parameter(description = "配置ID") @PathVariable String id,
             @Valid @RequestBody UpdateChronicDiseaseConfigRequest request) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         ChronicDiseaseConfigDTO config = configService.updateConfig(id, request, operator);
         return Result.success("专病配置更新成功", config);
     }
@@ -127,7 +127,7 @@ public class ChronicDiseaseConfigController {
     public Result<ChronicDiseaseConfigDTO> publishConfig(
             @Parameter(description = "配置ID") @PathVariable String id) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         ChronicDiseaseConfigDTO config = configService.publishConfig(id, operator);
         return Result.success("专病配置发布成功", config);
     }
@@ -140,7 +140,7 @@ public class ChronicDiseaseConfigController {
     public Result<ChronicDiseaseConfigDTO> archiveConfig(
             @Parameter(description = "配置ID") @PathVariable String id) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         ChronicDiseaseConfigDTO config = configService.archiveConfig(id, operator);
         return Result.success("专病配置归档成功", config);
     }
@@ -154,7 +154,7 @@ public class ChronicDiseaseConfigController {
             @Parameter(description = "配置ID") @PathVariable String id,
             @Parameter(description = "新名称") @RequestParam(required = false) String newName) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         ChronicDiseaseConfigDTO config = configService.duplicateConfig(id, newName, operator);
         return Result.success("专病配置复制成功", config);
     }
@@ -224,7 +224,7 @@ public class ChronicDiseaseConfigController {
             @Parameter(description = "配置ID") @PathVariable String id,
             @Parameter(description = "目标版本") @RequestParam String version) {
 
-        String operator = UserContext.getCurrentUserId();
+        String operator = String.valueOf(UserContext.getCurrentUserId());
         ChronicDiseaseConfigDTO config = configService.rollback(id, version, operator);
         return Result.success("版本回滚成功", config);
     }
