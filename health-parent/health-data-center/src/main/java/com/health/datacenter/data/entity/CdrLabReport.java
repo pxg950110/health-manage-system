@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * CDR检验报告表
@@ -52,6 +54,9 @@ public class CdrLabReport {
 
     @Column(name = "review_time")
     private LocalDateTime reviewTime;
+
+    @Transient
+    private List<CdrLabResult> results = new ArrayList<>();
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

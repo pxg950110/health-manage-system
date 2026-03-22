@@ -26,6 +26,11 @@ public interface CdrLabReportRepository extends JpaRepository<CdrLabReport, Long
     List<CdrLabReport> findByPatientIdOrderByReportDateDesc(String patientId);
 
     /**
+     * 根据EMPI按报告日期降序查询
+     */
+    List<CdrLabReport> findByEmpiOrderByReportDateDesc(String empi);
+
+    /**
      * 根据申请ID查询
      */
     List<CdrLabReport> findByOrderId(String orderId);

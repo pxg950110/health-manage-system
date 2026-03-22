@@ -10,10 +10,10 @@ import com.health.datacenter.chronicdisease.repository.ChronicDiseaseConfigRepos
 import com.health.datacenter.chronicdisease.repository.PatientChronicDiseaseRecordRepository;
 import com.health.datacenter.chronicdisease.repository.FollowUpRecordRepository;
 import com.health.datacenter.chronicdisease.service.PatientChronicDiseaseService;
-import com.health.datacenter.cdr.repository.CdrDiagnosisRepository;
-import com.health.datacenter.cdr.repository.CdrLabReportRepository;
-import com.health.datacenter.cdr.entity.CdrDiagnosis;
-import com.health.datacenter.cdr.entity.CdrLabReport;
+import com.health.datacenter.data.repository.CdrDiagnosisRepository;
+import com.health.datacenter.data.repository.CdrLabReportRepository;
+import com.health.datacenter.data.entity.CdrDiagnosis;
+import com.health.datacenter.data.entity.CdrLabReport;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -176,7 +176,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
 
-        return new PageResult<>(dtos, page.getTotalElements(), request.getPage(), request.getPageSize());
+        return new PageResult<>(dtos, Long.valueOf(page.getTotalElements()), request.getPage(), request.getPageSize());
     }
 
     @Override
@@ -258,7 +258,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
                         .filter(r -> indicatorDef.getLabItemCode().equals(r.getItemCode()))
                         .map(r -> {
                             IndicatorHistoryDTO dto = new IndicatorHistoryDTO();
-                            dto.setDate(report.getReportDate());
+                            dto.setDate(report.getReportDate() != null ? report.getReportDate().toString() : null);
                             dto.setValue(r.getResultValue());
                             dto.setStatus(determineStatus(r.getResultValue(), indicatorDef));
                             dto.setUnit(r.getResultUnit());
@@ -327,7 +327,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
                         DiagnosisHistoryItem item = new DiagnosisHistoryItem();
                         item.setDiagnosisCode(d.getDiagnosisCode());
                         item.setDiagnosisName(d.getDiagnosisName());
-                        item.setDiagnosisDate(d.getDiagnosisDate());
+                        item.setDiagnosisDate(d.getDiagnosisDate() != null ? d.getDiagnosisDate().toString() : null);
                         item.setDepartment(d.getDeptName());
                         item.setDoctor(d.getDoctorName());
                         item.setVisitType(d.getVisitType());
@@ -345,7 +345,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
                         item.setReportId(String.valueOf(r.getId()));
                         item.setReportNo(r.getReportNo());
                         item.setExamType(r.getExamType());
-                        item.setReportDate(r.getReportDate());
+                        item.setReportDate(r.getReportDate() != null ? r.getReportDate().toString() : null);
                         item.setAbnormalCount((int) r.getResults().stream().filter(s -> !"N".equals(s.getAbnormalFlag())).count());
                         item.setTotalCount(r.getResults().size());
                         item.setResults(r.getResults().stream()
@@ -463,7 +463,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
                 })
                 .collect(Collectors.toList());
 
-        return new PageResult<>(dtos, (long) dtos.size(), page, pageSize);
+        return new PageResult<>(dtos, Long.valueOf(dtos.size()), page, pageSize);
     }
 
     // ========== 随访管理 ==========
@@ -477,7 +477,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
                 .map(this::convertToFollowUpDTO)
                 .collect(Collectors.toList());
 
-        return new PageResult<>(dtos, records.getTotalElements(), page, pageSize);
+        return new PageResult<>(dtos, Long.valueOf(records.getTotalElements()), page, pageSize);
     }
 
     @Override
@@ -595,7 +595,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         record.setEmpi(empi);
         record.setDiseaseCode(diseaseCode);
         record.setPatientName(diagnosis.getPatientName());
-        record.setDiagnosisDate(diagnosis.getDiagnosisDate());
+        record.setDiagnosisDate(diagnosis.getDiagnosisDate() != null ? diagnosis.getDiagnosisDate().toString() : null);
         record.setRiskLevel(PatientChronicDiseaseRecord.RiskLevel.LOW);
         record.setStatus(PatientChronicDiseaseRecord.RecordStatus.ACTIVE);
         record.setCreatedAt(LocalDateTime.now());
@@ -698,7 +698,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
                 dto.setName(def.getName());
                 dto.setValue(r.getResultValue());
                 dto.setUnit(r.getResultUnit());
-                dto.setDate(report.getReportDate());
+                dto.setDate(report.getReportDate() != null ? report.getReportDate().toString() : null);
                 dto.setStatus(determineStatus(r.getResultValue(), def));
                 return dto;
             }

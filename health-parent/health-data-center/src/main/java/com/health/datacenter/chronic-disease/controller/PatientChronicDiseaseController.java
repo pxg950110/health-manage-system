@@ -228,7 +228,7 @@ public class PatientChronicDiseaseController {
 
         String operator = String.valueOf(UserContext.getCurrentUserId());
         patientService.updateRiskLevel(empi, request.getDiseaseCode(), request.getRiskLevel(), request.getReason());
-        return Result.success("风险等级更新成功");
+        return Result.success("风险等级更新成功", null);
     }
 
     /**
@@ -343,7 +343,7 @@ public class PatientChronicDiseaseController {
             @Parameter(description = "疾病代码") @RequestParam String diseaseCode) {
 
         patientService.deleteFollowUp(empi, diseaseCode, followUpId);
-        return Result.success("随访记录删除成功");
+        return Result.success("随访记录删除成功", null);
     }
 
     // ========== 私有方法 ==========

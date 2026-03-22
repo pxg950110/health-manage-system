@@ -197,7 +197,9 @@
       "mcp__chrome-devtools__type_text",
       "Bash(cd E:/appData/health-manager-system/frontend/web-admin && npm run test:unit 2>&1)",
       "Bash(rm \"E:/appData/health-manager-system/health-parent/health-data-center/src/main/java/com/health/datacenter/chronic-disease/dto/FollowUpStatusDTO.java\" 2>/dev/null; cd \"E:/appData/health-manager-system/health-parent\" && mvn compile -pl health-common,health-data-center -am 2>&1 | grep -c \"ERROR\")",
-      "Bash(rm -rf \"E:/appData/health-manager-system/health-parent/health-data-center/target\" && cd \"E:/appData/health-manager-system/health-parent\" && mvn package -DskipTests -pl health-data-center -am 2>&1 | tail -20)"
+      "Bash(rm -rf \"E:/appData/health-manager-system/health-parent/health-data-center/target\" && cd \"E:/appData/health-manager-system/health-parent\" && mvn package -DskipTests -pl health-data-center -am 2>&1 | tail -20)",
+      "Bash(rm -rf \"E:/appData/health-manager-system/health-parent/health-data-center/target\" && cd \"E:/appData/health-manager-system/health-parent\" && mvn clean compile -pl health-data-center -am 2>&1 | tail -30)",
+      "Bash(rm -rf \"E:/appData/health-manager-system/health-parent/health-data-center/target\" && cd \"E:/appData/health-manager-system/health-parent\" && mvn clean compile -pl health-data-center -am 2>&1 | grep -E \"ERROR|SUCCESS|BUILD\")"
     ]
   }
 }

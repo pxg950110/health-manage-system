@@ -46,6 +46,11 @@ public interface CdrDiagnosisRepository extends JpaRepository<CdrDiagnosis, Long
     List<CdrDiagnosis> findByDiagnosisCodeStartingWith(String prefix);
 
     /**
+     * 根据EMPI按诊断日期降序查询
+     */
+    List<CdrDiagnosis> findByEmpiOrderByDiagnosisDateDesc(String empi);
+
+    /**
      * 根据诊断类型查询
      */
     List<CdrDiagnosis> findByDiagnosisType(String diagnosisType);

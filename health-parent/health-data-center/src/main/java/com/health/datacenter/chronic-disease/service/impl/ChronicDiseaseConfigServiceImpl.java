@@ -52,7 +52,7 @@ public class ChronicDiseaseConfigServiceImpl implements ChronicDiseaseConfigServ
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
 
-        return new PageResult<>(dtos, configPage.getTotalElements(), page, pageSize);
+        return new PageResult<>(dtos, Long.valueOf(configPage.getTotalElements()), page, pageSize);
     }
 
     @Override

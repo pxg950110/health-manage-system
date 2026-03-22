@@ -29,6 +29,12 @@ public class CdrDiagnosis {
     @Column(name = "patient_id", nullable = false, length = 50)
     private String patientId;
 
+    @Column(name = "empi", length = 50)
+    private String empi;
+
+    @Column(name = "patient_name", length = 100)
+    private String patientName;
+
     @Column(name = "visit_id", length = 50)
     private String visitId;
 
@@ -53,6 +59,9 @@ public class CdrDiagnosis {
     @Column(name = "doctor_name", length = 100)
     private String doctorName;
 
+    @Column(name = "dept_name", length = 100)
+    private String deptName;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -63,6 +72,9 @@ public class CdrDiagnosis {
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
+        if (empi == null) {
+            empi = patientId;
+        }
     }
 
     @PreUpdate

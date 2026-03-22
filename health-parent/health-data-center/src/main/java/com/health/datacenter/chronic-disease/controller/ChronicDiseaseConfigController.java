@@ -116,7 +116,7 @@ public class ChronicDiseaseConfigController {
             @Parameter(description = "配置ID") @PathVariable String id) {
 
         configService.deleteConfig(id);
-        return Result.success("专病配置删除成功");
+        return Result.success("专病配置删除成功", null);
     }
 
     /**
