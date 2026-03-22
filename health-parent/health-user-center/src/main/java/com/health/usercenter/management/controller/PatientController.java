@@ -7,7 +7,11 @@ import com.health.usercenter.management.dto.AISearchResult;
 import com.health.usercenter.management.dto.ChatSession;
 import com.health.usercenter.management.dto.CreatePatientRequest;
 import com.health.usercenter.management.dto.PatientDTO;
+import com.health.usercenter.management.dto.import.PatientImportProgressDTO;
+import com.health.usercenter.management.dto.import.PatientImportRequest;
 import com.health.usercenter.management.service.PatientService;
+import com.health.usercenter.management.service.import.PatientImportService;
+import org.springframework.web.multipart.MultipartFile;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -25,10 +29,15 @@ import java.util.Map;
 @Tag(name = "患者管理", description = "患者信息管理接口")
 @RestController
 @RequestMapping("/management/patients")
-@RequiredArgsConstructor
 public class PatientController {
 
     private final PatientService patientService;
+    private final PatientImportService patientImportService;
+
+    public PatientController(PatientService patientService, PatientImportService patientImportService) {
+        this.patientService = patientService;
+        this.patientImportService = patientImportService;
+    }
 
     @Operation(summary = "创建患者", description = "创建新的患者档案")
     @PostMapping
@@ -240,6 +249,54 @@ public class PatientController {
             @Parameter(description = "会话ID") @PathVariable String sessionId) {
         ChatSession session = patientService.resetChatSession(sessionId);
         return Result.success(session);
+    }
+
+
+    // ==================== 批量导入相关接口 ====================
+
+    private final PatientImportService patientImportService;
+
+    @Operation(summary = "批量导入患者", description = "从Excel或CSV文件批量导入患者数据")
+    @PostMapping("/import")
+    public Result<String> importPatients(
+            @Parameter(description = "上传文件") @RequestParam("file") MultipartFile file,
+            @Parameter(description = "导入请求") @RequestParam(required = false) PatientImportRequest request) {
+        String taskId = patientImportService.importAsync(file, request);
+        return Result.success(taskId);
+    }
+
+    @Operation(summary = "获取导入进度", description = "根据任务ID获取批量导入的进度")
+    @GetMapping("/import/progress/{taskId}")
+    public Result<PatientImportProgressDTO> getImportProgress(
+            @Parameter(description = "任务ID") @PathVariable String taskId) {
+        PatientImportProgressDTO progress = patientImportService.getImportProgress(taskId);
+        return Result.success(progress);
+    }
+
+    @Operation(summary = "下载导入模板", description = "下载患者导入Excel模板")
+    @GetMapping("/import/template")
+    public Result<String> getImportTemplate() {
+        String templateUrl = patientImportService.getImportTemplateUrl();
+        return Result.success(templateUrl);
+    }
+
+    @Operation(summary = "仅验证不上传", description = "验证Excel/CSV文件数据但不实际导入")
+    @PostMapping("/import/validate")
+    public Result<PatientImportProgressDTO> validateOnly(
+            @Parameter(description = "上传文件") @RequestParam("file") MultipartFile file,
+            @Parameter(description = "导入请求") @RequestParam(required = false) PatientImportRequest request) {
+        PatientImportProgressDTO result = patientImportService.validateOnly(file, request);
+        return Result.success(result);
+    }
+
+    @Operation(summary = "获取导入历史", description = "获取历史批量导入记录")
+    @GetMapping("/import/history")
+    public PageResult<PatientImportProgressDTO> getImportHistory(
+            @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size) {
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
+        java.util.List<PatientImportProgressDTO> history = patientImportService.getImportHistory(pageable);
+        return PageResult.success(history, history.size());
     }
 }
 

@@ -97,6 +97,40 @@ export interface ChatSession {
   updatedAt?: number
 }
 
+}
+
+// 导入相关类型定义
+export interface ImportOptions {
+  fileType?: 'excel' | 'csv'
+  skipErrors?: boolean
+  updateExisting?: boolean
+  dryRun?: boolean
+  matchField?: 'idCard' | 'phone' | 'patientNo'
+}
+
+ sheetIndices?: number[]
+}
+
+export interface ImportError {
+  rowNum: number
+  fieldName?: string
+  errorMessage: string
+  patientData?: Record<string, any>
+}
+
+export interface ImportProgress {
+  taskId: string
+  status: 'pending' | 'processing' | 'completed' | 'failed' | 'validating'
+  total: number
+  processed: number
+  success: number
+  failed: number
+  percentage: number
+  errors?: ImportError[]
+  startTime?: string
+  endTime?: string
+}
+
 /**
  * 患者管理 API
  */
@@ -202,13 +236,73 @@ export const patientApi = {
   /**
    * 导入患者数据
    */
-  import: async (file: File): Promise<{ data: void }> => {
+  import: async (file: File, options?: ImportOptions): Promise<{ data: { taskId: string } }> => {
     const formData = new FormData()
     formData.append('file', file)
+    if (options) {
+      formData.append('fileType', options.fileType || 'excel')
+      formData.append('skipErrors', String(options.skipErrors ?? true))
+      formData.append('updateExisting', String(options.updateExisting ?? false))
+      formData.append('matchField', options.matchField || 'idCard')
+    }
     return request.post('/management/patients/import', formData, {
       headers: { 'Content-Type': 'multipart/form-data' }
     })
   },
+
+  /**
+   * 获取导入进度
+   */
+  getImportProgress: async (taskId: string): Promise<{ data: ImportProgress }> => {
+    return request.get(`/management/patients/import/progress/${taskId}`)
+  },
+
+  /**
+   * 下载导入模板
+   */
+  getImportTemplate: async (): Promise<{ data: { templateUrl: string } }> => {
+    return request.get('/management/patients/import/template')
+    return Promise.resolve({ data: { templateUrl: '/templates/patient_import_template.xlsx' } })
+  },
+
+  /**
+   * 仅验证不上传
+   */
+  validateOnly: async (file: File, options?: ImportOptions): Promise<{ data: ImportProgress }> => {
+    const formData = new FormData()
+    formData.append('file', file)
+    if (options) {
+      formData.append('fileType', options.fileType || 'excel')
+      formData.append('skipErrors', options.skipErrors ?? true)
+      formData.append('updateExisting', options.updateExisting ?? false)
+      formData.append('matchField', options.matchField || 'idCard')
+    }
+    return request.post('/management/patients/import/validate', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+  },
+
+  /**
+   * 获取导入进度
+   */
+  getImportProgress: async (taskId: string): Promise<{ data: ImportProgress }> => {
+    return request.get(`/management/patients/import/progress/${taskId}`)
+  },
+
+  /**
+   * 下载导入模板
+   */
+  getImportTemplate: async (): Promise<{ data: string }> => {
+    return request.get('/management/patients/import/template')
+  },
+
+  /**
+   * 获取导入历史
+   */
+  getImportHistory: async (page = 1, size = 10): Promise<{ data: ImportProgress[] }> => {
+    return request.get('/management/patients/import/history', { params: { page, size } })
+  },
+}
 
   /**
    * AI语义搜索
