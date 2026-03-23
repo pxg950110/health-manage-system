@@ -9,8 +9,10 @@ import com.health.usercenter.management.dto.CreatePatientRequest;
 import com.health.usercenter.management.dto.PatientDTO;
 import com.health.usercenter.management.dto.import.PatientImportProgressDTO;
 import com.health.usercenter.management.dto.import.PatientImportRequest;
+import com.health.usercenter.management.dto.merge.*;
 import com.health.usercenter.management.service.PatientService;
 import com.health.usercenter.management.service.import.PatientImportService;
+import com.health.usercenter.management.service.merge.PatientMergeService;
 import org.springframework.web.multipart.MultipartFile;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -33,10 +35,14 @@ public class PatientController {
 
     private final PatientService patientService;
     private final PatientImportService patientImportService;
+    private final PatientMergeService patientMergeService;
 
-    public PatientController(PatientService patientService, PatientImportService patientImportService) {
+    public PatientController(PatientService patientService,
+                            PatientImportService patientImportService,
+                            PatientMergeService patientMergeService) {
         this.patientService = patientService;
         this.patientImportService = patientImportService;
+        this.patientMergeService = patientMergeService;
     }
 
     @Operation(summary = "创建患者", description = "创建新的患者档案")
@@ -297,6 +303,68 @@ public class PatientController {
         org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
         java.util.List<PatientImportProgressDTO> history = patientImportService.getImportHistory(pageable);
         return PageResult.success(history, history.size());
+    }
+
+
+    // ==================== 患者合并相关接口 ====================
+
+    private final PatientMergeService patientMergeService;
+
+    @Operation(summary = "检测重复患者", description = "扫描系统中可能重复的患者记录")
+    @PostMapping("/duplicates")
+    public Result<List<DuplicateGroupDTO>> detectDuplicates(@RequestBody DuplicateCheckRequest request) {
+        List<DuplicateGroupDTO> groups = patientMergeService.detectDuplicates(request);
+        return Result.success(groups);
+    }
+
+    @Operation(summary = "获取患者的重复候选", description = "获取指定患者可能重复的其他患者记录")
+    @GetMapping("/{id}/duplicates")
+    public Result<DuplicateGroupDTO> getDuplicatesForPatient(
+            @Parameter(description = "患者ID") @PathVariable Long id) {
+        DuplicateGroupDTO group = patientMergeService.getDuplicatesForPatient(id);
+        return Result.success(group);
+    }
+
+    @Operation(summary = "预览合并结果", description = "预览患者合并后的数据，不实际执行合并")
+    @PostMapping("/merge/preview")
+    public Result<MergePreviewDTO> previewMerge(@RequestBody MergeRequest request) {
+        MergePreviewDTO preview = patientMergeService.previewMerge(
+                request.getMasterPatientId(),
+                request.getMergedPatientIds()
+        );
+        return Result.success(preview);
+    }
+
+    @Operation(summary = "执行患者合并", description = "将多个患者记录合并为一个")
+    @PostMapping("/merge")
+    public Result<Long> executeMerge(@Valid @RequestBody MergeRequest request) {
+        Long logId = patientMergeService.executeMerge(request);
+        return Result.success(logId);
+    }
+
+    @Operation(summary = "回滚合并", description = "撤销之前的合并操作，恢复患者数据")
+    @PostMapping("/merge/rollback")
+    public Result<Void> rollbackMerge(@RequestBody MergeRollbackRequest request) {
+        patientMergeService.rollbackMerge(request);
+        return Result.success();
+    }
+
+    @Operation(summary = "获取合并历史", description = "获取系统中的患者合并记录")
+    @GetMapping("/merge/history")
+    public PageResult<MergeHistoryDTO> getMergeHistory(
+            @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size) {
+        org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
+        List<MergeHistoryDTO> history = patientMergeService.getMergeHistory(pageable);
+        return PageResult.success(history, history.size());
+    }
+
+    @Operation(summary = "获取患者的合并历史", description = "获取指定患者相关的合并记录")
+    @GetMapping("/{id}/merge/history")
+    public Result<List<MergeHistoryDTO>> getMergeHistoryForPatient(
+            @Parameter(description = "患者ID") @PathVariable Long id) {
+        List<MergeHistoryDTO> history = patientMergeService.getMergeHistoryForPatient(id);
+        return Result.success(history);
     }
 }
 
