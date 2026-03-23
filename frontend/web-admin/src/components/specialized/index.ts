@@ -42,9 +42,13 @@ import PCIRecords from './Specialized/CHD/PCIRecords.vue'
 
 // 导入专病组件 - 脑梗死
 import NeurologicalAssessment from './Specialized/Stroke/NeurologicalAssessment.vue'
+import RehabilitationRecords from './Specialized/Stroke/RehabilitationRecords.vue'
+import SecondaryPrevention from './Specialized/Stroke/SecondaryPrevention.vue'
 
-// 导入专病组件 - 慢阻肺
+// 导入专病组件 - 慢阻肺(COPD)
 import LungFunctionMonitor from './Specialized/COPD/LungFunctionMonitor.vue'
+import ExacerbationAssessment from './Specialized/COPD/ExacerbationAssessment.vue'
+import RespiratoryRehab from './Specialized/COPD/RespiratoryRehab.vue'
 
 // 导入组合组件
 import DiseaseOverview from './Composite/DiseaseOverview.vue'
@@ -231,6 +235,28 @@ const specializedComponentConfigs: ComponentConfig[] = [
     order: 1,
     enabled: true
   },
+  {
+    component_code: 'rehabilitation-records',
+    component_name: '康复训练记录',
+    component: RehabilitationRecords,
+    diseases: ['STROKE'],
+    type: ComponentType.SPECIALIZED,
+    icon: 'FirstAidKit',
+    description: '康复训练计划和记录',
+    order: 2,
+    enabled: true
+  },
+  {
+    component_code: 'secondary-prevention',
+    component_name: '二级预防方案',
+    component: SecondaryPrevention,
+    diseases: ['STROKE'],
+    type: ComponentType.SPECIALIZED,
+    icon: 'Shield',
+    description: '脑卒中二级预防和危险因素控制',
+    order: 3,
+    enabled: true
+  },
 
   // 慢阻肺专病组件
   {
@@ -242,6 +268,28 @@ const specializedComponentConfigs: ComponentConfig[] = [
     icon: 'DataAnalysis',
     description: 'FEV1、FVC等肺功能指标监测',
     order: 1,
+    enabled: true
+  },
+  {
+    component_code: 'exacerbation-assessment',
+    component_name: '急性加重评估',
+    component: ExacerbationAssessment,
+    diseases: ['COPD'],
+    type: ComponentType.SPECIALIZED,
+    icon: 'WarningFilled',
+    description: 'COPD急性加重风险评估和预防',
+    order: 2,
+    enabled: true
+  },
+  {
+    component_code: 'respiratory-rehab',
+    component_name: '呼吸康复方案',
+    component: RespiratoryRehab,
+    diseases: ['COPD'],
+    type: ComponentType.SPECIALIZED,
+    icon: 'Lung',
+    description: '呼吸训练和运动康复计划',
+    order: 3,
     enabled: true
   }
 ]
