@@ -23,6 +23,14 @@ public interface PatientRepository extends JpaRepository<Patient, Long>, JpaSpec
 
     Optional<Patient> findByIdCard(String idCard);
 
+    Optional<Patient> findByPhone(String phone);
+
+    /**
+     * 根据状态查询患者列表（用于合并检测）
+     */
+    @Query("SELECT p FROM Patient p WHERE p.status = :status")
+    List<Patient> findByStatus(@Param("status") String status);
+
     Page<Patient> findByStatus(String status, Pageable pageable);
 
     Page<Patient> findByRiskLevel(String riskLevel, Pageable pageable);

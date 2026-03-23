@@ -76,25 +76,116 @@
     </div>
 
     <el-empty v-else-if="!detecting" description="暂无重复患者" />
+
+    <!-- 合并预览对话框 -->
+    <el-dialog
+      v-model="previewDialogVisible"
+      title="合并预览"
+      width="800px"
+      destroy-on-close
+    >
+      <div v-if="previewLoading" class="preview-loading">
+        <el-icon class="is-loading"><Loading /></el-icon>
+        <span>正在加载预览数据...</span>
+      </div>
+
+      <div v-else-if="previewData" class="preview-content">
+        <!-- 合并策略选择 -->
+        <el-form-item label="合并策略">
+          <el-radio-group v-model="mergeStrategy">
+            <el-radio label="MASTER_WINS">主记录优先</el-radio>
+            <el-radio label="NEWEST_WINS">最新数据优先</el-radio>
+            <el-radio label="MOST_COMPLETE">最完整数据优先</el-radio>
+          </el-radio-group>
+        </el-form-item>
+
+        <!-- 冲突信息 -->
+        <div v-if="previewData.conflicts && previewData.conflicts.length > 0" class="conflicts-section">
+          <h4>数据冲突</h4>
+          <el-table :data="previewData.conflicts" size="small">
+            <el-table-column prop="fieldLabel" label="字段" width="100" />
+            <el-table-column label="主记录值" width="200">
+              <template #default="{ row }">
+                <span class="master-value">{{ row.masterValue || '-' }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="被合并值" width="200">
+              <template #default="{ row }">
+                <span class="merged-value">{{ row.mergedValue || '-' }}</span>
+              </template>
+            </el-table-column>
+          </el-table>
+        </div>
+
+        <!-- 受影响的关联记录 -->
+        <div v-if="previewData.affectedRecords && previewData.affectedRecords.length > 0" class="affected-section">
+          <h4>受影响的关联记录 (共 {{ previewData.totalAffectedCount }} 条)</h4>
+          <el-table :data="previewData.affectedRecords" size="small" max-height="300">
+            <el-table-column prop="recordTypeName" label="类型" width="100" />
+            <el-table-column prop="recordSummary" label="摘要" />
+            <el-table-column prop="recordDate" label="日期" width="160">
+              <template #default="{ row }">
+                {{ formatDate(row.recordDate) }}
+              </template>
+            </el-table-column>
+          </el-table>
+        </div>
+
+        <!-- 合并原因 -->
+        <el-form-item label="合并原因" style="margin-top: 20px;">
+          <el-input
+            v-model="mergeReason"
+            type="textarea"
+            :rows="2"
+            placeholder="请输入合并原因（可选）"
+          />
+        </el-form-item>
+      </div>
+
+      <template #footer>
+        <el-button @click="previewDialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="executeMerge" :loading="mergeExecuting">
+          确认合并
+        </el-button>
+      </template>
+    </el-dialog>
   </el-card>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Search } from '@element-plus/icons-vue'
-import patientMergeApi, { type DuplicateGroupDTO, type DuplicateCheckRequest } from '@/api/patientMerge'
+import { Search, Loading } from '@element-plus/icons-vue'
+import patientMergeApi, {
+  type DuplicateGroupDTO,
+  type DuplicateCheckRequest,
+  type MergePreviewDTO,
+  type MergeRequest,
+  type PatientMatchDTO
+} from '@/api/patientMerge'
 
 const detecting = ref(false)
 const duplicateGroups = ref<DuplicateGroupDTO[]>([])
 const activeGroups = ref<string[]>([])
-const selectedPatients = ref<Map<string, any[]>>(new Map())
+const selectedPatients = ref<Map<string, PatientMatchDTO[]>>(new Map())
 
 const detectForm = reactive<DuplicateCheckRequest>({
   threshold: 0.8,
   matchFields: ['idCard', 'phone', 'name'],
   mode: 'auto'
 })
+
+// 合并预览相关
+const previewDialogVisible = ref(false)
+const previewLoading = ref(false)
+const previewData = ref<MergePreviewDTO | null>(null)
+const mergeExecuting = ref(false)
+const mergeStrategy = ref<'MASTER_WINS' | 'NEWEST_WINS' | 'MOST_COMPLETE'>('MASTER_WINS')
+const mergeReason = ref('')
+
+// 当前预览的患者信息
+const currentMasterPatient = ref<PatientMatchDTO | null>(null)
+const currentMergedPatients = ref<PatientMatchDTO[]>([])
 
 const startDetection = async () => {
   detecting.value = true
@@ -114,13 +205,78 @@ const startDetection = async () => {
   }
 }
 
-const handleSelectionChange = (group: DuplicateGroupDTO, rows: any[]) => {
+const handleSelectionChange = (group: DuplicateGroupDTO, rows: PatientMatchDTO[]) => {
   selectedPatients.value.set(group.groupId, rows)
 }
 
-const previewMerge = (group: DuplicateGroupDTO, masterPatient: any) => {
-  // TODO: 打开合并预览对话框
-  ElMessage.info('合并预览功能开发中')
+const previewMerge = async (group: DuplicateGroupDTO, masterPatient: PatientMatchDTO) => {
+  // 获取其他患者作为被合并对象
+  const mergedPatients = group.patients.filter(p => p.id !== masterPatient.id)
+
+  if (mergedPatients.length === 0) {
+    ElMessage.warning('没有可合并的患者')
+    return
+  }
+
+  currentMasterPatient.value = masterPatient
+  currentMergedPatients.value = mergedPatients
+
+  previewDialogVisible.value = true
+  previewLoading.value = true
+  previewData.value = null
+  mergeReason.value = ''
+  mergeStrategy.value = 'MASTER_WINS'
+
+  try {
+    const request: MergeRequest = {
+      masterPatientId: masterPatient.id,
+      mergedPatientIds: mergedPatients.map(p => p.id),
+      strategy: mergeStrategy.value
+    }
+    const result = await patientMergeApi.previewMerge(request)
+    previewData.value = result.data
+  } catch (error: any) {
+    ElMessage.error('预览失败: ' + (error.message || '未知错误'))
+    previewDialogVisible.value = false
+  } finally {
+    previewLoading.value = false
+  }
+}
+
+const executeMerge = async () => {
+  if (!currentMasterPatient.value || currentMergedPatients.value.length === 0) {
+    return
+  }
+
+  try {
+    await ElMessageBox.confirm(
+      `确定要将 ${currentMergedPatients.value.length} 个患者合并到 "${currentMasterPatient.value.name}" 吗？此操作将影响 ${previewData.value?.totalAffectedCount || 0} 条关联记录。`,
+      '确认合并',
+      { type: 'warning' }
+    )
+
+    mergeExecuting.value = true
+
+    const request: MergeRequest = {
+      masterPatientId: currentMasterPatient.value.id,
+      mergedPatientIds: currentMergedPatients.value.map(p => p.id),
+      mergeReason: mergeReason.value,
+      strategy: mergeStrategy.value
+    }
+
+    await patientMergeApi.executeMerge(request)
+    ElMessage.success('合并成功')
+    previewDialogVisible.value = false
+
+    // 重新检测
+    startDetection()
+  } catch (error: any) {
+    if (error !== 'cancel') {
+      ElMessage.error('合并失败: ' + (error.message || '未知错误'))
+    }
+  } finally {
+    mergeExecuting.value = false
+  }
 }
 
 const mergeSelected = async (group: DuplicateGroupDTO) => {
@@ -130,20 +286,15 @@ const mergeSelected = async (group: DuplicateGroupDTO) => {
     return
   }
 
-  try {
-    await ElMessageBox.confirm(
-      `确定要合并这 ${selected.length} 个患者记录吗？第一个选中的患者将作为主记录保留。`,
-      '确认合并',
-      { type: 'warning' }
-    )
+  // 第一个选中的作为主记录
+  const masterPatient = selected[0]
+  const mergedPatients = selected.slice(1)
 
-    // TODO: 调用合并API
-    ElMessage.success('合并成功')
-    // 重新检测
-    startDetection()
-  } catch {
-    // 用户取消
-  }
+  // 打开预览对话框
+  await previewMerge(
+    { ...group, patients: selected },
+    masterPatient
+  )
 }
 
 const formatDate = (dateStr: string) => {
@@ -193,5 +344,40 @@ const formatDate = (dateStr: string) => {
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--el-border-color);
+}
+
+/* 预览对话框样式 */
+.preview-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px;
+  color: var(--el-text-color-secondary);
+}
+
+.preview-content {
+  padding: 10px 0;
+}
+
+.conflicts-section,
+.affected-section {
+  margin-bottom: 20px;
+}
+
+.conflicts-section h4,
+.affected-section h4 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: var(--el-text-color-primary);
+}
+
+.master-value {
+  color: var(--el-color-primary);
+  font-weight: 500;
+}
+
+.merged-value {
+  color: var(--el-color-warning);
 }
 </style>

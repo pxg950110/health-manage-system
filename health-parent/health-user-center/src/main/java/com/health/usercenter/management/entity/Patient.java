@@ -10,6 +10,76 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "patients")
 public class Patient {
+
+    /**
+     * 患者状态枚举
+     */
+    public enum PatientStatus {
+        ACTIVE("active", "正常"),
+        INACTIVE("inactive", "停用"),
+        MERGED("merged", "已合并"),
+        DECEASED("deceased", "已故");
+
+        private final String code;
+        private final String description;
+
+        PatientStatus(String code, String description) {
+            this.code = code;
+            this.description = description;
+        }
+
+        public String getCode() {
+            return code;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public static PatientStatus fromCode(String code) {
+            for (PatientStatus status : values()) {
+                if (status.code.equalsIgnoreCase(code)) {
+                    return status;
+                }
+            }
+            return ACTIVE;
+        }
+    }
+
+    /**
+     * 风险等级枚举
+     */
+    public enum RiskLevel {
+        LOW("low", "低风险"),
+        MEDIUM("medium", "中风险"),
+        HIGH("high", "高风险"),
+        CRITICAL("critical", "危急");
+
+        private final String code;
+        private final String description;
+
+        RiskLevel(String code, String description) {
+            this.code = code;
+            this.description = description;
+        }
+
+        public String getCode() {
+            return code;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public static RiskLevel fromCode(String code) {
+            for (RiskLevel level : values()) {
+                if (level.code.equalsIgnoreCase(code)) {
+                    return level;
+                }
+            }
+            return LOW;
+        }
+    }
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -82,6 +152,18 @@ public class Patient {
 
     @Column(name = "risk_level", length = 20)
     private String riskLevel = "low";
+
+    /**
+     * 主患者ID（当此患者被合并时指向主患者）
+     */
+    @Column(name = "master_id")
+    private Long masterId;
+
+    /**
+     * 合并时间
+     */
+    @Column(name = "merged_at")
+    private LocalDateTime mergedAt;
 
     @Transient
     private String tags;
@@ -175,6 +257,12 @@ public class Patient {
 
     public String getRiskLevel() { return riskLevel; }
     public void setRiskLevel(String riskLevel) { this.riskLevel = riskLevel; }
+
+    public Long getMasterId() { return masterId; }
+    public void setMasterId(Long masterId) { this.masterId = masterId; }
+
+    public LocalDateTime getMergedAt() { return mergedAt; }
+    public void setMergedAt(LocalDateTime mergedAt) { this.mergedAt = mergedAt; }
 
     public String getTags() { return tags; }
     public void setTags(String tags) { this.tags = tags; }
