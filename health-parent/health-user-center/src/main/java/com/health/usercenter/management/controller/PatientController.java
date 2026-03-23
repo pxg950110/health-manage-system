@@ -260,8 +260,6 @@ public class PatientController {
 
     // ==================== 批量导入相关接口 ====================
 
-    private final PatientImportService patientImportService;
-
     @Operation(summary = "批量导入患者", description = "从Excel或CSV文件批量导入患者数据")
     @PostMapping("/import")
     public Result<String> importPatients(
@@ -307,8 +305,6 @@ public class PatientController {
 
 
     // ==================== 患者合并相关接口 ====================
-
-    private final PatientMergeService patientMergeService;
 
     @Operation(summary = "检测重复患者", description = "扫描系统中可能重复的患者记录")
     @PostMapping("/duplicates")

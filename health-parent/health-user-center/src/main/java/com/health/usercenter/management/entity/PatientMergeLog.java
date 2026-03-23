@@ -1,5 +1,7 @@
 package com.health.usercenter.management.entity;
 
+import com.health.usercenter.management.dto.merge.MergeHistoryDTO;
+import com.health.usercenter.management.dto.merge.MergeStrategy;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -106,8 +108,8 @@ public class PatientMergeLog {
     /**
      * 转换为DTO
      */
-    public PatientMergeLogDTO toDTO(Patient masterPatient, List<Patient> mergedPatients) {
-        return PatientMergeLogDTO.builder()
+    public MergeHistoryDTO toDTO(Patient masterPatient, List<Patient> mergedPatients) {
+        return MergeHistoryDTO.builder()
                 .id(id)
                 .masterPatientId(masterPatientId)
                 .masterPatientName(masterPatient != null ? masterPatient.getName() : null)
