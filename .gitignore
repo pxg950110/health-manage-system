@@ -80,6 +80,7 @@ nul
 *.temp
 
 # Custom
+.worktrees/
 health-parent/health-intelligence/ai-service/pip-*
 health-parent/health-intelligence/ai-service/tmp**
 frontend/web-admin/node_modules
