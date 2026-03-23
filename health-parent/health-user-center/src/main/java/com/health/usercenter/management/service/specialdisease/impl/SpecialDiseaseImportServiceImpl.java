@@ -101,10 +101,19 @@ public class SpecialDiseaseImportServiceImpl implements SpecialDiseaseImportServ
     /**
      * 解析Excel文件
      */
+    @SuppressWarnings("unchecked")
     private List<SpecialDiseaseTypeExcelRow> parseExcelFile(MultipartFile file) throws IOException {
-        return EasyExcel.read(file.getInputStream(), SpecialDiseaseTypeExcelRow.class)
+        List<Object> objects = EasyExcel.read(file.getInputStream())
+                .head(SpecialDiseaseTypeExcelRow.class)
                 .sheet()
                 .doReadSync();
+        List<SpecialDiseaseTypeExcelRow> rows = new ArrayList<>();
+        for (Object obj : objects) {
+            if (obj instanceof SpecialDiseaseTypeExcelRow) {
+                rows.add((SpecialDiseaseTypeExcelRow) obj);
+            }
+        }
+        return rows;
     }
 
     /**

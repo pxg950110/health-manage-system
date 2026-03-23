@@ -116,4 +116,22 @@ public class PatientExcelRow {
             default -> "low";
         };
     }
+
+    /**
+     * 转换为Patient实体
+     */
+    public com.health.usercenter.management.entity.Patient toEntity(com.health.usercenter.management.entity.Patient patient) {
+        if (patientNo != null) patient.setPatientNo(patientNo);
+        if (name != null) patient.setName(name);
+        if (gender != null) patient.setGender(gender);
+        if (parseBirthDate() != null) patient.setBirthDate(parseBirthDate());
+        if (phone != null) patient.setPhone(phone);
+        if (idCard != null) patient.setIdCard(idCard);
+        if (bloodType != null) patient.setBloodType(bloodType);
+        if (address != null) patient.setAddress(address);
+        if (emergencyContact != null) patient.setEmergencyContact(emergencyContact);
+        if (emergencyPhone != null) patient.setEmergencyPhone(emergencyPhone);
+        patient.setRiskLevel(mapRiskLevel());
+        return patient;
+    }
 }

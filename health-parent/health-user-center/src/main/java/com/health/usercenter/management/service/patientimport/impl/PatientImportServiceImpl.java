@@ -8,6 +8,8 @@ import com.health.usercenter.management.service.PatientService;
 import com.health.usercenter.management.service.patientimport.PatientImportService;
 import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvBindByName;
+import com.opencsv.exceptions.CsvValidationException;
+import com.opencsv.exceptions.CsvValidationException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
@@ -81,8 +83,11 @@ public class PatientImportServiceImpl implements PatientImportService {
                 } catch (Exception e) {
                     progress.setFailed(progress.getFailed() + 1);
                     if (!request.getSkipErrors()) {
-                        progress.getErrors().add(new PatientImportError(
-                                i + 1, "数据处理错误", e.getMessage()));
+                        progress.getErrors().add(PatientImportError.builder()
+                                .rowNum(i + 1)
+                                .fieldName("数据处理错误")
+                                .errorMessage(e.getMessage())
+                                .build());
                     }
                     log.error("导入第{}行数据失败: {}", i + 1, e.getMessage());
                 }
@@ -96,7 +101,11 @@ public class PatientImportServiceImpl implements PatientImportService {
         } catch (Exception e) {
             progress.setStatus("failed");
             progress.setEndTime(LocalDateTime.now());
-            progress.getErrors().add(new PatientImportError(0, "文件处理错误", e.getMessage()));
+            progress.getErrors().add(PatientImportError.builder()
+                    .rowNum(0)
+                    .fieldName("文件处理错误")
+                    .errorMessage(e.getMessage())
+                    .build());
             log.error("导入文件处理失败: {}", e.getMessage(), e);
         }
     }
@@ -110,26 +119,39 @@ public class PatientImportServiceImpl implements PatientImportService {
             throw new IllegalArgumentException("文件名不能为空");
         }
 
-        if (fileType.equalsIgnoreCase("csv") || filename.toLowerCase().endsWith(".csv")) {
-            return parseCsvFile(file);
-        } else {
-            return parseExcelFile(file);
+        try {
+            if (fileType.equalsIgnoreCase("csv") || filename.toLowerCase().endsWith(".csv")) {
+                return parseCsvFile(file);
+            } else {
+                return parseExcelFile(file);
+            }
+        } catch (CsvValidationException e) {
+                throw new IOException("CSV文件解析失败: " + e.getMessage(), e);
+            }
         }
-    }
 
     /**
      * 解析Excel文件
      */
+    @SuppressWarnings("unchecked")
     private List<PatientExcelRow> parseExcelFile(MultipartFile file) throws IOException {
-        return EasyExcel.read(file.getInputStream(), PatientExcelRow.class)
+        List<Object> objects = EasyExcel.read(file.getInputStream())
+                .head(PatientExcelRow.class)
                 .sheet()
                 .doReadSync();
+        List<PatientExcelRow> rows = new ArrayList<>();
+        for (Object obj : objects) {
+            if (obj instanceof PatientExcelRow) {
+                rows.add((PatientExcelRow) obj);
+            }
+        }
+        return rows;
     }
 
     /**
      * 解析CSV文件
      */
-    private List<PatientExcelRow> parseCsvFile(MultipartFile file) throws IOException {
+    private List<PatientExcelRow> parseCsvFile(MultipartFile file) throws IOException, CsvValidationException {
         List<PatientExcelRow> rows = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()));
              CSVReader csvReader = new CSVReader(reader)) {
@@ -245,7 +267,7 @@ public class PatientImportServiceImpl implements PatientImportService {
         if (row.getEmergencyPhone() != null) patient.setEmergencyPhone(row.getEmergencyPhone());
         if (row.getRiskLevel() != null) {
             try {
-                patient.setRiskLevel(Patient.RiskLevel.valueOf(row.getRiskLevel().toUpperCase()));
+                patient.setRiskLevel(row.mapRiskLevel());
             } catch (IllegalArgumentException e) {
                 log.warn("无效的风险等级: {}", row.getRiskLevel());
             }
@@ -259,7 +281,7 @@ public class PatientImportServiceImpl implements PatientImportService {
     private void createNewPatient(PatientExcelRow row) {
         Patient patient = row.toEntity(new Patient());
         patient.setPatientNo(patientService.generatePatientNo());
-        patient.setStatus(Patient.PatientStatus.ACTIVE);
+        patient.setStatus("active");
         patientRepository.save(patient);
     }
 
@@ -275,8 +297,9 @@ public class PatientImportServiceImpl implements PatientImportService {
 
     @Override
     public PatientImportProgressDTO validateOnly(MultipartFile file, PatientImportRequest request) {
+        String validateTaskId = UUID.randomUUID().toString();
         PatientImportProgressDTO progress = PatientImportProgressDTO.builder()
-                .taskId(taskId)
+                .taskId(validateTaskId)
                 .status("validating")
                 .total(0)
                 .processed(0)
@@ -299,7 +322,11 @@ public class PatientImportServiceImpl implements PatientImportService {
                 } else {
                     progress.setFailed(progress.getFailed() + 1);
                     for (String error : errors) {
-                        progress.getErrors().add(new PatientImportError(i + 1, "验证失败", error));
+                        progress.getErrors().add(PatientImportError.builder()
+                                .rowNum(i + 1)
+                                .fieldName("验证失败")
+                                .errorMessage(error)
+                                .build());
                     }
                 }
                 progress.setProcessed(i + 1);
@@ -312,7 +339,11 @@ public class PatientImportServiceImpl implements PatientImportService {
         } catch (Exception e) {
             progress.setStatus("failed");
             progress.setEndTime(LocalDateTime.now());
-            progress.getErrors().add(new PatientImportError(0, "文件验证错误", e.getMessage()));
+            progress.getErrors().add(PatientImportError.builder()
+                                .rowNum(0)
+                                .fieldName("文件验证错误")
+                                .errorMessage(e.getMessage())
+                                .build());
         }
 
         return progress;

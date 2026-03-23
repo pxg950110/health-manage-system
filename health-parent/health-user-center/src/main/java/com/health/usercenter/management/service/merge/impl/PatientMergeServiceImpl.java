@@ -521,7 +521,7 @@ public class PatientMergeServiceImpl implements PatientMergeService {
                 .patientNo(patient.getPatientNo())
                 .name(patient.getName())
                 .gender(patient.getGender())
-                .birthDate(patient.getBirthDate() != null ? patient.getBirthDate().toString() : null)
+                .birthDate(patient.getBirthDate())
                 .phone(patient.getPhone())
                 .idCard(patient.getIdCard())
                 .address(patient.getAddress())

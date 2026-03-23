@@ -300,7 +300,7 @@ public class PatientController {
             @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size) {
         org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
         java.util.List<PatientImportProgressDTO> history = patientImportService.getImportHistory(pageable);
-        return PageResult.success(history, history.size());
+        return PageResult.success(history, (long) history.size());
     }
 
 
@@ -352,7 +352,7 @@ public class PatientController {
             @Parameter(description = "每页数量") @RequestParam(defaultValue = "10") int size) {
         org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
         List<MergeHistoryDTO> history = patientMergeService.getMergeHistory(pageable);
-        return PageResult.success(history, history.size());
+        return PageResult.success(history, (long) history.size());
     }
 
     @Operation(summary = "获取患者的合并历史", description = "获取指定患者相关的合并记录")

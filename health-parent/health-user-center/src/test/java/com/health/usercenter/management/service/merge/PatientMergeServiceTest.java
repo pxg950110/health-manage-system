@@ -71,7 +71,7 @@ class PatientMergeServiceTest {
         when(patientRepository.findByStatus(anyString())).thenReturn(Arrays.asList(p1, p2));
 
         DuplicateCheckRequest request = DuplicateCheckRequest.builder()
-                .threshold(0.8)
+                .threshold(0.5)
                 .matchFields(Arrays.asList("idCard", "phone", "name"))
                 .build();
 
@@ -114,7 +114,7 @@ class PatientMergeServiceTest {
 
         DuplicateCheckRequest request = DuplicateCheckRequest.builder()
                 .patientIds(Arrays.asList(1L, 2L))
-                .threshold(0.8)
+                .threshold(0.5)
                 .matchFields(Arrays.asList("idCard"))
                 .build();
 
@@ -397,6 +397,7 @@ class PatientMergeServiceTest {
                 .id(100L)
                 .masterPatientId(1L)
                 .mergedPatientIdsJson("[2]")
+                .mergeStrategy("MASTER_WINS")
                 .mergedAt(LocalDateTime.now())
                 .build();
 

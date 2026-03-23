@@ -19,6 +19,7 @@ import java.util.List;
 @Data
 @Builder
 @NoArgsConstructor
+@AllArgsConstructor
 public class PatientMergeLog {
 
 
@@ -142,11 +143,11 @@ public class PatientMergeLog {
      * 检查是否可以回滚
      */
     public boolean canRollback() {
-        if (isRolledBack) {
+        if (Boolean.TRUE.equals(isRolledBack)) {
             return false;
         }
         // 7天内可以回滚
-        return mergedAt.plusDays(7).isAfter(LocalDateTime.now());
+        return mergedAt != null && mergedAt.plusDays(7).isAfter(LocalDateTime.now());
     }
 
     /**
