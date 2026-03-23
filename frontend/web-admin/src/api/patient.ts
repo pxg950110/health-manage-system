@@ -97,8 +97,6 @@ export interface ChatSession {
   updatedAt?: number
 }
 
-}
-
 // 导入相关类型定义
 export interface ImportOptions {
   fileType?: 'excel' | 'csv'
@@ -106,9 +104,7 @@ export interface ImportOptions {
   updateExisting?: boolean
   dryRun?: boolean
   matchField?: 'idCard' | 'phone' | 'patientNo'
-}
-
- sheetIndices?: number[]
+  sheetIndices?: number[]
 }
 
 export interface ImportError {
@@ -302,7 +298,6 @@ export const patientApi = {
   getImportHistory: async (page = 1, size = 10): Promise<{ data: ImportProgress[] }> => {
     return request.get('/management/patients/import/history', { params: { page, size } })
   },
-}
 
   /**
    * AI语义搜索

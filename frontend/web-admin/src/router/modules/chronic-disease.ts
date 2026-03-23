@@ -37,7 +37,7 @@ export default [
       {
         path: ':code/patients',
         name: 'ChronicDiseasePatients',
-        component: () => import('@/views/chronic-disease/disease/[code]/patients.vue'),
+        component: () => import('@/views/chronic-disease/disease/[code]/index.vue'),
         meta: {
           title: '患者列表',
           icon: 'User',
