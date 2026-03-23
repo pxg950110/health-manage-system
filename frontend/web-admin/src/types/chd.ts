@@ -4,10 +4,41 @@
  */
 
 /**
- * 心电图检查类型
+ * 心电图检查类型枚举
+ * ECG Examination Type Enum
+ */
+export enum ECGExamType {
+  RESTING = 'resting',
+  HOLTER = 'dynamic',
+  EXERCISE = 'exercise',
+  STRESS_TEST = 'stress_test'
+}
+
+/**
+ * ST段改变类型枚举
+ */
+export enum STSegmentChangeType {
+  NORMAL = 'normal',
+  MILD_DEPRESSION = 'mild_depression',
+  MARKED_DEPRESSION = 'marked_depression',
+  ELEVATION = 'elevation'
+}
+
+/**
+ * T波改变类型枚举
+ */
+export enum TWaveChangeType {
+  NORMAL = 'normal',
+  FLAT = 'flat',
+  INVERSION = 'inversion',
+  TALL = 'tall'
+}
+
+/**
+ * 心电图检查类型（类型别名）
  * ECG Examination Type
  */
-export type ECGExamType = 'resting' | 'dynamic' | 'exercise';
+export type ECGExamTypeValue = 'resting' | 'dynamic' | 'exercise' | 'stress_test';
 
 /**
  * 异常类型

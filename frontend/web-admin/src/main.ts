@@ -8,7 +8,7 @@ import App from './App.vue'
 import router from './router'
 import i18n from './locales'
 import { useThemeStore } from './stores/theme'
-import { initSpecializedComponents } from './components/specialized'
+import { initSpecializedComponentsFromRemote } from './components/specialized'
 
 // Import theme styles
 import './styles/theme.css'
@@ -28,8 +28,14 @@ app.use(router)
 app.use(ElementPlus)
 app.use(i18n)
 
-// Initialize specialized components
-initSpecializedComponents()
+// Initialize specialized components from remote API (with fallback to local)
+initSpecializedComponentsFromRemote()
+  .then(() => {
+    console.log('[App] 专病组件初始化完成')
+  })
+  .catch((error) => {
+    console.error('[App] 专病组件初始化失败:', error)
+  })
 
 // Initialize theme
 app.mount('#app')

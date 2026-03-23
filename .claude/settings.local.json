@@ -204,7 +204,11 @@
       "Bash(cd E:/appData/health-manager-system/health-parent/health-user-center/src/main/java/com/health/usercenter/management && mv dto/import dto/patientimport && mv service/import service/patientimport && echo \"Directories renamed\")",
       "Bash(cd E:/appData/health-manager-system/health-parent/health-user-center && sed -i 's/dto\\\\.import/dto.patientimport/g' src/main/java/com/health/usercenter/management/controller/PatientController.java src/main/java/com/health/usercenter/management/dto/patientimport/PatientImportRequest.java src/main/java/com/health/usercenter/management/service/patientimport/impl/PatientImportServiceImpl.java src/main/java/com/health/usercenter/management/service/patientimport/PatientImportService.java && sed -i 's/service\\\\.import/service.patientimport/g' src/main/java/com/health/usercenter/management/controller/PatientController.java src/main/java/com/health/usercenter/management/service/patientimport/impl/PatientImportServiceImpl.java src/main/java/com/health/usercenter/management/service/patientimport/PatientImportService.java && echo \"Package references updated\")",
       "Bash(mkdir -p ~/.claude/skills/pdf)",
-      "Bash(mkdir -p ~/.claude/skills/docx)"
+      "Bash(mkdir -p ~/.claude/skills/docx)",
+      "Bash(git check-ignore:*)",
+      "Bash(git worktree:*)",
+      "Bash(npx vue-tsc:*)",
+      "Read(//root/workspace/**)"
     ]
   }
 }

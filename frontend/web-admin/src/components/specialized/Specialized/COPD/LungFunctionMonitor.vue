@@ -45,7 +45,6 @@
           </div>
           <div class="stat-desc">{{ exacerbationRiskDesc }}</div>
         </el-card>
-      </el-card>
       </el-col>
     </el-row>
 
