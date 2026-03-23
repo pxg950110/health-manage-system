@@ -200,7 +200,9 @@
       "Bash(rm -rf \"E:/appData/health-manager-system/health-parent/health-data-center/target\" && cd \"E:/appData/health-manager-system/health-parent\" && mvn package -DskipTests -pl health-data-center -am 2>&1 | tail -20)",
       "Bash(rm -rf \"E:/appData/health-manager-system/health-parent/health-data-center/target\" && cd \"E:/appData/health-manager-system/health-parent\" && mvn clean compile -pl health-data-center -am 2>&1 | tail -30)",
       "Bash(rm -rf \"E:/appData/health-manager-system/health-parent/health-data-center/target\" && cd \"E:/appData/health-manager-system/health-parent\" && mvn clean compile -pl health-data-center -am 2>&1 | grep -E \"ERROR|SUCCESS|BUILD\")",
-      "Skill(code-review:code-review)"
+      "Skill(code-review:code-review)",
+      "Bash(cd E:/appData/health-manager-system/health-parent/health-user-center/src/main/java/com/health/usercenter/management && mv dto/import dto/patientimport && mv service/import service/patientimport && echo \"Directories renamed\")",
+      "Bash(cd E:/appData/health-manager-system/health-parent/health-user-center && sed -i 's/dto\\\\.import/dto.patientimport/g' src/main/java/com/health/usercenter/management/controller/PatientController.java src/main/java/com/health/usercenter/management/dto/patientimport/PatientImportRequest.java src/main/java/com/health/usercenter/management/service/patientimport/impl/PatientImportServiceImpl.java src/main/java/com/health/usercenter/management/service/patientimport/PatientImportService.java && sed -i 's/service\\\\.import/service.patientimport/g' src/main/java/com/health/usercenter/management/controller/PatientController.java src/main/java/com/health/usercenter/management/service/patientimport/impl/PatientImportServiceImpl.java src/main/java/com/health/usercenter/management/service/patientimport/PatientImportService.java && echo \"Package references updated\")"
     ]
   }
 }

@@ -1,11 +1,11 @@
-package com.health.usercenter.management.service.import.impl;
+package com.health.usercenter.management.service.patientimport.impl;
 
 import com.alibaba.excel.EasyExcel;
-import com.health.usercenter.management.dto.import.*;
+import com.health.usercenter.management.dto.patientimport.*;
 import com.health.usercenter.management.entity.Patient;
 import com.health.usercenter.management.repository.PatientRepository;
 import com.health.usercenter.management.service.PatientService;
-import com.health.usercenter.management.service.import.PatientImportService;
+import com.health.usercenter.management.service.patientimport.PatientImportService;
 import com.opencsv.CSVReader;
 import com.opencsv.bean.CsvBindByName;
 import lombok.RequiredArgsConstructor;
@@ -275,7 +275,6 @@ public class PatientImportServiceImpl implements PatientImportService {
 
     @Override
     public PatientImportProgressDTO validateOnly(MultipartFile file, PatientImportRequest request) {
-        String taskId = generateTaskId();
         PatientImportProgressDTO progress = PatientImportProgressDTO.builder()
                 .taskId(taskId)
                 .status("validating")
