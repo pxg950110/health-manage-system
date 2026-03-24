@@ -1,0 +1,1668 @@
+{
+  "version": "2.9",
+  "children": [
+    {
+      "type": "frame",
+      "id": "KqXW4",
+      "x": 0,
+      "y": 0,
+      "name": "健康管理系统设计系统",
+      "width": 1200,
+      "fill": "#FAFAFA",
+      "layout": "vertical",
+      "gap": 32,
+      "padding": 40,
+      "children": [
+        {
+          "type": "frame",
+          "id": "KBdgN",
+          "name": "header",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "VoBt9",
+              "name": "title",
+              "fill": "$text-primary",
+              "content": "健康管理系统设计系统",
+              "fontFamily": "Inter",
+              "fontSize": 32,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "gcwkX",
+              "name": "subtitle",
+              "fill": "$text-secondary",
+              "content": "Health Manager System Design System v1.0",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "B9p5V",
+          "name": "Color System",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "scVaz",
+              "name": "colorTitle",
+              "fill": "$text-primary",
+              "content": "色彩系统 / Color System",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "BryQW",
+              "name": "primaryColors",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PueAw",
+                  "name": "primary500",
+                  "width": 80,
+                  "height": 80,
+                  "fill": "$primary-500",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 8,
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QlkIM",
+                      "name": "primary500Label",
+                      "fill": "#FFFFFF",
+                      "content": "Primary",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HvlZ2",
+                      "name": "primary500Value",
+                      "fill": "#FFFFFF",
+                      "content": "#1890FF",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TJ5yi",
+                  "name": "success500",
+                  "width": 80,
+                  "height": 80,
+                  "fill": "$success-500",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 8,
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KiXk2",
+                      "name": "success500Label",
+                      "fill": "#FFFFFF",
+                      "content": "Success",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZVnoB",
+                      "name": "success500Value",
+                      "fill": "#FFFFFF",
+                      "content": "#52C41A",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "5Czxj",
+                  "name": "warning500",
+                  "width": 80,
+                  "height": 80,
+                  "fill": "$warning-500",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 8,
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WTsjg",
+                      "name": "warning500Label",
+                      "fill": "#FFFFFF",
+                      "content": "Warning",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xBdk0",
+                      "name": "warning500Value",
+                      "fill": "#FFFFFF",
+                      "content": "#FAAD14",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BfCVe",
+                  "name": "error500",
+                  "width": 80,
+                  "height": 80,
+                  "fill": "$error-500",
+                  "cornerRadius": "$radius-md",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 8,
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yjX6N",
+                      "name": "error500Label",
+                      "fill": "#FFFFFF",
+                      "content": "Error",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZZKs2",
+                      "name": "error500Value",
+                      "fill": "#FFFFFF",
+                      "content": "#FF4D4F",
+                      "fontFamily": "Inter",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "FoBdn",
+          "name": "Button Components",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "uYkhG",
+              "name": "buttonTitle",
+              "fill": "$text-primary",
+              "content": "按钮组件 / Button Components",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "eFbTK",
+              "name": "Button/Primary",
+              "reusable": true,
+              "height": 32,
+              "fill": "$primary-500",
+              "cornerRadius": "$radius-base",
+              "gap": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "S5zSL",
+                  "name": "label",
+                  "fill": "#FFFFFF",
+                  "content": "主要按钮",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "3ptak",
+              "name": "Button/Default",
+              "reusable": true,
+              "height": 32,
+              "fill": "#FFFFFF",
+              "cornerRadius": "$radius-base",
+              "stroke": {
+                "thickness": 1,
+                "fill": "$border-primary"
+              },
+              "gap": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "PwCQ2",
+                  "name": "label",
+                  "fill": "$text-primary",
+                  "content": "默认按钮",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yBIZm",
+              "name": "Button/Danger",
+              "reusable": true,
+              "height": 32,
+              "fill": "$error-500",
+              "cornerRadius": "$radius-base",
+              "gap": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "FuCka",
+                  "name": "label",
+                  "fill": "#FFFFFF",
+                  "content": "危险按钮",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "9zn5c",
+              "name": "buttonRow",
+              "width": "fill_container",
+              "gap": 12,
+              "children": [
+                {
+                  "id": "jy5af",
+                  "type": "ref",
+                  "ref": "eFbTK",
+                  "name": "btnRef1",
+                  "x": 0,
+                  "y": 0,
+                  "width": "fit_content",
+                  "descendants": {
+                    "S5zSL": {
+                      "x": 16,
+                      "y": 6
+                    }
+                  }
+                },
+                {
+                  "id": "opl16",
+                  "type": "ref",
+                  "ref": "3ptak",
+                  "name": "btnRef2",
+                  "x": 100,
+                  "y": 0,
+                  "width": "fit_content",
+                  "descendants": {
+                    "PwCQ2": {
+                      "x": 16,
+                      "y": 6
+                    }
+                  }
+                },
+                {
+                  "id": "q8gjp",
+                  "type": "ref",
+                  "ref": "yBIZm",
+                  "name": "btnRef3",
+                  "x": 200,
+                  "y": 0,
+                  "width": "fit_content",
+                  "descendants": {
+                    "FuCka": {
+                      "x": 16,
+                      "y": 6
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "LvbXR",
+          "name": "Input Components",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "NE9zY",
+              "name": "inputTitle",
+              "fill": "$text-primary",
+              "content": "输入框组件 / Input Components",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "942RS",
+              "name": "Input/Group",
+              "reusable": true,
+              "width": 280,
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Y4uI7",
+                  "name": "label",
+                  "fill": "$text-secondary",
+                  "content": "标签名称",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "XZk18",
+                  "name": "input",
+                  "width": "fill_container",
+                  "height": 32,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": "$radius-base",
+                  "stroke": {
+                    "thickness": 1,
+                    "fill": "$border-primary"
+                  },
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vUYTw",
+                      "name": "placeholder",
+                      "fill": "$text-placeholder",
+                      "content": "请输入内容...",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "C0aDR",
+          "name": "Tag Components",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "JaeLb",
+              "name": "tagTitle",
+              "fill": "$text-primary",
+              "content": "标签组件 / Tag Components",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "MYaho",
+              "name": "Tag/P0",
+              "reusable": true,
+              "height": 24,
+              "fill": "#FF4D4F1A",
+              "cornerRadius": 2,
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "H9YO3",
+                  "name": "label",
+                  "fill": "$alert-p0",
+                  "content": "P0 紧急",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ixBXd",
+              "name": "Tag/P1",
+              "reusable": true,
+              "height": 24,
+              "fill": "#FAAD141A",
+              "cornerRadius": 2,
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "3RI0C",
+                  "name": "label",
+                  "fill": "$alert-p1",
+                  "content": "P1 重要",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "0WflB",
+              "name": "Tag/P2",
+              "reusable": true,
+              "height": 24,
+              "fill": "#1890FF1A",
+              "cornerRadius": 2,
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BfsDp",
+                  "name": "label",
+                  "fill": "$alert-p2",
+                  "content": "P2 一般",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Q63vF",
+              "name": "Tag/P3",
+              "reusable": true,
+              "height": 24,
+              "fill": "#52C41A1A",
+              "cornerRadius": 2,
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pPM5s",
+                  "name": "label",
+                  "fill": "$alert-p3",
+                  "content": "P3 提示",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "4iVYD",
+              "name": "tagRow",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "id": "Rr9B4",
+                  "type": "ref",
+                  "ref": "MYaho",
+                  "name": "tagP0Ref",
+                  "x": 0,
+                  "y": 0,
+                  "width": "fit_content",
+                  "descendants": {
+                    "H9YO3": {
+                      "x": 8,
+                      "y": 3.5
+                    }
+                  }
+                },
+                {
+                  "id": "VPlew",
+                  "type": "ref",
+                  "ref": "ixBXd",
+                  "name": "tagP1Ref",
+                  "x": 67,
+                  "y": 0,
+                  "width": "fit_content",
+                  "descendants": {
+                    "3RI0C": {
+                      "x": 8,
+                      "y": 3.5
+                    }
+                  }
+                },
+                {
+                  "id": "0zBgy",
+                  "type": "ref",
+                  "ref": "0WflB",
+                  "name": "tagP2Ref",
+                  "x": 131,
+                  "y": 0,
+                  "width": "fit_content",
+                  "descendants": {
+                    "BfsDp": {
+                      "x": 8,
+                      "y": 3.5
+                    }
+                  }
+                },
+                {
+                  "id": "2GOrd",
+                  "type": "ref",
+                  "ref": "Q63vF",
+                  "name": "tagP3Ref",
+                  "x": 198,
+                  "y": 0,
+                  "width": "fit_content",
+                  "descendants": {
+                    "pPM5s": {
+                      "x": 8,
+                      "y": 3.5
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Ejbhz",
+          "name": "Business Components",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "ZOUcy",
+              "name": "businessTitle",
+              "fill": "$text-primary",
+              "content": "业务组件 / Business Components",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "m1zm5",
+              "name": "AlertCard/P0",
+              "reusable": true,
+              "width": 360,
+              "fill": "#FFFFFF",
+              "cornerRadius": "$radius-md",
+              "stroke": {
+                "thickness": 1,
+                "fill": "$border-secondary"
+              },
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "aF0N0",
+                  "name": "levelBar",
+                  "fill": "$alert-p0",
+                  "width": 4,
+                  "height": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "9Y7TP",
+                  "name": "alertContentP0",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "5pAOn",
+                      "name": "alertHeaderP0",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BqimB",
+                          "name": "title",
+                          "fill": "$text-primary",
+                          "content": "血压异常预警",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "id": "Mv8nR",
+                          "type": "ref",
+                          "ref": "MYaho",
+                          "name": "alertTagP0",
+                          "x": 253,
+                          "y": 0,
+                          "width": "fit_content",
+                          "descendants": {
+                            "H9YO3": {
+                              "x": 8,
+                              "y": 3.5
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "qm8qM",
+                      "name": "desc",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "患者收缩压超过180mmHg，需立即关注处理",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "T8zas",
+              "name": "AlertCard/P1",
+              "reusable": true,
+              "width": 360,
+              "fill": "#FFFFFF",
+              "cornerRadius": "$radius-md",
+              "stroke": {
+                "thickness": 1,
+                "fill": "$border-secondary"
+              },
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "b3maC",
+                  "name": "levelBar",
+                  "fill": "$alert-p1",
+                  "width": 4,
+                  "height": "fill_container"
+                },
+                {
+                  "type": "frame",
+                  "id": "6jHSG",
+                  "name": "alertContentP1",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "J9W3H",
+                      "name": "alertHeaderP1",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MT09J",
+                          "name": "title",
+                          "fill": "$text-primary",
+                          "content": "血糖偏高提醒",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "id": "wxGwx",
+                          "type": "ref",
+                          "ref": "ixBXd",
+                          "name": "alertTagP1",
+                          "x": 256,
+                          "y": 0,
+                          "width": "fit_content",
+                          "descendants": {
+                            "3RI0C": {
+                              "x": 8,
+                              "y": 3.5
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "JBqTD",
+                      "name": "desc",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "空腹血糖值偏高，建议调整饮食结构",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "aZgrv",
+          "name": "Health Metric Cards",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "cornerRadius": "$radius-md",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "RvEP9",
+              "name": "healthCardTitle",
+              "fill": "$text-primary",
+              "content": "健康指标卡片 / Health Metric Cards",
+              "fontFamily": "Inter",
+              "fontSize": 18,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "9HeXz",
+              "name": "HealthCard/Metric",
+              "reusable": true,
+              "width": 180,
+              "fill": "#FFFFFF",
+              "cornerRadius": "$radius-md",
+              "stroke": {
+                "thickness": 1,
+                "fill": "$border-secondary"
+              },
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "I13T6",
+                  "name": "progressContainer",
+                  "width": 80,
+                  "height": 80,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "tsNNm",
+                      "name": "value",
+                      "fill": "$primary-500",
+                      "content": "85",
+                      "fontFamily": "Inter",
+                      "fontSize": 28,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "GPpdx",
+                  "name": "label",
+                  "fill": "$text-secondary",
+                  "content": "健康评分",
+                  "fontFamily": "Inter",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "oxS0a",
+                  "name": "status",
+                  "fill": "$success-500",
+                  "content": "状态良好",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "zXxFk",
+              "name": "healthCardRow",
+              "width": "fill_container",
+              "gap": 16,
+              "children": [
+                {
+                  "id": "KlWpl",
+                  "type": "ref",
+                  "ref": "9HeXz",
+                  "name": "healthCard1",
+                  "x": 0,
+                  "y": 0,
+                  "height": "fit_content",
+                  "descendants": {
+                    "I13T6": {
+                      "x": 50,
+                      "y": 20
+                    },
+                    "tsNNm": {
+                      "x": 22,
+                      "y": 23
+                    },
+                    "GPpdx": {
+                      "x": 62,
+                      "y": 112
+                    },
+                    "oxS0a": {
+                      "x": 65.5,
+                      "y": 144
+                    }
+                  }
+                },
+                {
+                  "id": "dfhfd",
+                  "type": "ref",
+                  "ref": "9HeXz",
+                  "name": "healthCard2",
+                  "x": 196,
+                  "y": 0,
+                  "height": "fit_content",
+                  "descendants": {
+                    "I13T6": {
+                      "x": 50,
+                      "y": 20
+                    },
+                    "tsNNm": {
+                      "x": 22,
+                      "y": 23
+                    },
+                    "GPpdx": {
+                      "x": 62,
+                      "y": 112
+                    },
+                    "oxS0a": {
+                      "x": 65.5,
+                      "y": 144
+                    }
+                  }
+                },
+                {
+                  "id": "qc2Qh",
+                  "type": "ref",
+                  "ref": "9HeXz",
+                  "name": "healthCard3",
+                  "x": 392,
+                  "y": 0,
+                  "height": "fit_content",
+                  "descendants": {
+                    "I13T6": {
+                      "x": 50,
+                      "y": 20
+                    },
+                    "tsNNm": {
+                      "x": 22,
+                      "y": 23
+                    },
+                    "GPpdx": {
+                      "x": 62,
+                      "y": 112
+                    },
+                    "oxS0a": {
+                      "x": 65.5,
+                      "y": 144
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "FMvSG",
+      "x": 1400,
+      "y": 0,
+      "name": "Login Page - 科技感增强版",
+      "width": 1920,
+      "height": 1080,
+      "fill": "#FFFFFF",
+      "children": [
+        {
+          "type": "frame",
+          "id": "D9DbT",
+          "name": "Brand",
+          "width": 960,
+          "height": 1080,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 135,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#0F172A",
+                "position": 0
+              },
+              {
+                "color": "#0C4A6E",
+                "position": 0.5
+              },
+              {
+                "color": "#164E63",
+                "position": 1
+              }
+            ]
+          },
+          "layout": "vertical",
+          "padding": 80,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "N6bSR",
+              "name": "bgRing1",
+              "opacity": 0.1,
+              "fill": "#00000000",
+              "width": 600,
+              "height": 600,
+              "stroke": {
+                "thickness": 1,
+                "fill": "#0EA5E9"
+              }
+            },
+            {
+              "type": "ellipse",
+              "id": "BAm0x",
+              "name": "bgRing2",
+              "opacity": 0.1,
+              "fill": "#00000000",
+              "width": 400,
+              "height": 400,
+              "stroke": {
+                "thickness": 1,
+                "fill": "#06B6D4"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "7t7Fn",
+              "name": "dnaContainer",
+              "layout": "vertical",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "nBA30",
+                  "name": "dnaRow1",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "gOk8h",
+                      "name": "dnaDot1",
+                      "fill": "#0EA5E9",
+                      "width": 16,
+                      "height": 16
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "aj7xO",
+                      "name": "dnaDot2",
+                      "fill": "#06B6D4",
+                      "width": 16,
+                      "height": 16
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iCdwF",
+                  "name": "dnaRow2",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "oNQTq",
+                      "name": "dnaDot3",
+                      "fill": "#06B6D4",
+                      "width": 16,
+                      "height": 16
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "h8ocE",
+                      "name": "dnaDot4",
+                      "fill": "#0EA5E9",
+                      "width": 16,
+                      "height": 16
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "5UkEu",
+                  "name": "dnaRow3",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "PP8qI",
+                      "name": "dnaDot5",
+                      "fill": "#0EA5E9",
+                      "width": 16,
+                      "height": 16
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "8io2b",
+                      "name": "dnaDot6",
+                      "fill": "#06B6D4",
+                      "width": 16,
+                      "height": 16
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "aFOog",
+                  "name": "dnaRow4",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "i2CFr",
+                      "name": "dnaDot7",
+                      "fill": "#06B6D4",
+                      "width": 16,
+                      "height": 16
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "92oMq",
+                      "name": "dnaDot8",
+                      "fill": "#0EA5E9",
+                      "width": 16,
+                      "height": 16
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RJ07T",
+              "name": "ecgArea",
+              "width": 300,
+              "height": 60,
+              "children": [
+                {
+                  "type": "path",
+                  "id": "k591h",
+                  "name": "ecgLine",
+                  "geometry": "M0 30l40 0 10 0 10-20 10 40 10-45 10 50 10-25 40 0 10 0 10-15 10 30 10-15 20 0",
+                  "fill": "#00000000",
+                  "width": 300,
+                  "height": 60,
+                  "stroke": {
+                    "thickness": 2,
+                    "fill": "#0EA5E9"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qttep",
+              "name": "logoArea",
+              "layout": "vertical",
+              "gap": 30,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cgKwl",
+                  "name": "logo",
+                  "width": 120,
+                  "height": 120,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 135,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#0EA5E9",
+                        "position": 0
+                      },
+                      {
+                        "color": "#06B6D4",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "cornerRadius": 30,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GViRr",
+                      "name": "logoIcon",
+                      "fill": "#FFFFFF",
+                      "content": "👤",
+                      "fontFamily": "Inter",
+                      "fontSize": 48,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "dckOX",
+                  "name": "brandTitle",
+                  "fill": "#FFFFFF",
+                  "content": "智慧健康管理平台",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 42,
+                  "fontWeight": "700",
+                  "letterSpacing": 4
+                },
+                {
+                  "type": "text",
+                  "id": "Cqofg",
+                  "name": "brandSubtitle",
+                  "fill": "#7DD3FC",
+                  "content": "SMART HEALTH MANAGEMENT PLATFORM",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 16,
+                  "fontWeight": "normal",
+                  "letterSpacing": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "1MYBP",
+          "name": "Login",
+          "width": 960,
+          "height": 1080,
+          "fill": "#F0F9FF",
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "ho60s",
+              "name": "loginCard",
+              "width": 420,
+              "fill": "#FFFFFF",
+              "cornerRadius": 24,
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 48,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "XBAhX",
+                  "name": "cardTitle",
+                  "fill": "#0F172A",
+                  "content": "欢迎登录",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 28,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "bZrbZ",
+                  "name": "cardSubtitle",
+                  "fill": "#64748B",
+                  "content": "请输入您的账号信息",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "MT4CP",
+                  "name": "usernameLabel",
+                  "fill": "#475569",
+                  "content": "用户名",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "OaBCT",
+                  "name": "usernameInput",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": "#F8FAFC",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "thickness": 2,
+                    "fill": "#E2E8F0"
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    20
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SGdVs",
+                      "name": "usernameIcon",
+                      "fill": "#94A3B8",
+                      "content": "👤",
+                      "fontFamily": "Inter",
+                      "fontSize": 20,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sLKqd",
+                      "name": "usernamePlaceholder",
+                      "fill": "#94A3B8",
+                      "content": "请输入用户名",
+                      "fontFamily": "PingFang SC",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "5fWcw",
+                  "name": "passwordLabel",
+                  "fill": "#475569",
+                  "content": "密码",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 14,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "rsUS1",
+                  "name": "passwordInput",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": "#F8FAFC",
+                  "cornerRadius": 12,
+                  "stroke": {
+                    "thickness": 2,
+                    "fill": "#E2E8F0"
+                  },
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    20
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "oskIZ",
+                      "name": "passwordIcon",
+                      "fill": "#94A3B8",
+                      "content": "🔒",
+                      "fontFamily": "Inter",
+                      "fontSize": 20,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "wq24F",
+                      "name": "passwordPlaceholder",
+                      "fill": "#94A3B8",
+                      "content": "请输入密码",
+                      "fontFamily": "PingFang SC",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MJx64",
+                  "name": "optionsRow",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Si43I",
+                      "name": "rememberMe",
+                      "fill": "#64748B",
+                      "content": "☑ 记住密码",
+                      "fontFamily": "PingFang SC",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "k1Evd",
+                      "name": "forgotPassword",
+                      "fill": "#0EA5E9",
+                      "content": "忘记密码?",
+                      "fontFamily": "PingFang SC",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "h3T5E",
+                  "name": "loginBtn",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 135,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#0EA5E9",
+                        "position": 0
+                      },
+                      {
+                        "color": "#06B6D4",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "cornerRadius": 12,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "X5V0I",
+                      "name": "loginBtnText",
+                      "fill": "#FFFFFF",
+                      "content": "登 录",
+                      "fontFamily": "PingFang SC",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xPDnU",
+                  "name": "divider",
+                  "width": "fill_container",
+                  "height": 1,
+                  "fill": "#E2E8F0"
+                },
+                {
+                  "type": "frame",
+                  "id": "XL0lW",
+                  "name": "footerArea",
+                  "width": "fill_container",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xJa0l",
+                      "name": "footerText",
+                      "fill": "#64748B",
+                      "content": "还没有账号?",
+                      "fontFamily": "PingFang SC",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Su1XA",
+                      "name": "footerLink",
+                      "fill": "#0EA5E9",
+                      "content": "立即注册",
+                      "fontFamily": "PingFang SC",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "alert-p0": {
+      "type": "color",
+      "value": "#FF4D4F"
+    },
+    "alert-p1": {
+      "type": "color",
+      "value": "#FAAD14"
+    },
+    "alert-p2": {
+      "type": "color",
+      "value": "#1890FF"
+    },
+    "alert-p3": {
+      "type": "color",
+      "value": "#52C41A"
+    },
+    "bg-primary": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "bg-secondary": {
+      "type": "color",
+      "value": "#FAFAFA"
+    },
+    "bg-tertiary": {
+      "type": "color",
+      "value": "#F5F5F5"
+    },
+    "border-primary": {
+      "type": "color",
+      "value": "#D9D9D9"
+    },
+    "border-secondary": {
+      "type": "color",
+      "value": "#F0F0F0"
+    },
+    "error-500": {
+      "type": "color",
+      "value": "#FF4D4F"
+    },
+    "primary-500": {
+      "type": "color",
+      "value": "#1890FF"
+    },
+    "primary-600": {
+      "type": "color",
+      "value": "#096DD9"
+    },
+    "radius-base": {
+      "type": "number",
+      "value": 4
+    },
+    "radius-lg": {
+      "type": "number",
+      "value": 12
+    },
+    "radius-md": {
+      "type": "number",
+      "value": 8
+    },
+    "radius-sm": {
+      "type": "number",
+      "value": 2
+    },
+    "space-1": {
+      "type": "number",
+      "value": 4
+    },
+    "space-2": {
+      "type": "number",
+      "value": 8
+    },
+    "space-3": {
+      "type": "number",
+      "value": 12
+    },
+    "space-4": {
+      "type": "number",
+      "value": 16
+    },
+    "space-5": {
+      "type": "number",
+      "value": 20
+    },
+    "space-6": {
+      "type": "number",
+      "value": 24
+    },
+    "space-8": {
+      "type": "number",
+      "value": 32
+    },
+    "success-500": {
+      "type": "color",
+      "value": "#52C41A"
+    },
+    "text-placeholder": {
+      "type": "color",
+      "value": "#BFBFBF"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#262626"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#595959"
+    },
+    "text-tertiary": {
+      "type": "color",
+      "value": "#8C8C8C"
+    },
+    "warning-500": {
+      "type": "color",
+      "value": "#FAAD14"
+    }
+  }
+}
