@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录页设计方案3 - 科技未来风格</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      background: #0F172A;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 网格背景 */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* 左侧装饰区 */
+    .decoration-section {
+      width: 55%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 发光圆环 */
+    .glow-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+
+    .glow-ring:nth-child(1) {
+      width: 500px;
+      height: 500px;
+      animation-delay: 0s;
+    }
+
+    .glow-ring:nth-child(2) {
+      width: 400px;
+      height: 400px;
+      animation-delay: 0.5s;
+    }
+
+    .glow-ring:nth-child(3) {
+      width: 300px;
+      height: 300px;
+      animation-delay: 1s;
+    }
+
+    .glow-ring:nth-child(4) {
+      width: 200px;
+      height: 200px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+      }
+    }
+
+    /* 数据流动线 */
+    .data-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .data-line {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #0EA5E9, transparent);
+      animation: dataFlow 3s linear infinite;
+    }
+
+    .data-line:nth-child(1) { top: 20%; width: 200px; animation-delay: 0s; }
+    .data-line:nth-child(2) { top: 40%; width: 150px; animation-delay: 0.5s; }
+    .data-line:nth-child(3) { top: 60%; width: 180px; animation-delay: 1s; }
+    .data-line:nth-child(4) { top: 80%; width: 120px; animation-delay: 1.5s; }
+
+    @keyframes dataFlow {
+      0% { transform: translateX(-100%); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateX(100vw); opacity: 0; }
+    }
+
+    /* 浮动节点 */
+    .floating-nodes {
+      position: absolute;
+      inset: 0;
+    }
+
+    .node {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #0EA5E9;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #0EA5E9, 0 0 40px rgba(14, 165, 233, 0.5);
+      animation: nodeFloat 6s ease-in-out infinite;
+    }
+
+    .node:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
+    .node:nth-child(2) { top: 25%; right: 30%; animation-delay: 1s; }
+    .node:nth-child(3) { top: 70%; left: 15%; animation-delay: 2s; }
+    .node:nth-child(4) { bottom: 20%; right: 25%; animation-delay: 3s; }
+    .node:nth-child(5) { top: 45%; left: 10%; animation-delay: 0.5s; }
+
+    @keyframes nodeFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.2); }
+    }
+
+    /* 中心内容 */
+    .center-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .tech-logo {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+      border-radius: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 40px;
+      position: relative;
+      box-shadow:
+        0 0 60px rgba(14, 165, 233, 0.4),
+        inset 0 0 30px rgba(255, 255, 255, 0.1);
+    }
+
+    .tech-logo::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, #0EA5E9, #06B6D4);
+      z-index: -1;
+      animation: logoGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { opacity: 0.5; filter: blur(10px); }
+      50% { opacity: 0.8; filter: blur(15px); }
+    }
+
+    .tech-logo svg {
+      width: 70px;
+      height: 70px;
+      fill: white;
+    }
+
+    .tech-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 12px;
+      letter-spacing: 4px;
+      text-shadow: 0 0 30px rgba(14, 165, 233, 0.5);
+    }
+
+    .tech-subtitle {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      color: #7DD3FC;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+
+    /* 右侧登录区 */
+    .login-section {
+      width: 45%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .login-panel {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      border-radius: 20px;
+      padding: 45px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 扫描线效果 */
+    .login-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #0EA5E9, transparent);
+      animation: scanLine 3s linear infinite;
+    }
+
+    @keyframes scanLine {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(500px); opacity: 0; }
+    }
+
+    /* 角落装饰 */
+    .corner-deco {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border: 2px solid rgba(14, 165, 233, 0.3);
+    }
+
+    .corner-deco.top-left { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .corner-deco.top-right { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+    .corner-deco.bottom-left { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+    .corner-deco.bottom-right { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    .panel-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .panel-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .panel-header p {
+      color: #64748B;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #7DD3FC;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 18px;
+      background: rgba(14, 165, 233, 0.05);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      border-radius: 10px;
+      font-size: 15px;
+      color: #F1F5F9;
+      transition: all 0.3s;
+    }
+
+    .form-input::placeholder {
+      color: #475569;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #0EA5E9;
+      background: rgba(14, 165, 233, 0.1);
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+    }
+
+    .login-btn {
+      width: 100%;
+      height: 52px;
+      background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+    }
+
+    .login-btn:hover::before {
+      left: 100%;
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(14, 165, 233, 0.1);
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    .login-footer a {
+      color: #0EA5E9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* 设计标签 */
+    .design-label {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #7DD3FC;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 2px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="design-label">方案3: 科技未来风格</div>
+
+  <div class="grid-bg"></div>
+
+  <!-- 左侧装饰区 -->
+  <div class="decoration-section">
+    <div class="glow-ring"></div>
+    <div class="glow-ring"></div>
+    <div class="glow-ring"></div>
+    <div class="glow-ring"></div>
+
+    <div class="data-lines">
+      <div class="data-line"></div>
+      <div class="data-line"></div>
+      <div class="data-line"></div>
+      <div class="data-line"></div>
+    </div>
+
+    <div class="floating-nodes">
+      <div class="node"></div>
+      <div class="node"></div>
+      <div class="node"></div>
+      <div class="node"></div>
+      <div class="node"></div>
+    </div>
+
+    <div class="center-content">
+      <div class="tech-logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+        </svg>
+      </div>
+      <h1 class="tech-title">HEALTH SYSTEM</h1>
+      <p class="tech-subtitle">Smart Health Management</p>
+    </div>
+  </div>
+
+  <!-- 右侧登录区 -->
+  <div class="login-section">
+    <div class="login-panel">
+      <div class="corner-deco top-left"></div>
+      <div class="corner-deco top-right"></div>
+      <div class="corner-deco bottom-left"></div>
+      <div class="corner-deco bottom-right"></div>
+
+      <div class="panel-header">
+        <h2>SECURE LOGIN</h2>
+        <p>请输入您的凭证以访问系统</p>
+      </div>
+
+      <form>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" placeholder="请输入用户名">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="请输入密码">
+        </div>
+
+        <button type="button" class="login-btn">AUTHENTICATE</button>
+      </form>
+
+      <div class="login-footer">
+        还没有账号？<a href="#">立即注册</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -525,7 +525,10 @@ onUnmounted(() => {
   font-family: 'Outfit', sans-serif;
   font-size: 18px;
   font-weight: 600;
-  color: var(--sidebar-text);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   white-space: nowrap;
 }
 
@@ -616,9 +619,9 @@ onUnmounted(() => {
 }
 
 .nav-item.active {
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
   color: #fff;
-  box-shadow: 0 4px 12px var(--color-primary-bg);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
 .nav-item.active::before {
@@ -627,10 +630,10 @@ onUnmounted(() => {
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 3px;
-  height: 20px;
+  width: 4px;
+  height: 24px;
   background: #fff;
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 4px 4px 0;
 }
 
 .nav-icon {
@@ -853,9 +856,9 @@ onUnmounted(() => {
 }
 
 .tab-item.active {
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
   color: #fff;
-  box-shadow: 0 2px 8px var(--color-primary-bg);
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
 }
 
 .tab-icon {

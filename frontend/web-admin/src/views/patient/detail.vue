@@ -783,12 +783,22 @@ onMounted(async () => {
 
 .info-card {
   margin-bottom: 16px;
-  border-radius: 12px;
+  border-radius: 16px;
+  transition: box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
 }
 
 .current-visit-card {
   margin-bottom: 16px;
-  border-radius: 12px;
+  border-radius: 16px;
+  transition: box-shadow 0.3s ease;
+}
+
+.current-visit-card:hover {
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
 }
 
 .card-header {
@@ -816,13 +826,14 @@ onMounted(async () => {
   width: 80px;
   height: 80px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 32px;
   font-weight: 700;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
 }
 
 .basic-info {

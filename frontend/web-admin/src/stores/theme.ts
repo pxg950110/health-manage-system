@@ -12,14 +12,14 @@ export const useThemeStore = defineStore('theme', () => {
 
   // 颜色配置 - 亮色主题
   const lightColors = {
-    // 主色调 - 医疗绿
-    primary: '#10B981',
-    primaryLight: '#34D399',
-    primaryDark: '#059669',
-    primaryBg: '#D1FAE5',
+    // 主色调 - 蓝绿科技色
+    primary: '#0EA5E9',
+    primaryLight: '#38BDF8',
+    primaryDark: '#0284C7',
+    primaryBg: '#E0F2FE',
 
-    // 中性色
-    bgPage: '#F8FAFC',
+    // 中性色 - 淡蓝色调
+    bgPage: '#F0F9FF',
     bgPrimary: '#FFFFFF',
     bgSecondary: '#F8FAFC',
     bgTertiary: '#F1F5F9',
@@ -57,11 +57,11 @@ export const useThemeStore = defineStore('theme', () => {
 
   // 颜色配置 - 暗色主题
   const darkColors = {
-    // 主色调 - 医疗绿
-    primary: '#10B981',
-    primaryLight: '#34D399',
-    primaryDark: '#059669',
-    primaryBg: 'rgba(16, 185, 129, 0.15)',
+    // 主色调 - 蓝绿科技色
+    primary: '#0EA5E9',
+    primaryLight: '#38BDF8',
+    primaryDark: '#0284C7',
+    primaryBg: 'rgba(14, 165, 233, 0.15)',
 
     // 中性色
     bgPage: '#0F172A',
@@ -237,7 +237,7 @@ export const useThemeStore = defineStore('theme', () => {
       root.style.setProperty('--el-input-bg-color', '#1E293B')
       root.style.setProperty('--el-input-border-color', 'rgba(255, 255, 255, 0.1)')
       root.style.setProperty('--el-input-hover-border-color', 'rgba(255, 255, 255, 0.2)')
-      root.style.setProperty('--el-input-focus-border-color', '#10B981')
+      root.style.setProperty('--el-input-focus-border-color', '#0EA5E9')
       root.style.setProperty('--el-input-placeholder-color', '#64748B')
       root.style.setProperty('--el-input-clear-color', '#94A3B8')
       root.style.setProperty('--el-input-icon-color', '#94A3B8')
@@ -245,7 +245,7 @@ export const useThemeStore = defineStore('theme', () => {
       // 组件特定 - 选择器
       root.style.setProperty('--el-select-bg-color', '#1E293B')
       root.style.setProperty('--el-select-border-color', 'rgba(255, 255, 255, 0.1)')
-      root.style.setProperty('--el-select-input-focus-border-color', '#10B981')
+      root.style.setProperty('--el-select-input-focus-border-color', '#0EA5E9')
 
       // 组件特定 - 下拉菜单
       root.style.setProperty('--el-dropdown-bg-color', '#1E293B')
@@ -259,9 +259,9 @@ export const useThemeStore = defineStore('theme', () => {
       // 组件特定 - 日期选择器
       root.style.setProperty('--el-datepicker-border-color', 'rgba(255, 255, 255, 0.1)')
       root.style.setProperty('--el-datepicker-inner-border-color', 'rgba(255, 255, 255, 0.05)')
-      root.style.setProperty('--el-datepicker-inrange-bg-color', 'rgba(16, 185, 129, 0.2)')
-      root.style.setProperty('--el-datepicker-inrange-hover-bg-color', 'rgba(16, 185, 129, 0.3)')
-      root.style.setProperty('--el-datepicker-active-color', '#10B981')
+      root.style.setProperty('--el-datepicker-inrange-bg-color', 'rgba(14, 165, 233, 0.2)')
+      root.style.setProperty('--el-datepicker-inrange-hover-bg-color', 'rgba(14, 165, 233, 0.3)')
+      root.style.setProperty('--el-datepicker-active-color', '#0EA5E9')
       root.style.setProperty('--el-datepicker-hover-text-color', '#F1F5F9')
       root.style.setProperty('--el-datepicker-header-color', '#94A3B8')
 
@@ -269,13 +269,13 @@ export const useThemeStore = defineStore('theme', () => {
       root.style.setProperty('--el-table-border-color', 'rgba(255, 255, 255, 0.08)')
       root.style.setProperty('--el-table-bg-color', '#1E293B')
       root.style.setProperty('--el-table-tr-bg-color', 'transparent')
-      root.style.setProperty('--el-table-current-row-bg-color', 'rgba(16, 185, 129, 0.1)')
+      root.style.setProperty('--el-table-current-row-bg-color', 'rgba(14, 165, 233, 0.1)')
       root.style.setProperty('--el-table-header-bg-color', 'rgba(255, 255, 255, 0.03)')
       root.style.setProperty('--el-table-fixed-box-shadow', '0 0 10px rgba(0, 0, 0, 0.5)')
       root.style.setProperty('--el-table-row-hover-bg-color', 'rgba(255, 255, 255, 0.05)')
 
       // 组件特定 - 标签页
-      root.style.setProperty('--el-tabs-active-color', '#10B981')
+      root.style.setProperty('--el-tabs-active-color', '#0EA5E9')
 
       // 组件特定 - 按钮
       root.style.setProperty('--el-button-border-color', 'rgba(255, 255, 255, 0.2)')
@@ -307,9 +307,9 @@ export const useThemeStore = defineStore('theme', () => {
       root.style.setProperty('--el-tag-info-border-color', 'rgba(59, 130, 246, 0.3)')
       root.style.setProperty('--el-tag-info-text-color', '#60A5FA')
       // Primary 标签
-      root.style.setProperty('--el-tag-primary-bg-color', 'rgba(16, 185, 129, 0.15)')
-      root.style.setProperty('--el-tag-primary-border-color', 'rgba(16, 185, 129, 0.3)')
-      root.style.setProperty('--el-tag-primary-text-color', '#34D399')
+      root.style.setProperty('--el-tag-primary-bg-color', 'rgba(14, 165, 233, 0.15)')
+      root.style.setProperty('--el-tag-primary-border-color', 'rgba(14, 165, 233, 0.3)')
+      root.style.setProperty('--el-tag-primary-text-color', '#38BDF8')
 
     } else {
       // 基础颜色
@@ -363,7 +363,7 @@ export const useThemeStore = defineStore('theme', () => {
       root.style.setProperty('--el-input-bg-color', '#FFFFFF')
       root.style.setProperty('--el-input-border-color', '#E2E8F0')
       root.style.setProperty('--el-input-hover-border-color', '#CBD5E1')
-      root.style.setProperty('--el-input-focus-border-color', '#10B981')
+      root.style.setProperty('--el-input-focus-border-color', '#0EA5E9')
       root.style.setProperty('--el-input-placeholder-color', '#CBD5E1')
       root.style.setProperty('--el-input-clear-color', '#94A3B8')
       root.style.setProperty('--el-input-icon-color', '#94A3B8')
@@ -371,7 +371,7 @@ export const useThemeStore = defineStore('theme', () => {
       // 组件特定 - 选择器
       root.style.setProperty('--el-select-bg-color', '#FFFFFF')
       root.style.setProperty('--el-select-border-color', '#E2E8F0')
-      root.style.setProperty('--el-select-input-focus-border-color', '#10B981')
+      root.style.setProperty('--el-select-input-focus-border-color', '#0EA5E9')
 
       // 组件特定 - 下拉菜单
       root.style.setProperty('--el-dropdown-bg-color', '#FFFFFF')
@@ -385,9 +385,9 @@ export const useThemeStore = defineStore('theme', () => {
       // 组件特定 - 日期选择器
       root.style.setProperty('--el-datepicker-border-color', '#E2E8F0')
       root.style.setProperty('--el-datepicker-inner-border-color', '#F1F5F9')
-      root.style.setProperty('--el-datepicker-inrange-bg-color', 'rgba(16, 185, 129, 0.1)')
-      root.style.setProperty('--el-datepicker-inrange-hover-bg-color', 'rgba(16, 185, 129, 0.15)')
-      root.style.setProperty('--el-datepicker-active-color', '#10B981')
+      root.style.setProperty('--el-datepicker-inrange-bg-color', 'rgba(14, 165, 233, 0.1)')
+      root.style.setProperty('--el-datepicker-inrange-hover-bg-color', 'rgba(14, 165, 233, 0.15)')
+      root.style.setProperty('--el-datepicker-active-color', '#0EA5E9')
       root.style.setProperty('--el-datepicker-hover-text-color', '#0F172A')
       root.style.setProperty('--el-datepicker-header-color', '#94A3B8')
 
@@ -395,13 +395,13 @@ export const useThemeStore = defineStore('theme', () => {
       root.style.setProperty('--el-table-border-color', '#E2E8F0')
       root.style.setProperty('--el-table-bg-color', '#FFFFFF')
       root.style.setProperty('--el-table-tr-bg-color', 'transparent')
-      root.style.setProperty('--el-table-current-row-bg-color', 'rgba(16, 185, 129, 0.1)')
+      root.style.setProperty('--el-table-current-row-bg-color', 'rgba(14, 165, 233, 0.1)')
       root.style.setProperty('--el-table-header-bg-color', '#F8FAFC')
       root.style.setProperty('--el-table-fixed-box-shadow', '0 0 10px rgba(0, 0, 0, 0.15)')
       root.style.setProperty('--el-table-row-hover-bg-color', '#F1F5F9')
 
       // 组件特定 - 标签页
-      root.style.setProperty('--el-tabs-active-color', '#10B981')
+      root.style.setProperty('--el-tabs-active-color', '#0EA5E9')
 
       // 组件特定 - 按钮
       root.style.setProperty('--el-button-border-color', '#E2E8F0')
@@ -433,9 +433,9 @@ export const useThemeStore = defineStore('theme', () => {
       root.style.setProperty('--el-tag-info-border-color', '#BFDBFE')
       root.style.setProperty('--el-tag-info-text-color', '#2563EB')
       // Primary 标签
-      root.style.setProperty('--el-tag-primary-bg-color', '#F0FDF4')
-      root.style.setProperty('--el-tag-primary-border-color', '#BBF7D0')
-      root.style.setProperty('--el-tag-primary-text-color', '#059669')
+      root.style.setProperty('--el-tag-primary-bg-color', '#E0F2FE')
+      root.style.setProperty('--el-tag-primary-border-color', '#BAE6FD')
+      root.style.setProperty('--el-tag-primary-text-color', '#0284C7')
     }
   }
 

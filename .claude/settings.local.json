@@ -208,7 +208,9 @@
       "Bash(git check-ignore:*)",
       "Bash(git worktree:*)",
       "Bash(npx vue-tsc:*)",
-      "Read(//root/workspace/**)"
+      "Read(//root/workspace/**)",
+      "Bash(npm test:*)",
+      "mcp__zai-mcp-server__ui_to_artifact"
     ]
   }
 }

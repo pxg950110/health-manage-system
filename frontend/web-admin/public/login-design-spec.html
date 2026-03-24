@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧健康管理平台 - 登录页设计规格</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+            padding: 40px;
+        }
+
+        .design-doc {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .doc-header {
+            background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 50%, #164E63 100%);
+            color: white;
+            padding: 40px 60px;
+        }
+
+        .doc-header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .doc-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            color: #7DD3FC;
+        }
+
+        .doc-content {
+            padding: 60px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #0EA5E9;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title .badge {
+            margin-left: 16px;
+            padding: 4px 12px;
+            background: #0EA5E9;
+            color: white;
+            font-size: 12px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        /* ========== 设计预览区域 ========== */
+        .design-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .preview-card {
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 24px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .preview-card h3 {
+            font-size: 18px;
+            color: #0F172A;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        /* 登录页模拟 */
+        .login-mockup {
+            width: 100%;
+            height: 400px;
+            display: flex;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .mockup-brand {
+            width: 50%;
+            background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 50%, #164E63 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .mockup-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .mockup-logo svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .mockup-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .mockup-subtitle {
+            color: #7DD3FC;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .mockup-login {
+            width: 50%;
+            background: #F0F9FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .mockup-form {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .mockup-input {
+            height: 36px;
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .mockup-btn {
+            height: 36px;
+            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        /* ========== 尺寸标注 ========== */
+        .dimension-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .dimension-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            border-left: 4px solid #0EA5E9;
+        }
+
+        .dimension-label {
+            flex: 1;
+            font-weight: 500;
+            color: #475569;
+        }
+
+        .dimension-value {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #0F172A;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid #E2E8F0;
+        }
+
+        /* ========== 颜色规格 ========== */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .color-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .color-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .color-swatch {
+            height: 80px;
+            position: relative;
+        }
+
+        .color-gradient {
+            width: 100%;
+            height: 100%;
+        }
+
+        .color-info {
+            padding: 16px;
+        }
+
+        .color-name {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 4px;
+        }
+
+        .color-hex {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        .color-usage {
+            font-size: 12px;
+            color: #94A3B8;
+            margin-top: 8px;
+        }
+
+        /* ========== 组件规格 ========== */
+        .component-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .component-table thead {
+            background: #F8FAFC;
+        }
+
+        .component-table th {
+            text-align: left;
+            padding: 16px;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .component-table td {
+            padding: 16px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #0F172A;
+        }
+
+        .component-table tr:hover {
+            background: #F8FAFC;
+        }
+
+        /* ========== 标签页 ========== */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: #64748B;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab:hover {
+            color: #0F172A;
+        }
+
+        .tab.active {
+            color: #0EA5E9;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #0EA5E9;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ========== 响应式断点 ========== */
+        .breakpoint-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .breakpoint-item {
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .breakpoint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .breakpoint-name {
+            font-weight: 600;
+            color: #0F172A;
+            font-size: 16px;
+        }
+
+        .breakpoint-value {
+            font-family: 'Courier New', monospace;
+            background: #0EA5E9;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        .breakpoint-desc {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        /* ========== 动画规格 ========== */
+        .animation-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .animation-item {
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            border-left: 4px solid #06B6D4;
+        }
+
+        .animation-name {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .animation-detail {
+            font-size: 13px;
+            color: #64748B;
+            margin-bottom: 4px;
+        }
+
+        .animation-code {
+            background: #0F172A;
+            color: #7DD3FC;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+
+        /* ========== 设计原则 ========== */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .principle-card {
+            padding: 24px;
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border-radius: 12px;
+            border: 2px solid #0EA5E9;
+        }
+
+        .principle-icon {
+            width: 48px;
+            height: 48px;
+            background: #0EA5E9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .principle-title {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .principle-desc {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ========== 打印样式 ========== */
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .design-doc {
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="design-doc">
+        <!-- 文档头部 -->
+        <div class="doc-header">
+            <h1>智慧健康管理平台</h1>
+            <p>登录页面 UI 设计规格说明书 | Design Specification Document</p>
+        </div>
+
+        <div class="doc-content">
+            <!-- 设计概览 -->
+            <div class="section">
+                <h2 class="section-title">
+                    设计概览
+                    <span class="badge">Overview</span>
+                </h2>
+
+                <div class="design-preview">
+                    <div class="preview-card">
+                        <h3>登录页预览</h3>
+                        <div class="login-mockup">
+                            <div class="mockup-brand">
+                                <div class="mockup-logo">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+                                    </svg>
+                                </div>
+                                <div class="mockup-title">智慧健康管理平台</div>
+                                <div class="mockup-subtitle">Smart Health Management</div>
+                            </div>
+                            <div class="mockup-login">
+                                <div class="mockup-form">
+                                    <div class="mockup-input"></div>
+                                    <div class="mockup-input"></div>
+                                    <div class="mockup-btn"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-card">
+                        <h3>核心尺寸</h3>
+                        <div class="dimension-list">
+                            <div class="dimension-item">
+                                <span class="dimension-label">画布尺寸</span>
+                                <span class="dimension-value">1920 × 1080 px</span>
+                            </div>
+                            <div class="dimension-item">
+                                <span class="dimension-label">布局比例</span>
+                                <span class="dimension-value">50% : 50%</span>
+                            </div>
+                            <div class="dimension-item">
+                                <span class="dimension-label">卡片宽度</span>
+                                <span class="dimension-value">420 px (max)</span>
+                            </div>
+                            <div class="dimension-item">
+                                <span class="dimension-label">卡片圆角</span>
+                                <span class="dimension-value">24 px</span>
+                            </div>
+                            <div class="dimension-item">
+                                <span class="dimension-label">Logo 尺寸</span>
+                                <span class="dimension-value">120 × 120 px</span>
+                            </div>
+                            <div class="dimension-item">
+                                <span class="dimension-label">输入框高度</span>
+                                <span class="dimension-value">52 px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 颜色规格 -->
+            <div class="section">
+                <h2 class="section-title">
+                    配色方案
+                    <span class="badge">Color Palette</span>
+                </h2>
+
+                <div class="color-grid">
+                    <div class="color-card">
+                        <div class="color-swatch">
+                            <div class="color-gradient" style="background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 50%, #164E63 100%);"></div>
+                        </div>
+                        <div class="color-info">
+                            <div class="color-name">品牌区渐变背景</div>
+                            <div class="color-hex">#0F172A → #0C4A6E → #164E63</div>
+                            <div class="color-usage">左侧品牌展示区背景</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #0EA5E9;"></div>
+                        <div class="color-info">
+                            <div class="color-name">主色调 - 天空蓝</div>
+                            <div class="color-hex">#0EA5E9</div>
+                            <div class="color-usage">主要按钮、链接、强调元素</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #06B6D4;"></div>
+                        <div class="color-info">
+                            <div class="color-name">辅助色 - 青色</div>
+                            <div class="color-hex">#06B6D4</div>
+                            <div class="color-usage">渐变辅助、装饰元素</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #F0F9FF;"></div>
+                        <div class="color-info">
+                            <div class="color-name">登录区背景</div>
+                            <div class="color-hex">#F0F9FF</div>
+                            <div class="color-usage">右侧登录表单区域背景</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #FFFFFF;"></div>
+                        <div class="color-info">
+                            <div class="color-name">卡片背景</div>
+                            <div class="color-hex">#FFFFFF</div>
+                            <div class="color-usage">登录卡片背景</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #0F172A;"></div>
+                        <div class="color-info">
+                            <div class="color-name">文本主色</div>
+                            <div class="color-hex">#0F172A</div>
+                            <div class="color-usage">标题、正文文字</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #64748B;"></div>
+                        <div class="color-info">
+                            <div class="color-name">文本辅色</div>
+                            <div class="color-hex">#64748B</div>
+                            <div class="color-usage">次要文字、占位符</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #7DD3FC;"></div>
+                        <div class="color-info">
+                            <div class="color-name">品牌副标题</div>
+                            <div class="color-hex">#7DD3FC</div>
+                            <div class="color-usage">英文副标题文字</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 组件规格 -->
+            <div class="section">
+                <h2 class="section-title">
+                    组件规格
+                    <span class="badge">Components</span>
+                </h2>
+
+                <table class="component-table">
+                    <thead>
+                        <tr>
+                            <th>组件名称</th>
+                            <th>尺寸</th>
+                            <th>圆角</th>
+                            <th>背景色</th>
+                            <th>边框</th>
+                            <th>字体大小</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Logo 图标</strong></td>
+                            <td>120×120 px</td>
+                            <td>30 px</td>
+                            <td>渐变 #0EA5E9 → #06B6D4</td>
+                            <td>无</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>品牌标题</strong></td>
+                            <td>自适应</td>
+                            <td>-</td>
+                            <td>透明</td>
+                            <td>无</td>
+                            <td>42 px / Bold</td>
+                        </tr>
+                        <tr>
+                            <td><strong>品牌副标题</strong></td>
+                            <td>自适应</td>
+                            <td>-</td>
+                            <td>透明</td>
+                            <td>无</td>
+                            <td>16 px / Regular</td>
+                        </tr>
+                        <tr>
+                            <td><strong>登录卡片</strong></td>
+                            <td>最大 420 px 宽</td>
+                            <td>24 px</td>
+                            <td>#FFFFFF</td>
+                            <td>无</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>表单标签</strong></td>
+                            <td>自适应</td>
+                            <td>-</td>
+                            <td>透明</td>
+                            <td>无</td>
+                            <td>14 px / Medium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>输入框</strong></td>
+                            <td>高度 52 px</td>
+                            <td>12 px</td>
+                            <td>#F8FAFC</td>
+                            <td>2 px / #E2E8F0</td>
+                            <td>15 px</td>
+                        </tr>
+                        <tr>
+                            <td><strong>登录按钮</strong></td>
+                            <td>高度 52 px / 宽 100%</td>
+                            <td>12 px</td>
+                            <td>渐变 #0EA5E9 → #06B6D4</td>
+                            <td>无</td>
+                            <td>16 px / Semibold</td>
+                        </tr>
+                        <tr>
+                            <td><strong>底部链接</strong></td>
+                            <td>自适应</td>
+                            <td>-</td>
+                            <td>透明</td>
+                            <td>无</td>
+                            <td>14 px / Medium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 响应式断点 -->
+            <div class="section">
+                <h2 class="section-title">
+                    响应式设计
+                    <span class="badge">Responsive</span>
+                </h2>
+
+                <div class="breakpoint-list">
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">桌面端 (Desktop)</span>
+                            <span class="breakpoint-value">> 1024 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            左右分栏布局 (50%/50%)，完整展示所有装饰元素和动画效果
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">平板端 (Tablet)</span>
+                            <span class="breakpoint-value">768 px - 1024 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            调整标题和 Logo 尺寸，保持左右分栏但优化间距
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">移动端 (Mobile)</span>
+                            <span class="breakpoint-value">&lt; 768 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            上下堆叠布局，品牌区占 40vh 高度，隐藏 DNA 和心电图装饰，简化视觉元素
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 动画规格 -->
+            <div class="section">
+                <h2 class="section-title">
+                    动画效果
+                    <span class="badge">Animations</span>
+                </h2>
+
+                <div class="animation-list">
+                    <div class="animation-item">
+                        <div class="animation-name">DNA 螺旋浮动动画</div>
+                        <div class="animation-detail">持续时间: 4s | 缓动: ease-in-out | 循环: infinite</div>
+                        <div class="animation-detail">效果: 8 个圆点依次上下浮动 15px，每个延迟 0.2s</div>
+                        <div class="animation-code">@keyframes dnaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}</div>
+                    </div>
+
+                    <div class="animation-item">
+                        <div class="animation-name">心电图绘制动画</div>
+                        <div class="animation-detail">持续时间: 2s | 缓动: linear | 循环: infinite</div>
+                        <div class="animation-detail">效果: 路径描边动画，配合发光阴影</div>
+                        <div class="animation-code">@keyframes ecgDraw {
+  0% { stroke-dashoffset: 500; }
+  100% { stroke-dashoffset: 0; }
+}</div>
+                    </div>
+
+                    <div class="animation-item">
+                        <div class="animation-name">按钮悬停效果</div>
+                        <div class="animation-detail">持续时间: 0.3s | 缓动: ease | 触发: hover</div>
+                        <div class="animation-detail">效果: 向上平移 2px，增强阴影</div>
+                        <div class="animation-code">transform: translateY(-2px);
+box-shadow: 0 12px 30px rgba(14, 165, 233, 0.4);</div>
+                    </div>
+
+                    <div class="animation-item">
+                        <div class="animation-name">输入框聚焦效果</div>
+                        <div class="animation-detail">持续时间: 0.3s | 缓动: ease | 触发: focus</div>
+                        <div class="animation-detail">效果: 边框颜色变化，背景变白，添加外发光</div>
+                        <div class="animation-code">border-color: #0EA5E9;
+background: white;
+box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设计原则 -->
+            <div class="section">
+                <h2 class="section-title">
+                    设计原则
+                    <span class="badge">Principles</span>
+                </h2>
+
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-icon">🎯</div>
+                        <div class="principle-title">清晰明了</div>
+                        <div class="principle-desc">
+                            使用清晰的视觉层次和足够的留白，确保用户能够快速理解页面结构和操作流程
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">🎨</div>
+                        <div class="principle-title">专业一致</div>
+                        <div class="principle-desc">
+                            采用医疗健康行业的蓝绿色调，传达专业、可信赖的品牌形象，保持整体视觉一致性
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">♿</div>
+                        <div class="principle-title">无障碍友好</div>
+                        <div class="principle-desc">
+                            遵循 WCAG 标准，确保足够的颜色对比度，提供清晰的焦点状态，支持键盘导航
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">📱</div>
+                        <div class="principle-title">响应灵活</div>
+                        <div class="principle-desc">
+                            采用移动优先的响应式设计，确保在各种设备和屏幕尺寸上都能提供优质的用户体验
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术规格 -->
+            <div class="section">
+                <h2 class="section-title">
+                    技术规格
+                    <span class="badge">Technical Specs</span>
+                </h2>
+
+                <table class="component-table">
+                    <thead>
+                        <tr>
+                            <th>属性</th>
+                            <th>规格值</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>字体家族</strong></td>
+                            <td>-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif</td>
+                            <td>系统默认字体栈</td>
+                        </tr>
+                        <tr>
+                            <td><strong>最小高度</strong></td>
+                            <td>100vh</td>
+                            <td>确保页面占满整个视口</td>
+                        </tr>
+                        <tr>
+                            <td><strong>阴影层级</strong></td>
+                            <td>0 25px 50px rgba(14, 165, 233, 0.1)</td>
+                            <td>登录卡片阴影</td>
+                        </tr>
+                        <tr>
+                            <td><strong>过渡时长</strong></td>
+                            <td>0.3s</td>
+                            <td>所有交互动画的标准过渡时间</td>
+                        </tr>
+                        <tr>
+                            <td><strong>边框宽度</strong></td>
+                            <td>2px</td>
+                            <td>输入框边框宽度</td>
+                        </tr>
+                        <tr>
+                            <td><strong>字母间距</strong></td>
+                            <td>4px (中文) / 8px (英文)</td>
+                            <td>品牌文字的字母间距</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Z-Index 层级</strong></td>
+                            <td>10 (品牌内容)</td>
+                            <td>确保内容在装饰元素之上</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 浏览器兼容性 -->
+            <div class="section">
+                <h2 class="section-title">
+                    浏览器兼容性
+                    <span class="badge">Compatibility</span>
+                </h2>
+
+                <div class="breakpoint-list">
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">Chrome / Edge</span>
+                            <span class="breakpoint-value">✓ 完全支持</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            支持所有 CSS 特性，包括渐变、动画、Flexbox 布局
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">Firefox</span>
+                            <span class="breakpoint-value">✓ 完全支持</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            支持所有设计特性
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">Safari</span>
+                            <span class="breakpoint-value">✓ 完全支持</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            需添加 -webkit- 前缀以支持某些特性
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">IE 11</span>
+                            <span class="breakpoint-value">⚠ 部分支持</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            需要添加 Polyfill 支持 CSS Grid 和某些动画特性
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
