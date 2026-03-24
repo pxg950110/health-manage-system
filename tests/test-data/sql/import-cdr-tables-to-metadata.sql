@@ -460,6 +460,252 @@ SELECT
 ON CONFLICT (relation_code) DO NOTHING;
 
 -- ============================================================================
+-- Step 6: 导入 CDR 新增表（医保、护理、麻醉、植入物、并发症、EMPI关联）
+-- ============================================================================
+
+\echo '导入 CDR 新增表...';
+
+-- 6.1 cdr_medical_insurance (医保信息)
+INSERT INTO sys_metadata_table (table_name, table_code, table_comment, module_code, db_table_name, status, version, is_logical, extends_config, display_config, permission_config, created_by, created_at, updated_at, is_deleted)
+VALUES (
+    '医保信息',
+    'cdrMedicalInsurance',
+    'CDR医保信息表',
+    'cdr',
+    'cdr_medical_insurance',
+    'published',
+    '1.0.0',
+    false,
+    '{}',
+    '{"displayName": "医保信息", "displayFields": ["empi", "insuranceType", "insurancePolicyNo"], "pageSize": 20}',
+    '{"viewable": true, "editable": true, "deletable": false}',
+    'system',
+    NOW(),
+    NOW(),
+    false
+) ON CONFLICT (table_code) DO NOTHING;
+
+-- 6.2 cdr_nursing_record (护理记录)
+INSERT INTO sys_metadata_table (table_name, table_code, table_comment, module_code, db_table_name, status, version, is_logical, extends_config, display_config, permission_config, created_by, created_at, updated_at, is_deleted)
+VALUES (
+    '护理记录',
+    'cdrNursingRecord',
+    'CDR护理记录表',
+    'cdr',
+    'cdr_nursing_record',
+    'published',
+    '1.0.0',
+    false,
+    '{}',
+    '{"displayName": "护理记录", "displayFields": ["empi", "recordDate", "nursingLevel", "nurseName"], "pageSize": 20}',
+    '{"viewable": true, "editable": true, "deletable": false}',
+    'system',
+    NOW(),
+    NOW(),
+    false
+) ON CONFLICT (table_code) DO NOTHING;
+
+-- 6.3 cdr_anesthesia_record (麻醉记录)
+INSERT INTO sys_metadata_table (table_name, table_code, table_comment, module_code, db_table_name, status, version, is_logical, extends_config, display_config, permission_config, created_by, created_at, updated_at, is_deleted)
+VALUES (
+    '麻醉记录',
+    'cdrAnesthesiaRecord',
+    'CDR麻醉记录表',
+    'cdr',
+    'cdr_anesthesia_record',
+    'published',
+    '1.0.0',
+    false,
+    '{}',
+    '{"displayName": "麻醉记录", "displayFields": ["surgeryId", "anesthesiaMethod", "anesthesiaDoctor", "asaGrade"], "pageSize": 20}',
+    '{"viewable": true, "editable": true, "deletable": false}',
+    'system',
+    NOW(),
+    NOW(),
+    false
+) ON CONFLICT (table_code) DO NOTHING;
+
+-- 6.4 cdr_implant_record (植入物记录)
+INSERT INTO sys_metadata_table (table_name, table_code, table_comment, module_code, db_table_name, status, version, is_logical, extends_config, display_config, permission_config, created_by, created_at, updated_at, is_deleted)
+VALUES (
+    '植入物记录',
+    'cdrImplantRecord',
+    'CDR植入物记录表',
+    'cdr',
+    'cdr_implant_record',
+    'published',
+    '1.0.0',
+    false,
+    '{}',
+    '{"displayName": "植入物记录", "displayFields": ["surgeryId", "implantType", "implantName", "manufacturer"], "pageSize": 20}',
+    '{"viewable": true, "editable": true, "deletable": false}',
+    'system',
+    NOW(),
+    NOW(),
+    false
+) ON CONFLICT (table_code) DO NOTHING;
+
+-- 6.5 cdr_complication_record (并发症记录)
+INSERT INTO sys_metadata_table (table_name, table_code, table_comment, module_code, db_table_name, status, version, is_logical, extends_config, display_config, permission_config, created_by, created_at, updated_at, is_deleted)
+VALUES (
+    '并发症记录',
+    'cdrComplicationRecord',
+    'CDR并发症记录表',
+    'cdr',
+    'cdr_complication_record',
+    'published',
+    '1.0.0',
+    false,
+    '{}',
+    '{"displayName": "并发症记录", "displayFields": ["surgeryId", "complicationType", "complicationName", "outcome"], "pageSize": 20}',
+    '{"viewable": true, "editable": true, "deletable": false}',
+    'system',
+    NOW(),
+    NOW(),
+    false
+) ON CONFLICT (table_code) DO NOTHING;
+
+-- 6.6 cdr_empi_link (EMPI关联)
+INSERT INTO sys_metadata_table (table_name, table_code, table_comment, module_code, db_table_name, status, version, is_logical, extends_config, display_config, permission_config, created_by, created_at, updated_at, is_deleted)
+VALUES (
+    'EMPI关联',
+    'cdrEmpiLink',
+    'CDR EMPI关联表',
+    'cdr',
+    'cdr_empi_link',
+    'published',
+    '1.0.0',
+    false,
+    '{}',
+    '{"displayName": "EMPI关联", "displayFields": ["empi", "sourceSystem", "sourcePatientId", "linkStatus"], "pageSize": 20}',
+    '{"viewable": true, "editable": true, "deletable": false}',
+    'system',
+    NOW(),
+    NOW(),
+    false
+) ON CONFLICT (table_code) DO NOTHING;
+
+-- ============================================================================
+-- Step 7: 导入新增表关系配置
+-- ============================================================================
+
+\echo '导入新增表关系配置...';
+
+-- 7.1 手术记录 -> 麻醉记录 (一对一)
+INSERT INTO sys_metadata_relation (relation_name, relation_code, relation_type, source_table_id, source_field_id, target_table_id, target_field_id, cascade_type, fetch_type, is_bidirectional, description, is_active, created_at, updated_at)
+SELECT
+    '手术麻醉记录',
+    'surgery_anesthesia_record',
+    'one_to_one',
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrSurgeryRecord'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'surgeryId' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrSurgeryRecord')),
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrAnesthesiaRecord'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'surgeryId' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrAnesthesiaRecord')),
+    'none',
+    'lazy',
+    false,
+    '一个手术对应一条麻醉记录',
+    true,
+    NOW(),
+    NOW()
+ON CONFLICT (relation_code) DO NOTHING;
+
+-- 7.2 手术记录 -> 植入物记录 (一对多)
+INSERT INTO sys_metadata_relation (relation_name, relation_code, relation_type, source_table_id, source_field_id, target_table_id, target_field_id, cascade_type, fetch_type, is_bidirectional, description, is_active, created_at, updated_at)
+SELECT
+    '手术植入物',
+    'surgery_implant_records',
+    'one_to_many',
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrSurgeryRecord'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'surgeryId' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrSurgeryRecord')),
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrImplantRecord'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'surgeryId' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrImplantRecord')),
+    'remove',
+    'lazy',
+    false,
+    '一个手术可以有多个植入物',
+    true,
+    NOW(),
+    NOW()
+ON CONFLICT (relation_code) DO NOTHING;
+
+-- 7.3 手术记录 -> 并发症记录 (一对多)
+INSERT INTO sys_metadata_relation (relation_name, relation_code, relation_type, source_table_id, source_field_id, target_table_id, target_field_id, cascade_type, fetch_type, is_bidirectional, description, is_active, created_at, updated_at)
+SELECT
+    '手术并发症',
+    'surgery_complication_records',
+    'one_to_many',
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrSurgeryRecord'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'surgeryId' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrSurgeryRecord')),
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrComplicationRecord'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'surgeryId' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrComplicationRecord')),
+    'remove',
+    'lazy',
+    false,
+    '一个手术可能有多个并发症',
+    true,
+    NOW(),
+    NOW()
+ON CONFLICT (relation_code) DO NOTHING;
+
+-- 7.4 患者主索引 -> EMPI关联 (一对多)
+INSERT INTO sys_metadata_relation (relation_name, relation_code, relation_type, source_table_id, source_field_id, target_table_id, target_field_id, cascade_type, fetch_type, is_bidirectional, description, is_active, created_at, updated_at)
+SELECT
+    '患者EMPI关联',
+    'patient_master_empi_links',
+    'one_to_many',
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrPatientMaster'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'empi' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrPatientMaster')),
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrEmpiLink'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'empi' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrEmpiLink')),
+    'none',
+    'lazy',
+    false,
+    '一个患者可以有多个EMPI关联记录',
+    true,
+    NOW(),
+    NOW()
+ON CONFLICT (relation_code) DO NOTHING;
+
+-- 7.5 患者主索引 -> 医保信息 (一对多)
+INSERT INTO sys_metadata_relation (relation_name, relation_code, relation_type, source_table_id, source_field_id, target_table_id, target_field_id, cascade_type, fetch_type, is_bidirectional, description, is_active, created_at, updated_at)
+SELECT
+    '患者医保信息',
+    'patient_master_medical_insurance',
+    'one_to_many',
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrPatientMaster'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'empi' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrPatientMaster')),
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrMedicalInsurance'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'empi' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrMedicalInsurance')),
+    'none',
+    'lazy',
+    false,
+    '一个患者可以有多条医保信息',
+    true,
+    NOW(),
+    NOW()
+ON CONFLICT (relation_code) DO NOTHING;
+
+-- 7.6 患者主索引 -> 护理记录 (一对多)
+INSERT INTO sys_metadata_relation (relation_name, relation_code, relation_type, source_table_id, source_field_id, target_table_id, target_field_id, cascade_type, fetch_type, is_bidirectional, description, is_active, created_at, updated_at)
+SELECT
+    '患者护理记录',
+    'patient_master_nursing_records',
+    'one_to_many',
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrPatientMaster'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'empi' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrPatientMaster')),
+    (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrNursingRecord'),
+    (SELECT id FROM sys_metadata_field WHERE field_code = 'empi' AND table_id = (SELECT id FROM sys_metadata_table WHERE table_code = 'cdrNursingRecord')),
+    'none',
+    'lazy',
+    false,
+    '一个患者可以有多条护理记录',
+    true,
+    NOW(),
+    NOW()
+ON CONFLICT (relation_code) DO NOTHING;
+
+-- ============================================================================
 -- 输出导入结果摘要
 -- ============================================================================
 \echo '================================================'

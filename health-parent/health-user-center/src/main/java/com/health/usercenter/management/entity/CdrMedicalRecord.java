@@ -105,6 +105,92 @@ public class CdrMedicalRecord {
     @Column(name = "quality_score")
     private Integer qualityScore;
 
+    // ========== 增强字段 ==========
+
+    /**
+     * 病历号
+     */
+    @Column(name = "medical_record_no", length = 50)
+    private String medicalRecordNo;
+
+    /**
+     * 年龄类型：岁/月/天
+     */
+    @Column(name = "age_type", length = 10)
+    private String ageType;
+
+    /**
+     * 省份
+     */
+    @Column(name = "province", length = 50)
+    private String province;
+
+    /**
+     * 城市
+     */
+    @Column(name = "city", length = 50)
+    private String city;
+
+    /**
+     * 区县
+     */
+    @Column(name = "district", length = 50)
+    private String district;
+
+    /**
+     * 详细地址
+     */
+    @Column(name = "address", columnDefinition = "TEXT")
+    private String address;
+
+    /**
+     * 职业
+     */
+    @Column(name = "occupation", length = 50)
+    private String occupation;
+
+    /**
+     * 婚姻状况
+     */
+    @Column(name = "marital_status", length = 20)
+    private String maritalStatus;
+
+    /**
+     * 文化程度
+     */
+    @Column(name = "education_level", length = 20)
+    private String educationLevel;
+
+    /**
+     * 联系电话
+     */
+    @Column(name = "contact_phone", length = 20)
+    private String contactPhone;
+
+    /**
+     * 紧急联系人
+     */
+    @Column(name = "emergency_contact", length = 50)
+    private String emergencyContact;
+
+    /**
+     * 紧急联系电话
+     */
+    @Column(name = "emergency_phone", length = 20)
+    private String emergencyPhone;
+
+    /**
+     * 证件类型
+     */
+    @Column(name = "id_type", length = 20)
+    private String idType;
+
+    /**
+     * 证件号码
+     */
+    @Column(name = "id_number", length = 30)
+    private String idNumber;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 

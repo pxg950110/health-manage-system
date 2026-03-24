@@ -59,6 +59,74 @@ public class CdrSurgeryRecord {
     @Column(length = 20)
     private String status;
 
+    // ========== 增强字段 ==========
+
+    /**
+     * ICD-9-CM3 手术编码
+     */
+    @Column(name = "icd9_code", length = 20)
+    private String icd9Code;
+
+    /**
+     * 手术风险等级
+     */
+    @Column(name = "surgery_risk", length = 20)
+    private String surgeryRisk;
+
+    /**
+     * 手术安全核查完成标志
+     */
+    @Column(name = "time_out_completed")
+    private Boolean timeOutCompleted;
+
+    /**
+     * 手术部位标记标志
+     */
+    @Column(name = "site_marked")
+    private Boolean siteMarked;
+
+    /**
+     * 术后访视日期
+     */
+    @Column(name = "postoperative_visit_date")
+    private LocalDateTime postoperativeVisitDate;
+
+    /**
+     * 切口等级
+     */
+    @Column(name = "incision_grade", length = 10)
+    private String incisionGrade;
+
+    /**
+     * 愈合等级
+     */
+    @Column(name = "healing_grade", length = 10)
+    private String healingGrade;
+
+    /**
+     * 手术时长（分钟）
+     */
+    @Column(name = "surgery_duration")
+    private Integer surgeryDuration;
+
+    /**
+     * 麻醉时长（分钟）
+     */
+    @Column(name = "anesthesia_duration")
+    private Integer anesthesiaDuration;
+
+    /**
+     * 术中出血量（ml）
+     */
+    @Column(name = "blood_loss")
+    private Integer bloodLoss;
+
+    /**
+     * 输血量（ml）
+     */
+    @Column(name = "blood_transfusion")
+    private Integer bloodTransfusion;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
