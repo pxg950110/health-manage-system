@@ -3,7 +3,7 @@
  * 噪于从CDR数据中识别专病患者
  */
 
-import { ref, computed, from 'vue'
+import { ref, computed } from 'vue'
 import { cdrApi } from '@/api/cdr'
 import { chronicDiseaseConfigApi } from '@/api/chronic-disease/config'
 import type {

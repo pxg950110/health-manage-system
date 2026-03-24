@@ -74,7 +74,7 @@ export interface CorPulmonaleRecord extends BaseEntity {
   rightHeartFunction?: {
     rvDilation?: boolean
     rvHypertrophy?: boolean
-    rv dysfunction?: boolean
+    rvDysfunction?: boolean
     tapse?: number // 三尖瓣环收缩期位移
   }
   
