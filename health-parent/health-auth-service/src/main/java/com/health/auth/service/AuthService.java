@@ -1,8 +1,10 @@
 package com.health.auth.service;
 
 import com.health.auth.dto.*;
+import com.health.auth.entity.PasswordResetToken;
 import com.health.auth.entity.RefreshToken;
 import com.health.auth.entity.User;
+import com.health.auth.repository.PasswordResetTokenRepository;
 import com.health.auth.repository.RefreshTokenRepository;
 import com.health.auth.repository.UserRepository;
 import com.health.common.exception.BusinessException;
@@ -17,6 +19,7 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * 认证服务
@@ -27,6 +30,7 @@ import java.util.Optional;
 public class AuthService implements IAuthService {
     private final UserRepository userRepository;
     private final RefreshTokenRepository refreshTokenRepository;
+    private final PasswordResetTokenRepository passwordResetTokenRepository;
     private final JwtUtil jwtUtil;
     private final BCryptPasswordEncoder passwordEncoder;
 
@@ -281,5 +285,78 @@ public class AuthService implements IAuthService {
 
             log.info("用户登出成功: userId={}", tokenEntity.getUserId());
         }
+    }
+
+    /**
+     * 发送忘记密码邮件
+     */
+    @Transactional
+    public void sendForgotPasswordEmail(String email) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
+        if (userOpt.isEmpty()) {
+            // 为了安全，不暴露用户是否存在
+            log.info("忘记密码请求，邮箱未注册: email={}", email);
+            return;
+        }
+
+        User user = userOpt.get();
+
+        // 删除之前的重置令牌
+        passwordResetTokenRepository.deleteByUserId(user.getId());
+
+        // 生成新的重置令牌
+        String token = UUID.randomUUID().toString();
+        PasswordResetToken resetToken = new PasswordResetToken();
+        resetToken.setUserId(user.getId());
+        resetToken.setToken(token);
+        resetToken.setExpiresAt(LocalDateTime.now().plusHours(24));
+        resetToken.setIsUsed(false);
+        passwordResetTokenRepository.save(resetToken);
+
+        // TODO: 调用邮件服务发送重置链接
+        // emailService.sendPasswordResetEmail(email, token);
+
+        log.info("发送密码重置邮件: userId={}, email={}", user.getId(), email);
+    }
+
+    /**
+     * 重置密码
+     */
+    @Transactional
+    public void resetPassword(ResetPasswordRequest request) {
+        if (!request.getNewPassword().equals(request.getConfirmPassword())) {
+            throw new BusinessException("两次密码输入不一致");
+        }
+
+        Optional<PasswordResetToken> tokenOpt = passwordResetTokenRepository.findByToken(request.getToken());
+        if (tokenOpt.isEmpty()) {
+            throw new BusinessException("无效的重置令牌");
+        }
+
+        PasswordResetToken resetToken = tokenOpt.get();
+
+        if (Boolean.TRUE.equals(resetToken.getIsUsed())) {
+            throw new BusinessException("重置令牌已使用");
+        }
+
+        if (resetToken.getExpiresAt().isBefore(LocalDateTime.now())) {
+            throw new BusinessException("重置令牌已过期");
+        }
+
+        Optional<User> userOpt = userRepository.findById(resetToken.getUserId());
+        if (userOpt.isEmpty()) {
+            throw new BusinessException("用户不存在");
+        }
+
+        User user = userOpt.get();
+        user.setHashedPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+
+        // 标记令牌已使用
+        resetToken.setIsUsed(true);
+        resetToken.setUsedAt(LocalDateTime.now());
+        passwordResetTokenRepository.save(resetToken);
+
+        log.info("用户重置密码成功: userId={}", user.getId());
     }
 }

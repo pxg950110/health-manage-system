@@ -26,6 +26,12 @@ const routes: MenuRoute[] = [
     meta: { showInMenu: false }
   },
   {
+    path: '/forgot-password',
+    name: 'ForgotPassword',
+    component: () => import('@/views/ForgotPassword.vue'),
+    meta: { showInMenu: false }
+  },
+  {
     path: '/follow-up',
     redirect: '/followup'
   },

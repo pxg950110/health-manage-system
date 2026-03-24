@@ -26,7 +26,7 @@
           </svg>
         </div>
         <h1 class="brand-title">智慧健康管理平台</h1>
-        <p class="brand-subtitle">Smart Health Management System</p>
+        <p class="brand-subtitle">SMART HEALTH MANAGEMENT PLATFORM</p>
       </div>
     </div>
 
@@ -34,8 +34,8 @@
     <div class="login-section">
       <el-card class="login-card">
         <div class="login-header">
-          <h2>欢迎登录</h2>
-          <p>请输入您的账号信息</p>
+          <h2>{{ $t('auth.welcomeLogin') }}</h2>
+          <p>{{ $t('auth.loginDesc') }}</p>
         </div>
 
         <el-form
@@ -45,30 +45,40 @@
           label-width="0"
           @submit.prevent="handleLogin"
         >
-          <el-form-item prop="username">
-            <label class="form-label">用户名</label>
+          <el-form-item prop="username" class="form-item-with-gap">
+            <label class="form-label">{{ $t('auth.username') }}</label>
             <el-input
               v-model="form.username"
-              placeholder="请输入用户名"
+              :placeholder="$t('auth.usernamePlaceholder')"
               prefix-icon="User"
               size="large"
               class="form-input"
+              clearable
             />
           </el-form-item>
 
-          <el-form-item prop="password">
-            <label class="form-label">密码</label>
+          <el-form-item prop="password" class="form-item-with-gap">
+            <label class="form-label">{{ $t('auth.password') }}</label>
             <el-input
               v-model="form.password"
               type="password"
-              placeholder="请输入密码"
+              :placeholder="$t('auth.passwordPlaceholder')"
               prefix-icon="Lock"
               size="large"
               show-password
               class="form-input"
+              clearable
               @keyup.enter="handleLogin"
             />
           </el-form-item>
+
+          <!-- 选项行：记住密码 / 忘记密码 -->
+          <div class="options-row">
+            <el-checkbox v-model="rememberMe" :label="$t('auth.rememberMe')" />
+            <router-link to="/forgot-password" class="forgot-link">
+              {{ $t('auth.forgotPassword') }}
+            </router-link>
+          </div>
 
           <el-form-item>
             <el-button
@@ -97,7 +107,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
@@ -109,6 +119,7 @@ const authStore = useAuthStore()
 const { t } = useI18n()
 const formRef = ref<FormInstance>()
 const loading = ref(false)
+const rememberMe = ref(false)
 
 const form = reactive({
   username: '',
@@ -128,6 +139,16 @@ async function handleLogin() {
       loading.value = true
       try {
         await authStore.login(form)
+
+        // 处理记住密码功能
+        if (rememberMe.value) {
+          localStorage.setItem('rememberedUsername', form.username)
+          localStorage.setItem('rememberMe', 'true')
+        } else {
+          localStorage.removeItem('rememberedUsername')
+          localStorage.removeItem('rememberMe')
+        }
+
         ElMessage.success(t('auth.loginSuccess'))
         await router.push('/')
       } catch (error: any) {
@@ -138,6 +159,15 @@ async function handleLogin() {
     }
   })
 }
+
+// 恢复记住的用户名
+onMounted(() => {
+  const savedRememberMe = localStorage.getItem('rememberMe')
+  if (savedRememberMe === 'true') {
+    rememberMe.value = true
+    form.username = localStorage.getItem('rememberedUsername') || ''
+  }
+})
 </script>
 
 <style scoped>
@@ -330,9 +360,19 @@ async function handleLogin() {
   margin-bottom: 8px;
 }
 
+/* 表单项间距 - 防止验证错误提示重叠 */
+.form-item-with-gap {
+  margin-bottom: 24px;
+}
+
+:deep(.el-form-item__error) {
+  padding-top: 4px;
+  font-size: 12px;
+}
+
 :deep(.form-input .el-input__wrapper) {
   height: 52px;
-  padding: 0 20px 0 44px;
+  padding: 0 16px;
   border: 2px solid #E2E8F0;
   border-radius: 12px;
   font-size: 15px;
@@ -359,8 +399,59 @@ async function handleLogin() {
   color: #94A3B8;
 }
 
-:deep(.form-input .el-input__prefix-inner) {
+/* 输入框前缀图标样式 */
+:deep(.form-input .el-input__prefix) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #94A3B8;
+  font-size: 20px;
+  margin-right: 12px;
+  height: 100%;
+}
+
+:deep(.form-input .el-input__prefix-inner) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+}
+
+:deep(.form-input .el-input__prefix-inner .el-icon) {
+  font-size: 20px;
+  color: #94A3B8;
+  width: 20px;
+  height: 20px;
+}
+
+:deep(.form-input .el-input__prefix svg) {
+  width: 20px;
+  height: 20px;
+  color: #94A3B8;
+}
+
+/* 选项行：记住密码 / 忘记密码 */
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.options-row :deep(.el-checkbox__label) {
+  color: #64748B;
+  font-size: 14px;
+}
+
+.forgot-link {
+  color: #0EA5E9;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.forgot-link:hover {
+  color: #06B6D4;
 }
 
 .login-btn {

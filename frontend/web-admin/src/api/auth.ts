@@ -64,9 +64,20 @@ export const authApi = {
   },
 
   /**
+   * 忘记密码 - 发送重置邮件
+   */
+  forgotPassword: async (email: string): Promise<void> => {
+    return request.post('/auth/forgot-password', { email })
+  },
+
+  /**
    * 重置密码
    */
-  resetPassword: async (email: string): Promise<{ data: { success: boolean } }> => {
-    return request.post('/auth/reset-password', { email })
+  resetPassword: async (data: {
+    token: string
+    newPassword: string
+    confirmPassword: string
+  }): Promise<void> => {
+    return request.post('/auth/reset-password', data)
   }
 }

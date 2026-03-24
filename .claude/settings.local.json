@@ -215,7 +215,12 @@
       "Bash(npx dall-e-3:*)",
       "Bash(code --list-extensions)",
       "Bash(code:*)",
-      "Read(//c/Users/Administrator/.claude/**)"
+      "Read(//c/Users/Administrator/.claude/**)",
+      "Bash(npm -v)",
+      "Bash(rm -rf D:/maven/maven-repository/com/health/health-common/1.0.0/*.tmp)",
+      "Bash(rm -rf D:/maven/maven-repository/com/health/health-common/1.0.0/)",
+      "Bash(find E:/appData/health-manager-system/health-parent -name target -type d -exec sh -c 'ls \"\"\"\"$1\"\"\"\"/*.jar 2>/dev/null' _ {})",
+      "Bash(2)"
     ]
   }
 }

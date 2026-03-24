@@ -41,4 +41,14 @@ public interface IAuthService {
      * 用户登出
      */
     void logout(String refreshToken);
+
+    /**
+     * 发送忘记密码邮件
+     */
+    void sendForgotPasswordEmail(String email);
+
+    /**
+     * 重置密码
+     */
+    void resetPassword(ResetPasswordRequest request);
 }

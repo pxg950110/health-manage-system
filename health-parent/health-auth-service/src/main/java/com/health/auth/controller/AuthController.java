@@ -105,6 +105,26 @@ public class AuthController {
     }
 
     /**
+     * 忘记密码 - 发送重置邮件
+     */
+    @PostMapping("/forgot-password")
+    @Operation(summary = "忘记密码", description = "发送密码重置邮件到用户邮箱")
+    public Result<Void> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        authService.sendForgotPasswordEmail(request.getEmail());
+        return Result.success("如果该邮箱已注册，您将收到重置密码的邮件", null);
+    }
+
+    /**
+     * 重置密码
+     */
+    @PostMapping("/reset-password")
+    @Operation(summary = "重置密码", description = "使用令牌重置密码")
+    public Result<Void> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        authService.resetPassword(request);
+        return Result.success("密码重置成功", null);
+    }
+
+    /**
      * 健康检查
      */
     @GetMapping("/health")

@@ -1,0 +1,469 @@
+<template>
+  <div class="forgot-container">
+    <!-- 左侧品牌展示区 -->
+    <div class="brand-section">
+      <!-- 背景装饰圆环 -->
+      <div class="bg-ring ring-1"></div>
+      <div class="bg-ring ring-2"></div>
+
+      <!-- DNA螺旋装饰 -->
+      <div class="dna-decoration">
+        <div class="dna-dot" v-for="i in 8" :key="i" :style="{ animationDelay: (i * 0.2) + 's' }"></div>
+      </div>
+
+      <!-- 心电图装饰 -->
+      <div class="ecg-decoration">
+        <svg viewBox="0 0 200 60">
+          <path class="ecg-path" d="M0,30 L40,30 L50,30 L60,10 L70,50 L80,5 L90,55 L100,30 L140,30 L150,30 L160,15 L170,45 L180,30 L200,30"/>
+        </svg>
+      </div>
+
+      <!-- 品牌内容 -->
+      <div class="brand-content">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">智慧健康管理平台</h1>
+        <p class="brand-subtitle">SMART HEALTH MANAGEMENT PLATFORM</p>
+      </div>
+    </div>
+
+    <!-- 右侧忘记密码表单区 -->
+    <div class="forgot-section">
+      <el-card class="forgot-card">
+        <div class="forgot-header">
+          <h2>{{ $t('auth.forgotPassword') }}</h2>
+          <p>{{ $t('auth.forgotPasswordDesc') }}</p>
+        </div>
+
+        <el-form
+          ref="formRef"
+          :model="form"
+          :rules="rules"
+          label-width="0"
+          @submit.prevent="handleSubmit"
+        >
+          <el-form-item prop="email">
+            <label class="form-label">{{ $t('auth.email') }}</label>
+            <el-input
+              v-model="form.email"
+              :placeholder="$t('auth.emailPlaceholder')"
+              prefix-icon="Message"
+              size="large"
+              class="form-input"
+            />
+          </el-form-item>
+
+          <el-form-item>
+            <el-button
+              type="primary"
+              size="large"
+              :loading="loading"
+              class="submit-btn"
+              @click="handleSubmit"
+            >
+              {{ $t('auth.sendResetLink') }}
+            </el-button>
+          </el-form-item>
+        </el-form>
+
+        <div class="forgot-footer">
+          <router-link to="/login">{{ $t('auth.goToLogin') }}</router-link>
+        </div>
+
+        <div class="language-switcher">
+          <LanguageSwitcher />
+        </div>
+      </el-card>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
+import { authApi } from '@/api/auth'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+
+const router = useRouter()
+const { t } = useI18n()
+const formRef = ref<FormInstance>()
+const loading = ref(false)
+
+const form = reactive({
+  email: ''
+})
+
+const rules: FormRules = {
+  email: [
+    { required: true, message: t('auth.emailRequired'), trigger: 'blur' },
+    { type: 'email', message: t('auth.emailInvalid'), trigger: 'blur' }
+  ]
+}
+
+async function handleSubmit() {
+  if (!formRef.value) return
+
+  await formRef.value.validate(async (valid) => {
+    if (valid) {
+      loading.value = true
+      try {
+        await authApi.forgotPassword(form.email)
+        ElMessage.success(t('auth.resetEmailSent'))
+        router.push('/login')
+      } catch (error: any) {
+        ElMessage.error(error.response?.data?.message || t('auth.sendFailed'))
+      } finally {
+        loading.value = false
+      }
+    }
+  })
+}
+</script>
+
+<style scoped>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.forgot-container {
+  min-height: 100vh;
+  display: flex;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== 左侧品牌区 ========== */
+.brand-section {
+  width: 50%;
+  background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 50%, #164E63 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰圆环 */
+.bg-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 165, 233, 0.1);
+}
+
+.ring-1 {
+  width: 600px;
+  height: 600px;
+  top: -100px;
+  right: -200px;
+}
+
+.ring-2 {
+  width: 400px;
+  height: 400px;
+  bottom: -100px;
+  left: -100px;
+  border-color: rgba(6, 182, 212, 0.1);
+}
+
+/* DNA螺旋装饰 */
+.dna-decoration {
+  position: absolute;
+  right: 10%;
+  top: 25%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dna-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0EA5E9;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+  animation: dnaFloat 4s ease-in-out infinite;
+}
+
+.dna-dot:nth-child(even) {
+  background: #06B6D4;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+  margin-left: 40px;
+}
+
+@keyframes dnaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* 心电图装饰 */
+.ecg-decoration {
+  position: absolute;
+  bottom: 15%;
+  left: 5%;
+  width: 200px;
+  height: 60px;
+}
+
+.ecg-decoration svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ecg-path {
+  stroke: #0EA5E9;
+  stroke-width: 2;
+  fill: none;
+  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.6));
+  stroke-dasharray: 500;
+  animation: ecgDraw 2s linear infinite;
+}
+
+@keyframes ecgDraw {
+  0% { stroke-dashoffset: 500; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* 品牌内容 */
+.brand-content {
+  text-align: center;
+  z-index: 10;
+  padding: 40px;
+}
+
+.brand-logo {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+  box-shadow: 0 20px 60px rgba(14, 165, 233, 0.3);
+}
+
+.brand-logo svg {
+  width: 60px;
+  height: 60px;
+  fill: white;
+}
+
+.brand-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;
+  letter-spacing: 4px;
+}
+
+.brand-subtitle {
+  font-size: 16px;
+  color: #7DD3FC;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+/* ========== 右侧忘记密码区 ========== */
+.forgot-section {
+  width: 50%;
+  background: #F0F9FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.forgot-card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 25px 50px rgba(14, 165, 233, 0.1);
+  border: none;
+  position: relative;
+}
+
+.forgot-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.forgot-header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 8px;
+}
+
+.forgot-header p {
+  color: #64748B;
+  font-size: 15px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+:deep(.form-input .el-input__wrapper) {
+  height: 52px;
+  padding: 0 20px 0 44px;
+  border: 2px solid #E2E8F0;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #F8FAFC;
+  box-shadow: none;
+  transition: all 0.3s;
+}
+
+:deep(.form-input .el-input__wrapper:hover) {
+  border-color: #CBD5E1;
+}
+
+:deep(.form-input .el-input__wrapper.is-focus) {
+  border-color: #0EA5E9;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+}
+
+:deep(.form-input .el-input__inner) {
+  color: #0F172A;
+}
+
+:deep(.form-input .el-input__inner::placeholder) {
+  color: #94A3B8;
+}
+
+:deep(.form-input .el-input__prefix-inner) {
+  color: #94A3B8;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: all 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.4);
+}
+
+.forgot-footer {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.forgot-footer a {
+  color: #0EA5E9;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.forgot-footer a:hover {
+  color: #06B6D4;
+}
+
+.language-switcher {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* ========== 响应式布局 ========== */
+@media (max-width: 1024px) {
+  .brand-title {
+    font-size: 32px;
+  }
+
+  .brand-subtitle {
+    font-size: 14px;
+    letter-spacing: 6px;
+  }
+
+  .brand-logo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .brand-logo svg {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .forgot-container {
+    flex-direction: column;
+  }
+
+  .brand-section {
+    width: 100%;
+    min-height: 40vh;
+    padding: 40px 20px;
+  }
+
+  .dna-decoration,
+  .ecg-decoration {
+    display: none;
+  }
+
+  .brand-title {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .brand-subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+
+  .brand-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .brand-logo svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .forgot-section {
+    width: 100%;
+    min-height: 60vh;
+    padding: 20px;
+  }
+
+  .forgot-card {
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+
+  .forgot-header h2 {
+    font-size: 24px;
+  }
+}
+</style>
