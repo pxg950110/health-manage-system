@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者详情页面 - 智慧健康管理平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #F5F5F5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            width: 240px;
+            background: #0F172A;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sidebar-menu {
+            padding: 24px 0;
+        }
+
+        .menu-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .menu-item.active {
+            border-left: 3px solid #0EA5E9;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            height: 64px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            flex-shrink: 0;
+        }
+
+        .breadcrumb {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+            color: #D1D5DB;
+        }
+
+        .breadcrumb a {
+            color: #0EA5E9;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:last-child {
+            color: #1F2937;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #F9FAFB;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #6B7280;
+            transition: all 0.3s;
+        }
+
+        .header-btn:hover {
+            background: #E5E7EB;
+        }
+
+        /* 内容区域 */
+        .content {
+            padding: 24px 32px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* 患者信息卡片 */
+        .patient-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 24px 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .patient-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 32px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .patient-info {
+            flex: 1;
+        }
+
+        .patient-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 12px;
+        }
+
+        .patient-meta {
+            display: flex;
+            gap: 24px;
+            color: #6B7280;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .patient-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .patient-meta-item::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #D1D5DB;
+        }
+
+        .patient-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #0EA5E9;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0284C7;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-secondary {
+            background: #F3F4F6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #E5E7EB;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0EA5E9;
+            border: 1px solid #0EA5E9;
+        }
+
+        .btn-outline:hover {
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        /* 标签页 */
+        .tabs {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 0 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+            display: flex;
+            gap: 32px;
+        }
+
+        .tab-item {
+            padding: 20px 0;
+            color: #6B7280;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-item:hover {
+            color: #0EA5E9;
+        }
+
+        .tab-item.active {
+            color: #0EA5E9;
+            border-bottom-color: #0EA5E9;
+        }
+
+        /* 内容卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-grid-full {
+            grid-template-columns: 1fr;
+        }
+
+        .info-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 24px 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 40px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #9CA3AF;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #1F2937;
+            font-weight: 500;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tag-blue {
+            background: rgba(14, 165, 233, 0.1);
+            color: #0EA5E9;
+        }
+
+        .tag-red {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .tag-green {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22C55E;
+        }
+
+        .tag-orange {
+            background: rgba(249, 115, 22, 0.1);
+            color: #F97316;
+        }
+
+        .risk-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+            font-weight: 600;
+        }
+
+        .risk-level.high {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .risk-level.medium {
+            background: rgba(249, 115, 22, 0.1);
+            color: #F97316;
+        }
+
+        .risk-level.low {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22C55E;
+        }
+
+        /* 图表容器 */
+        .chart-container {
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .chart-item {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: #0EA5E9;
+            border-radius: 2px;
+        }
+
+        .chart-placeholder {
+            flex: 1;
+            background: linear-gradient(180deg, rgba(14, 165, 233, 0.05) 0%, rgba(14, 165, 233, 0.02) 100%);
+            border-radius: 8px;
+            border: 2px dashed rgba(14, 165, 233, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        .chart-svg {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 0;
+            color: #9CA3AF;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1400px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🏥</div>
+                    <span>智慧健康</span>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <a class="menu-item">
+                    <span>📊</span>
+                    <span>数据概览</span>
+                </a>
+                <a class="menu-item">
+                    <span>👥</span>
+                    <span>患者管理</span>
+                </a>
+                <a class="menu-item active">
+                    <span>📋</span>
+                    <span>患者详情</span>
+                </a>
+                <a class="menu-item">
+                    <span>📝</span>
+                    <span>随访管理</span>
+                </a>
+                <a class="menu-item">
+                    <span>📄</span>
+                    <span>问卷管理</span>
+                </a>
+                <a class="menu-item">
+                    <span>💊</span>
+                    <span>用药管理</span>
+                </a>
+                <a class="menu-item">
+                    <span>⚙️</span>
+                    <span>系统设置</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="header">
+                <div class="breadcrumb">
+                    <a href="#">患者管理</a>
+                    <span>/</span>
+                    <a href="#">患者列表</a>
+                    <span>/</span>
+                    <a href="#">患者详情</a>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn">🔔</button>
+                    <button class="header-btn">⚙️</button>
+                    <button class="header-btn">👤</button>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content">
+                <!-- 患者信息卡片 -->
+                <div class="patient-card">
+                    <div class="patient-avatar">张</div>
+                    <div class="patient-info">
+                        <div class="patient-name">张三</div>
+                        <div class="patient-meta">
+                            <div class="patient-meta-item">男</div>
+                            <div class="patient-meta-item">65岁</div>
+                            <div class="patient-meta-item">身份证：310***********1234</div>
+                            <div class="patient-meta-item">联系电话：138****5678</div>
+                            <div class="patient-meta-item">所属科室：内科</div>
+                        </div>
+                    </div>
+                    <div class="patient-actions">
+                        <button class="btn btn-primary">
+                            <span>➕</span>
+                            <span>新增随访</span>
+                        </button>
+                        <button class="btn btn-secondary">
+                            <span>📧</span>
+                            <span>发送问卷</span>
+                        </button>
+                        <button class="btn btn-outline">
+                            <span>📋</span>
+                            <span>查看病历</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 标签页 -->
+                <div class="tabs">
+                    <div class="tab-item active">基本信息</div>
+                    <div class="tab-item">病历记录</div>
+                    <div class="tab-item">随访记录</div>
+                    <div class="tab-item">检查报告</div>
+                    <div class="tab-item">用药记录</div>
+                </div>
+
+                <!-- 第一行：个人基本信息 + 联系信息 -->
+                <div class="card-grid">
+                    <div class="info-card">
+                        <div class="card-title">个人基本信息</div>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-label">姓名</div>
+                                <div class="info-value">张三</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">性别</div>
+                                <div class="info-value">男</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">出生日期</div>
+                                <div class="info-value">1959-03-15</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">年龄</div>
+                                <div class="info-value">65岁</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">身份证号</div>
+                                <div class="info-value">310***********1234</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">民族</div>
+                                <div class="info-value">汉族</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">婚姻状况</div>
+                                <div class="info-value">已婚</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">职业</div>
+                                <div class="info-value">退休</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">文化程度</div>
+                                <div class="info-value">高中</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-title">联系信息</div>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-label">联系电话</div>
+                                <div class="info-value">138****5678</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">备用电话</div>
+                                <div class="info-value">139****8765</div>
+                            </div>
+                            <div class="info-item" style="grid-column: span 2;">
+                                <div class="info-label">现住址</div>
+                                <div class="info-value">上海市浦东新区世纪大道1000号</div>
+                            </div>
+                            <div class="info-item" style="grid-column: span 2;">
+                                <div class="info-label">户籍地址</div>
+                                <div class="info-value">上海市黄浦区南京东路123号</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二行：健康信息 + 慢病信息 -->
+                <div class="card-grid">
+                    <div class="info-card">
+                        <div class="card-title">健康信息</div>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-label">血型</div>
+                                <div class="info-value">A型</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">身高</div>
+                                <div class="info-value">170 cm</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">体重</div>
+                                <div class="info-value">68 kg</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">BMI</div>
+                                <div class="info-value">23.5</div>
+                            </div>
+                            <div class="info-item" style="grid-column: span 2;">
+                                <div class="info-label">过敏史</div>
+                                <div class="info-value">青霉素过敏</div>
+                            </div>
+                            <div class="info-item" style="grid-column: span 2;">
+                                <div class="info-label">家族病史</div>
+                                <div class="info-value">父亲有高血压史</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-title">慢病信息</div>
+                        <div style="margin-bottom: 20px;">
+                            <div class="info-label" style="margin-bottom: 12px;">确诊疾病</div>
+                            <div class="tag-list">
+                                <span class="tag tag-red">高血压</span>
+                                <span class="tag tag-orange">2型糖尿病</span>
+                                <span class="tag tag-blue">高脂血症</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="info-label" style="margin-bottom: 12px;">风险等级评估</div>
+                            <div class="risk-level high">
+                                <span>⚠️</span>
+                                <span>高风险患者</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三行：健康指标趋势图 -->
+                <div class="card-grid card-grid-full">
+                    <div class="info-card">
+                        <div class="card-title">健康指标趋势（近6个月）</div>
+                        <div class="chart-container">
+                            <div class="chart-item">
+                                <div class="chart-title">血压趋势</div>
+                                <svg class="chart-svg" viewBox="0 0 400 200">
+                                    <!-- 网格线 -->
+                                    <line x1="40" y1="20" x2="380" y2="20" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="60" x2="380" y2="60" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="100" x2="380" y2="100" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="140" x2="380" y2="140" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="180" x2="380" y2="180" stroke="#E5E7EB" stroke-width="1"/>
+
+                                    <!-- Y轴标签 -->
+                                    <text x="35" y="25" font-size="10" fill="#9CA3AF" text-anchor="end">160</text>
+                                    <text x="35" y="65" font-size="10" fill="#9CA3AF" text-anchor="end">140</text>
+                                    <text x="35" y="105" font-size="10" fill="#9CA3AF" text-anchor="end">120</text>
+                                    <text x="35" y="145" font-size="10" fill="#9CA3AF" text-anchor="end">100</text>
+                                    <text x="35" y="185" font-size="10" fill="#9CA3AF" text-anchor="end">80</text>
+
+                                    <!-- X轴标签 -->
+                                    <text x="70" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">10月</text>
+                                    <text x="130" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">11月</text>
+                                    <text x="190" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">12月</text>
+                                    <text x="250" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">1月</text>
+                                    <text x="310" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">2月</text>
+                                    <text x="370" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">3月</text>
+
+                                    <!-- 收缩压折线 -->
+                                    <polyline points="70,70 130,65 190,75 250,60 310,55 370,50"
+                                              fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- 收缩压数据点 -->
+                                    <circle cx="70" cy="70" r="4" fill="#0EA5E9"/>
+                                    <circle cx="130" cy="65" r="4" fill="#0EA5E9"/>
+                                    <circle cx="190" cy="75" r="4" fill="#0EA5E9"/>
+                                    <circle cx="250" cy="60" r="4" fill="#0EA5E9"/>
+                                    <circle cx="310" cy="55" r="4" fill="#0EA5E9"/>
+                                    <circle cx="370" cy="50" r="4" fill="#0EA5E9"/>
+
+                                    <!-- 舒张压折线 -->
+                                    <polyline points="70,120 130,115 190,125 250,110 310,105 370,100"
+                                              fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- 舒张压数据点 -->
+                                    <circle cx="70" cy="120" r="4" fill="#22C55E"/>
+                                    <circle cx="130" cy="115" r="4" fill="#22C55E"/>
+                                    <circle cx="190" cy="125" r="4" fill="#22C55E"/>
+                                    <circle cx="250" cy="110" r="4" fill="#22C55E"/>
+                                    <circle cx="310" cy="105" r="4" fill="#22C55E"/>
+                                    <circle cx="370" cy="100" r="4" fill="#22C55E"/>
+
+                                    <!-- 图例 -->
+                                    <rect x="280" y="5" width="12" height="12" rx="2" fill="#0EA5E9"/>
+                                    <text x="298" y="15" font-size="11" fill="#6B7280">收缩压</text>
+                                    <rect x="340" y="5" width="12" height="12" rx="2" fill="#22C55E"/>
+                                    <text x="358" y="15" font-size="11" fill="#6B7280">舒张压</text>
+                                </svg>
+                            </div>
+                            <div class="chart-item">
+                                <div class="chart-title">血糖趋势</div>
+                                <svg class="chart-svg" viewBox="0 0 400 200">
+                                    <!-- 网格线 -->
+                                    <line x1="40" y1="20" x2="380" y2="20" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="60" x2="380" y2="60" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="100" x2="380" y2="100" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="140" x2="380" y2="140" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="5,5"/>
+                                    <line x1="40" y1="180" x2="380" y2="180" stroke="#E5E7EB" stroke-width="1"/>
+
+                                    <!-- Y轴标签 -->
+                                    <text x="35" y="25" font-size="10" fill="#9CA3AF" text-anchor="end">12</text>
+                                    <text x="35" y="65" font-size="10" fill="#9CA3AF" text-anchor="end">10</text>
+                                    <text x="35" y="105" font-size="10" fill="#9CA3AF" text-anchor="end">8</text>
+                                    <text x="35" y="145" font-size="10" fill="#9CA3AF" text-anchor="end">6</text>
+                                    <text x="35" y="185" font-size="10" fill="#9CA3AF" text-anchor="end">4</text>
+
+                                    <!-- X轴标签 -->
+                                    <text x="70" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">10月</text>
+                                    <text x="130" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">11月</text>
+                                    <text x="190" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">12月</text>
+                                    <text x="250" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">1月</text>
+                                    <text x="310" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">2月</text>
+                                    <text x="370" y="195" font-size="10" fill="#9CA3AF" text-anchor="middle">3月</text>
+
+                                    <!-- 空腹血糖折线 -->
+                                    <polyline points="70,110 130,100 190,105 250,95 310,90 370,85"
+                                              fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- 空腹血糖数据点 -->
+                                    <circle cx="70" cy="110" r="4" fill="#F97316"/>
+                                    <circle cx="130" cy="100" r="4" fill="#F97316"/>
+                                    <circle cx="190" cy="105" r="4" fill="#F97316"/>
+                                    <circle cx="250" cy="95" r="4" fill="#F97316"/>
+                                    <circle cx="310" cy="90" r="4" fill="#F97316"/>
+                                    <circle cx="370" cy="85" r="4" fill="#F97316"/>
+
+                                    <!-- 餐后2h血糖折线 -->
+                                    <polyline points="70,50 130,45 190,55 250,40 310,35 370,30"
+                                              fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- 餐后2h血糖数据点 -->
+                                    <circle cx="70" cy="50" r="4" fill="#8B5CF6"/>
+                                    <circle cx="130" cy="45" r="4" fill="#8B5CF6"/>
+                                    <circle cx="190" cy="55" r="4" fill="#8B5CF6"/>
+                                    <circle cx="250" cy="40" r="4" fill="#8B5CF6"/>
+                                    <circle cx="310" cy="35" r="4" fill="#8B5CF6"/>
+                                    <circle cx="370" cy="30" r="4" fill="#8B5CF6"/>
+
+                                    <!-- 图例 -->
+                                    <rect x="270" y="5" width="12" height="12" rx="2" fill="#F97316"/>
+                                    <text x="288" y="15" font-size="11" fill="#6B7280">空腹血糖</text>
+                                    <rect x="350" y="5" width="12" height="12" rx="2" fill="#8B5CF6"/>
+                                    <text x="368" y="15" font-size="11" fill="#6B7280">餐后2h</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

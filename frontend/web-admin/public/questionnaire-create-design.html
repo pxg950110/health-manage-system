@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>问卷创建页面 - 智慧健康管理平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #F5F5F5;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100%;
+            background: #0F172A;
+            color: white;
+            padding: 20px 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 0 24px 30px;
+            font-size: 20px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-menu-item {
+            padding: 14px 24px;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-menu-item.active {
+            background: rgba(14, 165, 233, 0.2);
+            color: #0EA5E9;
+            border-right: 3px solid #0EA5E9;
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            position: fixed;
+            left: 240px;
+            top: 0;
+            right: 0;
+            height: 64px;
+            background: white;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 99;
+        }
+
+        .breadcrumb {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            margin-left: 240px;
+            margin-top: 64px;
+            height: calc(100% - 64px);
+            padding: 24px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* 顶部工具栏 */
+        .toolbar {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .btn-back {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #E2E8F0;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .input-title {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 24px;
+            font-weight: 600;
+            color: #1E293B;
+        }
+
+        .input-title::placeholder {
+            color: #CBD5E1;
+        }
+
+        .toolbar-right {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #E2E8F0;
+            background: white;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #0EA5E9;
+            color: white;
+            border-color: #0EA5E9;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* 内容布局 */
+        .content-layout {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* 左侧编辑区 */
+        .edit-area {
+            flex: 0 0 70%;
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            overflow-y: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1E293B;
+            margin-bottom: 16px;
+        }
+
+        .textarea-desc {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+            margin-bottom: 24px;
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .question-card {
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #FAFAFA;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: #0EA5E9;
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .question-number {
+            width: 28px;
+            height: 28px;
+            background: #0EA5E9;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .question-type-icon {
+            width: 28px;
+            height: 28px;
+            background: #E0F2FE;
+            color: #0EA5E9;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .question-input {
+            flex: 1;
+            border: 1px solid #E2E8F0;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .question-options {
+            margin: 16px 0 16px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-radio {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #CBD5E1;
+            border-radius: 50%;
+        }
+
+        .option-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .question-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .required-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #64748B;
+        }
+
+        .switch {
+            width: 40px;
+            height: 22px;
+            background: #CBD5E1;
+            border-radius: 11px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .switch.active {
+            background: #0EA5E9;
+        }
+
+        .switch::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.2s;
+        }
+
+        .switch.active::after {
+            left: 20px;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #E2E8F0;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            color: #64748B;
+        }
+
+        .action-btn:hover {
+            border-color: #0EA5E9;
+            color: #0EA5E9;
+        }
+
+        .action-btn.delete:hover {
+            border-color: #EF4444;
+            color: #EF4444;
+        }
+
+        /* 添加问题按钮 */
+        .add-question-btn {
+            border: 2px dashed #CBD5E1;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            color: #64748B;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .add-question-btn:hover {
+            border-color: #0EA5E9;
+            color: #0EA5E9;
+            background: #F0F9FF;
+        }
+
+        /* 右侧设置面板 */
+        .settings-panel {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            overflow-y: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .settings-section {
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+
+        .settings-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: #64748B;
+            margin-bottom: 8px;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-input {
+            color: #1E293B;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #0EA5E9;
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* 问题类型选择面板 */
+        .type-selector {
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            z-index: 1000;
+            width: 560px;
+        }
+
+        .type-selector.show {
+            display: block;
+        }
+
+        .type-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .type-option {
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .type-option:hover {
+            border-color: #0EA5E9;
+            background: #F0F9FF;
+            transform: translateY(-2px);
+        }
+
+        .type-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            background: #E0F2FE;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .type-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1E293B;
+        }
+    </style>
+</head>
+<body>
+    <!-- 左侧边栏 -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            🏥 智慧健康管理
+        </div>
+        <div class="sidebar-menu-item">
+            <span>📊</span>
+            <span>数据概览</span>
+        </div>
+        <div class="sidebar-menu-item">
+            <span>👥</span>
+            <span>患者管理</span>
+        </div>
+        <div class="sidebar-menu-item">
+            <span>📋</span>
+            <span>专病管理</span>
+        </div>
+        <div class="sidebar-menu-item active">
+            <span>📝</span>
+            <span>问卷管理</span>
+        </div>
+        <div class="sidebar-menu-item">
+            <span>📈</span>
+            <span>健康评估</span>
+        </div>
+        <div class="sidebar-menu-item">
+            <span>⚙️</span>
+            <span>系统设置</span>
+        </div>
+    </div>
+
+    <!-- 顶部导航栏 -->
+    <div class="navbar">
+        <div class="breadcrumb">问卷管理 / 创建问卷</div>
+        <div class="navbar-right">
+            <span>🔔</span>
+            <span>👤 管理员</span>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 顶部工具栏 -->
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <button class="btn-back">←</button>
+                <input type="text" class="input-title" placeholder="请输入问卷标题..." value="高血压患者随访调查问卷">
+            </div>
+            <div class="toolbar-right">
+                <button class="btn">💾 保存草稿</button>
+                <button class="btn">👁️ 预览</button>
+                <button class="btn btn-primary">🚀 发布</button>
+            </div>
+        </div>
+
+        <!-- 内容布局 -->
+        <div class="content-layout">
+            <!-- 左侧编辑区 -->
+            <div class="edit-area">
+                <div class="section-title">问卷说明</div>
+                <textarea class="textarea-desc" placeholder="请输入问卷说明，向患者介绍问卷的目的和填写注意事项...">本问卷用于了解高血压患者的病情控制情况，请根据最近一周的实际情况填写。问卷大约需要5-8分钟完成。</textarea>
+
+                <div class="section-title" style="margin-top: 24px;">问题列表</div>
+
+                <div class="question-list">
+                    <!-- 问题1 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">1</div>
+                            <div class="question-type-icon">⭕</div>
+                            <input type="text" class="question-input" value="您的年龄是？">
+                        </div>
+                        <div class="question-options">
+                            <div class="option-item">
+                                <div class="option-radio"></div>
+                                <input type="text" class="option-input" value="18-30岁">
+                            </div>
+                            <div class="option-item">
+                                <div class="option-radio"></div>
+                                <input type="text" class="option-input" value="31-45岁">
+                            </div>
+                            <div class="option-item">
+                                <div class="option-radio"></div>
+                                <input type="text" class="option-input" value="46-60岁">
+                            </div>
+                            <div class="option-item">
+                                <div class="option-radio"></div>
+                                <input type="text" class="option-input" value="60岁以上">
+                            </div>
+                        </div>
+                        <div class="question-footer">
+                            <div class="required-switch">
+                                <div class="switch active"></div>
+                                <span>必填</span>
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn" title="上移">↑</button>
+                                <button class="action-btn" title="下移">↓</button>
+                                <button class="action-btn" title="复制">📋</button>
+                                <button class="action-btn delete" title="删除">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 问题2 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">2</div>
+                            <div class="question-type-icon">☑️</div>
+                            <input type="text" class="question-input" value="您目前有哪些症状？（可多选）">
+                        </div>
+                        <div class="question-options">
+                            <div class="option-item">
+                                <div class="option-radio" style="border-radius: 3px;"></div>
+                                <input type="text" class="option-input" value="头晕头痛">
+                            </div>
+                            <div class="option-item">
+                                <div class="option-radio" style="border-radius: 3px;"></div>
+                                <input type="text" class="option-input" value="心悸胸闷">
+                            </div>
+                            <div class="option-item">
+                                <div class="option-radio" style="border-radius: 3px;"></div>
+                                <input type="text" class="option-input" value="视力模糊">
+                            </div>
+                            <div class="option-item">
+                                <div class="option-radio" style="border-radius: 3px;"></div>
+                                <input type="text" class="option-input" value="无明显症状">
+                            </div>
+                        </div>
+                        <div class="question-footer">
+                            <div class="required-switch">
+                                <div class="switch active"></div>
+                                <span>必填</span>
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn">↑</button>
+                                <button class="action-btn">↓</button>
+                                <button class="action-btn">📋</button>
+                                <button class="action-btn delete">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 问题3 -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">3</div>
+                            <div class="question-type-icon">⭐</div>
+                            <input type="text" class="question-input" value="请为您的整体健康状况评分">
+                        </div>
+                        <div class="question-options">
+                            <div style="display: flex; gap: 12px; align-items: center;">
+                                <span style="font-size: 24px;">⭐</span>
+                                <span style="font-size: 24px;">⭐</span>
+                                <span style="font-size: 24px;">⭐</span>
+                                <span style="font-size: 24px; opacity: 0.3;">⭐</span>
+                                <span style="font-size: 24px; opacity: 0.3;">⭐</span>
+                                <span style="color: #64748B; font-size: 14px; margin-left: 8px;">(一般)</span>
+                            </div>
+                        </div>
+                        <div class="question-footer">
+                            <div class="required-switch">
+                                <div class="switch"></div>
+                                <span>必填</span>
+                            </div>
+                            <div class="question-actions">
+                                <button class="action-btn">↑</button>
+                                <button class="action-btn">↓</button>
+                                <button class="action-btn">📋</button>
+                                <button class="action-btn delete">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 添加问题按钮 -->
+                <div class="add-question-btn">
+                    <span style="font-size: 24px; display: block; margin-bottom: 8px;">+</span>
+                    <span>添加问题</span>
+                </div>
+            </div>
+
+            <!-- 右侧设置面板 -->
+            <div class="settings-panel">
+                <!-- 基本信息 -->
+                <div class="settings-section">
+                    <div class="settings-section-title">基本信息</div>
+                    <div class="form-group">
+                        <label class="form-label">问卷类型</label>
+                        <select class="form-select">
+                            <option>随访调查</option>
+                            <option>健康评估</option>
+                            <option>满意度调查</option>
+                            <option>自定义问卷</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">关联专病</label>
+                        <select class="form-select">
+                            <option>高血压</option>
+                            <option>糖尿病</option>
+                            <option>冠心病</option>
+                            <option>慢性肾病</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">估计填写时间</label>
+                        <input type="text" class="form-input" value="5-8分钟">
+                    </div>
+                </div>
+
+                <!-- 发布设置 -->
+                <div class="settings-section">
+                    <div class="settings-section-title">发布设置</div>
+                    <div class="form-group">
+                        <label class="form-label">发布时间</label>
+                        <input type="datetime-local" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">截止时间</label>
+                        <input type="datetime-local" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">填写次数限制</label>
+                        <select class="form-select">
+                            <option>不限次数</option>
+                            <option>每人1次</option>
+                            <option>每人2次</option>
+                            <option>每人3次</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">匿名填写</label>
+                        <div class="switch"></div>
+                    </div>
+                </div>
+
+                <!-- 适用对象 -->
+                <div class="settings-section">
+                    <div class="settings-section-title">适用对象</div>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="target" checked>
+                            <span>全部患者</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="target">
+                            <span>指定专病患者</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="target">
+                            <span>指定年龄段</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 统计预览 -->
+                <div class="settings-section">
+                    <div class="settings-section-title">问卷统计</div>
+                    <div style="background: #F8FAFC; padding: 16px; border-radius: 6px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px;">
+                            <span style="color: #64748B;">问题总数</span>
+                            <span style="color: #1E293B; font-weight: 600;">3 题</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px;">
+                            <span style="color: #64748B;">必填题</span>
+                            <span style="color: #1E293B; font-weight: 600;">2 题</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                            <span style="color: #64748B;">预计时长</span>
+                            <span style="color: #1E293B; font-weight: 600;">5-8 分钟</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 问题类型选择面板 -->
+    <div class="type-selector show">
+        <div style="font-size: 18px; font-weight: 600; color: #1E293B; margin-bottom: 8px;">选择问题类型</div>
+        <div style="font-size: 14px; color: #64748B;">选择要添加的问题类型</div>
+        <div class="type-selector-grid">
+            <div class="type-option">
+                <div class="type-icon">⭕</div>
+                <div class="type-name">单选题</div>
+            </div>
+            <div class="type-option">
+                <div class="type-icon">☑️</div>
+                <div class="type-name">多选题</div>
+            </div>
+            <div class="type-option">
+                <div class="type-icon">✏️</div>
+                <div class="type-name">填空题</div>
+            </div>
+            <div class="type-option">
+                <div class="type-icon">⭐</div>
+                <div class="type-name">评分题</div>
+            </div>
+            <div class="type-option">
+                <div class="type-icon">📅</div>
+                <div class="type-name">日期选择</div>
+            </div>
+            <div class="type-option">
+                <div class="type-icon">▼</div>
+                <div class="type-name">下拉选择</div>
+            </div>
+            <div class="type-option">
+                <div class="type-icon">📊</div>
+                <div class="type-name">矩阵题</div>
+            </div>
+            <div class="type-option">
+                <div class="type-icon">📍</div>
+                <div class="type-name">位置题</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

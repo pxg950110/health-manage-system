@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>问卷管理列表页面 - 设计规范文档</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+        'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #F0F9FF;
+      color: #0F172A;
+      line-height: 1.6;
+      padding: 40px;
+    }
+
+    .spec-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .spec-header {
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    .spec-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+
+    .spec-subtitle {
+      font-size: 18px;
+      color: #64748B;
+      margin-bottom: 8px;
+    }
+
+    .spec-meta {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #94A3B8;
+    }
+
+    .spec-section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #0F172A;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-number {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .content-block {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #F8FAFC;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .content-block-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0F172A;
+      margin-bottom: 16px;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .color-item {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+    }
+
+    .color-preview {
+      height: 80px;
+      width: 100%;
+    }
+
+    .color-info {
+      padding: 12px;
+      background: white;
+    }
+
+    .color-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .color-hex {
+      font-size: 12px;
+      color: #64748B;
+      font-family: 'Courier New', monospace;
+    }
+
+    .spec-list {
+      list-style: none;
+    }
+
+    .spec-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .spec-list li:last-child {
+      border-bottom: none;
+    }
+
+    .spec-bullet {
+      width: 6px;
+      height: 6px;
+      background: #0EA5E9;
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .spec-text {
+      flex: 1;
+    }
+
+    .spec-label {
+      font-weight: 600;
+      color: #0F172A;
+      margin-right: 8px;
+    }
+
+    .spec-value {
+      color: #64748B;
+      font-family: 'Courier New', monospace;
+    }
+
+    .component-preview {
+      padding: 24px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 16px;
+    }
+
+    .component-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .status-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge.published {
+      background: #F0FDF4;
+      color: #059669;
+    }
+
+    .status-badge.draft {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .status-badge.disabled {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-dot.published {
+      background: #10B981;
+    }
+
+    .status-dot.draft {
+      background: #94A3B8;
+    }
+
+    .status-dot.disabled {
+      background: #F59E0B;
+    }
+
+    .type-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .type-badge {
+      padding: 6px 12px;
+      background: #F1F5F9;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748B;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .type-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-default {
+      background: white;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+    }
+
+    .spacing-demo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .spacing-box {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+      border-radius: 8px;
+    }
+
+    .spacing-label {
+      font-size: 12px;
+      color: #64748B;
+      padding: 4px 8px;
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+
+    .icon-demo {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .icon-item svg {
+      width: 24px;
+      height: 24px;
+      fill: #0F172A;
+    }
+
+    .icon-label {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    .responsive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .responsive-item {
+      padding: 16px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .responsive-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .responsive-value {
+      font-size: 12px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <div class="spec-container">
+    <!-- 头部信息 -->
+    <div class="spec-header">
+      <h1 class="spec-title">问卷管理列表页面</h1>
+      <p class="spec-subtitle">智慧健康管理平台 - UI设计规范文档</p>
+      <div class="spec-meta">
+        <span>设计版本: 1.0.0</span>
+        <span>最后更新: 2024-01-24</span>
+        <span>设计师: Claude AI</span>
+      </div>
+    </div>
+
+    <!-- 1. 设计概述 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">1</span>
+        设计概述
+      </h2>
+
+      <div class="content-block">
+        <ul class="spec-list">
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">页面名称:</span>
+              <span class="spec-value">问卷管理列表页</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">页面类型:</span>
+              <span class="spec-value">后台管理系统 - 列表页</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">目标用户:</span>
+              <span class="spec-value">医护人员、管理员</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">核心功能:</span>
+              <span class="spec-value">问卷浏览、筛选、搜索、编辑、发布、删除</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">设计风格:</span>
+              <span class="spec-value">现代医疗、专业、简洁、高效</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. 配色方案 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">2</span>
+        配色方案
+      </h2>
+
+      <div class="content-block">
+        <h3 class="content-block-title">主题色彩</h3>
+        <div class="color-grid">
+          <div class="color-item">
+            <div class="color-preview" style="background: #0EA5E9;"></div>
+            <div class="color-info">
+              <div class="color-name">主色</div>
+              <div class="color-hex">#0EA5E9</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #38BDF8;"></div>
+            <div class="color-info">
+              <div class="color-name">主色浅</div>
+              <div class="color-hex">#38BDF8</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #0284C7;"></div>
+            <div class="color-info">
+              <div class="color-name">主色深</div>
+              <div class="color-hex">#0284C7</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #E0F2FE;"></div>
+            <div class="color-info">
+              <div class="color-name">主色背景</div>
+              <div class="color-hex">#E0F2FE</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="content-block-title">功能色彩</h3>
+        <div class="color-grid">
+          <div class="color-item">
+            <div class="color-preview" style="background: #10B981;"></div>
+            <div class="color-info">
+              <div class="color-name">成功色</div>
+              <div class="color-hex">#10B981</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #F59E0B;"></div>
+            <div class="color-info">
+              <div class="color-name">警告色</div>
+              <div class="color-hex">#F59E0B</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #EF4444;"></div>
+            <div class="color-info">
+              <div class="color-name">危险色</div>
+              <div class="color-hex">#EF4444</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #9CA3AF;"></div>
+            <div class="color-info">
+              <div class="color-name">禁用色</div>
+              <div class="color-hex">#9CA3AF</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="content-block-title">中性色彩</h3>
+        <div class="color-grid">
+          <div class="color-item">
+            <div class="color-preview" style="background: #0F172A;"></div>
+            <div class="color-info">
+              <div class="color-name">文字主色</div>
+              <div class="color-hex">#0F172A</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #475569;"></div>
+            <div class="color-info">
+              <div class="color-name">文字次要</div>
+              <div class="color-hex">#475569</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #94A3B8;"></div>
+            <div class="color-info">
+              <div class="color-name">文字辅助</div>
+              <div class="color-hex">#94A3B8</div>
+            </div>
+          </div>
+          <div class="color-item">
+            <div class="color-preview" style="background: #F1F5F9;"></div>
+            <div class="color-info">
+              <div class="color-name">背景浅灰</div>
+              <div class="color-hex">#F1F5F9</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 布局结构 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">3</span>
+        布局结构
+      </h2>
+
+      <div class="content-block">
+        <ul class="spec-list">
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">画布尺寸:</span>
+              <span class="spec-value">1920 x 1080 px (桌面端标准)</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">左侧边栏:</span>
+              <span class="spec-value">240px 宽度,白色背景,包含导航菜单</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">顶部导航栏:</span>
+              <span class="spec-value">64px 高度,白色半透明背景,包含面包屑和用户操作</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">主内容区:</span>
+              <span class="spec-value">浅灰背景 (#F0F9FF),32px 内边距</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">卡片网格:</span>
+              <span class="spec-value">3列布局,24px 间距</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="component-preview">
+        <div class="component-label">间距系统</div>
+        <div class="spacing-demo">
+          <div class="spacing-box"></div>
+          <div class="spacing-label">8px</div>
+          <div class="spacing-label">16px</div>
+          <div class="spacing-label">24px</div>
+          <div class="spacing-label">32px</div>
+          <div class="spacing-label">48px</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 组件规范 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">4</span>
+        组件规范
+      </h2>
+
+      <div class="content-block">
+        <h3 class="content-block-title">统计卡片</h3>
+        <ul class="spec-list">
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">圆角:</span>
+              <span class="spec-value">12px</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">内边距:</span>
+              <span class="spec-value">24px</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">边框:</span>
+              <span class="spec-value">1px solid #E2E8F0</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">阴影:</span>
+              <span class="spec-value">悬停时 0 4px 20px rgba(0, 0, 0, 0.08)</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">图标尺寸:</span>
+              <span class="spec-value">56x56px 容器,28x28px 图标</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3 class="content-block-title">问卷卡片</h3>
+        <ul class="spec-list">
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">圆角:</span>
+              <span class="spec-value">12px</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">边框:</span>
+              <span class="spec-value">1px solid #E2E8F0</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">悬停效果:</span>
+              <span class="spec-value">Y轴上移 4px,阴影增强</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">卡片图标:</span>
+              <span class="spec-value">48x48px 圆角12px容器</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">标题字体:</span>
+              <span class="spec-value">16px, FontWeight 600</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">操作按钮:</span>
+              <span class="spec-value">32x32px 图标按钮</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="component-preview">
+        <div class="component-label">状态标签</div>
+        <div class="status-badges">
+          <span class="status-badge published">
+            <span class="status-dot published"></span>
+            已发布
+          </span>
+          <span class="status-badge draft">
+            <span class="status-dot draft"></span>
+            草稿
+          </span>
+          <span class="status-badge disabled">
+            <span class="status-dot disabled"></span>
+            已停用
+          </span>
+        </div>
+      </div>
+
+      <div class="component-preview">
+        <div class="component-label">类型标签</div>
+        <div class="type-badges">
+          <span class="type-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+            </svg>
+            健康评估
+          </span>
+          <span class="type-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+            </svg>
+            满意度调查
+          </span>
+          <span class="type-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+            </svg>
+            随访问卷
+          </span>
+        </div>
+      </div>
+
+      <div class="component-preview">
+        <div class="component-label">按钮样式</div>
+        <div class="button-group">
+          <button class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            新建问卷
+          </button>
+          <button class="btn btn-default">查询</button>
+          <button class="btn btn-default">重置</button>
+        </div>
+      </div>
+
+      <div class="component-preview">
+        <div class="component-label">图标</div>
+        <div class="icon-demo">
+          <div class="icon-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6z"/>
+            </svg>
+            <span class="icon-label">问卷</span>
+          </div>
+          <div class="icon-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span class="icon-label">预览</span>
+          </div>
+          <div class="icon-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/>
+            </svg>
+            <span class="icon-label">编辑</span>
+          </div>
+          <div class="icon-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/>
+            </svg>
+            <span class="icon-label">删除</span>
+          </div>
+          <div class="icon-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+            </svg>
+            <span class="icon-label">统计</span>
+          </div>
+          <div class="icon-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+            </svg>
+            <span class="icon-label">发布</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 交互说明 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">5</span>
+        交互说明
+      </h2>
+
+      <div class="content-block">
+        <ul class="spec-list">
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">卡片悬停:</span>
+              <span class="spec-value">Y轴上移4px,阴影增强,边框颜色加深</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">按钮悬停:</span>
+              <span class="spec-value">背景色加深,主按钮有阴影效果</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">输入框聚焦:</span>
+              <span class="spec-value">边框变为主题色,显示蓝色光晕</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">操作按钮:</span>
+              <span class="spec-value">危险操作(删除)悬停时显示红色背景</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">过渡动画:</span>
+              <span class="spec-value">0.2s ease-in-out</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6. 响应式设计 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">6</span>
+        响应式设计
+      </h2>
+
+      <div class="responsive-grid">
+        <div class="responsive-item">
+          <div class="responsive-label">超大屏幕</div>
+          <div class="responsive-value">≥1920px - 3列布局,240px侧边栏</div>
+        </div>
+        <div class="responsive-item">
+          <div class="responsive-label">大屏幕</div>
+          <div class="responsive-value">1600px - 2列布局,240px侧边栏</div>
+        </div>
+        <div class="responsive-item">
+          <div class="responsive-label">中等屏幕</div>
+          <div class="responsive-value">1200px - 2列布局,240px侧边栏</div>
+        </div>
+        <div class="responsive-item">
+          <div class="responsive-label">平板设备</div>
+          <div class="responsive-value">768px - 1列布局,200px侧边栏</div>
+        </div>
+        <div class="responsive-item">
+          <div class="responsive-label">移动设备</div>
+          <div class="responsive-value">&lt;768px - 隐藏侧边栏,全屏内容</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. 可访问性 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">7</span>
+        可访问性
+      </h2>
+
+      <div class="content-block">
+        <ul class="spec-list">
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">色彩对比度:</span>
+              <span class="spec-value">所有文字符合 WCAG AA 标准(4.5:1)</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">焦点状态:</span>
+              <span class="spec-value">所有交互元素有清晰的焦点指示器</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">键盘导航:</span>
+              <span class="spec-value">支持 Tab 键导航和 Enter 键激活</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">屏幕阅读器:</span>
+              <span class="spec-value">提供适当的 ARIA 标签和语义化 HTML</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">触控目标:</span>
+              <span class="spec-value">最小点击区域 44x44px</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 8. 实现建议 -->
+    <div class="spec-section">
+      <h2 class="section-title">
+        <span class="section-number">8</span>
+        实现建议
+      </h2>
+
+      <div class="content-block">
+        <ul class="spec-list">
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">CSS框架:</span>
+              <span class="spec-value">使用 Tailwind CSS 或项目现有设计系统</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">组件库:</span>
+              <span class="spec-value">Element Plus + 自定义组件</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">状态管理:</span>
+              <span class="spec-value">Pinia Store 管理问卷数据和筛选条件</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">数据请求:</span>
+              <span class="spec-value">使用虚拟滚动处理大量问卷数据</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">性能优化:</span>
+              <span class="spec-value">卡片懒加载、图片压缩、代码分割</span>
+            </div>
+          </li>
+          <li>
+            <span class="spec-bullet"></span>
+            <div class="spec-text">
+              <span class="spec-label">主题切换:</span>
+              <span class="spec-value">支持亮色/暗色主题切换</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

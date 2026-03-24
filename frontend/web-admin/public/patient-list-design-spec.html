@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者列表页面 - UI设计规格说明书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        .design-doc {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .doc-header {
+            background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 50%, #164E63 100%);
+            color: white;
+            padding: 40px 60px;
+        }
+
+        .doc-header h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .doc-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            color: #7DD3FC;
+        }
+
+        .doc-content {
+            padding: 60px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #0EA5E9;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title .badge {
+            margin-left: 16px;
+            padding: 4px 12px;
+            background: #0EA5E9;
+            color: white;
+            font-size: 12px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .spec-card {
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 24px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .spec-card h3 {
+            font-size: 18px;
+            color: #0F172A;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .spec-value {
+            color: #0F172A;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .color-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .color-swatch {
+            height: 80px;
+        }
+
+        .color-info {
+            padding: 16px;
+        }
+
+        .color-name {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 4px;
+        }
+
+        .color-hex {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        .component-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .component-table thead {
+            background: #F8FAFC;
+        }
+
+        .component-table th {
+            text-align: left;
+            padding: 16px;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .component-table td {
+            padding: 16px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #0F172A;
+        }
+
+        .component-table tr:hover {
+            background: #F8FAFC;
+        }
+
+        .interaction-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .interaction-item {
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            border-left: 4px solid #0EA5E9;
+        }
+
+        .interaction-name {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .interaction-detail {
+            font-size: 13px;
+            color: #64748B;
+        }
+
+        .mockup-frame {
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .mockup-header {
+            background: #F8FAFC;
+            padding: 12px 16px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mockup-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #F56565; }
+        .dot-yellow { background: #ECC94B; }
+        .dot-green { background: #48BB78; }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .status-implemented {
+            background: #D1FAE5;
+            color: #059669;
+        }
+
+        .status-pending {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .principle-card {
+            padding: 24px;
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border-radius: 12px;
+            border: 2px solid #0EA5E9;
+        }
+
+        .principle-title {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .principle-desc {
+            color: #64748B;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="design-doc">
+        <div class="doc-header">
+            <h1>患者列表页面</h1>
+            <p>智慧健康管理平台 - 后台管理系统 UI 设计规格说明书</p>
+        </div>
+
+        <div class="doc-content">
+            <!-- 设计概述 -->
+            <div class="section">
+                <h2 class="section-title">
+                    设计概述
+                    <span class="badge">Overview</span>
+                </h2>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <h3>页面类型</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">页面类别</span>
+                            <span class="spec-value">后台管理系统 - 数据列表页</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">布局模式</span>
+                            <span class="spec-value">经典左侧导航 + 顶部面包屑</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">目标用户</span>
+                            <span class="spec-value">医护人员、管理员</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>核心功能</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">主要操作</span>
+                            <span class="spec-value">患者信息管理、搜索筛选</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">数据展示</span>
+                            <span class="spec-value">患者列表、健康档案、随访记录</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">批量操作</span>
+                            <span class="spec-value">导入、导出、批量删除</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>设计规格</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">画布尺寸</span>
+                            <span class="spec-value">1920 × 1080 px</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">侧边栏宽度</span>
+                            <span class="spec-value">240 px</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">顶部导航高度</span>
+                            <span class="spec-value">64 px</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 布局结构 -->
+            <div class="section">
+                <h2 class="section-title">
+                    布局结构
+                    <span class="badge">Layout Structure</span>
+                </h2>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <h3>左侧边栏 (240px)</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">背景色</span>
+                            <span class="spec-value">#0F172A</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Logo区高度</span>
+                            <span class="spec-value">64 px</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">菜单项高度</span>
+                            <span class="spec-value">48 px</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">激活态</span>
+                            <span class="spec-value">左侧蓝色边框 + 浅蓝背景</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>顶部导航栏 (64px)</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">背景色</span>
+                            <span class="spec-value">#FFFFFF</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">阴影</span>
+                            <span class="spec-value">0 1px 3px rgba(0,0,0,0.05)</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">面包屑颜色</span>
+                            <span class="spec-value">#64748B (普通) / #0F172A (当前)</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">用户头像尺寸</span>
+                            <span class="spec-value">36 × 36 px</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>主内容区</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">背景色</span>
+                            <span class="spec-value">#F5F5F5</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">内边距</span>
+                            <span class="spec-value">24 px</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">卡片圆角</span>
+                            <span class="spec-value">12 px</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">卡片阴影</span>
+                            <span class="spec-value">0 1px 3px rgba(0,0,0,0.05)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 配色方案 -->
+            <div class="section">
+                <h2 class="section-title">
+                    配色方案
+                    <span class="badge">Color Palette</span>
+                </h2>
+
+                <div class="color-grid">
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #0F172A;"></div>
+                        <div class="color-info">
+                            <div class="color-name">侧边栏背景</div>
+                            <div class="color-hex">#0F172A</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #0EA5E9;"></div>
+                        <div class="color-info">
+                            <div class="color-name">主色调</div>
+                            <div class="color-hex">#0EA5E9</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #06B6D4;"></div>
+                        <div class="color-info">
+                            <div class="color-name">辅助色</div>
+                            <div class="color-hex">#06B6D4</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #52C41A;"></div>
+                        <div class="color-info">
+                            <div class="color-name">成功色</div>
+                            <div class="color-hex">#52C41A</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #FAAD14;"></div>
+                        <div class="color-info">
+                            <div class="color-name">警告色</div>
+                            <div class="color-hex">#FAAD14</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #F5222D;"></div>
+                        <div class="color-info">
+                            <div class="color-name">错误色</div>
+                            <div class="color-hex">#F5222D</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #0F172A;"></div>
+                        <div class="color-info">
+                            <div class="color-name">文字主色</div>
+                            <div class="color-hex">#0F172A</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #64748B;"></div>
+                        <div class="color-info">
+                            <div class="color-name">文字辅色</div>
+                            <div class="color-hex">#64748B</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #E2E8F0;"></div>
+                        <div class="color-info">
+                            <div class="color-name">边框色</div>
+                            <div class="color-hex">#E2E8F0</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #F5F5F5;"></div>
+                        <div class="color-info">
+                            <div class="color-name">背景色</div>
+                            <div class="color-hex">#F5F5F5</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #F8FAFC;"></div>
+                        <div class="color-info">
+                            <div class="color-name">浅灰背景</div>
+                            <div class="color-hex">#F8FAFC</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #FFFFFF;"></div>
+                        <div class="color-info">
+                            <div class="color-name">白色</div>
+                            <div class="color-hex">#FFFFFF</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 组件规格 -->
+            <div class="section">
+                <h2 class="section-title">
+                    组件规格
+                    <span class="badge">Components</span>
+                </h2>
+
+                <table class="component-table">
+                    <thead>
+                        <tr>
+                            <th>组件名称</th>
+                            <th>尺寸</th>
+                            <th>圆角</th>
+                            <th>背景色</th>
+                            <th>边框</th>
+                            <th>字体</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>主按钮</strong></td>
+                            <td>高度 40px</td>
+                            <td>8 px</td>
+                            <td>渐变 #0EA5E9 → #06B6D4</td>
+                            <td>无</td>
+                            <td>14px / Semibold</td>
+                        </tr>
+                        <tr>
+                            <td><strong>次按钮</strong></td>
+                            <td>高度 40px</td>
+                            <td>8 px</td>
+                            <td>#FFFFFF</td>
+                            <td>2px / #E2E8F0</td>
+                            <td>14px / Medium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>输入框</strong></td>
+                            <td>高度 40px</td>
+                            <td>8 px</td>
+                            <td>#FFFFFF</td>
+                            <td>2px / #E2E8F0</td>
+                            <td>14px</td>
+                        </tr>
+                        <tr>
+                            <td><strong>下拉框</strong></td>
+                            <td>高度 40px</td>
+                            <td>8 px</td>
+                            <td>#FFFFFF</td>
+                            <td>2px / #E2E8F0</td>
+                            <td>14px</td>
+                        </tr>
+                        <tr>
+                            <td><strong>表格行</strong></td>
+                            <td>高度 56px</td>
+                            <td>-</td>
+                            <td>透明 / #F8FAFC (hover)</td>
+                            <td>1px / #F1F5F9</td>
+                            <td>14px</td>
+                        </tr>
+                        <tr>
+                            <td><strong>复选框</strong></td>
+                            <td>18 × 18 px</td>
+                            <td>4 px</td>
+                            <td>白色 / #0EA5E9 (选中)</td>
+                            <td>2px / #CBD5E1</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>分页按钮</strong></td>
+                            <td>36 × 36 px</td>
+                            <td>6 px</td>
+                            <td>白色 / #0EA5E9 (激活)</td>
+                            <td>1px / #E2E8F0</td>
+                            <td>14px</td>
+                        </tr>
+                        <tr>
+                            <td><strong>标签徽章</strong></td>
+                            <td>高度 24px</td>
+                            <td>12 px</td>
+                            <td>依据类型</td>
+                            <td>无</td>
+                            <td>12px / Medium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 交互状态 -->
+            <div class="section">
+                <h2 class="section-title">
+                    交互状态
+                    <span class="badge">Interactions</span>
+                </h2>
+
+                <div class="interaction-list">
+                    <div class="interaction-item">
+                        <div class="interaction-name">按钮悬停状态 (Hover)</div>
+                        <div class="interaction-detail">主按钮: 向上平移 1px,添加阴影 0 4px 12px rgba(14, 165, 233, 0.3)</div>
+                        <div class="interaction-detail">次按钮: 背景变为 #F8FAFC,边框变为 #CBD5E1</div>
+                    </div>
+
+                    <div class="interaction-item">
+                        <div class="interaction-name">输入框聚焦状态 (Focus)</div>
+                        <div class="interaction-detail">边框颜色变为 #0EA5E9,背景变为白色</div>
+                        <div class="interaction-detail">添加外发光: box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1)</div>
+                    </div>
+
+                    <div class="interaction-item">
+                        <div class="interaction-name">表格行悬停 (Hover)</div>
+                        <div class="interaction-detail">背景色变为 #F8FAFC,提供视觉反馈</div>
+                    </div>
+
+                    <div class="interaction-item">
+                        <div class="interaction-name">菜单项激活状态</div>
+                        <div class="interaction-detail">左侧 3px 蓝色边框,背景 rgba(14, 165, 233, 0.15)</div>
+                        <div class="interaction-detail">文字颜色变为白色</div>
+                    </div>
+
+                    <div class="interaction-item">
+                        <div class="interaction-name">操作按钮悬停</div>
+                        <div class="interaction-detail">查看按钮: 边框和文字变为 #0EA5E9,背景 #E0F2FE</div>
+                        <div class="interaction-detail">删除按钮: 边框和文字变为 #DC2626,背景 #FEF2F2</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 徽章配色 -->
+            <div class="section">
+                <h2 class="section-title">
+                    徽章配色系统
+                    <span class="badge">Badge Colors</span>
+                </h2>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <h3>性别徽章</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">男性</span>
+                            <span class="spec-value">背景 #E0F2FE / 文字 #0284C7</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">女性</span>
+                            <span class="spec-value">背景 #FCE7F3 / 文字 #DB2777</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>风险等级</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">高风险</span>
+                            <span class="spec-value">背景 #FEE2E2 / 文字 #DC2626</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">中风险</span>
+                            <span class="spec-value">背景 #FEF3C7 / 文字 #D97706</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">低风险</span>
+                            <span class="spec-value">背景 #D1FAE5 / 文字 #059669</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>慢病标签</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">默认</span>
+                            <span class="spec-value">背景 #FEF3C7 / 文字 #D97706</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">圆角</span>
+                            <span class="spec-value">4 px</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">字体</span>
+                            <span class="spec-value">12px / Medium</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 响应式设计 -->
+            <div class="section">
+                <h2 class="section-title">
+                    响应式断点
+                    <span class="badge">Responsive</span>
+                </h2>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <h3>桌面端 (>1400px)</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">筛选网格</span>
+                            <span class="spec-value">自适应列数</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">侧边栏</span>
+                            <span class="spec-value">完整显示 240px</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>中屏端 (1024-1400px)</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">筛选网格</span>
+                            <span class="spec-value">3 列布局</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">侧边栏</span>
+                            <span class="spec-value">200px 宽度</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>平板端 (768-1024px)</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">筛选网格</span>
+                            <span class="spec-value">2 列布局</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">侧边栏</span>
+                            <span class="spec-value">200px 宽度</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-card">
+                        <h3>移动端 (<768px)</h3>
+                        <div class="spec-item">
+                            <span class="spec-label">筛选网格</span>
+                            <span class="spec-value">1 列布局</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">侧边栏</span>
+                            <span class="spec-value">隐藏显示</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设计原则 -->
+            <div class="section">
+                <h2 class="section-title">
+                    设计原则
+                    <span class="badge">Principles</span>
+                </h2>
+
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-title">清晰的信息架构</div>
+                        <div class="principle-desc">
+                            通过明确的视觉层级和合理的空间布局,让用户快速定位所需功能和信息
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-title">高效的检索筛选</div>
+                        <div class="principle-desc">
+                            提供多维度的搜索和筛选条件,支持快速定位目标患者,提高工作效率
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-title">直观的数据展示</div>
+                        <div class="principle-desc">
+                            使用徽章、标签等视觉元素清晰展示患者状态、风险等级等关键信息
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-title">便捷的操作体验</div>
+                        <div class="principle-desc">
+                            提供批量操作、快捷按钮等功能,减少用户操作步骤,提升工作效率
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技术规格 -->
+            <div class="section">
+                <h2 class="section-title">
+                    技术规格
+                    <span class="badge">Technical Specs</span>
+                </h2>
+
+                <table class="component-table">
+                    <thead>
+                        <tr>
+                            <th>属性</th>
+                            <th>规格值</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>字体家族</strong></td>
+                            <td>-apple-system, 'Segoe UI', 'PingFang SC', sans-serif</td>
+                            <td>系统默认字体栈,优先使用系统字体</td>
+                        </tr>
+                        <tr>
+                            <td><strong>过渡时长</strong></td>
+                            <td>0.2s - 0.3s</td>
+                            <td>所有交互动画的标准过渡时间</td>
+                        </tr>
+                        <tr>
+                            <td><strong>阴影层级</strong></td>
+                            <td>0 1px 3px rgba(0,0,0,0.05)</td>
+                            <td>卡片和导航栏的阴影</td>
+                        </tr>
+                        <tr>
+                            <td><strong>边框宽度</strong></td>
+                            <td>1px / 2px</td>
+                            <td>表格用 1px,输入框用 2px</td>
+                        </tr>
+                        <tr>
+                            <td><strong>圆角半径</strong></td>
+                            <td>6px / 8px / 12px</td>
+                            <td>按钮 8px,卡片 12px,分页 6px</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Z-Index 层级</strong></td>
+                            <td>侧边栏 > 顶部栏 > 内容</td>
+                            <td>确保正确的层叠顺序</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

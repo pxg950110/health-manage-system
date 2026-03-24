@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>健康管理预警中心 - UI设计稿</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* 预警等级颜色 */
+      --alert-p0: #F5222D;
+      --alert-p1: #FA8C16;
+      --alert-p2: #FADB14;
+      --alert-p3: #1890FF;
+
+      /* 主题颜色 */
+      --primary: #0EA5E9;
+      --success: #52C41A;
+
+      /* 布局颜色 */
+      --sidebar-bg: #0F172A;
+      --header-bg: #FFFFFF;
+      --page-bg: #F5F5F5;
+      --card-bg: #FFFFFF;
+
+      /* 文字颜色 */
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-tertiary: #94A3B8;
+
+      /* 边框颜色 */
+      --border-color: #E2E8F0;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .design-canvas {
+      width: 1920px;
+      height: 1080px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      display: flex;
+      position: relative;
+    }
+
+    /* 左侧边栏 */
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary) 0%, #38BDF8 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary) 0%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 20px 12px;
+      overflow-y: auto;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0 12px;
+      margin-bottom: 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--primary) 0%, #38BDF8 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+    }
+
+    .nav-text {
+      font-size: 14px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .nav-badge {
+      background: #ff6b6b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    /* 主内容区 */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-bg);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* 顶部导航栏 */
+    .header {
+      height: 64px;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-action {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .header-action:hover {
+      background: var(--page-bg);
+      color: var(--primary);
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, #38BDF8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* 内容区域 */
+    .content-area {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    /* 预警统计卡 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card.p0 {
+      background: linear-gradient(135deg, #FFF1F0 0%, #FFEBE8 100%);
+      border-color: rgba(245, 34, 45, 0.2);
+      animation: pulse-p0 2s infinite;
+    }
+
+    @keyframes pulse-p0 {
+      0%, 100% { box-shadow: 0 2px 8px rgba(245, 34, 45, 0.1); }
+      50% { box-shadow: 0 4px 16px rgba(245, 34, 45, 0.3); }
+    }
+
+    .stat-card.p1 {
+      background: linear-gradient(135deg, #FFF7E6 0%, #FFF3E0 100%);
+      border-color: rgba(250, 140, 22, 0.2);
+    }
+
+    .stat-card.p2 {
+      background: linear-gradient(135deg, #FEFFE6 0%, #FFFBE6 100%);
+      border-color: rgba(250, 219, 20, 0.2);
+    }
+
+    .stat-card.p3 {
+      background: linear-gradient(135deg, #E6F7FF 0%, #E1F3FE 100%);
+      border-color: rgba(24, 144, 255, 0.2);
+    }
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .stat-card.p0 .stat-icon {
+      background: rgba(245, 34, 45, 0.15);
+      color: var(--alert-p0);
+    }
+
+    .stat-card.p1 .stat-icon {
+      background: rgba(250, 140, 22, 0.15);
+      color: var(--alert-p1);
+    }
+
+    .stat-card.p2 .stat-icon {
+      background: rgba(250, 219, 20, 0.15);
+      color: var(--alert-p2);
+    }
+
+    .stat-card.p3 .stat-icon {
+      background: rgba(24, 144, 255, 0.15);
+      color: var(--alert-p3);
+    }
+
+    .stat-content {
+      flex: 1;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .stat-card.p0 .stat-value { color: var(--alert-p0); }
+    .stat-card.p1 .stat-value { color: var(--alert-p1); }
+    .stat-card.p2 .stat-value { color: var(--alert-p2); }
+    .stat-card.p3 .stat-value { color: var(--alert-p3); }
+
+    /* 筛选工具栏 */
+    .filter-toolbar {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .filter-select {
+      min-width: 160px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-primary);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .filter-search {
+      min-width: 240px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-primary);
+      font-size: 14px;
+      margin-left: auto;
+    }
+
+    .filter-search::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    /* 预警列表 */
+    .alert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .alert-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.2s;
+    }
+
+    .alert-card:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .alert-level {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 20px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .alert-level.p0 {
+      background: rgba(245, 34, 45, 0.1);
+      color: var(--alert-p0);
+      border: 2px solid rgba(245, 34, 45, 0.2);
+    }
+
+    .alert-level.p1 {
+      background: rgba(250, 140, 22, 0.1);
+      color: var(--alert-p1);
+      border: 2px solid rgba(250, 140, 22, 0.2);
+    }
+
+    .alert-level.p2 {
+      background: rgba(250, 219, 20, 0.1);
+      color: var(--alert-p2);
+      border: 2px solid rgba(250, 219, 20, 0.2);
+    }
+
+    .alert-level.p3 {
+      background: rgba(24, 144, 255, 0.1);
+      color: var(--alert-p3);
+      border: 2px solid rgba(24, 144, 255, 0.2);
+    }
+
+    .alert-info {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .patient-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, #38BDF8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .patient-details {
+      flex: 1;
+    }
+
+    .patient-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .patient-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alert-content {
+      flex: 1;
+    }
+
+    .alert-type {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .alert-description {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .alert-value {
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .alert-value.high { color: var(--alert-p0); }
+    .alert-value.medium { color: var(--alert-p1); }
+    .alert-value.normal { color: var(--success); }
+
+    .alert-time {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .alert-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .action-btn.primary:hover {
+      background: #0284C7;
+    }
+
+    .action-btn.secondary {
+      background: var(--page-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .action-btn.secondary:hover {
+      background: #E8EAED;
+    }
+
+    .action-btn.danger {
+      background: rgba(245, 34, 45, 0.1);
+      color: var(--alert-p0);
+    }
+
+    .action-btn.danger:hover {
+      background: rgba(245, 34, 45, 0.2);
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .status-badge.pending {
+      background: rgba(245, 34, 45, 0.1);
+      color: var(--alert-p0);
+    }
+
+    .status-badge.processing {
+      background: rgba(250, 140, 22, 0.1);
+      color: var(--alert-p1);
+    }
+
+    .status-badge.resolved {
+      background: rgba(82, 196, 26, 0.1);
+      color: var(--success);
+    }
+
+    /* 分页 */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 20px;
+    }
+
+    .pagination-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .pagination-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pagination-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .pagination-info {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0 16px;
+    }
+
+    /* 标签页 */
+    .tabs-bar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tab-item {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .tab-item:hover {
+      color: var(--primary);
+    }
+
+    .tab-item.active {
+      color: var(--primary);
+    }
+
+    .tab-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    /* SVG Icons */
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <div class="design-canvas">
+    <!-- 左侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">HM</div>
+        <span class="logo-text">智慧健康管理</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">主菜单</div>
+        <div class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">数据概览</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">👥</span>
+          <span class="nav-text">患者管理</span>
+        </div>
+        <div class="nav-item active">
+          <span class="nav-icon">⚠️</span>
+          <span class="nav-text">健康预警</span>
+          <span class="nav-badge">3</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">📋</span>
+          <span class="nav-text">健康档案</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">🔬</span>
+          <span class="nav-text">健康检查</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">💊</span>
+          <span class="nav-text">用药管理</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">📅</span>
+          <span class="nav-text">随访管理</span>
+        </div>
+
+        <div class="nav-section-title" style="margin-top: 20px;">系统管理</div>
+        <div class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">系统设置</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span class="nav-text">用户管理</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+      <!-- 顶部导航栏 -->
+      <header class="header">
+        <div class="header-left">
+          <div class="page-title">健康预警中心</div>
+        </div>
+        <div class="header-right">
+          <button class="header-action">🔔</button>
+          <button class="header-action">🌙</button>
+          <button class="header-action">🌐</button>
+          <div class="user-avatar">管</div>
+        </div>
+      </header>
+
+      <!-- 标签页 -->
+      <div class="tabs-bar">
+        <div class="tab-item active">预警列表</div>
+        <div class="tab-item">预警统计</div>
+        <div class="tab-item">预警规则</div>
+      </div>
+
+      <!-- 内容区域 -->
+      <div class="content-area">
+        <!-- 预警统计卡 -->
+        <div class="stats-grid">
+          <div class="stat-card p0">
+            <div class="stat-icon">🚨</div>
+            <div class="stat-content">
+              <div class="stat-label">紧急预警 (P0)</div>
+              <div class="stat-value">3</div>
+            </div>
+          </div>
+          <div class="stat-card p1">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-content">
+              <div class="stat-label">重要预警 (P1)</div>
+              <div class="stat-value">12</div>
+            </div>
+          </div>
+          <div class="stat-card p2">
+            <div class="stat-icon">📢</div>
+            <div class="stat-content">
+              <div class="stat-label">一般预警 (P2)</div>
+              <div class="stat-value">28</div>
+            </div>
+          </div>
+          <div class="stat-card p3">
+            <div class="stat-icon">ℹ️</div>
+            <div class="stat-content">
+              <div class="stat-label">提示信息 (P3)</div>
+              <div class="stat-value">45</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 筛选工具栏 -->
+        <div class="filter-toolbar">
+          <div class="filter-group">
+            <span class="filter-label">预警等级:</span>
+            <div class="filter-buttons">
+              <button class="filter-btn active">全部</button>
+              <button class="filter-btn">P0</button>
+              <button class="filter-btn">P1</button>
+              <button class="filter-btn">P2</button>
+              <button class="filter-btn">P3</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">预警类型:</span>
+            <select class="filter-select">
+              <option>全部类型</option>
+              <option>血压异常</option>
+              <option>血糖异常</option>
+              <option>用药提醒</option>
+              <option>随访提醒</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">时间范围:</span>
+            <select class="filter-select">
+              <option>今天</option>
+              <option>最近3天</option>
+              <option>最近7天</option>
+              <option>最近30天</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">状态:</span>
+            <select class="filter-select">
+              <option>全部状态</option>
+              <option>待处理</option>
+              <option>已处理</option>
+              <option>已忽略</option>
+            </select>
+          </div>
+          <input type="text" class="filter-search" placeholder="搜索患者姓名、预警内容...">
+        </div>
+
+        <!-- 预警列表 -->
+        <div class="alert-list">
+          <!-- P0 紧急预警卡片 1 -->
+          <div class="alert-card">
+            <div class="alert-level p0">P0</div>
+            <div class="alert-info">
+              <div class="patient-avatar">张</div>
+              <div class="patient-details">
+                <div class="patient-name">张秀英</div>
+                <div class="patient-meta">女 · 78岁 · 高血压三级</div>
+              </div>
+            </div>
+            <div class="alert-content">
+              <div class="alert-type">血压严重异常 · 高值危急</div>
+              <div class="alert-description">收缩压持续升高，存在脑卒中风险</div>
+              <div class="alert-value high">185/105 mmHg</div>
+              <div class="alert-time">⏰ 15分钟前 · 2024-03-24 14:35</div>
+            </div>
+            <div class="alert-actions">
+              <button class="action-btn primary">立即处理</button>
+              <button class="action-btn secondary">查看详情</button>
+              <button class="action-btn danger">📞 电话联系</button>
+            </div>
+            <div class="status-badge pending">待处理</div>
+          </div>
+
+          <!-- P0 紧急预警卡片 2 -->
+          <div class="alert-card">
+            <div class="alert-level p0">P0</div>
+            <div class="alert-info">
+              <div class="patient-avatar">李</div>
+              <div class="patient-details">
+                <div class="patient-name">李明华</div>
+                <div class="patient-meta">男 · 65岁 · 糖尿病肾病</div>
+              </div>
+            </div>
+            <div class="alert-content">
+              <div class="alert-type">血糖严重异常 · 酮症酸中毒风险</div>
+              <div class="alert-description">血糖值危急，需立即医疗干预</div>
+              <div class="alert-value high">23.5 mmol/L</div>
+              <div class="alert-time">⏰ 28分钟前 · 2024-03-24 14:22</div>
+            </div>
+            <div class="alert-actions">
+              <button class="action-btn primary">立即处理</button>
+              <button class="action-btn secondary">查看详情</button>
+              <button class="action-btn danger">📞 电话联系</button>
+            </div>
+            <div class="status-badge pending">待处理</div>
+          </div>
+
+          <!-- P1 重要预警卡片 -->
+          <div class="alert-card">
+            <div class="alert-level p1">P1</div>
+            <div class="alert-info">
+              <div class="patient-avatar">王</div>
+              <div class="patient-details">
+                <div class="patient-name">王淑芬</div>
+                <div class="patient-meta">女 · 72岁 · 冠心病</div>
+              </div>
+            </div>
+            <div class="alert-content">
+              <div class="alert-type">用药遗漏提醒</div>
+              <div class="alert-description">未按时服用降压药，已超时2小时</div>
+              <div class="alert-value medium">硝苯地平控释片 30mg</div>
+              <div class="alert-time">⏰ 2小时前 · 2024-03-24 12:30</div>
+            </div>
+            <div class="alert-actions">
+              <button class="action-btn primary">电话提醒</button>
+              <button class="action-btn secondary">查看详情</button>
+            </div>
+            <div class="status-badge processing">处理中</div>
+          </div>
+
+          <!-- P1 重要预警卡片 -->
+          <div class="alert-card">
+            <div class="alert-level p1">P1</div>
+            <div class="alert-info">
+              <div class="patient-avatar">刘</div>
+              <div class="patient-details">
+                <div class="patient-name">刘建国</div>
+                <div class="patient-meta">男 · 68岁 · 慢阻肺</div>
+              </div>
+            </div>
+            <div class="alert-content">
+              <div class="alert-type">血氧饱和度异常</div>
+              <div class="alert-description">血氧持续偏低，建议就医检查</div>
+              <div class="alert-value medium">SpO₂ 88%</div>
+              <div class="alert-time">⏰ 3小时前 · 2024-03-24 11:45</div>
+            </div>
+            <div class="alert-actions">
+              <button class="action-btn primary">立即处理</button>
+              <button class="action-btn secondary">查看详情</button>
+            </div>
+            <div class="status-badge pending">待处理</div>
+          </div>
+
+          <!-- P2 一般预警卡片 -->
+          <div class="alert-card">
+            <div class="alert-level p2">P2</div>
+            <div class="alert-info">
+              <div class="patient-avatar">陈</div>
+              <div class="patient-details">
+                <div class="patient-name">陈秀兰</div>
+                <div class="patient-meta">女 · 70岁 · 糖尿病</div>
+              </div>
+            </div>
+            <div class="alert-content">
+              <div class="alert-type">随访提醒</div>
+              <div class="alert-description">本周未完成随访，请尽快联系患者</div>
+              <div class="alert-value normal">距离上次随访已7天</div>
+              <div class="alert-time">⏰ 5小时前 · 2024-03-24 09:30</div>
+            </div>
+            <div class="alert-actions">
+              <button class="action-btn primary">开始随访</button>
+              <button class="action-btn secondary">查看详情</button>
+            </div>
+            <div class="status-badge pending">待处理</div>
+          </div>
+
+          <!-- P3 提示信息卡片 -->
+          <div class="alert-card">
+            <div class="alert-level p3">P3</div>
+            <div class="alert-info">
+              <div class="patient-avatar">赵</div>
+              <div class="patient-details">
+                <div class="patient-name">赵德明</div>
+                <div class="patient-meta">男 · 75岁 · 高血压</div>
+              </div>
+            </div>
+            <div class="alert-content">
+              <div class="alert-type">定期体检提醒</div>
+              <div class="alert-description">距上次体检已6个月，建议安排复查</div>
+              <div class="alert-value normal">上次体检: 2023-09-15</div>
+              <div class="alert-time">⏰ 今天 08:00 · 2024-03-24</div>
+            </div>
+            <div class="alert-actions">
+              <button class="action-btn secondary">预约体检</button>
+              <button class="action-btn secondary">查看详情</button>
+            </div>
+            <div class="status-badge resolved">已处理</div>
+          </div>
+        </div>
+
+        <!-- 分页 -->
+        <div class="pagination">
+          <button class="pagination-btn">←</button>
+          <button class="pagination-btn active">1</button>
+          <button class="pagination-btn">2</button>
+          <button class="pagination-btn">3</button>
+          <button class="pagination-btn">...</button>
+          <button class="pagination-btn">12</button>
+          <button class="pagination-btn">→</button>
+          <div class="pagination-info">共 88 条记录，第 1/12 页</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

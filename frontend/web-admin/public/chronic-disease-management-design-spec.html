@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>慢性病管理页 - UI 设计规格书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .design-doc {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .doc-header {
+            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            color: white;
+            padding: 48px 60px;
+        }
+
+        .doc-header h1 {
+            font-size: 40px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .doc-header .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 8px;
+        }
+
+        .doc-header .version {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 16px;
+            padding: 6px 16px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .doc-content {
+            padding: 60px;
+        }
+
+        .section {
+            margin-bottom: 56px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid #0EA5E9;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title .badge {
+            margin-left: 16px;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            color: white;
+            font-size: 13px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .subsection-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0F172A;
+            margin: 32px 0 16px 0;
+            padding-left: 16px;
+            border-left: 4px solid #0EA5E9;
+        }
+
+        /* 设计概述 */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .overview-card {
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border-radius: 16px;
+            padding: 24px;
+            border: 2px solid #0EA5E9;
+        }
+
+        .overview-card .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .overview-card .title {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .overview-card .desc {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 布局结构 */
+        .layout-diagram {
+            background: #F8FAFC;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .layout-box {
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .layout-box::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            background: #0EA5E9;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        .layout-box .dimensions {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #64748B;
+            margin-top: 8px;
+        }
+
+        .layout-flex {
+            display: flex;
+            gap: 16px;
+        }
+
+        .layout-flex > div {
+            flex: 1;
+        }
+
+        /* 颜色方案 */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .color-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .color-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .color-swatch {
+            height: 100px;
+            position: relative;
+        }
+
+        .color-info {
+            padding: 16px;
+        }
+
+        .color-name {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .color-hex {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #0EA5E9;
+            background: #F0F9FF;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .color-usage {
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* 组件规格 */
+        .component-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        .component-table thead {
+            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+        }
+
+        .component-table th {
+            text-align: left;
+            padding: 16px;
+            font-weight: 600;
+            color: white;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .component-table th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+
+        .component-table th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+
+        .component-table td {
+            padding: 16px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #0F172A;
+        }
+
+        .component-table tr:hover {
+            background: #F8FAFC;
+        }
+
+        .component-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 设计原则 */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .principle-card {
+            padding: 28px;
+            background: white;
+            border-radius: 16px;
+            border: 2px solid #E2E8F0;
+            transition: all 0.3s;
+        }
+
+        .principle-card:hover {
+            border-color: #0EA5E9;
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.15);
+        }
+
+        .principle-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 28px;
+        }
+
+        .principle-title {
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .principle-desc {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* 交互状态 */
+        .interaction-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .interaction-item {
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 12px;
+            border-left: 4px solid #0EA5E9;
+        }
+
+        .interaction-name {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .interaction-detail {
+            font-size: 13px;
+            color: #64748B;
+            margin-bottom: 4px;
+        }
+
+        .interaction-code {
+            background: #0F172A;
+            color: #7DD3FC;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+
+        /* 响应式设计 */
+        .breakpoint-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .breakpoint-item {
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            transition: border-color 0.2s;
+        }
+
+        .breakpoint-item:hover {
+            border-color: #0EA5E9;
+        }
+
+        .breakpoint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .breakpoint-name {
+            font-weight: 600;
+            color: #0F172A;
+            font-size: 16px;
+        }
+
+        .breakpoint-value {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .breakpoint-desc {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 可访问性 */
+        .a11y-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .a11y-item {
+            padding: 16px 20px;
+            background: #F0FDF4;
+            border-radius: 10px;
+            border-left: 4px solid #10B981;
+            display: flex;
+            align-items: center;
+        }
+
+        .a11y-item.warning {
+            background: #FEF3C7;
+            border-left-color: #F59E0B;
+        }
+
+        .a11y-item.error {
+            background: #FEE2E2;
+            border-left-color: #EF4444;
+        }
+
+        .a11y-icon {
+            font-size: 20px;
+            margin-right: 12px;
+        }
+
+        .a11y-text {
+            flex: 1;
+            color: #0F172A;
+            font-size: 14px;
+        }
+
+        /* 实现建议 */
+        .implementation-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .implementation-item {
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .implementation-title {
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 8px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .implementation-title::before {
+            content: '✓';
+            color: #10B981;
+            font-weight: 700;
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .implementation-desc {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-left: 26px;
+        }
+
+        /* 标签 */
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            background: #F0F9FF;
+            color: #0EA5E9;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #0EA5E9;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .design-doc {
+                box-shadow: none;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="design-doc">
+        <div class="doc-header">
+            <h1>慢性病管理页面</h1>
+            <div class="subtitle">Chronic Disease Management - UI Design Specification</div>
+            <div class="version">版本 1.0 | 2026-03-24</div>
+        </div>
+
+        <div class="doc-content">
+            <!-- 设计概述 -->
+            <div class="section">
+                <h2 class="section-title">
+                    设计概述
+                    <span class="badge">Overview</span>
+                </h2>
+
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="icon">🎯</div>
+                        <div class="title">核心目标</div>
+                        <div class="desc">提供直观的慢性病专病管理界面,支持13种专病的分类管理、随访跟踪和风险预警</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="icon">👥</div>
+                        <div class="title">目标用户</div>
+                        <div class="desc">健康管理中心医生、护士、随访人员,需要高效管理大量慢性病患者</div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="icon">💡</div>
+                        <div class="title">设计理念</div>
+                        <div class="desc">卡片式布局,信息层次清晰,关键数据突出展示,操作路径简洁明了</div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">关键特性</h3>
+                <div class="badge-list">
+                    <span class="badge">13种专病分类管理</span>
+                    <span class="badge">实时统计数据</span>
+                    <span class="badge">随访完成率可视化</span>
+                    <span class="badge">风险预警提醒</span>
+                    <span class="badge">响应式布局</span>
+                    <span class="badge">快捷搜索</span>
+                </div>
+            </div>
+
+            <!-- 布局结构 -->
+            <div class="section">
+                <h2 class="section-title">
+                    布局结构
+                    <span class="badge">Layout</span>
+                </h2>
+
+                <div class="layout-diagram">
+                    <div class="layout-box" data-label="整体容器 Canvas">
+                        1920 × 1080 px
+                        <div class="dimensions">固定尺寸,适合桌面端展示</div>
+
+                        <div class="layout-flex" style="margin-top: 16px;">
+                            <div style="flex: 0 0 240px;">
+                                <div class="layout-box" data-label="左侧边栏 Sidebar">
+                                    240 × 1080 px
+                                    <div class="dimensions">深色背景 #0F172A,固定宽度</div>
+                                </div>
+                            </div>
+                            <div style="flex: 1;">
+                                <div class="layout-box" data-label="顶部导航栏 Header">
+                                    自适应宽度 × 64 px
+                                    <div class="dimensions">白色背景,面包屑导航 + 搜索栏</div>
+                                </div>
+                                <div class="layout-box" data-label="主内容区 Main Content">
+                                    自适应宽度 × 自适应高度
+                                    <div class="dimensions">浅灰背景 #F5F5F5,32px 内边距</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">内容层级</h3>
+                <table class="component-table">
+                    <thead>
+                        <tr>
+                            <th>层级</th>
+                            <th>组件名称</th>
+                            <th>尺寸</th>
+                            <th>间距</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>L1</strong></td>
+                            <td>页面标题区</td>
+                            <td>自适应</td>
+                            <td>底部 24px</td>
+                            <td>标题 + 描述文字</td>
+                        </tr>
+                        <tr>
+                            <td><strong>L2</strong></td>
+                            <td>统计卡片行</td>
+                            <td>4列网格</td>
+                            <td>上下 24px</td>
+                            <td>4个统计数据卡片</td>
+                        </tr>
+                        <tr>
+                            <td><strong>L3</strong></td>
+                            <td>专病网格</td>
+                            <td>3列网格</td>
+                            <td>16px 间距</td>
+                            <td>13个专病卡片</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 配色方案 -->
+            <div class="section">
+                <h2 class="section-title">
+                    配色方案
+                    <span class="badge">Color Palette</span>
+                </h2>
+
+                <div class="color-grid">
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #0F172A;"></div>
+                        <div class="color-info">
+                            <div class="color-name">深色背景</div>
+                            <div class="color-hex">#0F172A</div>
+                            <div class="color-usage">侧边栏背景、主文字颜色</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #0EA5E9;"></div>
+                        <div class="color-info">
+                            <div class="color-name">主色调</div>
+                            <div class="color-hex">#0EA5E9</div>
+                            <div class="color-usage">主按钮、链接、强调元素、激活状态</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #06B6D4;"></div>
+                        <div class="color-info">
+                            <div class="color-name">辅助色</div>
+                            <div class="color-hex">#06B6D4</div>
+                            <div class="color-usage">渐变辅助、悬停效果</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #52C41A;"></div>
+                        <div class="color-info">
+                            <div class="color-name">成功色</div>
+                            <div class="color-hex">#52C41A</div>
+                            <div class="color-usage">进度条、正常状态</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #FAAD14;"></div>
+                        <div class="color-info">
+                            <div class="color-name">警告色</div>
+                            <div class="color-hex">#FAAD14</div>
+                            <div class="color-usage">警告提示、待处理</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #F5222D;"></div>
+                        <div class="color-info">
+                            <div class="color-name">错误色</div>
+                            <div class="color-hex">#F5222D</div>
+                            <div class="color-usage">风险预警、危险状态</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #F5F5F5;"></div>
+                        <div class="color-info">
+                            <div class="color-name">页面背景</div>
+                            <div class="color-hex">#F5F5F5</div>
+                            <div class="color-usage">主内容区背景</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #FFFFFF;"></div>
+                        <div class="color-info">
+                            <div class="color-name">卡片背景</div>
+                            <div class="color-hex">#FFFFFF</div>
+                            <div class="color-usage">卡片、表单背景</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #64748B;"></div>
+                        <div class="color-info">
+                            <div class="color-name">次要文字</div>
+                            <div class="color-hex">#64748B</div>
+                            <div class="color-usage">描述文字、标签</div>
+                        </div>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-swatch" style="background: #E2E8F0;"></div>
+                        <div class="color-info">
+                            <div class="color-name">边框颜色</div>
+                            <div class="color-hex">#E2E8F0</div>
+                            <div class="color-usage">边框、分割线</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 组件规格 -->
+            <div class="section">
+                <h2 class="section-title">
+                    组件规格
+                    <span class="badge">Components</span>
+                </h2>
+
+                <h3 class="subsection-title">统计卡片</h3>
+                <table class="component-table">
+                    <thead>
+                        <tr>
+                            <th>元素</th>
+                            <th>尺寸</th>
+                            <th>圆角</th>
+                            <th>背景/颜色</th>
+                            <th>字体</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>卡片容器</strong></td>
+                            <td>自适应 × 80px</td>
+                            <td>12px</td>
+                            <td>#FFFFFF + 阴影</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>图标容器</strong></td>
+                            <td>48 × 48 px</td>
+                            <td>12px</td>
+                            <td>主题色背景</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>统计数值</strong></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>#0F172A</td>
+                            <td>28px / Bold</td>
+                        </tr>
+                        <tr>
+                            <td><strong>统计标签</strong></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>#64748B</td>
+                            <td>13px / Regular</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">专病卡片</h3>
+                <table class="component-table">
+                    <thead>
+                        <tr>
+                            <th>元素</th>
+                            <th>尺寸</th>
+                            <th>圆角</th>
+                            <th>背景/颜色</th>
+                            <th>字体</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>卡片容器</strong></td>
+                            <td>自适应 × 自适应</td>
+                            <td>12px</td>
+                            <td>#FFFFFF + 阴影</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>疾病图标</strong></td>
+                            <td>48 × 48 px</td>
+                            <td>12px</td>
+                            <td>彩色背景</td>
+                            <td>24px Emoji</td>
+                        </tr>
+                        <tr>
+                            <td><strong>疾病名称</strong></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>#0F172A</td>
+                            <td>16px / Semibold</td>
+                        </tr>
+                        <tr>
+                            <td><strong>患者数量</strong></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>#64748B</td>
+                            <td>13px / Regular</td>
+                        </tr>
+                        <tr>
+                            <td><strong>进度条容器</strong></td>
+                            <td>高度 6px</td>
+                            <td>3px</td>
+                            <td>#E8F5E9</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>进度条填充</strong></td>
+                            <td>高度 6px</td>
+                            <td>3px</td>
+                            <td>#52C41A</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>预警徽章</strong></td>
+                            <td>自适应 × 24px</td>
+                            <td>12px</td>
+                            <td>#FEF3C7 背景</td>
+                            <td>12px / Medium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>详情按钮</strong></td>
+                            <td>高度 36px</td>
+                            <td>8px</td>
+                            <td>#F0F9FF 背景</td>
+                            <td>13px / Medium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 交互设计 -->
+            <div class="section">
+                <h2 class="section-title">
+                    交互设计
+                    <span class="badge">Interactions</span>
+                </h2>
+
+                <div class="interaction-list">
+                    <div class="interaction-item">
+                        <div class="interaction-name">卡片悬停效果</div>
+                        <div class="interaction-detail">持续时间: 0.3s | 缓动: ease | 触发: hover</div>
+                        <div class="interaction-detail">效果: 向上平移 4px,阴影增强至 24px</div>
+                        <div class="interaction-code">.disease-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}</div>
+                    </div>
+
+                    <div class="interaction-item">
+                        <div class="interaction-name">按钮交互</div>
+                        <div class="interaction-detail">持续时间: 0.2s | 缓动: ease | 触发: hover</div>
+                        <div class="interaction-detail">效果: 背景变为主题色,文字变白</div>
+                        <div class="interaction-code">.detail-button:hover {
+  background: #0EA5E9;
+  color: white;
+}</div>
+                    </div>
+
+                    <div class="interaction-item">
+                        <div class="interaction-name">进度条动画</div>
+                        <div class="interaction-detail">持续时间: 0.3s | 缓动: ease | 触发: load</div>
+                        <div class="interaction-detail">效果: 宽度从 0 过渡到实际值</div>
+                        <div class="interaction-code">.progress-fill {
+  transition: width 0.3s ease;
+}</div>
+                    </div>
+
+                    <div class="interaction-item">
+                        <div class="interaction-name">侧边栏导航</div>
+                        <div class="interaction-detail">持续时间: 0.2s | 缓动: ease | 触发: hover/active</div>
+                        <div class="interaction-detail">效果: 背景色变化,激活状态为主题色</div>
+                        <div class="interaction-code">.nav-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+.nav-item.active {
+  background: #0EA5E9;
+}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设计原则 -->
+            <div class="section">
+                <h2 class="section-title">
+                    设计原则
+                    <span class="badge">Principles</span>
+                </h2>
+
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="principle-icon">📊</div>
+                        <div class="principle-title">数据可视化优先</div>
+                        <div class="principle-desc">
+                            通过进度条、数字统计、颜色编码等可视化方式,让复杂的数据一目了然,帮助医护人员快速掌握患者情况
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">🎯</div>
+                        <div class="principle-title">信息层次清晰</div>
+                        <div class="principle-desc">
+                            采用卡片式布局,每个专病信息独立展示,通过字体大小、颜色深浅建立清晰的信息层级,重要信息突出显示
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">⚡</div>
+                        <div class="principle-title">操作路径简洁</div>
+                        <div class="principle-desc">
+                            从概览到详情的操作路径不超过2步,常用功能触手可及,减少医护人员的工作负担,提高工作效率
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">🚨</div>
+                        <div class="principle-title">风险即时提醒</div>
+                        <div class="principle-desc">
+                            通过红色预警徽章、高亮显示等方式,及时提醒医护人员关注高风险患者,确保潜在风险不被忽视
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">🔄</div>
+                        <div class="principle-title">一致性设计</div>
+                        <div class="principle-desc">
+                            遵循平台整体设计规范,保持与其他页面的视觉和交互一致性,降低用户学习成本,提升使用体验
+                        </div>
+                    </div>
+
+                    <div class="principle-card">
+                        <div class="principle-icon">♿</div>
+                        <div class="principle-title">无障碍友好</div>
+                        <div class="principle-desc">
+                            确保足够的颜色对比度,支持键盘导航,提供清晰的焦点状态,让所有用户都能便捷使用
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 响应式设计 -->
+            <div class="section">
+                <h2 class="section-title">
+                    响应式设计
+                    <span class="badge">Responsive</span>
+                </h2>
+
+                <div class="breakpoint-list">
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">大屏幕桌面 (XL Desktop)</span>
+                            <span class="breakpoint-value">≥ 1600 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            保持3列网格布局,充分利用屏幕空间,展示更多卡片内容
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">标准桌面 (Desktop)</span>
+                            <span class="breakpoint-value">1200 - 1599 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            3列网格布局,优化卡片间距,确保内容不拥挤
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">小型桌面 (Small Desktop)</span>
+                            <span class="breakpoint-value">992 - 1199 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            调整为2列网格布局,卡片宽度增加,保持可读性
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">平板 (Tablet)</span>
+                            <span class="breakpoint-value">768 - 991 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            2列网格布局,侧边栏可折叠,优化触控交互
+                        </div>
+                    </div>
+
+                    <div class="breakpoint-item">
+                        <div class="breakpoint-header">
+                            <span class="breakpoint-name">移动端 (Mobile)</span>
+                            <span class="breakpoint-value">&lt; 768 px</span>
+                        </div>
+                        <div class="breakpoint-desc">
+                            单列布局,侧边栏默认隐藏,统计卡片可横向滚动,优化移动端体验
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 可访问性 -->
+            <div class="section">
+                <h2 class="section-title">
+                    可访问性
+                    <span class="badge">Accessibility</span>
+                </h2>
+
+                <div class="a11y-list">
+                    <div class="a11y-item">
+                        <div class="a11y-icon">✓</div>
+                        <div class="a11y-text">所有文字与背景的对比度符合 WCAG AA 标准(至少 4.5:1)</div>
+                    </div>
+                    <div class="a11y-item">
+                        <div class="a11y-icon">✓</div>
+                        <div class="a11y-text">支持键盘导航,所有交互元素可通过 Tab 键访问</div>
+                    </div>
+                    <div class="a11y-item">
+                        <div class="a11y-icon">✓</div>
+                        <div class="a11y-text">按钮和链接具有清晰的焦点状态指示器</div>
+                    </div>
+                    <div class="a11y-item">
+                        <div class="a11y-icon">✓</div>
+                        <div class="a11y-text">使用语义化 HTML 标签,确保屏幕阅读器正确解读</div>
+                    </div>
+                    <div class="a11y-item warning">
+                        <div class="a11y-icon">⚠</div>
+                        <div class="a11y-text">颜色不仅用于传达信息,还配合图标和文字,确保色盲用户也能理解</div>
+                    </div>
+                    <div class="a11y-item">
+                        <div class="a11y-icon">✓</div>
+                        <div class="a11y-text">触摸目标尺寸至少 44×44 px,确保移动端易于点击</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实现建议 -->
+            <div class="section">
+                <h2 class="section-title">
+                    实现建议
+                    <span class="badge">Implementation</span>
+                </h2>
+
+                <div class="implementation-list">
+                    <div class="implementation-item">
+                        <div class="implementation-title">技术栈选择</div>
+                        <div class="implementation-desc">
+                            使用 Vue 3 + TypeScript + Element Plus 构建,充分利用组件库的卡片、进度条、徽章等组件,通过 CSS 变量实现主题定制
+                        </div>
+                    </div>
+                    <div class="implementation-item">
+                        <div class="implementation-title">状态管理</div>
+                        <div class="implementation-desc">
+                            使用 Pinia 管理慢性病数据状态,实现统计数据、专病列表的统一管理和实时更新
+                        </div>
+                    </div>
+                    <div class="implementation-item">
+                        <div class="implementation-title">性能优化</div>
+                        <div class="implementation-desc">
+                            采用虚拟滚动处理大量专病卡片,图片使用懒加载,统计数据使用防抖处理避免频繁请求
+                        </div>
+                    </div>
+                    <div class="implementation-item">
+                        <div class="implementation-title">数据模拟</div>
+                        <div class="implementation-desc">
+                            开发阶段使用 Mock.js 生成真实的患者数据和随访记录,确保各种边界情况都能被测试覆盖
+                        </div>
+                    </div>
+                    <div class="implementation-item">
+                        <div class="implementation-title">响应式实现</div>
+                        <div class="implementation-desc">
+                            使用 CSS Grid 和 Flexbox 实现自适应布局,通过媒体查询调整网格列数和组件尺寸
+                        </div>
+                    </div>
+                    <div class="implementation-item">
+                        <div class="implementation-title">交互动画</div>
+                        <div class="implementation-desc">
+                            使用 CSS transition 实现平滑的悬停效果,Vue Transition 组件处理页面切换动画
+                        </div>
+                    </div>
+                    <div class="implementation-item">
+                        <div class="implementation-title">可访问性增强</div>
+                        <div class="implementation-desc">
+                            添加 ARIA 标签,设置正确的 tab 索引,确保所有交互元素支持键盘操作
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

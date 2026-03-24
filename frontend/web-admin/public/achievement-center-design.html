@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>成就中心 - 智慧健康管理平台</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #0EA5E9;
+      --color-primary-light: #38BDF8;
+      --color-primary-dark: #0284C7;
+      --color-primary-bg: #E0F2FE;
+      --color-bg-page: #F0F9FF;
+      --color-bg-primary: #FFFFFF;
+      --color-bg-secondary: #F8FAFC;
+      --color-bg-tertiary: #F1F5F9;
+      --color-bg-elevated: #FFFFFF;
+      --color-text-primary: #0F172A;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #94A3B8;
+      --color-border-light: #E2E8F0;
+      --color-success: #52C41A;
+      --color-warning: #FAAD14;
+      --color-danger: #F5222D;
+      --color-gold: #FFD700;
+      --sidebar-bg: #FFFFFF;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --sidebar-border: #E2E8F0;
+      --sidebar-text: #475569;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--color-bg-page);
+      color: var(--color-text-primary);
+      overflow: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      height: 1080px;
+      width: 1920px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--sidebar-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--color-primary);
+    }
+
+    .logo-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      color: var(--sidebar-text);
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      background: var(--color-bg-tertiary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .main-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .app-header {
+      height: 56px;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .breadcrumb i {
+      color: var(--color-primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Achievement Content */
+    .achievement-content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* User Level Card */
+    .level-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      padding: 32px 40px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+    }
+
+    .level-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .level-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .level-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .level-info {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .level-badge {
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .level-badge i {
+      font-size: 48px;
+      color: var(--color-gold);
+    }
+
+    .level-details h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .level-title {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .level-subtitle {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .level-stats {
+      display: flex;
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .level-progress {
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-gold) 0%, #FFA500 100%);
+      border-radius: 6px;
+      width: 68%;
+    }
+
+    /* Achievement Badges */
+    .achievement-section {
+      background: var(--color-bg-primary);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title i {
+      color: var(--color-gold);
+      font-size: 24px;
+    }
+
+    .achievement-filter {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--color-border-light);
+      border-radius: 8px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
+    .filter-btn:hover:not(.active) {
+      background: var(--color-bg-secondary);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+
+    .badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background: var(--color-bg-secondary);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .badge-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge-item.locked {
+      opacity: 0.5;
+      filter: grayscale(1);
+    }
+
+    .badge-item.locked:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .badge-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .badge-item:not(.locked) .badge-icon {
+      background: linear-gradient(135deg, var(--color-gold) 0%, #FFA500 100%);
+      box-shadow: 0 8px 16px rgba(255, 215, 0, 0.3);
+    }
+
+    .badge-item:not(.locked) .badge-icon::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: linear-gradient(135deg, var(--color-gold) 0%, #FFA500 100%);
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.1;
+      }
+    }
+
+    .badge-item.locked .badge-icon {
+      background: var(--color-bg-tertiary);
+    }
+
+    .badge-icon i {
+      font-size: 36px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-item.locked .badge-icon i {
+      color: var(--color-text-tertiary);
+    }
+
+    .badge-name {
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .badge-desc {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      text-align: center;
+    }
+
+    .badge-rarity {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    .badge-rarity.legendary {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+      color: #fff;
+    }
+
+    .badge-rarity.epic {
+      background: linear-gradient(135deg, #A855F7 0%, #6366F1 100%);
+      color: #fff;
+    }
+
+    .badge-rarity.rare {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff;
+    }
+
+    /* Leaderboard */
+    .leaderboard-section {
+      background: var(--color-bg-primary);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .leaderboard-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: var(--color-bg-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff;
+    }
+
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--color-bg-secondary);
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+
+    .leaderboard-item:hover {
+      background: var(--color-bg-tertiary);
+      transform: translateX(4px);
+    }
+
+    .leaderboard-item.current-user {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(56, 189, 248, 0.1) 100%);
+      border: 1px solid var(--color-primary);
+    }
+
+    .rank-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .rank-badge.rank-1 {
+      background: linear-gradient(135deg, var(--color-gold) 0%, #FFA500 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    }
+
+    .rank-badge.rank-2 {
+      background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 100%);
+      color: #666;
+    }
+
+    .rank-badge.rank-3 {
+      background: linear-gradient(135deg, #CD7F32 0%, #E8A862 100%);
+      color: #fff;
+    }
+
+    .rank-badge.rank-other {
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-secondary);
+    }
+
+    .user-info {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar-lg {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 16px;
+      background: var(--color-primary);
+      color: #fff;
+    }
+
+    .user-details {
+      flex: 1;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .user-title {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+    }
+
+    .user-points {
+      text-align: right;
+    }
+
+    .points-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-primary);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .points-label {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+    }
+
+    /* Task Progress */
+    .task-section {
+      background: var(--color-bg-primary);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .task-card {
+      padding: 20px;
+      background: var(--color-bg-secondary);
+      border-radius: 12px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .task-card:hover {
+      background: var(--color-bg-tertiary);
+      transform: translateY(-4px);
+    }
+
+    .task-card.completed {
+      background: linear-gradient(135deg, rgba(82, 196, 26, 0.1) 0%, rgba(82, 196, 26, 0.05) 100%);
+      border: 1px solid rgba(82, 196, 26, 0.2);
+    }
+
+    .task-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .task-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--color-primary-bg);
+      color: var(--color-primary);
+    }
+
+    .task-card.completed .task-icon {
+      background: rgba(82, 196, 26, 0.1);
+      color: var(--color-success);
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .task-reward {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 215, 0, 0.1);
+      color: #D4A500;
+    }
+
+    .task-progress {
+      margin-top: 12px;
+    }
+
+    .task-progress-bar {
+      height: 6px;
+      background: var(--color-bg-tertiary);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .task-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      border-radius: 3px;
+    }
+
+    .task-card.completed .task-progress-fill {
+      background: linear-gradient(90deg, var(--color-success) 0%, #73D13D 100%);
+    }
+
+    .task-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-border-light);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-text-tertiary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-heartbeat" style="font-size: 32px;"></i>
+          </div>
+          <span class="logo-text">智慧健康</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item">
+          <i class="fas fa-home nav-icon"></i>
+          <span class="nav-text">工作台</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-users nav-icon"></i>
+          <span class="nav-text">患者管理</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-calendar-check nav-icon"></i>
+          <span class="nav-text">随访管理</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-robot nav-icon"></i>
+          <span class="nav-text">AI 智能分析</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-chart-line nav-icon"></i>
+          <span class="nav-text">数据统计</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-shield-alt nav-icon"></i>
+          <span class="nav-text">权限管理</span>
+        </div>
+        <div class="nav-item active">
+          <i class="fas fa-trophy nav-icon"></i>
+          <span class="nav-text">成就中心</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="breadcrumb">
+          <i class="fas fa-location-arrow"></i>
+          <span>成就中心</span>
+        </div>
+        <div class="header-right">
+          <i class="fas fa-bell" style="font-size: 18px; color: var(--color-text-secondary);"></i>
+          <i class="fas fa-moon" style="font-size: 18px; color: var(--color-text-secondary);"></i>
+          <div class="user-avatar">张</div>
+        </div>
+      </header>
+
+      <!-- Achievement Content -->
+      <div class="achievement-content">
+        <!-- User Level Card -->
+        <div class="level-card">
+          <div class="level-header">
+            <div class="level-info">
+              <div class="level-badge">
+                <i class="fas fa-crown"></i>
+              </div>
+              <div class="level-details">
+                <h2>Lv.12 资深专家</h2>
+                <div class="level-title">健康管理大师</div>
+                <div class="level-subtitle">已连续登录 45 天</div>
+              </div>
+            </div>
+            <div class="level-stats">
+              <div class="stat-item">
+                <div class="stat-value">3,680</div>
+                <div class="stat-label">总积分</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">28</div>
+                <div class="stat-label">成就徽章</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">#8</div>
+                <div class="stat-label">本月排名</div>
+              </div>
+            </div>
+          </div>
+          <div class="level-progress">
+            <div class="progress-info">
+              <span>距离下一等级还需 320 经验值</span>
+              <span>6,800 / 7,200</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievement Badges -->
+        <div class="achievement-section">
+          <div class="section-header">
+            <div class="section-title">
+              <i class="fas fa-medal"></i>
+              成就徽章
+            </div>
+            <div class="achievement-filter">
+              <button class="filter-btn active">全部</button>
+              <button class="filter-btn">已获得</button>
+              <button class="filter-btn">未获得</button>
+            </div>
+          </div>
+          <div class="badges-grid">
+            <!-- Unlocked Badges -->
+            <div class="badge-item">
+              <div class="badge-icon">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div class="badge-rarity legendary">
+                <i class="fas fa-star"></i>
+              </div>
+              <div class="badge-name">医疗专家</div>
+              <div class="badge-desc">完成100次诊断</div>
+            </div>
+
+            <div class="badge-item">
+              <div class="badge-icon">
+                <i class="fas fa-heartbeat"></i>
+              </div>
+              <div class="badge-rarity legendary">
+                <i class="fas fa-star"></i>
+              </div>
+              <div class="badge-name">守护天使</div>
+              <div class="badge-desc">连续随访30天</div>
+            </div>
+
+            <div class="badge-item">
+              <div class="badge-icon">
+                <i class="fas fa-robot"></i>
+              </div>
+              <div class="badge-rarity epic">
+                <i class="fas fa-gem"></i>
+              </div>
+              <div class="badge-name">AI 先驱</div>
+              <div class="badge-desc">使用AI分析50次</div>
+            </div>
+
+            <div class="badge-item">
+              <div class="badge-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div class="badge-rarity epic">
+                <i class="fas fa-gem"></i>
+              </div>
+              <div class="badge-name">准时达人</div>
+              <div class="badge-desc">准时完成所有随访</div>
+            </div>
+
+            <div class="badge-item">
+              <div class="badge-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="badge-rarity rare">
+                <i class="fas fa-circle"></i>
+              </div>
+              <div class="badge-name">数据分析师</div>
+              <div class="badge-desc">查看数据报表20次</div>
+            </div>
+
+            <div class="badge-item">
+              <div class="badge-icon">
+                <i class="fas fa-hands-helping"></i>
+              </div>
+              <div class="badge-rarity rare">
+                <i class="fas fa-circle"></i>
+              </div>
+              <div class="badge-name">乐于助人</div>
+              <div class="badge-desc">帮助团队成员10次</div>
+            </div>
+
+            <!-- Locked Badges -->
+            <div class="badge-item locked">
+              <div class="badge-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="badge-rarity legendary">
+                <i class="fas fa-star"></i>
+              </div>
+              <div class="badge-name">医疗大师</div>
+              <div class="badge-desc">完成500次诊断</div>
+            </div>
+
+            <div class="badge-item locked">
+              <div class="badge-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="badge-rarity epic">
+                <i class="fas fa-gem"></i>
+              </div>
+              <div class="badge-name">超级随访员</div>
+              <div class="badge-desc">随访200位患者</div>
+            </div>
+
+            <div class="badge-item locked">
+              <div class="badge-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="badge-rarity epic">
+                <i class="fas fa-gem"></i>
+              </div>
+              <div class="badge-name">知识分享者</div>
+              <div class="badge-desc">分享50篇专业文章</div>
+            </div>
+
+            <div class="badge-item locked">
+              <div class="badge-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="badge-rarity rare">
+                <i class="fas fa-circle"></i>
+              </div>
+              <div class="badge-name">全勤达人</div>
+              <div class="badge-desc">连续签到100天</div>
+            </div>
+
+            <div class="badge-item locked">
+              <div class="badge-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="badge-rarity rare">
+                <i class="fas fa-circle"></i>
+              </div>
+              <div class="badge-name">团队领袖</div>
+              <div class="badge-desc">带领团队达成目标</div>
+            </div>
+
+            <div class="badge-item locked">
+              <div class="badge-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="badge-rarity rare">
+                <i class="fas fa-circle"></i>
+              </div>
+              <div class="badge-name">患者好评</div>
+              <div class="badge-desc">获得100个患者好评</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard-section">
+          <div class="section-header">
+            <div class="section-title">
+              <i class="fas fa-ranking-star"></i>
+              排行榜
+            </div>
+            <div class="leaderboard-tabs">
+              <button class="tab-btn active">本月</button>
+              <button class="tab-btn">总榜</button>
+              <button class="tab-btn">团队</button>
+            </div>
+          </div>
+          <div class="leaderboard-list">
+            <div class="leaderboard-item">
+              <div class="rank-badge rank-1">1</div>
+              <div class="user-info">
+                <div class="user-avatar-lg">李</div>
+                <div class="user-details">
+                  <div class="user-name">李明医生</div>
+                  <div class="user-title">内科主任</div>
+                </div>
+              </div>
+              <div class="user-points">
+                <div class="points-value">5,280</div>
+                <div class="points-label">积分</div>
+              </div>
+            </div>
+
+            <div class="leaderboard-item">
+              <div class="rank-badge rank-2">2</div>
+              <div class="user-info">
+                <div class="user-avatar-lg">王</div>
+                <div class="user-details">
+                  <div class="user-name">王芳护士</div>
+                  <div class="user-title">护士长</div>
+                </div>
+              </div>
+              <div class="user-points">
+                <div class="points-value">4,850</div>
+                <div class="points-label">积分</div>
+              </div>
+            </div>
+
+            <div class="leaderboard-item">
+              <div class="rank-badge rank-3">3</div>
+              <div class="user-info">
+                <div class="user-avatar-lg">陈</div>
+                <div class="user-details">
+                  <div class="user-name">陈华医生</div>
+                  <div class="user-title">副主任医师</div>
+                </div>
+              </div>
+              <div class="user-points">
+                <div class="points-value">4,520</div>
+                <div class="points-label">积分</div>
+              </div>
+            </div>
+
+            <div class="leaderboard-item current-user">
+              <div class="rank-badge rank-other">8</div>
+              <div class="user-info">
+                <div class="user-avatar-lg">张</div>
+                <div class="user-details">
+                  <div class="user-name">张伟医生（我）</div>
+                  <div class="user-title">主治医师</div>
+                </div>
+              </div>
+              <div class="user-points">
+                <div class="points-value">3,680</div>
+                <div class="points-label">积分</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task Progress -->
+        <div class="task-section">
+          <div class="section-header">
+            <div class="section-title">
+              <i class="fas fa-tasks"></i>
+              每日任务
+            </div>
+          </div>
+          <div class="tasks-grid">
+            <div class="task-card completed">
+              <div class="task-header">
+                <div class="task-icon">
+                  <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="task-title">完成5次随访</div>
+                <div class="task-reward">+50积分</div>
+              </div>
+              <div class="task-progress">
+                <div class="task-progress-bar">
+                  <div class="task-progress-fill" style="width: 100%;"></div>
+                </div>
+                <div class="task-progress-text">
+                  <span>5 / 5</span>
+                  <span style="color: var(--color-success);">已完成</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="task-card">
+              <div class="task-header">
+                <div class="task-icon">
+                  <i class="fas fa-robot"></i>
+                </div>
+                <div class="task-title">使用AI分析3次</div>
+                <div class="task-reward">+30积分</div>
+              </div>
+              <div class="task-progress">
+                <div class="task-progress-bar">
+                  <div class="task-progress-fill" style="width: 66%;"></div>
+                </div>
+                <div class="task-progress-text">
+                  <span>2 / 3</span>
+                  <span>进行中</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="task-card">
+              <div class="task-header">
+                <div class="task-icon">
+                  <i class="fas fa-file-medical"></i>
+                </div>
+                <div class="task-title">更新患者档案</div>
+                <div class="task-reward">+20积分</div>
+              </div>
+              <div class="task-progress">
+                <div class="task-progress-bar">
+                  <div class="task-progress-fill" style="width: 33%;"></div>
+                </div>
+                <div class="task-progress-text">
+                  <span>1 / 3</span>
+                  <span>进行中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

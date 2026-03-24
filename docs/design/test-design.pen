@@ -1,0 +1,15 @@
+{
+  "version": "2.9",
+  "children": [
+    {
+      "type": "frame",
+      "id": "test001",
+      "x": -73,
+      "y": -804,
+      "name": "测试画布",
+      "width": 1920,
+      "height": 1080,
+      "fill": "#F5F5F5"
+    }
+  ]
+}

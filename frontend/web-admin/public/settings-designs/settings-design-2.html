@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧健康管理平台 - 系统设置（方案2：卡片式网格布局）</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.3.4/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .slide-fade-enter-active, .slide-fade-leave-active {
+            transition: all 0.3s ease;
+        }
+        .slide-fade-enter-from {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        .slide-fade-leave-to {
+            opacity: 0;
+            transform: translateX(10px);
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        const { createApp, ref, computed } = Vue;
+
+        createApp({
+            setup() {
+                const activeMenu = ref('术语管理');
+                const searchTerm = ref('');
+                const termType = ref('');
+                const currentPage = ref(1);
+
+                const menuItems = [
+                    { icon: 'fa-book-medical', text: '术语管理', color: 'blue' },
+                    { icon: 'fa-tags', text: '标签管理', color: 'purple' },
+                    { icon: 'fa-hospital-alt', text: '科室管理', color: 'green' },
+                    { icon: 'fa-user-md', text: '人员管理', color: 'orange' },
+                    { icon: 'fa-stethoscope', text: '诊断字典', color: 'pink' },
+                    { icon: 'fa-scalpel', text: '手术字典', color: 'red' },
+                    { icon: 'fa-database', text: 'EMPI管理', color: 'indigo' },
+                    { icon: 'fa-chart-pie', text: '统计分析', color: 'cyan' },
+                    { icon: 'fa-cogs', text: '系统设置', color: 'gray' }
+                ];
+
+                const tableData = [
+                    { code: 'A00.0', name: '霍乱', type: 'ICD-10', english: 'Cholera', status: 'active', time: '2024-01-15 10:30', desc: '由霍乱弧菌引起的急性肠道传染病' },
+                    { code: 'B01.0', name: '水痘', type: 'ICD-10', english: 'Varicella', status: 'active', time: '2024-01-14 15:45', desc: '由水痘-带状疱疹病毒引起的急性传染病' },
+                    { code: 'C50.9', name: '乳腺癌', type: 'ICD-10', english: 'Breast cancer', status: 'inactive', time: '2024-01-13 09:20', desc: '乳腺上皮细胞在多种致癌因子作用下发生增生' },
+                    { code: 'D50.9', name: '缺铁性贫血', type: 'ICD-10', english: 'Iron deficiency anemia', status: 'active', time: '2024-01-12 14:10', desc: '体内储存铁耗尽导致血红蛋白合成减少' },
+                    { code: 'E11.9', name: '2型糖尿病', type: 'ICD-10', english: 'Type 2 diabetes', status: 'active', time: '2024-01-11 11:25', desc: '以高血糖为特征的代谢性疾病' },
+                    { code: 'F32.9', name: '抑郁症', type: 'ICD-10', english: 'Depression', status: 'active', time: '2024-01-10 16:40', desc: '以显著而持久的心境低落为主要临床特征' },
+                    { code: 'G20', name: '帕金森病', type: 'ICD-10', english: "Parkinson's disease", status: 'active', time: '2024-01-09 13:15', desc: '中脑黑质多巴胺能神经元变性死亡' },
+                    { code: 'I10', name: '原发性高血压', type: 'ICD-10', english: 'Essential hypertension', status: 'inactive', time: '2024-01-08 10:00', desc: '以体循环动脉压升高为主要临床表现' }
+                ];
+
+                const colorClasses = {
+                    blue: { bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-blue-200', icon: 'bg-blue-100' },
+                    purple: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-200', icon: 'bg-purple-100' },
+                    green: { bg: 'bg-green-50', text: 'text-green-600', border: 'border-green-200', icon: 'bg-green-100' },
+                    orange: { bg: 'bg-orange-50', text: 'text-orange-600', border: 'border-orange-200', icon: 'bg-orange-100' },
+                    pink: { bg: 'bg-pink-50', text: 'text-pink-600', border: 'border-pink-200', icon: 'bg-pink-100' },
+                    red: { bg: 'bg-red-50', text: 'text-red-600', border: 'border-red-200', icon: 'bg-red-100' },
+                    indigo: { bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-indigo-200', icon: 'bg-indigo-100' },
+                    cyan: { bg: 'bg-cyan-50', text: 'text-cyan-600', border: 'border-cyan-200', icon: 'bg-cyan-100' },
+                    gray: { bg: 'bg-gray-50', text: 'text-gray-600', border: 'border-gray-200', icon: 'bg-gray-100' }
+                };
+
+                return {
+                    activeMenu,
+                    searchTerm,
+                    termType,
+                    currentPage,
+                    menuItems,
+                    tableData,
+                    colorClasses
+                };
+            },
+            template: `
+                <div class="h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex flex-col">
+                    <!-- 顶部导航栏 -->
+                    <header class="bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200 h-16 flex items-center justify-between px-6 flex-shrink-0 sticky top-0 z-50">
+                        <div class="flex items-center">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+                                    <i class="fas fa-heartbeat text-white text-sm"></i>
+                                </div>
+                                <h1 class="text-lg font-bold text-gray-900">智慧健康管理平台</h1>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="relative group cursor-pointer">
+                                <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-gray-200 transition-colors">
+                                    <i class="fas fa-bell text-gray-500 group-hover:text-gray-700"></i>
+                                </div>
+                                <span class="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white"></span>
+                            </div>
+                            <div class="flex items-center space-x-3 bg-gray-100 rounded-full px-4 py-2 cursor-pointer hover:bg-gray-200 transition-colors">
+                                <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white text-xs"></i>
+                                </div>
+                                <span class="text-sm font-medium text-gray-700">系统管理员</span>
+                                <i class="fas fa-chevron-down text-gray-400 text-xs"></i>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="flex flex-1 overflow-hidden">
+                        <!-- 左侧边栏 -->
+                        <aside class="w-64 bg-gradient-to-b from-slate-900 to-slate-800 text-white flex-shrink-0 shadow-xl">
+                            <div class="p-5 h-full">
+                                <div class="mb-6">
+                                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-3">系统管理</div>
+                                    <div class="text-xs text-slate-500 px-3">管理中心各项配置和字典数据</div>
+                                </div>
+                                <nav class="space-y-1">
+                                    <div
+                                        v-for="(item, index) in menuItems"
+                                        :key="index"
+                                        @click="activeMenu = item.text"
+                                        :class="[
+                                            'flex items-center px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 group',
+                                            activeMenu === item.text
+                                                ? 'bg-white/10 text-white shadow-lg'
+                                                : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                                        ]"
+                                    >
+                                        <div
+                                            :class="[
+                                                'w-9 h-9 rounded-lg flex items-center justify-center mr-3 transition-all duration-200',
+                                                activeMenu === item.text ? colorClasses[item.color].icon + ' ring-2 ring-white/30' : 'bg-white/5 group-hover:bg-white/10'
+                                            ]"
+                                        >
+                                            <i :class="['fas', item.icon, 'text-sm', activeMenu === item.text ? colorClasses[item.color].text : 'text-slate-400']"></i>
+                                        </div>
+                                        <span class="text-sm font-medium">{{ item.text }}</span>
+                                        <i v-if="activeMenu === item.text" class="fas fa-chevron-right ml-auto text-xs text-white/50"></i>
+                                    </div>
+                                </nav>
+                            </div>
+                        </aside>
+
+                        <!-- 主内容区 -->
+                        <main class="flex-1 flex overflow-hidden">
+                            <!-- 左侧设置菜单 -->
+                            <div class="w-56 bg-white/60 backdrop-blur-sm border-r border-gray-200 flex-shrink-0 overflow-y-auto">
+                                <div class="p-5">
+                                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-4 px-2">快速导航</h3>
+                                    <div class="space-y-1">
+                                        <div
+                                            v-for="(item, index) in menuItems"
+                                            :key="index"
+                                            @click="activeMenu = item.text"
+                                            :class="[
+                                                'px-4 py-2.5 text-sm cursor-pointer rounded-lg transition-all duration-200 flex items-center',
+                                                activeMenu === item.text
+                                                    ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white font-medium shadow-md'
+                                                    : 'text-gray-600 hover:bg-white/80 hover:shadow-sm'
+                                            ]"
+                                        >
+                                            <i :class="['fas', item.icon, 'mr-2.5 text-xs', activeMenu === item.text ? 'text-white' : 'text-gray-400']"></i>
+                                            <span>{{ item.text }}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-6 pt-6 border-t border-gray-200">
+                                        <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 px-2">统计信息</h4>
+                                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
+                                            <div class="text-2xl font-bold text-blue-600 mb-1">1,234</div>
+                                            <div class="text-xs text-gray-500">术语总数</div>
+                                            <div class="flex items-center mt-2 text-xs text-green-600">
+                                                <i class="fas fa-arrow-up mr-1"></i>
+                                                <span>较上月增长 12%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 右侧设置内容区 -->
+                            <div class="flex-1 p-6 overflow-y-auto">
+                                <!-- 页面标题区 -->
+                                <div class="mb-6">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h2 class="text-2xl font-bold text-gray-900">{{ activeMenu }}</h2>
+                                            <p class="text-gray-500 mt-1">管理系统中的医学术语、编码和分类信息</p>
+                                        </div>
+                                        <div class="flex items-center space-x-3">
+                                            <button class="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-200 transition-all duration-300">
+                                                <i class="fas fa-plus mr-2"></i>
+                                                新增术语
+                                            </button>
+                                            <button class="inline-flex items-center px-4 py-2.5 bg-white text-gray-700 text-sm font-medium rounded-xl border border-gray-300 hover:bg-gray-50 hover:shadow-md transition-all duration-300">
+                                                <i class="fas fa-upload mr-2 text-blue-500"></i>
+                                                批量导入
+                                            </button>
+                                            <button class="inline-flex items-center px-4 py-2.5 bg-white text-gray-700 text-sm font-medium rounded-xl border border-gray-300 hover:bg-gray-50 hover:shadow-md transition-all duration-300">
+                                                <i class="fas fa-download mr-2 text-green-500"></i>
+                                                导出
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 搜索和筛选区 -->
+                                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 mb-6 card-hover">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="flex-1 relative">
+                                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                            <input
+                                                type="text"
+                                                v-model="searchTerm"
+                                                placeholder="搜索术语名称、编码或描述..."
+                                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                                            />
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <select
+                                                v-model="termType"
+                                                class="px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                                            >
+                                                <option value="">全部类型</option>
+                                                <option value="ICD-10">ICD-10</option>
+                                                <option value="LOINC">LOINC</option>
+                                                <option value="SNOMED-CT">SNOMED-CT</option>
+                                                <option value="自定义">自定义</option>
+                                            </select>
+                                        </div>
+                                        <button class="px-5 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl hover:shadow-lg transition-all duration-300 font-medium text-sm">
+                                            <i class="fas fa-search mr-2"></i>
+                                            搜索
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 术语数据表格 -->
+                                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden card-hover">
+                                    <table class="w-full">
+                                        <thead class="bg-gradient-to-r from-gray-50 to-blue-50 border-b border-gray-200">
+                                            <tr>
+                                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">术语编码</th>
+                                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">术语信息</th>
+                                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">术语类型</th>
+                                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">状态</th>
+                                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">创建时间</th>
+                                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-100">
+                                            <tr v-for="(row, index) in tableData" :key="index" class="hover:bg-blue-50/50 transition-colors">
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="inline-flex items-center px-3 py-1 rounded-lg text-sm font-mono font-semibold bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 border border-blue-200">
+                                                        {{ row.code }}
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4">
+                                                    <div class="flex flex-col">
+                                                        <span class="text-sm font-semibold text-gray-900">{{ row.name }}</span>
+                                                        <span class="text-xs text-gray-500 mt-0.5">{{ row.english }}</span>
+                                                        <span class="text-xs text-gray-400 mt-1 line-clamp-1">{{ row.desc }}</span>
+                                                    </div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-purple-50 text-purple-700 border border-purple-200">
+                                                        <i class="fas fa-tag mr-1.5 text-xs"></i>
+                                                        {{ row.type }}
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span :class="[
+                                                        'inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border',
+                                                        row.status === 'active'
+                                                            ? 'bg-green-50 text-green-700 border-green-200'
+                                                            : 'bg-gray-100 text-gray-600 border-gray-200'
+                                                    ]">
+                                                        <span :class="[
+                                                            'w-1.5 h-1.5 rounded-full mr-1.5',
+                                                            row.status === 'active' ? 'bg-green-500' : 'bg-gray-400'
+                                                        ]"></span>
+                                                        {{ row.status === 'active' ? '启用' : '禁用' }}
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                    {{ row.time }}
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="flex items-center space-x-1.5">
+                                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="编辑">
+                                                            <i class="fas fa-edit text-sm"></i>
+                                                        </button>
+                                                        <button
+                                                            :class="[
+                                                                'p-2 rounded-lg transition-colors',
+                                                                row.status === 'active' ? 'text-orange-600 hover:bg-orange-50' : 'text-green-600 hover:bg-green-50'
+                                                            ]"
+                                                            :title="row.status === 'active' ? '禁用' : '启用'"
+                                                        >
+                                                            <i :class="['fas', row.status === 'active' ? 'fa-ban' : 'fa-check', 'text-sm']"></i>
+                                                        </button>
+                                                        <button class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="删除">
+                                                            <i class="fas fa-trash-alt text-sm"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <!-- 分页控件 -->
+                                    <div class="px-6 py-4 bg-gradient-to-r from-gray-50 to-blue-50 border-t border-gray-200 flex items-center justify-between">
+                                        <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                            <span>显示</span>
+                                            <span class="font-semibold text-gray-900">1-8</span>
+                                            <span>条，共</span>
+                                            <span class="font-semibold text-gray-900">8</span>
+                                            <span>条</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <button class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-50" disabled>
+                                                <i class="fas fa-chevron-left text-xs"></i>
+                                            </button>
+                                            <button class="w-9 h-9 flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm font-semibold shadow-md shadow-blue-200">
+                                                1
+                                            </button>
+                                            <button class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-300 text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-50" disabled>
+                                                <i class="fas fa-chevron-right text-xs"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            `
+        }).mount('#app');
+    </script>
+</body>
+</html>

@@ -210,7 +210,12 @@
       "Bash(npx vue-tsc:*)",
       "Read(//root/workspace/**)",
       "Bash(npm test:*)",
-      "mcp__zai-mcp-server__ui_to_artifact"
+      "mcp__zai-mcp-server__ui_to_artifact",
+      "Bash(claude mcp:*)",
+      "Bash(npx dall-e-3:*)",
+      "Bash(code --list-extensions)",
+      "Bash(code:*)",
+      "Read(//c/Users/Administrator/.claude/**)"
     ]
   }
 }

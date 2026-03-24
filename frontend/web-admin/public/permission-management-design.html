@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>权限管理 - 智慧健康管理平台</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #0EA5E9;
+      --color-primary-light: #38BDF8;
+      --color-primary-dark: #0284C7;
+      --color-primary-bg: #E0F2FE;
+      --color-bg-page: #F0F9FF;
+      --color-bg-primary: #FFFFFF;
+      --color-bg-secondary: #F8FAFC;
+      --color-bg-tertiary: #F1F5F9;
+      --color-bg-elevated: #FFFFFF;
+      --color-text-primary: #0F172A;
+      --color-text-secondary: #475569;
+      --color-text-tertiary: #94A3B8;
+      --color-border-light: #E2E8F0;
+      --color-success: #52C41A;
+      --color-warning: #FAAD14;
+      --color-danger: #F5222D;
+      --sidebar-bg: #FFFFFF;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --sidebar-border: #E2E8F0;
+      --sidebar-text: #475569;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--color-bg-page);
+      color: var(--color-text-primary);
+      overflow: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      height: 1080px;
+      width: 1920px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--sidebar-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--color-primary);
+    }
+
+    .logo-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      color: var(--sidebar-text);
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover {
+      background: var(--color-bg-tertiary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Main Content */
+    .main-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .app-header {
+      height: 56px;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .breadcrumb i {
+      color: var(--color-primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Permission Content */
+    .permission-content {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    /* Role Tree - Left */
+    .role-section {
+      flex: 0 0 320px;
+      background: var(--color-bg-primary);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--color-border-light);
+      background: var(--color-bg-secondary);
+    }
+
+    .section-header h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-header h2 i {
+      color: var(--color-primary);
+    }
+
+    .role-tree {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .role-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 4px;
+    }
+
+    .role-item:hover {
+      background: var(--color-bg-secondary);
+    }
+
+    .role-item.active {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff;
+    }
+
+    .role-item.active .role-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .role-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--color-primary-bg);
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .role-info {
+      flex: 1;
+    }
+
+    .role-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .role-desc {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .role-count {
+      background: rgba(0, 0, 0, 0.1);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Permission Table - Right */
+    .permission-section {
+      flex: 1;
+      background: var(--color-bg-primary);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .permission-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--color-border-light);
+      background: var(--color-bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .permission-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .permission-title i {
+      color: var(--color-primary);
+    }
+
+    .permission-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-light);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-bg-tertiary);
+    }
+
+    .permission-table-wrapper {
+      flex: 1;
+      overflow: auto;
+      padding: 20px 24px;
+    }
+
+    .permission-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .permission-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      border-bottom: 2px solid var(--color-border-light);
+      background: var(--color-bg-secondary);
+      position: sticky;
+      top: 0;
+    }
+
+    .permission-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--color-border-light);
+      font-size: 14px;
+    }
+
+    .permission-table tr:hover td {
+      background: var(--color-bg-secondary);
+    }
+
+    .module-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    .module-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: var(--color-primary-bg);
+      color: var(--color-primary);
+    }
+
+    .permission-checkbox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--color-border-light);
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .checkbox.checked {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    .checkbox.partial {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    .checkbox i {
+      font-size: 12px;
+    }
+
+    .perm-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .permission-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      gap: 4px;
+    }
+
+    .permission-badge.all {
+      background: rgba(14, 165, 233, 0.1);
+      color: var(--color-primary);
+    }
+
+    .permission-badge.partial {
+      background: rgba(250, 173, 20, 0.1);
+      color: var(--color-warning);
+    }
+
+    .permission-badge.none {
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-tertiary);
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+
+    .action-btn.edit {
+      background: rgba(14, 165, 233, 0.1);
+      color: var(--color-primary);
+    }
+
+    .action-btn.edit:hover {
+      background: rgba(14, 165, 233, 0.2);
+    }
+
+    .action-btn.delete {
+      background: rgba(245, 34, 45, 0.1);
+      color: var(--color-danger);
+    }
+
+    .action-btn.delete:hover {
+      background: rgba(245, 34, 45, 0.2);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-border-light);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-text-tertiary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-heartbeat" style="font-size: 32px;"></i>
+          </div>
+          <span class="logo-text">智慧健康</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item">
+          <i class="fas fa-home nav-icon"></i>
+          <span class="nav-text">工作台</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-users nav-icon"></i>
+          <span class="nav-text">患者管理</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-calendar-check nav-icon"></i>
+          <span class="nav-text">随访管理</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-robot nav-icon"></i>
+          <span class="nav-text">AI 智能分析</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-chart-line nav-icon"></i>
+          <span class="nav-text">数据统计</span>
+        </div>
+        <div class="nav-item active">
+          <i class="fas fa-shield-alt nav-icon"></i>
+          <span class="nav-text">权限管理</span>
+        </div>
+        <div class="nav-item">
+          <i class="fas fa-trophy nav-icon"></i>
+          <span class="nav-text">成就中心</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="breadcrumb">
+          <i class="fas fa-location-arrow"></i>
+          <span>权限管理</span>
+        </div>
+        <div class="header-right">
+          <i class="fas fa-bell" style="font-size: 18px; color: var(--color-text-secondary);"></i>
+          <i class="fas fa-moon" style="font-size: 18px; color: var(--color-text-secondary);"></i>
+          <div class="user-avatar">张</div>
+        </div>
+      </header>
+
+      <!-- Permission Content -->
+      <div class="permission-content">
+        <!-- Role Tree -->
+        <div class="role-section">
+          <div class="section-header">
+            <h2><i class="fas fa-user-tag"></i>角色列表</h2>
+          </div>
+          <div class="role-tree">
+            <div class="role-item active">
+              <div class="role-icon">
+                <i class="fas fa-user-shield"></i>
+              </div>
+              <div class="role-info">
+                <div class="role-name">系统管理员</div>
+                <div class="role-desc">拥有所有权限</div>
+              </div>
+              <div class="role-count">3</div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div class="role-info">
+                <div class="role-name">医生</div>
+                <div class="role-desc">患者诊疗管理</div>
+              </div>
+              <div class="role-count">28</div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon">
+                <i class="fas fa-user-nurse"></i>
+              </div>
+              <div class="role-info">
+                <div class="role-name">护士</div>
+                <div class="role-desc">协助医护工作</div>
+              </div>
+              <div class="role-count">45</div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <div class="role-info">
+                <div class="role-name">随访员</div>
+                <div class="role-desc">患者随访管理</div>
+              </div>
+              <div class="role-count">12</div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon">
+                <i class="fas fa-chart-pie"></i>
+              </div>
+              <div class="role-info">
+                <div class="role-name">数据分析师</div>
+                <div class="role-desc">数据统计分析</div>
+              </div>
+              <div class="role-count">5</div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon">
+                <i class="fas fa-user-clock"></i>
+              </div>
+              <div class="role-info">
+                <div class="role-name">访客</div>
+                <div class="role-desc">仅查看权限</div>
+              </div>
+              <div class="role-count">8</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Permission Table -->
+        <div class="permission-section">
+          <div class="permission-header">
+            <div class="permission-title">
+              <i class="fas fa-lock"></i>
+              系统管理员 - 权限配置
+            </div>
+            <div class="permission-actions">
+              <button class="btn btn-secondary">
+                <i class="fas fa-undo"></i>
+                重置
+              </button>
+              <button class="btn btn-primary">
+                <i class="fas fa-save"></i>
+                保存更改
+              </button>
+            </div>
+          </div>
+
+          <div class="permission-table-wrapper">
+            <table class="permission-table">
+              <thead>
+                <tr>
+                  <th style="width: 25%;">功能模块</th>
+                  <th style="width: 15%;">查看</th>
+                  <th style="width: 15%;">创建/编辑</th>
+                  <th style="width: 15%;">删除</th>
+                  <th style="width: 15%;">导出</th>
+                  <th style="width: 15%;">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-home"></i>
+                      </div>
+                      <span>工作台</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-users"></i>
+                      </div>
+                      <span>患者管理</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-calendar-check"></i>
+                      </div>
+                      <span>随访管理</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-robot"></i>
+                      </div>
+                      <span>AI 智能分析</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox"></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-chart-line"></i>
+                      </div>
+                      <span>数据统计</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox partial"><i class="fas fa-minus"></i></div></td>
+                  <td><div class="checkbox"></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-shield-alt"></i>
+                      </div>
+                      <span>权限管理</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-cog"></i>
+                      </div>
+                      <span>系统设置</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox"></div></td>
+                  <td><div class="checkbox"></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-file-alt"></i>
+                      </div>
+                      <span>健康档案</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="module-name">
+                      <div class="module-icon">
+                        <i class="fas fa-pills"></i>
+                      </div>
+                      <span>用药管理</span>
+                    </div>
+                  </td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td><div class="checkbox partial"><i class="fas fa-minus"></i></div></td>
+                  <td><div class="checkbox checked"><i class="fas fa-check"></i></div></td>
+                  <td>
+                    <div class="action-cell">
+                      <button class="action-btn edit">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

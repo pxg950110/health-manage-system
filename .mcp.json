@@ -10,6 +10,12 @@
       "env": {
         "ZAI_API_KEY": "9f03c13c7f1542178ae9b1f3c5ce70af.moluH7A6tp9NOemZ"
       }
+    },
+    "pencil": {
+      "command": "C:\\Users\\Administrator\\.vscode\\extensions\\highagency.pencildev-0.6.35\\out\\mcp-server-windows-x64.exe",
+      "args": ["--app", "visual_studio_code"],
+      "env": {},
+      "type": "stdio"
     }
   }
 }

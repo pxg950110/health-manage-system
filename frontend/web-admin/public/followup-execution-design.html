@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随访执行页面 - UI设计稿</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #F5F5F5;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 布局结构 */
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            width: 240px;
+            background: #0F172A;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0EA5E9;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            opacity: 0.7;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 1;
+        }
+
+        .menu-item.active {
+            border-left: 3px solid #0EA5E9;
+        }
+
+        .menu-icon {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        /* 主内容区 */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 顶部导航栏 */
+        .top-navbar {
+            height: 64px;
+            background: #fff;
+            border-bottom: 1px solid #E8E8E8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            flex-shrink: 0;
+        }
+
+        .breadcrumb {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .breadcrumb span {
+            color: #999;
+            margin: 0 8px;
+        }
+
+        .breadcrumb .current {
+            color: #333;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #0EA5E9;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* 内容滚动区 */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        /* 患者信息卡 */
+        .patient-info-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .patient-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .patient-basic-info h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .patient-details {
+            display: flex;
+            gap: 24px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .patient-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .risk-badge {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .risk-badge.high {
+            background: #FEF0F0;
+            color: #F5222D;
+        }
+
+        .disease-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .disease-tag {
+            background: #F0F9FF;
+            color: #0EA5E9;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* 主内容网格 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+        }
+
+        /* 左侧表单区 */
+        .form-section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #0EA5E9;
+        }
+
+        /* 表单分组 */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group-title::before {
+            content: '';
+            width: 3px;
+            height: 14px;
+            background: #0EA5E9;
+            margin-right: 8px;
+            border-radius: 2px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid #D9D9D9;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0EA5E9;
+        }
+
+        .form-input.combo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-input.combo input {
+            flex: 1;
+            border: none;
+            height: 100%;
+            font-size: 14px;
+        }
+
+        .form-input.combo input:focus {
+            outline: none;
+        }
+
+        .combo-separator {
+            color: #999;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0EA5E9;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0EA5E9;
+        }
+
+        textarea.form-input {
+            height: auto;
+            min-height: 80px;
+            padding: 8px 12px;
+            resize: vertical;
+        }
+
+        .form-suffix {
+            font-size: 12px;
+            color: #999;
+            margin-left: 8px;
+        }
+
+        .input-with-suffix {
+            position: relative;
+        }
+
+        .input-with-suffix .form-input {
+            padding-right: 50px;
+        }
+
+        .input-with-suffix .form-suffix {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0;
+        }
+
+        /* 右侧信息面板 */
+        .info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .panel-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title a {
+            font-size: 13px;
+            color: #0EA5E9;
+            text-decoration: none;
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #E8E8E8;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -25px;
+            top: 2px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #0EA5E9;
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .timeline-content {
+            background: #F9F9F9;
+            padding: 10px 12px;
+            border-radius: 4px;
+        }
+
+        .timeline-vital {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .timeline-note {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .timeline-user {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 趋势图 */
+        .chart-container {
+            height: 180px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 20px 10px 0;
+            border-bottom: 1px solid #E8E8E8;
+            margin-bottom: 10px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            margin: 0 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chart-bar-group {
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 140px;
+        }
+
+        .chart-bar-systolic {
+            width: 12px;
+            background: #0EA5E9;
+            border-radius: 2px 2px 0 0;
+            transition: height 0.3s;
+        }
+
+        .chart-bar-diastolic {
+            width: 12px;
+            background: #52C41A;
+            border-radius: 2px 2px 0 0;
+            transition: height 0.3s;
+        }
+
+        .chart-label {
+            font-size: 11px;
+            color: #999;
+            margin-top: 6px;
+            transform: rotate(-45deg);
+            transform-origin: center;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #666;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .legend-dot.systolic {
+            background: #0EA5E9;
+        }
+
+        .legend-dot.diastolic {
+            background: #52C41A;
+        }
+
+        /* 快捷操作 */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .action-btn {
+            height: 44px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn.primary {
+            background: #0EA5E9;
+            color: #fff;
+        }
+
+        .action-btn.primary:hover {
+            background: #0891B2;
+        }
+
+        .action-btn.success {
+            background: #52C41A;
+            color: #fff;
+        }
+
+        .action-btn.success:hover {
+            background: #45A616;
+        }
+
+        .action-btn.secondary {
+            background: #fff;
+            color: #666;
+            border: 1px solid #D9D9D9;
+        }
+
+        .action-btn.secondary:hover {
+            border-color: #0EA5E9;
+            color: #0EA5E9;
+        }
+
+        .action-btn.outline {
+            background: #fff;
+            color: #0EA5E9;
+            border: 1px solid #0EA5E9;
+        }
+
+        .action-btn.outline:hover {
+            background: #F0F9FF;
+        }
+
+        /* 底部操作栏 */
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #E8E8E8;
+        }
+
+        .btn {
+            height: 40px;
+            padding: 0 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #0EA5E9;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0891B2;
+        }
+
+        .btn-default {
+            background: #fff;
+            color: #666;
+            border: 1px solid #D9D9D9;
+        }
+
+        .btn-default:hover {
+            border-color: #0EA5E9;
+            color: #0EA5E9;
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F5F5F5;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D9D9D9;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BFBFBF;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-text">智慧健康管理平台</div>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span>工作台</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">👥</span>
+                    <span>患者管理</span>
+                </div>
+                <div class="menu-item active">
+                    <span class="menu-icon">📋</span>
+                    <span>随访管理</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">📈</span>
+                    <span>健康监测</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">💊</span>
+                    <span>用药管理</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">📅</span>
+                    <span>预约管理</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">⚠️</span>
+                    <span>预警中心</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">📊</span>
+                    <span>统计分析</span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-icon">⚙️</span>
+                    <span>系统设置</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-wrapper">
+            <!-- 顶部导航 -->
+            <div class="top-navbar">
+                <div class="breadcrumb">
+                    随访管理 <span>/</span> 高血压随访 <span class="current">/ 随访执行</span>
+                </div>
+                <div class="user-info">
+                    <span>🔔</span>
+                    <span>李医生</span>
+                    <div class="user-avatar">李</div>
+                </div>
+            </div>
+
+            <!-- 内容区 -->
+            <div class="content-area">
+                <!-- 患者信息卡 -->
+                <div class="patient-info-card">
+                    <div class="patient-avatar">张</div>
+                    <div class="patient-basic-info">
+                        <h2>张三 <span style="font-size: 14px; color: #999; font-weight: normal;">男 65岁</span></h2>
+                        <div class="patient-details">
+                            <div class="patient-detail-item">📱 138****5678</div>
+                            <div class="disease-tags">
+                                <span class="disease-tag">高血压</span>
+                                <span class="disease-tag">糖尿病</span>
+                            </div>
+                            <div class="patient-detail-item">
+                                <span class="risk-badge high">高风险</span>
+                            </div>
+                            <div class="patient-detail-item">上次随访: 2026-03-10</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主内容网格 -->
+                <div class="content-grid">
+                    <!-- 左侧表单区 -->
+                    <div class="form-section">
+                        <div class="section-title">高血压随访记录</div>
+
+                        <!-- 症状评估 -->
+                        <div class="form-group">
+                            <div class="form-group-title">症状评估</div>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox"> 头痛
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox"> 头晕
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox"> 胸闷
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox"> 心悸
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox"> 无明显症状
+                                </label>
+                            </div>
+                            <div style="margin-top: 12px;">
+                                <label class="form-label">其他症状</label>
+                                <input type="text" class="form-input" placeholder="请输入其他症状">
+                            </div>
+                        </div>
+
+                        <!-- 体征测量 -->
+                        <div class="form-group">
+                            <div class="form-group-title">体征测量</div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-label">血压值 (mmHg)</label>
+                                    <div class="form-input combo">
+                                        <input type="number" placeholder="收缩压" value="140">
+                                        <span class="combo-separator">/</span>
+                                        <input type="number" placeholder="舒张压" value="90">
+                                    </div>
+                                </div>
+                                <div class="form-item input-with-suffix">
+                                    <label class="form-label">心率</label>
+                                    <input type="number" class="form-input" value="78">
+                                    <span class="form-suffix">bpm</span>
+                                </div>
+                                <div class="form-item input-with-suffix">
+                                    <label class="form-label">体重</label>
+                                    <input type="number" class="form-input" value="72.5">
+                                    <span class="form-suffix">kg</span>
+                                </div>
+                                <div class="form-item input-with-suffix">
+                                    <label class="form-label">血糖值</label>
+                                    <input type="number" class="form-input" value="6.8">
+                                    <span class="form-suffix">mmol/L</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 用药情况 -->
+                        <div class="form-group">
+                            <div class="form-group-title">用药情况</div>
+                            <div class="form-item" style="margin-bottom: 16px;">
+                                <label class="form-label">是否规律服药</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="medication" checked> 是
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="medication"> 否
+                                    </label>
+                                </div>
+                            </div>
+                            <div style="background: #F9F9F9; padding: 12px; border-radius: 4px; margin-bottom: 12px;">
+                                <div class="form-row">
+                                    <div class="form-item">
+                                        <label class="form-label">药物名称</label>
+                                        <input type="text" class="form-input" value="氨氯地平">
+                                    </div>
+                                    <div class="form-item">
+                                        <label class="form-label">剂量</label>
+                                        <input type="text" class="form-input" value="5mg, 每日1次">
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <label class="form-label">药物不良反应</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox"> 无
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox"> 干咳
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox"> 水肿
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox"> 头晕
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 生活方式 -->
+                        <div class="form-group">
+                            <div class="form-group-title">生活方式</div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-label">吸烟情况</label>
+                                    <select class="form-input">
+                                        <option>不吸烟</option>
+                                        <option selected>已戒烟</option>
+                                        <option>偶尔吸烟</option>
+                                        <option>经常吸烟</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-label">饮酒情况</label>
+                                    <select class="form-input">
+                                        <option selected>不饮酒</option>
+                                        <option>偶尔饮酒</option>
+                                        <option>经常饮酒</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-label">运动频率</label>
+                                    <select class="form-input">
+                                        <option selected>每周3-5次</option>
+                                        <option>每周1-2次</option>
+                                        <option>很少运动</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-label">饮食习惯</label>
+                                    <select class="form-input">
+                                        <option>低盐低脂</option>
+                                        <option selected>一般</option>
+                                        <option>高盐高脂</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 健康指导 -->
+                        <div class="form-group">
+                            <div class="form-group-title">健康指导</div>
+                            <textarea class="form-input" placeholder="请输入健康指导内容...">建议继续规律服用降压药物,保持低盐低脂饮食,每周保持适量运动,定期监测血压。</textarea>
+                        </div>
+
+                        <!-- 下次随访计划 -->
+                        <div class="form-group">
+                            <div class="form-group-title">下次随访计划</div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-label">随访日期</label>
+                                    <input type="date" class="form-input" value="2026-04-10">
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-label">随访方式</label>
+                                    <select class="form-input">
+                                        <option selected>电话随访</option>
+                                        <option>门诊随访</option>
+                                        <option>家访</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 表单操作按钮 -->
+                        <div class="form-actions">
+                            <button class="btn btn-default">保存草稿</button>
+                            <button class="btn btn-primary">提交随访</button>
+                        </div>
+                    </div>
+
+                    <!-- 右侧信息面板 -->
+                    <div class="info-panel">
+                        <!-- 历史随访记录 -->
+                        <div class="panel-card">
+                            <div class="panel-title">
+                                历史随访记录
+                                <a href="#">查看全部 →</a>
+                            </div>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">2026-03-10</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-vital">血压: 138/88 mmHg</div>
+                                        <div class="timeline-note">血压控制尚可,继续用药</div>
+                                        <div class="timeline-user">随访人: 王医生</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">2026-02-10</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-vital">血压: 142/90 mmHg</div>
+                                        <div class="timeline-note">偶有头晕,调整药物剂量</div>
+                                        <div class="timeline-user">随访人: 李医生</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">2026-01-08</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-vital">血压: 145/92 mmHg</div>
+                                        <div class="timeline-note">血压偏高,加强监测</div>
+                                        <div class="timeline-user">随访人: 李医生</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">2025-12-05</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-vital">血压: 140/89 mmHg</div>
+                                        <div class="timeline-note">无明显症状,定期随访</div>
+                                        <div class="timeline-user">随访人: 王医生</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-date">2025-11-02</div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-vital">血压: 148/95 mmHg</div>
+                                        <div class="timeline-note">初次随访,建立健康档案</div>
+                                        <div class="timeline-user">随访人: 李医生</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 健康趋势图 -->
+                        <div class="panel-card">
+                            <div class="panel-title">血压变化趋势 (近6个月)</div>
+                            <div class="chart-container">
+                                <div class="chart-bar">
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar-systolic" style="height: 89%;"></div>
+                                        <div class="chart-bar-diastolic" style="height: 63%;"></div>
+                                    </div>
+                                    <div class="chart-label">11月</div>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar-systolic" style="height: 84%;"></div>
+                                        <div class="chart-bar-diastolic" style="height: 59%;"></div>
+                                    </div>
+                                    <div class="chart-label">12月</div>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar-systolic" style="height: 87%;"></div>
+                                        <div class="chart-bar-diastolic" style="height: 61%;"></div>
+                                    </div>
+                                    <div class="chart-label">1月</div>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar-systolic" style="height: 85%;"></div>
+                                        <div class="chart-bar-diastolic" style="height: 60%;"></div>
+                                    </div>
+                                    <div class="chart-label">2月</div>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar-systolic" style="height: 83%;"></div>
+                                        <div class="chart-bar-diastolic" style="height: 59%;"></div>
+                                    </div>
+                                    <div class="chart-label">3月</div>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar-systolic" style="height: 82%;"></div>
+                                        <div class="chart-bar-diastolic" style="height: 58%;"></div>
+                                    </div>
+                                    <div class="chart-label">4月</div>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-dot systolic"></div>
+                                    <span>收缩压</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-dot diastolic"></div>
+                                    <span>舒张压</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 快捷操作 -->
+                        <div class="panel-card">
+                            <div class="panel-title">快捷操作</div>
+                            <div class="quick-actions">
+                                <button class="action-btn secondary">📋 保存草稿</button>
+                                <button class="action-btn primary">✓ 提交随访</button>
+                                <button class="action-btn outline">📄 查看病历</button>
+                                <button class="action-btn success">💬 发送指导</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
