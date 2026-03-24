@@ -52,6 +52,8 @@ import RespiratoryRehab from './Specialized/COPD/RespiratoryRehab.vue'
 
 // 导入组合组件
 import DiseaseOverview from './Composite/DiseaseOverview.vue'
+import MultimorbidityAssessment from './Composite/MultimorbidityAssessment.vue'
+import DrugInteractionChecker from './Composite/DrugInteractionChecker.vue'
 
 /**
  * 通用组件配置
@@ -306,7 +308,29 @@ const compositeComponentConfigs: ComponentConfig[] = [
     type: ComponentType.COMPOSITE,
     icon: 'DataAnalysis',
     description: '综合展示疾病控制情况、风险提示和行动建议',
+    order: 1,
+    enabled: true
+  },
+  {
+    component_code: 'multimorbidity-assessment',
+    component_name: '多病共存评估',
+    component: MultimorbidityAssessment,
+    diseases: [], // 空数组表示适用于所有疾病
+    type: ComponentType.COMPOSITE,
+    icon: 'DataAnalysis',
+    description: '多种疾病综合评估和整合型照护计划',
     order: 2,
+    enabled: true
+  },
+  {
+    component_code: 'drug-interaction-checker',
+    component_name: '用药冲突检测',
+    component: DrugInteractionChecker,
+    diseases: [], // 空数组表示适用于所有疾病
+    type: ComponentType.COMPOSITE,
+    icon: 'Warning',
+    description: '多重用药检测和药物相互作用分析',
+    order: 3,
     enabled: true
   }
 ]
@@ -424,6 +448,8 @@ export {
   PatientSummary,
   DiabetesMonitor,
   DiseaseOverview,
+  MultimorbidityAssessment,
+  DrugInteractionChecker,
 
   // 组件配置
   commonComponentConfigs,
