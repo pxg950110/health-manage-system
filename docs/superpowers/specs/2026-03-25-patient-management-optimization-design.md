@@ -1,7 +1,7 @@
 # 患者管理界面优化设计文档
 
 > 创建日期：2026-03-25
-> 状态：待审核
+> 状态：已审核 v1.1
 > 作者：Claude
 
 ## 1. 背景
@@ -80,13 +80,16 @@
 ### 3.5 专病标签展示规则
 
 - **数据来源**：患者的慢病档案记录
+- **数据加载策略**：在患者列表API中一并返回（eager loading），每个患者最多返回5条慢病记录
 - **展示格式**：`疾病名称(分期)`
+- **排序规则**：按诊断日期倒序（最新的诊断排在前面）
 - **示例**：
   - 高血压(II期)
   - 糖尿病(III期)
   - 冠心病(I期)
 - **多条展示**：最多显示3条，超出部分显示"+N"
 - **无数据时**：显示"-"
+- **加载失败时**：显示"加载失败"，不影响列表其他功能
 
 ## 4. 接口变更
 
@@ -162,6 +165,77 @@ interface ChronicDiseaseTag {
   stage?: string      // 分期，如"II期"
   color?: string      // 标签颜色
 }
+```
+
+### 4.4 专病标签加载策略
+
+**方案：随患者列表一并返回（Eager Loading）**
+
+**理由**：
+1. 专病标签是患者管理界面的核心展示信息
+2. 每个患者的专病标签数量有限（通常1-3个）
+3. 减少前端额外的API调用
+
+**后端实现要点**：
+- 使用 LEFT JOIN 或子查询关联慢病档案表
+- 在患者列表查询时一次性获取关联的专病数据
+- 限制每个患者最多返回5条专病记录
+
+**备选方案**：如果性能成为问题，可考虑：
+- 添加 `includeChronicDiseases=true` 查询参数控制是否返回
+- 使用缓存减少重复查询
+
+### 3.6 表单对话框变更
+
+**新增/编辑患者表单调整**：
+
+| 字段 | 变更 | 说明 |
+|-----|------|------|
+| 风险等级 | **移除** | 不再需要手动设置风险等级 |
+| 状态 | **移除** | 替换为管理状态 |
+| 管理状态 | **新增** | 默认值：未纳入管理 |
+
+**注意**：管理状态通常由系统根据慢病管理流程自动更新，但在新建患者时允许手动设置初始状态。
+
+### 3.7 搜索重置逻辑更新
+
+```typescript
+// 调整前
+function handleReset() {
+  Object.assign(searchForm, {
+    name: '',
+    patientNo: '',
+    phone: '',
+    status: '',
+    riskLevel: ''
+  })
+}
+
+// 调整后
+function handleReset() {
+  Object.assign(searchForm, {
+    name: '',
+    patientNo: '',
+    phone: '',
+    managementStatus: ''
+  })
+}
+```
+
+### 3.8 测试数据生成调整
+
+当前测试数据生成对话框包含 `randomRisk` 选项，需更新为 `randomManagementStatus`：
+
+```typescript
+// 调整前
+const testDataOptions = ref(['randomAge', 'randomRisk', 'randomStatus'])
+
+// 调整后
+const testDataOptions = ref(['randomAge', 'randomManagementStatus'])
+
+// 选项变更
+<el-checkbox label="randomManagementStatus">随机管理状态</el-checkbox>
+// 移除: randomRisk, randomStatus
 ```
 
 ## 5. 前端组件变更
@@ -309,15 +383,80 @@ patient: {
 
 ### Phase 2: 前端界面调整
 1. 更新统计卡片组件
-2. 更新搜索筛选表单
-3. 更新表格列定义
-4. 更新 API 类型定义
-5. 添加国际化文案
+2. 更新搜索筛选表单（移除status和riskLevel，添加managementStatus）
+3. 更新搜索表单重置逻辑
+4. 更新表格列定义（移除status和riskLevel，添加managementStatus和chronicDiseases）
+5. 更新表单对话框（移除riskLevel字段）
+6. 更新测试数据生成功能（移除randomRisk和randomStatus）
+7. 更新 API 类型定义
+8. 添加国际化文案
 
 ### Phase 3: 测试与验证
 1. 单元测试
 2. 集成测试
 3. UI/UX 验收
+
+## 8.5 补充变更点
+
+### 8.5.1 表单对话框调整
+
+**新增/编辑患者表单变更**：
+
+| 字段 | 变更 | 说明 |
+|-----|------|------|
+| ~~风险等级~~ | 移除 | 从表单中删除此字段 |
+| ~~状态~~ | 移除 | 从表单中删除此字段 |
+| 管理状态 | 不添加 | 此字段由后端业务逻辑自动计算，不开放手动编辑 |
+
+**注意**：管理状态是派生字段，根据患者的慢病档案和随访记录自动计算，不应在表单中手动设置。
+
+### 8.5.2 搜索表单重置逻辑更新
+
+**调整前**：
+```typescript
+function handleReset() {
+  Object.assign(searchForm, {
+    name: '',
+    patientNo: '',
+    phone: '',
+    status: '',
+    riskLevel: ''
+  })
+  handleSearch()
+}
+```
+
+**调整后**：
+```typescript
+function handleReset() {
+  Object.assign(searchForm, {
+    name: '',
+    patientNo: '',
+    phone: '',
+    managementStatus: ''  // 替换原有的 status 和 riskLevel
+  })
+  handleSearch()
+}
+```
+
+### 8.5.3 测试数据生成功能调整
+
+**调整前**：
+```typescript
+const testDataOptions = ref(['randomAge', 'randomRisk', 'randomStatus'])
+```
+
+**调整后**：
+```typescript
+const testDataOptions = ref(['randomAge', 'randomManagementStatus'])
+// 移除: randomRisk, randomStatus
+// 新增: randomManagementStatus
+```
+
+**测试数据分布**：
+- 待随访 (pending_follow_up)：30%
+- 已纳入管理 (in_management)：40%
+- 未纳入管理 (not_managed)：30%
 
 ## 9. 风险评估
 
