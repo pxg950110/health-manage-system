@@ -45,18 +45,10 @@
           <el-input v-model="searchForm.phone" :placeholder="$t('management.phone')" clearable />
         </div>
         <div class="form-item">
-          <el-select v-model="searchForm.status" :placeholder="$t('management.status')" clearable>
-            <el-option :label="$t('management.statusActive')" value="active" />
-            <el-option :label="$t('management.statusHospitalized')" value="hospitalized" />
-            <el-option :label="$t('management.statusDischarged')" value="discharged" />
-          </el-select>
-        </div>
-        <div class="form-item">
-          <el-select v-model="searchForm.riskLevel" :placeholder="$t('management.riskLevel')" clearable>
-            <el-option :label="$t('questionnaire.low')" value="low" />
-            <el-option :label="$t('questionnaire.medium')" value="medium" />
-            <el-option :label="$t('questionnaire.high')" value="high" />
-            <el-option :label="$t('management.critical')" value="critical" />
+          <el-select v-model="searchForm.managementStatus" :placeholder="$t('patient.managementStatus')" clearable>
+            <el-option :label="$t('patient.statusPendingFollowUp')" value="pending_follow_up" />
+            <el-option :label="$t('patient.statusInManagement')" value="in_management" />
+            <el-option :label="$t('patient.statusNotManaged')" value="not_managed" />
           </el-select>
         </div>
         <button class="btn-search" @click="handleSearch">
@@ -158,24 +150,27 @@
           <template #default="{ row }">{{ row.age || '-' }}</template>
         </el-table-column>
         <el-table-column prop="phone" :label="$t('management.phone')" width="120" />
-        <el-table-column :label="$t('management.status')" width="100">
+        <el-table-column :label="$t('patient.managementStatus')" width="120">
           <template #default="{ row }">
-            <span class="status-tag" :class="row.status">{{ getStatusText(row.status) }}</span>
+            <el-tag :type="getManagementStatusType(row.managementStatus)" size="small">
+              {{ getManagementStatusLabel(row.managementStatus) }}
+            </el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('management.riskLevel')" width="100">
+        <el-table-column :label="$t('patient.chronicDiseases')" min-width="180">
           <template #default="{ row }">
-            <span class="risk-tag" :class="row.riskLevel">{{ getRiskText(row.riskLevel) }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column :label="$t('management.tags')" min-width="150">
-          <template #default="{ row }">
-            <div class="tags-cell">
-              <span v-for="tag in row.tags?.slice(0, 3)" :key="tag.id" class="tag-item" :style="{ background: tag.color }">
-                {{ tag.name }}
-              </span>
-              <span v-if="row.tags?.length > 3" class="tag-more">+{{ row.tags.length - 3 }}</span>
-            </div>
+            <el-tag
+              v-for="disease in row.chronicDiseases?.slice(0, 3)"
+              :key="disease.id"
+              :style="{ backgroundColor: disease.color || '#409EFF', borderColor: disease.color || '#409EFF', color: '#fff' }"
+              size="small"
+              class="tag-item"
+            >
+              {{ disease.name }}{{ disease.stage ? ` (${disease.stage})` : '' }}
+            </el-tag>
+            <el-tag v-if="row.chronicDiseases?.length > 3" size="small" type="info">
+              +{{ row.chronicDiseases.length - 3 }}
+            </el-tag>
           </template>
         </el-table-column>
         <el-table-column :label="$t('common.operation')" width="180" fixed="right">
@@ -280,27 +275,6 @@
                 <el-option label="B" value="B" />
                 <el-option label="AB" value="AB" />
                 <el-option label="O" value="O" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row :gutter="20">
-          <el-col :span="12">
-            <el-form-item :label="$t('management.status')" prop="status">
-              <el-select v-model="patientForm.status" style="width: 100%" :placeholder="$t('common.pleaseSelect')">
-                <el-option :label="$t('management.statusActive')" value="active" />
-                <el-option :label="$t('management.statusHospitalized')" value="hospitalized" />
-                <el-option :label="$t('management.statusDischarged')" value="discharged" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item :label="$t('management.riskLevel')" prop="riskLevel">
-              <el-select v-model="patientForm.riskLevel" style="width: 100%" :placeholder="$t('common.pleaseSelect')">
-                <el-option :label="$t('questionnaire.low')" value="low" />
-                <el-option :label="$t('questionnaire.medium')" value="medium" />
-                <el-option :label="$t('questionnaire.high')" value="high" />
-                <el-option :label="$t('management.critical')" value="critical" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -507,8 +481,7 @@ const searchForm = reactive({
   name: '',
   patientNo: '',
   phone: '',
-  status: '',
-  riskLevel: ''
+  managementStatus: ''
 })
 
 const pagination = reactive({
@@ -527,8 +500,6 @@ const patientForm = reactive({
   emergencyContact: '',
   emergencyPhone: '',
   address: '',
-  riskLevel: 'low',
-  status: 'active',
   departmentId: undefined as number | undefined
 })
 
@@ -548,20 +519,14 @@ const patientFormRules = reactive<FormRules>({
   ],
   gender: [
     { required: true, message: t('common.pleaseSelect') + t('management.gender'), trigger: 'change' }
-  ],
-  status: [
-    { required: true, message: t('common.pleaseSelect') + t('management.status'), trigger: 'change' }
-  ],
-  riskLevel: [
-    { required: true, message: t('common.pleaseSelect') + t('management.riskLevel'), trigger: 'change' }
   ]
 })
 
 const stats = ref({
   totalPatients: 0,
-  inpatientVisits: 0,
-  outpatientVisits: 0,
-  healthExamVisits: 0
+  pendingFollowUp: 0,
+  inManagement: 0,
+  notManaged: 0
 })
 
 const iconMap = {
@@ -600,9 +565,9 @@ const quickQueries = ref([
 
 const patientStats = computed(() => [
   { key: 'total', icon: 'User', label: 'patient.totalPatients', value: stats.value.totalPatients, class: 'blue' },
-  { key: 'inpatient', icon: 'FirstAidKit', label: 'patient.inpatientVisits', value: stats.value.inpatientVisits, class: 'orange' },
-  { key: 'outpatient', icon: 'DocumentChecked', label: 'patient.outpatientVisits', value: stats.value.outpatientVisits, class: 'green' },
-  { key: 'exam', icon: 'Notebook', label: 'patient.healthExamVisits', value: stats.value.healthExamVisits, class: 'purple' }
+  { key: 'pendingFollowUp', icon: 'FirstAidKit', label: 'patient.pendingFollowUp', value: stats.value.pendingFollowUp, class: 'green' },
+  { key: 'inManagement', icon: 'DocumentChecked', label: 'patient.inManagement', value: stats.value.inManagement, class: 'orange' },
+  { key: 'notManaged', icon: 'Notebook', label: 'patient.notManaged', value: stats.value.notManaged, class: 'red' }
 ])
 
 function getStatusText(status: string) {
@@ -651,18 +616,18 @@ async function loadStatistics() {
 
     stats.value = {
       totalPatients: data.total || 0,
-      inpatientVisits: data.inpatientVisits || 0,
-      outpatientVisits: data.outpatientVisits || 0,
-      healthExamVisits: data.healthExamVisits || 0
+      pendingFollowUp: data.pendingFollowUp || 0,
+      inManagement: data.inManagement || 0,
+      notManaged: data.notManaged || 0
     }
   } catch (error) {
     console.error('Failed to load statistics:', error)
     // 使用默认值
     stats.value = {
       totalPatients: 0,
-      inpatientVisits: 156,
-      outpatientVisits: 823,
-      healthExamVisits: 124
+      pendingFollowUp: 0,
+      inManagement: 0,
+      notManaged: 0
     }
   }
 }
@@ -688,7 +653,7 @@ function handleSearch() {
 }
 
 function handleReset() {
-  Object.assign(searchForm, { name: '', patientNo: '', phone: '', status: '', riskLevel: '' })
+  Object.assign(searchForm, { name: '', patientNo: '', phone: '', managementStatus: '' })
   handleSearch()
 }
 
@@ -928,8 +893,6 @@ function resetPatientForm() {
     emergencyContact: '',
     emergencyPhone: '',
     address: '',
-    riskLevel: 'low',
-    status: 'active',
     departmentId: undefined
   })
   editingPatient.value = null
@@ -959,11 +922,29 @@ function editPatient(patient: Patient) {
     emergencyContact: patient.emergencyContact,
     emergencyPhone: patient.emergencyPhone,
     address: patient.address,
-    riskLevel: patient.riskLevel || 'low',
-    status: patient.status || 'active',
     departmentId: patient.departmentId
   })
   showCreateDialog.value = true
+}
+
+// 获取管理状态类型
+function getManagementStatusType(status: string): 'success' | 'warning' | 'info' {
+  const types: Record<string, 'success' | 'warning' | 'info'> = {
+    'pending_follow_up': 'warning',
+    'in_management': 'success',
+    'not_managed': 'info'
+  }
+  return types[status] || 'info'
+}
+
+// 获取管理状态标签
+function getManagementStatusLabel(status: string): string {
+  const labels: Record<string, string> = {
+    'pending_follow_up': t('patient.statusPendingFollowUp'),
+    'in_management': t('patient.statusInManagement'),
+    'not_managed': t('patient.statusNotManaged')
+  }
+  return labels[status] || status
 }
 
 async function viewPatient(patient: Patient) {

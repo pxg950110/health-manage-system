@@ -220,7 +220,14 @@
       "Bash(rm -rf D:/maven/maven-repository/com/health/health-common/1.0.0/*.tmp)",
       "Bash(rm -rf D:/maven/maven-repository/com/health/health-common/1.0.0/)",
       "Bash(find E:/appData/health-manager-system/health-parent -name target -type d -exec sh -c 'ls \"\"\"\"$1\"\"\"\"/*.jar 2>/dev/null' _ {})",
-      "Bash(2)"
+      "Bash(2)",
+      "Bash(npm run:*)",
+      "mcp__chrome-devtools__lighthouse_audit",
+      "Bash(mv tasks/* archive/old-plans-2026-03/tasks/)",
+      "Bash(mv docs/plans/* archive/old-plans-2026-03/docs-plans/)",
+      "Bash(mv docs/TASK*.md docs/TASK_LIST.md docs/TASK-PROGRESS.md docs/TASK-ASSIGNMENT.md archive/old-plans-2026-03/docs-tasks/)",
+      "Bash(gh pr:*)",
+      "Bash(vue-tsc --noEmit src/api/patient.ts)"
     ]
   }
 }
