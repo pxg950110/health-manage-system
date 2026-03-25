@@ -65,9 +65,4 @@ public interface PatientMedicalHistoryRepository extends JpaRepository<PatientMe
      * 删除患者的所有病史
      */
     void deleteByPatientId(Long patientId);
-
-    /**
-     * 根据患者ID和病史类型查询，按诊断日期降序
-     */
-    List<PatientMedicalHistory> findByPatientIdAndHistoryTypeOrderByDiagnosisDateDesc(Long patientId, String historyType);
 }

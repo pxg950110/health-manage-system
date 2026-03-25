@@ -98,6 +98,9 @@ public class VitalSignRecord {
     @Column(name = "blood_pressure_arm", length = 20)
     private String bloodPressureArm;
 
+    @Column(name = "blood_pressure_level", length = 20)
+    private String bloodPressureLevel;
+
     // 血糖相关
     @Column(name = "blood_glucose", precision = 6, scale = 2)
     private BigDecimal bloodGlucose;
@@ -118,12 +121,18 @@ public class VitalSignRecord {
     @Column(name = "heart_rate_variability", precision = 6, scale = 2)
     private BigDecimal heartRateVariability;
 
+    @Column(name = "heart_rate_level", length = 20)
+    private String heartRateLevel;
+
     // 血氧相关
     @Column(name = "spo2", precision = 5, scale = 2)
     private BigDecimal spo2;
 
     @Column(name = "spo2_status", length = 20)
     private String spo2Status;
+
+    @Column(name = "spo2_level", length = 20)
+    private String spo2Level;
 
     // 体温相关
     @Column(name = "temperature", precision = 4, scale = 2)
@@ -242,6 +251,9 @@ public class VitalSignRecord {
     public String getBloodPressureArm() { return bloodPressureArm; }
     public void setBloodPressureArm(String bloodPressureArm) { this.bloodPressureArm = bloodPressureArm; }
 
+    public String getBloodPressureLevel() { return bloodPressureLevel; }
+    public void setBloodPressureLevel(String bloodPressureLevel) { this.bloodPressureLevel = bloodPressureLevel; }
+
     public BigDecimal getBloodGlucose() { return bloodGlucose; }
     public void setBloodGlucose(BigDecimal bloodGlucose) { this.bloodGlucose = bloodGlucose; }
 
@@ -260,11 +272,17 @@ public class VitalSignRecord {
     public BigDecimal getHeartRateVariability() { return heartRateVariability; }
     public void setHeartRateVariability(BigDecimal heartRateVariability) { this.heartRateVariability = heartRateVariability; }
 
+    public String getHeartRateLevel() { return heartRateLevel; }
+    public void setHeartRateLevel(String heartRateLevel) { this.heartRateLevel = heartRateLevel; }
+
     public BigDecimal getSpo2() { return spo2; }
     public void setSpo2(BigDecimal spo2) { this.spo2 = spo2; }
 
     public String getSpo2Status() { return spo2Status; }
     public void setSpo2Status(String spo2Status) { this.spo2Status = spo2Status; }
+
+    public String getSpo2Level() { return spo2Level; }
+    public void setSpo2Level(String spo2Level) { this.spo2Level = spo2Level; }
 
     public BigDecimal getTemperature() { return temperature; }
     public void setTemperature(BigDecimal temperature) { this.temperature = temperature; }
