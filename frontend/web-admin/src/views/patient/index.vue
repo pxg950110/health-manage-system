@@ -29,20 +29,11 @@
         <el-form-item :label="$t('patient.phone')">
           <el-input v-model="searchForm.phone" :placeholder="$t('common.pleaseInput')" clearable />
         </el-form-item>
-        <el-form-item :label="$t('patient.status')">
-          <el-select v-model="searchForm.status" :placeholder="$t('common.pleaseSelect')" clearable>
-            <el-option :label="$t('patient.statusActive')" value="active" />
-            <el-option :label="$t('patient.statusHospitalized')" value="hospitalized" />
-            <el-option :label="$t('patient.statusDischarged')" value="discharged" />
-            <el-option :label="$t('patient.statusArchived')" value="archived" />
-          </el-select>
-        </el-form-item>
-        <el-form-item :label="$t('patient.riskLevel')">
-          <el-select v-model="searchForm.riskLevel" :placeholder="$t('common.pleaseSelect')" clearable>
-            <el-option :label="$t('patient.riskLow')" value="low" />
-            <el-option :label="$t('patient.riskMedium')" value="medium" />
-            <el-option :label="$t('patient.riskHigh')" value="high" />
-            <el-option :label="$t('patient.riskCritical')" value="critical" />
+        <el-form-item :label="$t('patient.managementStatus')">
+          <el-select v-model="searchForm.managementStatus" :placeholder="$t('common.pleaseSelect')" clearable>
+            <el-option :label="$t('patient.statusPendingFollowUp')" value="pending_follow_up" />
+            <el-option :label="$t('patient.statusInManagement')" value="in_management" />
+            <el-option :label="$t('patient.statusNotManaged')" value="not_managed" />
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -97,33 +88,26 @@
         </el-table-column>
         <el-table-column prop="age" :label="$t('patient.age')" width="70" />
         <el-table-column prop="phone" :label="$t('patient.phone')" width="130" />
-        <el-table-column :label="$t('patient.status')" width="100">
+        <el-table-column :label="$t('patient.managementStatus')" width="120">
           <template #default="{ row }">
-            <el-tag :type="getStatusType(row.status)" size="small">
-              {{ getStatusLabel(row.status) }}
+            <el-tag :type="getManagementStatusType(row.managementStatus)" size="small">
+              {{ getManagementStatusLabel(row.managementStatus) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('patient.riskLevel')" width="100">
-          <template #default="{ row }">
-            <el-tag :type="getRiskType(row.riskLevel)" size="small" effect="dark">
-              {{ getRiskLabel(row.riskLevel) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column :label="$t('patient.tags')" min-width="150">
+        <el-table-column :label="$t('patient.chronicDiseases')" min-width="180">
           <template #default="{ row }">
             <el-tag
-              v-for="tag in row.tags?.slice(0, 3)"
-              :key="tag.id"
-              :style="{ backgroundColor: tag.color, borderColor: tag.color, color: '#fff' }"
+              v-for="disease in row.chronicDiseases?.slice(0, 3)"
+              :key="disease.id"
+              :style="{ backgroundColor: disease.color || '#409EFF', borderColor: disease.color || '#409EFF', color: '#fff' }"
               size="small"
               class="tag-item"
             >
-              {{ tag.name }}
+              {{ disease.name }}{{ disease.stage ? ` (${disease.stage})` : '' }}
             </el-tag>
-            <el-tag v-if="row.tags?.length > 3" size="small" type="info">
-              +{{ row.tags.length - 3 }}
+            <el-tag v-if="row.chronicDiseases?.length > 3" size="small" type="info">
+              +{{ row.chronicDiseases.length - 3 }}
             </el-tag>
           </template>
         </el-table-column>
@@ -242,16 +226,6 @@
                 <el-option label="B" value="B" />
                 <el-option label="AB" value="AB" />
                 <el-option label="O" value="O" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item :label="$t('patient.riskLevel')">
-              <el-select v-model="formData.riskLevel" :placeholder="$t('common.pleaseSelect')" style="width: 100%">
-                <el-option :label="$t('patient.riskLow')" value="low" />
-                <el-option :label="$t('patient.riskMedium')" value="medium" />
-                <el-option :label="$t('patient.riskHigh')" value="high" />
-                <el-option :label="$t('patient.riskCritical')" value="critical" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -394,20 +368,9 @@
         <el-form-item label="数据选项">
           <el-checkbox-group v-model="testDataOptions">
             <el-checkbox label="randomAge">随机年龄</el-checkbox>
-            <el-checkbox label="randomRisk">随机风险等级</el-checkbox>
-            <el-checkbox label="randomStatus">随机状态</el-checkbox>
             <el-checkbox label="withAllergies">包含过敏史</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
-
-        <el-form-item label="风险分布">
-          <el-radio-group v-model="testRiskDistribution">
-            <el-radio value="normal">正常分布</el-radio>
-            <el-radio value="high">高风险偏多</el-radio>
-            <el-radio value="low">低风险偏多</el-radio>
-          </el-radio-group>
-        </el-form-item>
-      </el-form>
 
       <template #footer>
         <el-button @click="showTestDataDialog = false">取消</el-button>
@@ -448,11 +411,9 @@ const currentPatient = ref<Patient | null>(null)
 const tableData = ref<Patient[]>([])
 const statistics = ref<PatientStatistics>({
   total: 0,
-  active: 0,
-  hospitalized: 0,
-  discharged: 0,
-  highRisk: 0,
-  criticalRisk: 0
+  pendingFollowUp: 0,
+  inManagement: 0,
+  notManaged: 0
 })
 
 // 对话式检索状态
@@ -480,8 +441,7 @@ const quickQueries = ref([
 // 测试数据生成状态
 const showTestDataDialog = ref(false)
 const testDataCount = ref(10)
-const testDataOptions = ref(['randomAge', 'randomRisk', 'randomStatus'])
-const testRiskDistribution = ref('normal')
+const testDataOptions = ref(['randomAge', 'withAllergies'])
 const testDataGenerating = ref(false)
 
 // 搜索表单
@@ -489,8 +449,7 @@ const searchForm = reactive({
   name: '',
   patientNo: '',
   phone: '',
-  status: '',
-  riskLevel: ''
+  managementStatus: ''
 })
 
 // 分页
@@ -516,53 +475,29 @@ const formRules = {
 // 统计卡片
 const statisticsCards = computed(() => [
   { key: 'total', icon: User, label: 'patient.totalPatients', value: statistics.value.total, class: 'card-blue' },
-  { key: 'active', icon: CircleCheck, label: 'patient.activePatients', value: statistics.value.active, class: 'card-green' },
-  { key: 'hospitalized', icon: Timer, label: 'patient.hospitalizedPatients', value: statistics.value.hospitalized, class: 'card-orange' },
-  { key: 'highRisk', icon: Warning, label: 'patient.highRiskPatients', value: statistics.value.highRisk + statistics.value.criticalRisk, class: 'card-red' }
+  { key: 'pendingFollowUp', icon: CircleCheck, label: 'patient.pendingFollowUp', value: statistics.value.pendingFollowUp, class: 'card-green' },
+  { key: 'inManagement', icon: Timer, label: 'patient.inManagement', value: statistics.value.inManagement, class: 'card-orange' },
+  { key: 'notManaged', icon: Warning, label: 'patient.notManaged', value: statistics.value.notManaged, class: 'card-red' }
 ])
 
-// 获取状态类型
-function getStatusType(status: string) {
-  const map: Record<string, string> = {
-    active: 'success',
-    hospitalized: 'warning',
-    discharged: 'info',
-    archived: 'info'
+// 获取管理状态类型
+function getManagementStatusType(status: string): 'success' | 'warning' | 'info' {
+  const types: Record<string, 'success' | 'warning' | 'info'> = {
+    'pending_follow_up': 'warning',
+    'in_management': 'success',
+    'not_managed': 'info'
   }
-  return map[status] || 'info'
+  return types[status] || 'info'
 }
 
-// 获取状态标签
-function getStatusLabel(status: string) {
-  const map: Record<string, string> = {
-    active: t('patient.statusActive'),
-    hospitalized: t('patient.statusHospitalized'),
-    discharged: t('patient.statusDischarged'),
-    archived: t('patient.statusArchived')
+// 获取管理状态标签
+function getManagementStatusLabel(status: string): string {
+  const labels: Record<string, string> = {
+    'pending_follow_up': t('patient.statusPendingFollowUp'),
+    'in_management': t('patient.statusInManagement'),
+    'not_managed': t('patient.statusNotManaged')
   }
-  return map[status] || status
-}
-
-// 获取风险类型
-function getRiskType(risk: string) {
-  const map: Record<string, string> = {
-    low: 'success',
-    medium: 'warning',
-    high: 'danger',
-    critical: 'danger'
-  }
-  return map[risk] || 'info'
-}
-
-// 获取风险标签
-function getRiskLabel(risk: string) {
-  const map: Record<string, string> = {
-    low: t('patient.riskLow'),
-    medium: t('patient.riskMedium'),
-    high: t('patient.riskHigh'),
-    critical: t('patient.riskCritical')
-  }
-  return map[risk] || risk
+  return labels[status] || status
 }
 
 // 加载数据
@@ -608,8 +543,7 @@ function handleReset() {
     name: '',
     patientNo: '',
     phone: '',
-    status: '',
-    riskLevel: ''
+    managementStatus: ''
   })
   handleSearch()
 }
@@ -618,8 +552,7 @@ function handleReset() {
 async function generateTestData() {
   testDataGenerating.value = true
   try {
-    const response = await patientApi.generateTestData(testDataCount.value, {
-      riskDistribution: testRiskDistribution.value as any,
+    await patientApi.generateTestData(testDataCount.value, {
       withAllergies: testDataOptions.value.includes('withAllergies')
     })
 
