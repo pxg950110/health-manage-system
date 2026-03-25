@@ -1,29 +1,16 @@
 import request from '@/utils/request'
 
-// 患者类型定义
+// UPDATE: Patient interface
 export interface Patient {
   id: number
   patientNo: string
   name: string
-  gender: string
-  birthDate?: string
-  age?: number
+  gender: 'male' | 'female'
+  age: number
   phone?: string
-  idCard?: string
-  address?: string
-  bloodType?: string
-  riskLevel?: string
-  status?: string
-  emergencyContact?: string
-  emergencyPhone?: string
-  allergies?: string[]
-  departmentId?: number
-  departmentName?: string
-  doctorId?: number
-  nurseId?: number
-  tags?: Tag[]
-  createdAt?: string
-  updatedAt?: string
+  managementStatus: 'pending_follow_up' | 'in_management' | 'not_managed'
+  chronicDiseases?: ChronicDiseaseTag[]
+  // Note: status, riskLevel, tags fields are removed
 }
 
 export interface Tag {
@@ -33,12 +20,19 @@ export interface Tag {
   category?: string
 }
 
+// NEW: ChronicDiseaseTag interface
+export interface ChronicDiseaseTag {
+  id: number
+  name: string        // 疾病名称，如"高血压"
+  stage?: string      // 分期，如"II期"
+  color?: string      // 标签颜色
+}
+
 export interface PatientQuery {
   name?: string
   patientNo?: string
   phone?: string
-  status?: string
-  riskLevel?: string
+  managementStatus?: 'pending_follow_up' | 'in_management' | 'not_managed'
   page?: number
   size?: number
 }
@@ -59,12 +53,10 @@ export interface PatientFormData {
 }
 
 export interface PatientStatistics {
-  total: number
-  active: number
-  hospitalized: number
-  discharged: number
-  highRisk: number
-  criticalRisk: number
+  total: number           // 总患者数
+  pendingFollowUp: number // 待随访
+  inManagement: number    // 已纳入管理
+  notManaged: number      // 未纳入管理
 }
 
 export interface PageResult<T> {
@@ -269,8 +261,8 @@ export const patientApi = {
     formData.append('file', file)
     if (options) {
       formData.append('fileType', options.fileType || 'excel')
-      formData.append('skipErrors', options.skipErrors ?? true)
-      formData.append('updateExisting', options.updateExisting ?? false)
+      formData.append('skipErrors', String(options.skipErrors ?? true))
+      formData.append('updateExisting', String(options.updateExisting ?? false))
       formData.append('matchField', options.matchField || 'idCard')
     }
     return request.post('/management/patients/import/validate', formData, {
@@ -278,20 +270,7 @@ export const patientApi = {
     })
   },
 
-  /**
-   * 获取导入进度
-   */
-  getImportProgress: async (taskId: string): Promise<{ data: ImportProgress }> => {
-    return request.get(`/management/patients/import/progress/${taskId}`)
-  },
-
-  /**
-   * 下载导入模板
-   */
-  getImportTemplate: async (): Promise<{ data: string }> => {
-    return request.get('/management/patients/import/template')
-  },
-
+  
   /**
    * 获取导入历史
    */
