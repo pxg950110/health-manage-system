@@ -205,3 +205,23 @@ export interface PageResult<T> {
   /** Page size */
   pageSize?: number
 }
+
+/**
+ * Import result interface
+ */
+export interface ImportResult {
+  /** Number of successfully imported entries */
+  imported: number
+  /** List of error messages */
+  errors?: string[]
+}
+
+/**
+ * Dictionary with system flag
+ */
+export interface DictionaryWithSystem extends Dictionary {
+  /** Whether this is a system dictionary */
+  isSystem?: boolean
+  /** Version display string */
+  version?: string
+}

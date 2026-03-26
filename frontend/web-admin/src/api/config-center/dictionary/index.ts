@@ -8,7 +8,8 @@ import type {
   BatchOperationRequest,
   DictionaryDTO,
   DictionaryEntryDTO,
-  PageResult
+  PageResult,
+  ImportResult
 } from './types'
 
 /**
