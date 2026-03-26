@@ -1685,5 +1685,40 @@ export default {
     renalFunction: 'Renal Function Monitor',
     egfrTrend: 'eGFR Trend Chart',
     dialysisPlan: 'Dialysis Plan Manager'
+  },
+  configCenter: {
+    title: 'Config Center',
+    dashboard: {
+      title: 'Config Center Overview',
+      recentChanges: 'Recent Changes',
+      quickActions: 'Quick Actions',
+      thisMonth: 'this month',
+      stats: {
+        dictionaryCount: 'Dictionaries',
+        guidelineCount: 'Guidelines',
+        chronicDiseaseCount: 'Chronic Disease Configs',
+        pendingReviewCount: 'Pending Reviews'
+      },
+      status: {
+        published: 'Published',
+        draft: 'Draft'
+      },
+      actions: {
+        newDictionary: 'New Dictionary',
+        uploadGuideline: 'Upload Guideline',
+        configChronicDisease: 'Configure Disease',
+        viewReviews: 'View Reviews'
+      }
+    },
+    nav: {
+      dashboard: 'Overview',
+      dictionary: 'Dictionaries',
+      guideline: 'Guidelines',
+      chronicDisease: 'Chronic Disease',
+      cdrModel: 'CDR Models',
+      tableModel: 'Table Models',
+      aiModel: 'AI Models',
+      settings: 'Settings'
+    }
   }
 }
