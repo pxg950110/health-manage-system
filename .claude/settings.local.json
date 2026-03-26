@@ -227,7 +227,8 @@
       "Bash(mv docs/plans/* archive/old-plans-2026-03/docs-plans/)",
       "Bash(mv docs/TASK*.md docs/TASK_LIST.md docs/TASK-PROGRESS.md docs/TASK-ASSIGNMENT.md archive/old-plans-2026-03/docs-tasks/)",
       "Bash(gh pr:*)",
-      "Bash(vue-tsc --noEmit src/api/patient.ts)"
+      "Bash(vue-tsc --noEmit src/api/patient.ts)",
+      "Bash(exists,)"
     ]
   }
 }
