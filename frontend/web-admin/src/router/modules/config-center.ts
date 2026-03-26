@@ -83,11 +83,11 @@ export default [
           hidden: true
         }
       },
-      // 专病配置
+      // 专病配置（复用现有模块）
       {
         path: 'chronic-disease',
         name: 'ChronicDiseaseConfig',
-        component: () => import('@/views/config-center/chronic-disease/index.vue'),
+        component: () => import('@/views/config/ChronicDiseaseConfig/index.vue'),
         meta: {
           title: 'configCenter.chronicDisease',
           icon: 'FirstAidKit',
@@ -95,11 +95,11 @@ export default [
           order: 4
         }
       },
-      // CDR 模型配置
+      // CDR 模型配置（复用现有模块）
       {
         path: 'cdr-model',
         name: 'CdrModelConfig',
-        component: () => import('@/views/config-center/cdr-model/index.vue'),
+        component: () => import('@/views/config/CdrModel/index.vue'),
         meta: {
           title: 'configCenter.cdrModel',
           icon: 'DataAnalysis',
@@ -107,11 +107,11 @@ export default [
           order: 5
         }
       },
-      // 表模型配置
+      // 表模型配置（复用现有模块）
       {
         path: 'table-model',
         name: 'TableModelConfig',
-        component: () => import('@/views/config-center/table-model/index.vue'),
+        component: () => import('@/views/config/TableModel/index.vue'),
         meta: {
           title: 'configCenter.tableModel',
           icon: 'Grid',
@@ -119,11 +119,11 @@ export default [
           order: 6
         }
       },
-      // AI 模型配置
+      // AI 模型配置（复用现有模块）
       {
         path: 'ai-model',
         name: 'AiModelConfig',
-        component: () => import('@/views/config-center/ai-model/index.vue'),
+        component: () => import('@/views/config/AiModel/index.vue'),
         meta: {
           title: 'configCenter.aiModel',
           icon: 'Cpu',

@@ -1,59 +1,28 @@
-// 配置管理路由
+// 配置管理路由 - 重定向到配置中心
+// 这些路由已被 /config-center 替代，保留重定向以兼容旧链接
 export default [
   {
     path: '/config',
-    name: 'Config',
-    meta: {
-      title: '配置管理',
-      icon: 'Setting',
-      order: 5
-    },
-    children: [
-      {
-        path: '/config/table-models',
-        name: 'TableModels',
-        component: () => import('@/views/config/TableModel/index.vue'),
-        meta: {
-          title: '表模型管理',
-          icon: 'Grid'
-        }
-      },
-      {
-        path: '/config/cdr-models',
-        name: 'CdrModels',
-        component: () => import('@/views/config/CdrModel/index.vue'),
-        meta: {
-          title: 'CDR模型管理',
-          icon: 'Database'
-        }
-      },
-      {
-        path: '/config/ai-models',
-        name: 'AiModels',
-        component: () => import('@/views/config/AiModel/index.vue'),
-        meta: {
-          title: 'AI模型管理',
-          icon: 'Cpu'
-        }
-      },
-      {
-        path: '/config/chronic-disease',
-        name: 'ChronicDiseaseConfig',
-        component: () => import('@/views/config/ChronicDiseaseConfig/index.vue'),
-        meta: {
-          title: '专病配置',
-          icon: 'FirstAidKit'
-        }
-      },
-      {
-        path: '/config/system',
-        name: 'SystemConfig',
-        component: () => import('@/views/config/SystemConfig/index.vue'),
-        meta: {
-          title: '系统配置',
-          icon: 'Tools'
-        }
-      }
-    ]
+    redirect: '/config-center'
+  },
+  {
+    path: '/config/table-models',
+    redirect: '/config-center/table-model'
+  },
+  {
+    path: '/config/cdr-models',
+    redirect: '/config-center/cdr-model'
+  },
+  {
+    path: '/config/ai-models',
+    redirect: '/config-center/ai-model'
+  },
+  {
+    path: '/config/chronic-disease',
+    redirect: '/config-center/chronic-disease'
+  },
+  {
+    path: '/config/system',
+    redirect: '/config-center/settings'
   }
 ]
