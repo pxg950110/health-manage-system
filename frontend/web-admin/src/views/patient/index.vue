@@ -431,8 +431,8 @@ const quickQueries = ref([
   '糖尿病患者',
   '冠心病患者',
   '60岁以上老年患者',
-  '住院患者',
-  '高风险患者',
+  '待随访患者',
+  '未管理患者',
   '男性患者',
   '女性患者',
   'A型血患者'
@@ -463,8 +463,7 @@ const pagination = reactive({
 const formRef = ref()
 const formData = reactive<PatientFormData>({
   name: '',
-  gender: 'male',
-  riskLevel: 'low'
+  gender: 'male'
 })
 
 const formRules = {
@@ -593,7 +592,6 @@ function handleCreate() {
     phone: '',
     idCard: '',
     bloodType: '',
-    riskLevel: 'low',
     emergencyContact: '',
     emergencyPhone: '',
     address: '',
@@ -614,7 +612,6 @@ function handleEdit(row: Patient) {
     phone: row.phone,
     idCard: row.idCard,
     bloodType: row.bloodType,
-    riskLevel: row.riskLevel || 'low',
     emergencyContact: row.emergencyContact,
     emergencyPhone: row.emergencyPhone,
     address: row.address,
