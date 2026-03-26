@@ -122,11 +122,9 @@ import {
   Operation,
   Collection,
   Document,
-  Setting,
   Bell,
   Top,
   Bottom,
-  FolderOpened,
   Upload,
   FirstAidKit,
   Checked
@@ -259,7 +257,8 @@ const handleRefresh = () => {
   fetchData()
 }
 
-const handleStatClick = (stat: any) => {
+type StatCard = typeof statsCards.value[0]
+const handleStatClick = (stat: StatCard) => {
   if (stat.path) {
     router.push(stat.path)
   }

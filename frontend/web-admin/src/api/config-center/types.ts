@@ -2,6 +2,8 @@
  * Configuration Center Type Definitions
  */
 
+import type { Component } from 'vue'
+
 /**
  * Dashboard statistics
  */
@@ -58,8 +60,8 @@ export interface QuickAction {
   id: string
   /** Action label */
   label: string
-  /** Icon name */
-  icon: string
+  /** Icon component */
+  icon: Component
   /** Route path */
   path: string
   /** Button type */
