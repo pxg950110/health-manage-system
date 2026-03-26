@@ -1719,6 +1719,73 @@ export default {
       tableModel: 'Table Models',
       aiModel: 'AI Models',
       settings: 'Settings'
+    },
+    dictionary: {
+      title: 'Data Dictionary Management',
+      subtitle: 'Manage system data dictionaries with category filtering, search, and version control',
+      searchPlaceholder: 'Search dictionary name or code',
+      stats: {
+        total: 'Total Dictionaries',
+        standard: 'Standard Dictionaries',
+        business: 'Business Dictionaries',
+        disease: 'Disease Dictionaries'
+      },
+      types: {
+        standard: 'Standard',
+        business: 'Business',
+        disease: 'Disease',
+        custom: 'Custom'
+      },
+      status: {
+        draft: 'Draft',
+        published: 'Published',
+        deprecated: 'Deprecated'
+      },
+      fields: {
+        name: 'Dictionary Name',
+        code: 'Code',
+        type: 'Type',
+        entryCount: 'Entries',
+        version: 'Version',
+        status: 'Status',
+        system: 'System'
+      },
+      actions: {
+        add: 'New Dictionary',
+        manage: 'Manage',
+        publish: 'Publish',
+        copy: 'Copy',
+        delete: 'Delete',
+        import: 'Import',
+        export: 'Export'
+      },
+      validation: {
+        codeRequired: 'Please enter dictionary code',
+        codeFormat: 'Dictionary code can only contain letters, numbers and and underscores',
+        nameRequired: 'Please enter dictionary name',
+        typeRequired: 'Please select dictionary type'
+      },
+      messages: {
+        publishConfirm: 'Are you sure you publish dictionary "{name}"? A new version will be created.',
+        publishSuccess: 'Dictionary published successfully',
+        deleteConfirm: 'Are you sure you delete dictionary "{name}"? This action cannot be undone.',
+        deleteSuccess: 'Dictionary deleted successfully',
+        duplicateSuccess: 'Dictionary duplicated successfully'
+      },
+      dialog: {
+        addTitle: 'New Dictionary',
+        editTitle: 'Edit Dictionary',
+        code: 'Dictionary Code',
+        codePlaceholder: 'Enter dictionary code, e.g., icd10',
+        name: 'Dictionary Name',
+        namePlaceholder: 'Enter dictionary name',
+        type: 'Dictionary Type',
+        selectType: 'Select dictionary type',
+        parentCode: 'Parent Dictionary',
+        selectParent: 'Select parent dictionary (optional)',
+        description: 'Description',
+        descriptionPlaceholder: 'Enter dictionary description'
+      }
     }
   }
 }

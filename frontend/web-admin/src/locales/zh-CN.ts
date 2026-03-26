@@ -1706,6 +1706,73 @@ export default {
       tableModel: '表模型',
       aiModel: 'AI模型',
       settings: '全局设置'
+    },
+    dictionary: {
+      title: '数据字典管理',
+      subtitle: '管理系统数据字典和支持分类筛选、搜索和版本控制',
+      searchPlaceholder: '搜索字典名称或代码',
+      stats: {
+        total: '字典总数',
+        standard: '标准字典',
+        business: '业务字典',
+        disease: '专病字典'
+      },
+      types: {
+        standard: '标准字典',
+        business: '业务字典',
+        disease: '专病字典',
+        custom: '自定义'
+      },
+      status: {
+        draft: '草稿',
+        published: '已发布',
+        deprecated: '已归档'
+      },
+      fields: {
+        name: '字典名称',
+        code: '字典代码',
+        type: '类型',
+        entryCount: '数据量',
+        version: '版本',
+        status: '状态',
+        system: '系统'
+      },
+      actions: {
+        add: '新建字典',
+        manage: '管理',
+        publish: '发布',
+        copy: '复制',
+        delete: '删除',
+        import: '导入',
+        export: '导出'
+      },
+      validation: {
+        codeRequired: '请输入字典代码',
+        codeFormat: '字典代码只能包含字母、数字和下划线',
+        nameRequired: '请输入字典名称',
+        typeRequired: '请选择字典类型'
+      },
+      messages: {
+        publishConfirm: '确定要发布字典"{name}"吗？发布后将创建新版本。',
+        publishSuccess: '字典发布成功',
+        deleteConfirm: '确定要删除字典"{name}"吗？此操作不可撤销。',
+        deleteSuccess: '字典删除成功',
+        duplicateSuccess: '字典复制成功'
+      },
+      dialog: {
+        addTitle: '新建字典',
+        editTitle: '编辑字典',
+        code: '字典代码',
+        codePlaceholder: '请输入字典代码，如： icd10',
+        name: '字典名称',
+        namePlaceholder: '请输入字典名称',
+        type: '字典类型',
+        selectType: '请选择字典类型',
+        parentCode: '父字典',
+        selectParent: '请选择父字典(可选)',
+        description: '描述',
+        descriptionPlaceholder: '请输入字典描述'
+      }
     }
   }
 }
