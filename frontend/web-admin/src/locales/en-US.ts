@@ -1594,6 +1594,29 @@ export default {
   },
   chronicDisease: {
     title: 'Chronic Disease Management',
+    // Config Center
+    configCenter: {
+      title: 'Config Center',
+      dashboard: 'Dashboard',
+      dictionary: 'Data Dictionary',
+      guideline: 'Guideline Files',
+      chronicDisease: 'Chronic Disease Config',
+      cdrModel: 'CDR Model',
+      tableModel: 'Table Model',
+      aiModel: 'AI Model',
+      settings: 'Global Settings',
+      groups: {
+        basic: 'Basic Config',
+        business: 'Business Config',
+        system: 'System'
+      },
+      stats: {
+        totalConfigs: 'Total Configs',
+        activeConfigs: 'Active Configs',
+        pendingChanges: 'Pending Changes',
+        lastUpdated: 'Last Updated'
+      }
+    },
     subtitle: 'Specialized management and monitoring of chronic diseases',
     stroke: 'Stroke',
     strokeDesc: 'Prevention, diagnosis and management of cerebrovascular disease',

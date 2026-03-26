@@ -1581,6 +1581,29 @@ export default {
   },
   chronicDisease: {
     title: '专病管理',
+    // Config Center
+    configCenter: {
+      title: '配置中心',
+      dashboard: '概览',
+      dictionary: '数据字典',
+      guideline: '指南文件',
+      chronicDisease: '专病配置',
+      cdrModel: 'CDR模型',
+      tableModel: '表模型',
+      aiModel: 'AI模型',
+      settings: '全局设置',
+      groups: {
+        basic: '基础配置',
+        business: '业务配置',
+        system: '系统'
+      },
+      stats: {
+        totalConfigs: '配置总数',
+        activeConfigs: '启用配置',
+        pendingChanges: '待生效变更',
+        lastUpdated: '最后更新'
+      }
+    },
     subtitle: '专病专项管理和健康监测',
     stroke: '脑卒中',
     strokeDesc: '脑血管疾病的预防、诊断和管理',

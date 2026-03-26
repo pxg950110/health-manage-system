@@ -371,6 +371,7 @@
             <el-checkbox label="withAllergies">包含过敏史</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
+      </el-form>
 
       <template #footer>
         <el-button @click="showTestDataDialog = false">取消</el-button>
