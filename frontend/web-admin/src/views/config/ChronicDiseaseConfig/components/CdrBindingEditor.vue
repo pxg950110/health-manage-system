@@ -73,6 +73,18 @@
               <!-- 诊断绑定配置 -->
               <template v-if="binding.source === 'diagnosis'">
                 <el-divider content-position="left">ICD代码范围</el-divider>
+                <el-alert
+                  type="info"
+                  :closable="false"
+                  style="margin-bottom: 12px;"
+                >
+                  <template #title>
+                    <span style="font-size: 12px;">
+                      ICD代码从数据字典 <el-tag size="small" type="primary">icd10</el-tag> 获取，
+                      前缀示例：J44 (COPD)、E11 (2型糖尿病)、I63 (脑梗死)
+                    </span>
+                  </template>
+                </el-alert>
                 <div class="icd-ranges">
                   <div
                     v-for="(range, rangeIndex) in binding.icdRanges"
@@ -84,6 +96,7 @@
                         <el-input
                           v-model="range.prefix"
                           placeholder="ICD前缀，如 J44"
+                          @input="range.prefix = range.prefix?.toUpperCase()"
                         >
                           <template #prepend>前缀</template>
                         </el-input>
@@ -96,12 +109,13 @@
                           allow-create
                           placeholder="选择或输入具体代码"
                           style="width: 100%"
+                          :loading="icdLoading"
                         >
                           <el-option
-                            v-for="code in getIcdSuggestions(range.prefix)"
-                            :key="code"
-                            :label="code"
-                            :value="code"
+                            v-for="item in getIcdSuggestions(range.prefix)"
+                            :key="item.value"
+                            :label="item.label"
+                            :value="item.value"
                           />
                         </el-select>
                       </el-col>
@@ -202,9 +216,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, onMounted } from 'vue'
 import { Plus, Delete, QuestionFilled } from '@element-plus/icons-vue'
 import type { CdrDataBinding } from '@/api/chronic-disease/types'
+import { entryApi, type DictionaryEntry } from '@/api/config-center/dictionary'
 
 const props = defineProps<{
   modelValue: CdrDataBinding[]
@@ -218,6 +233,11 @@ const emit = defineEmits<{
 const bindings = ref<CdrDataBinding[]>(props.modelValue || [])
 const activeCollapse = ref<number[]>([])
 
+// ICD 字典条目缓存
+const icdEntries = ref<DictionaryEntry[]>([])
+const icdLoading = ref(false)
+const icdEntriesByPrefix = ref<Map<string, DictionaryEntry[]>>(new Map())
+
 // 监听外部变化
 watch(() => props.modelValue, (val) => {
   bindings.value = val || []
@@ -227,6 +247,52 @@ watch(() => props.modelValue, (val) => {
 watch(bindings, (val) => {
   emit('update:modelValue', val)
 }, { deep: true })
+
+// 加载 ICD-10 字典条目
+const loadIcdEntries = async () => {
+  if (icdEntries.value.length > 0) return // 已加载
+
+  icdLoading.value = true
+  try {
+    // 尝试从字典 API 获取 ICD-10 条目
+    const entries = await entryApi.getAll('icd10')
+    icdEntries.value = entries
+
+    // 构建前缀索引
+    entries.forEach(entry => {
+      const code = entry.code
+      if (code) {
+        // 提取前缀（如 J44, E11, I10 等）
+        const prefixMatch = code.match(/^([A-Z]\d{1,2})/)
+        if (prefixMatch) {
+          const prefix = prefixMatch[1]
+          if (!icdEntriesByPrefix.value.has(prefix)) {
+            icdEntriesByPrefix.value.set(prefix, [])
+          }
+          icdEntriesByPrefix.value.get(prefix)!.push(entry)
+        }
+      }
+    })
+  } catch (error) {
+    console.warn('Failed to load ICD-10 dictionary, using fallback:', error)
+    // 使用备用数据
+    icdEntriesByPrefix.value = new Map([
+      ['J44', [{ code: 'J44.0', name: 'J44.0 - 慢性阻塞性肺病伴急性下呼吸道感染' }, { code: 'J44.1', name: 'J44.1 - 慢性阻塞性肺病伴急性加重' }, { code: 'J44.8', name: 'J44.8 - 其他特指的慢性阻塞性肺病' }, { code: 'J44.9', name: 'J44.9 - 慢性阻塞性肺病，未特指' }] as DictionaryEntry[]],
+      ['E11', [{ code: 'E11.0', name: 'E11.0 - 2型糖尿病伴昏迷' }, { code: 'E11.1', name: 'E11.1 - 2型糖尿病伴酮症酸中毒' }, { code: 'E11.9', name: 'E11.9 - 2型糖尿病，未特指' }] as DictionaryEntry[]],
+      ['E10', [{ code: 'E10.0', name: 'E10.0 - 1型糖尿病伴昏迷' }, { code: 'E10.1', name: 'E10.1 - 1型糖尿病伴酮症酸中毒' }, { code: 'E10.9', name: 'E10.9 - 1型糖尿病，未特指' }] as DictionaryEntry[]],
+      ['I10', [{ code: 'I10', name: 'I10 - 原发性高血压' }, { code: 'I10.1', name: 'I10.1 - 良性高血压' }] as DictionaryEntry[]],
+      ['I11', [{ code: 'I11.0', name: 'I11.0 - 高血压性心脏病伴心力衰竭' }, { code: 'I11.9', name: 'I11.9 - 高血压性心脏病，未特指' }] as DictionaryEntry[]],
+      ['I63', [{ code: 'I63.0', name: 'I63.0 - 脑血栓形成' }, { code: 'I63.1', name: 'I63.1 - 脑栓塞' }, { code: 'I63.9', name: 'I63.9 - 脑梗死，未特指' }] as DictionaryEntry[]],
+    ])
+  } finally {
+    icdLoading.value = false
+  }
+}
+
+// 组件挂载时加载字典
+onMounted(() => {
+  loadIcdEntries()
+})
 
 // 获取来源标签类型
 const getSourceTagType = (source: string) => {
@@ -268,19 +334,16 @@ const getBindingSummary = (binding: CdrDataBinding) => {
   return '未配置'
 }
 
-// 获取ICD代码建议
+// 获取ICD代码建议（从字典获取）
 const getIcdSuggestions = (prefix: string) => {
-  const suggestions: Record<string, string[]> = {
-    'J44': ['J44.0', 'J44.1', 'J44.8', 'J44.9'],
-    'J40': ['J40.0', 'J40.1', 'J40.2', 'J40.3', 'J40.4', 'J40.9'],
-    'E11': ['E11.0', 'E11.1', 'E11.2', 'E11.3', 'E11.4', 'E11.5', 'E11.6', 'E11.7', 'E11.8', 'E11.9'],
-    'E10': ['E10.0', 'E10.1', 'E10.2', 'E10.3', 'E10.4', 'E10.5', 'E10.6', 'E10.7', 'E10.8', 'E10.9'],
-    'I10': ['I10.0', 'I10.1', 'I10.9'],
-    'I11': ['I11.0', 'I11.9'],
-    'M81': ['M81.0', 'M81.1', 'M81.2', 'M81.3', 'M81.4', 'M81.5', 'M81.6', 'M81.7', 'M81.8', 'M81.9'],
-    'M80': ['M80.0', 'M80.1', 'M80.2', 'M80.3', 'M80.4', 'M80.5', 'M80.6', 'M80.7', 'M80.8', 'M80.9']
-  }
-  return suggestions[prefix?.toUpperCase()] || []
+  if (!prefix) return []
+  const upperPrefix = prefix.toUpperCase()
+  const entries = icdEntriesByPrefix.value.get(upperPrefix) || []
+  // 返回格式：code - name
+  return entries.map(e => ({
+    value: e.code,
+    label: `${e.code} - ${e.name}`
+  }))
 }
 
 // 添加绑定

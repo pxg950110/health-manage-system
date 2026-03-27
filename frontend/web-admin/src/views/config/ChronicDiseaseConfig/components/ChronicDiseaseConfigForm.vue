@@ -90,6 +90,40 @@
                 </el-form-item>
               </el-col>
             </el-row>
+
+            <el-row :gutter="20">
+              <el-col :span="24">
+                <el-form-item label="关联指南">
+                  <el-select
+                    v-model="formData.linkedGuidelineIds"
+                    multiple
+                    filterable
+                    placeholder="选择关联的临床指南"
+                    style="width: 100%"
+                  >
+                    <el-option
+                      v-for="guideline in availableGuidelines"
+                      :key="guideline.id"
+                      :label="guideline.title"
+                      :value="guideline.id"
+                    >
+                      <div style="display: flex; flex-direction: column;">
+                        <span>{{ guideline.title }}</span>
+                        <span style="font-size: 12px; color: #909399;">{{ guideline.category || '未分类' }}</span>
+                      </div>
+                    </el-option>
+                  </el-select>
+                  <el-alert
+                    v-if="formData.linkedGuidelineIds?.length"
+                    type="success"
+                    :closable="false"
+                    style="margin-top: 8px;"
+                  >
+                    已选择 {{ formData.linkedGuidelineIds.length }} 个关联指南
+                  </el-alert>
+                </el-form-item>
+              </el-col>
+            </el-row>
           </el-card>
         </div>
 
@@ -222,6 +256,28 @@ const statusText: Record<string, string> = {
   DRAFT: '草稿',
   PUBLISHED: '已发布',
   ARCHIVED: '已归档'
+}
+
+// 可用指南列表
+const availableGuidelines = ref<Array<{ id: number; title: string; category?: string }>>([])
+
+// 加载可用指南
+const loadGuidelines = async () => {
+  try {
+    // TODO: 调用指南 API 获取列表
+    // const response = await guidelineApi.getList({ status: 'PUBLISHED', pageSize: 100 })
+    // availableGuidelines.value = response.data.data
+
+    // 临时 mock 数据
+    availableGuidelines.value = [
+      { id: 1, title: 'COPD诊疗指南 (2024版)', category: '呼吸系统' },
+      { id: 2, title: '2型糖尿病临床路径', category: '内分泌代谢' },
+      { id: 3, title: '高血压管理指南', category: '心血管' },
+      { id: 4, title: '脑卒中防治指南', category: '脑血管' }
+    ]
+  } catch (error) {
+    console.warn('加载指南列表失败:', error)
+  }
 }
 
 // 可用图标
@@ -409,6 +465,7 @@ const handleCancel = () => {
 
 onMounted(() => {
   loadConfig()
+  loadGuidelines()
 })
 </script>
 

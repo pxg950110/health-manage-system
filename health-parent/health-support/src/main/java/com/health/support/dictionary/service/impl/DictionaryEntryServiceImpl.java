@@ -1,20 +1,18 @@
 package com.health.support.dictionary.service.impl;
 
-import com.health.support.dictionary.common.PageResult;
-import com.health.support.dictionary.dto.*;
+import com.health.common.exception.BusinessException;
+import com.health.support.dictionary.dto.DictionaryEntryDTO;
+import com.health.support.dictionary.dto.DictionaryQueryRequest;
 import com.health.support.dictionary.entity.Dictionary;
 import com.health.support.dictionary.entity.DictionaryEntry;
-import com.health.support.dictionary.exception.DictionaryEntryNotFoundException;
-import com.health.support.dictionary.exception.DictionaryNotFoundException;
-import com.health.support.dictionary.exception.DuplicateEntryCodeException;
 import com.health.support.dictionary.repository.DictionaryEntryRepository;
 import com.health.support.dictionary.repository.DictionaryRepository;
 import com.health.support.dictionary.service.DictionaryEntryService;
-import com.health.support.dictionary.service.DictionaryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,268 +23,399 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * 字典条目服务实现
+ * 数据字典条目服务实现类
+ * <p>
+ * 提供数据字典条目的完整业务逻辑实现，包括条目的 CRUD 操作、树形结构管理和批量操作。
+ * </p>
+ *
+ * @author health-system
+ * @since 1.0.0
  */
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class DictionaryEntryServiceImpl implements DictionaryEntryService {
 
-    private final DictionaryEntryRepository entryRepository;
     private final DictionaryRepository dictionaryRepository;
-    private final DictionaryService dictionaryService;
+    private final DictionaryEntryRepository entryRepository;
+
+    // ==================== CRUD 操作 ====================
 
     @Override
     @Transactional
-    public DictionaryEntryDTO create(CreateDictionaryEntryRequest request) {
-        log.info("创建字典条目: dictionaryCode={}, code={}", request.getDictionaryCode(), request.getCode());
+    public DictionaryEntryDTO create(String dictionaryCode, DictionaryEntryDTO dto) {
+        log.info("Creating entry for dictionary: {} with code: {}", dictionaryCode, dto.getCode());
 
-        // 验证字典是否存在
-        Dictionary dictionary = dictionaryRepository.findByCode(request.getDictionaryCode())
-                .orElseThrow(() -> new DictionaryNotFoundException(request.getDictionaryCode()));
+        // 检查字典是否存在
+        Dictionary dictionary = dictionaryRepository.findByCode(dictionaryCode)
+                .orElseThrow(() -> new BusinessException("Dictionary not found: " + dictionaryCode));
 
-        String version = dictionary.getCurrentVersion();
-        if (version == null) {
-            version = "1.0.0";
+        // 检查条目编码是否已存在
+        if (entryRepository.findByDictionaryCodeAndCode(dictionaryCode, dto.getCode()).isPresent()) {
+            throw new BusinessException("Entry code already exists in this dictionary: " + dto.getCode());
         }
 
-        // 检查条目代码是否已存在
-        if (entryRepository.existsByDictionaryCodeAndCodeAndVersion(
-                request.getDictionaryCode(), request.getCode(), version)) {
-            throw new DuplicateEntryCodeException(request.getDictionaryCode(), request.getCode());
+        // 验证父级条目
+        if (dto.getParentCode() != null && !dto.getParentCode().isEmpty()) {
+            entryRepository.findByDictionaryCodeAndCode(dictionaryCode, dto.getParentCode())
+                    .orElseThrow(() -> new BusinessException("Parent entry not found: " + dto.getParentCode()));
         }
 
-        DictionaryEntry entry = new DictionaryEntry();
-        entry.setDictionaryCode(request.getDictionaryCode());
-        entry.setCode(request.getCode());
-        entry.setName(request.getName());
-        entry.setParentCode(request.getParentCode());
-        entry.setSortOrder(request.getSortOrder() != null ? request.getSortOrder() : 0);
-        entry.setIsEnabled(request.getIsEnabled() != null ? request.getIsEnabled() : true);
-        entry.setIsStandard(request.getIsStandard() != null ? request.getIsStandard() : false);
-        entry.setAttributes(request.getAttributes());
-        entry.setVersion(version);
-        entry.setTenantId(request.getTenantId());
+        DictionaryEntry entity = new DictionaryEntry();
+        entity.setDictionaryCode(dictionaryCode);
+        entity.setCode(dto.getCode());
+        entity.setName(dto.getName());
+        entity.setValue(dto.getValue());
+        entity.setShortName(dto.getShortName());
+        entity.setDescription(dto.getDescription());
+        entity.setParentCode(dto.getParentCode());
+        entity.setLevel(calculateLevel(dto.getParentCode(), dictionaryCode));
+        entity.setSortOrder(dto.getSortOrder() != null ? dto.getSortOrder() : 0);
+        entity.setIsEnabled(dto.getIsEnabled() != null ? dto.getIsEnabled() : true);
+        entity.setIsDefault(dto.getIsDefault() != null ? dto.getIsDefault() : false);
+        entity.setAttributes(dto.getAttributes());
+        entity.setVersion(dictionary.getCurrentVersion());
+        entity.setIsStandard(dto.getIsStandard() != null ? dto.getIsStandard() : false);
 
-        entry = entryRepository.save(entry);
+        DictionaryEntry saved = entryRepository.save(entity);
+        log.info("Entry created successfully with id: {}", saved.getId());
 
-        log.info("字典条目创建成功: id={}", entry.getId());
-        return DictionaryEntryDTO.fromEntity(entry);
-    }
-
-    @Override
-    @Transactional
-    public DictionaryEntryDTO update(Long id, UpdateDictionaryEntryRequest request) {
-        log.info("更新字典条目: id={}", id);
-
-        DictionaryEntry entry = entryRepository.findById(id)
-                .orElseThrow(() -> new DictionaryEntryNotFoundException(id));
-
-        // 检查是否为标准条目
-        if (Boolean.TRUE.equals(entry.getIsStandard())) {
-            log.warn("标准条目不允许修改: id={}", id);
-            throw new IllegalStateException("标准条目不允许修改");
-        }
-
-        entry.setName(request.getName());
-        if (request.getParentCode() != null) {
-            entry.setParentCode(request.getParentCode());
-        }
-        if (request.getSortOrder() != null) {
-            entry.setSortOrder(request.getSortOrder());
-        }
-        if (request.getIsEnabled() != null) {
-            entry.setIsEnabled(request.getIsEnabled());
-        }
-        if (request.getAttributes() != null) {
-            entry.setAttributes(request.getAttributes());
-        }
-
-        entry = entryRepository.save(entry);
-
-        log.info("字典条目更新成功: id={}", id);
-        return DictionaryEntryDTO.fromEntity(entry);
-    }
-
-    @Override
-    public DictionaryEntryDTO getById(Long id) {
-        DictionaryEntry entry = entryRepository.findById(id)
-                .orElseThrow(() -> new DictionaryEntryNotFoundException(id));
-        return DictionaryEntryDTO.fromEntity(entry);
+        return DictionaryEntryDTO.fromEntity(saved);
     }
 
     @Override
     @Transactional
-    public void delete(Long id) {
-        log.info("删除字典条目: id={}", id);
+    public DictionaryEntryDTO update(String dictionaryCode, Long entryId, DictionaryEntryDTO dto) {
+        log.info("Updating entry {} for dictionary: {}", entryId, dictionaryCode);
 
-        DictionaryEntry entry = entryRepository.findById(id)
-                .orElseThrow(() -> new DictionaryEntryNotFoundException(id));
-
-        // 检查是否有子条目
-        if (entryRepository.hasChildren(entry.getDictionaryCode(), entry.getCode(), entry.getVersion())) {
-            log.warn("存在子条目，无法删除: id={}", id);
-            throw new IllegalStateException("存在子条目，无法删除");
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
         }
 
-        // 检查是否为标准条目
-        if (Boolean.TRUE.equals(entry.getIsStandard())) {
-            log.warn("标准条目不允许删除: id={}", id);
-            throw new IllegalStateException("标准条目不允许删除");
+        // 查找条目
+        DictionaryEntry entity = entryRepository.findById(entryId)
+                .orElseThrow(() -> new BusinessException("Entry not found: " + entryId));
+
+        // 验证条目属于该字典
+        if (!dictionaryCode.equals(entity.getDictionaryCode())) {
+            throw new BusinessException("Entry does not belong to dictionary: " + dictionaryCode);
         }
 
-        entryRepository.delete(entry);
+        // 更新字段
+        if (dto.getName() != null) {
+            entity.setName(dto.getName());
+        }
+        if (dto.getValue() != null) {
+            entity.setValue(dto.getValue());
+        }
+        if (dto.getShortName() != null) {
+            entity.setShortName(dto.getShortName());
+        }
+        if (dto.getDescription() != null) {
+            entity.setDescription(dto.getDescription());
+        }
+        if (dto.getSortOrder() != null) {
+            entity.setSortOrder(dto.getSortOrder());
+        }
+        if (dto.getIsEnabled() != null) {
+            entity.setIsEnabled(dto.getIsEnabled());
+        }
+        if (dto.getIsDefault() != null) {
+            entity.setIsDefault(dto.getIsDefault());
+        }
+        if (dto.getAttributes() != null) {
+            entity.setAttributes(dto.getAttributes());
+        }
 
-        log.info("字典条目删除成功: id={}", id);
+        DictionaryEntry updated = entryRepository.save(entity);
+        log.info("Entry updated successfully: {}", entryId);
+
+        return DictionaryEntryDTO.fromEntity(updated);
     }
 
     @Override
     @Transactional
-    public void batchDelete(List<Long> ids) {
-        log.info("批量删除字典条目: ids={}", ids);
+    public void delete(String dictionaryCode, Long entryId) {
+        log.info("Deleting entry {} from dictionary: {}", entryId, dictionaryCode);
 
-        for (Long id : ids) {
-            try {
-                delete(id);
-            } catch (Exception e) {
-                log.warn("删除条目失败: id={}, error={}", id, e.getMessage());
-            }
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
         }
+
+        // 查找条目
+        DictionaryEntry entity = entryRepository.findById(entryId)
+                .orElseThrow(() -> new BusinessException("Entry not found: " + entryId));
+
+        // 验证条目属于该字典
+        if (!dictionaryCode.equals(entity.getDictionaryCode())) {
+            throw new BusinessException("Entry does not belong to dictionary: " + dictionaryCode);
+        }
+
+        // 递归删除所有子条目
+        deleteChildrenRecursive(entity.getCode());
+
+        // 删除条目
+        entryRepository.delete(entity);
+        log.info("Entry deleted successfully: {}", entryId);
     }
 
     @Override
-    public List<DictionaryEntryDTO> listByDictionaryCode(String dictionaryCode) {
-        Dictionary dictionary = dictionaryService.getEntityByCode(dictionaryCode);
-        String version = dictionary.getCurrentVersion() != null ? dictionary.getCurrentVersion() : "1.0.0";
+    public DictionaryEntryDTO getByCode(String dictionaryCode, String entryCode) {
+        log.debug("Getting entry {} from dictionary: {}", entryCode, dictionaryCode);
 
-        return entryRepository.findByDictionaryCodeAndVersionOrderBySortOrder(dictionaryCode, version).stream()
+        DictionaryEntry entity = entryRepository.findByDictionaryCodeAndCode(dictionaryCode, entryCode)
+                .orElseThrow(() -> new BusinessException(
+                        "Entry not found: " + entryCode + " in dictionary: " + dictionaryCode));
+
+        return DictionaryEntryDTO.fromEntity(entity);
+    }
+
+    // ==================== 列表查询 ====================
+
+    @Override
+    public List<DictionaryEntryDTO> listByDictionary(String dictionaryCode, String version) {
+        log.debug("Listing entries for dictionary: {} with version: {}", dictionaryCode, version);
+
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
+        }
+
+        List<DictionaryEntry> entries;
+        if (version != null && !version.isEmpty()) {
+            entries = entryRepository.findByDictionaryCodeAndVersion(dictionaryCode, version);
+        } else {
+            entries = entryRepository.findByDictionaryCode(dictionaryCode);
+        }
+
+        return entries.stream()
                 .map(DictionaryEntryDTO::fromEntity)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public PageResult<DictionaryEntryDTO> query(String dictionaryCode, String code, String name,
-                                                  String parentCode, Boolean isEnabled, int page, int size) {
-        Dictionary dictionary = dictionaryService.getEntityByCode(dictionaryCode);
-        String version = dictionary.getCurrentVersion() != null ? dictionary.getCurrentVersion() : "1.0.0";
+    public Page<DictionaryEntryDTO> listPaged(String dictionaryCode, DictionaryQueryRequest request) {
+        log.debug("Listing paged entries for dictionary: {}", dictionaryCode);
 
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("sortOrder").ascending());
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
+        }
 
-        Page<DictionaryEntry> pageResult = entryRepository.searchEntries(
-                dictionaryCode, version, code, name, parentCode, isEnabled, pageRequest
+        Pageable pageable = createPageable(request);
+
+        String keyword = request.getKeyword() != null && !request.getKeyword().isEmpty()
+                ? request.getKeyword()
+                : null;
+
+        Page<DictionaryEntry> page = entryRepository.findByConditions(
+                dictionaryCode,
+                keyword,
+                request.getIsEnabled(),
+                keyword,
+                pageable
         );
 
-        List<DictionaryEntryDTO> content = pageResult.getContent().stream()
-                .map(DictionaryEntryDTO::fromEntity)
-                .collect(Collectors.toList());
+        return page.map(DictionaryEntryDTO::fromEntity);
+    }
 
-        return new PageResult<>(content, pageResult.getTotalElements(), pageResult.getNumber(), pageResult.getSize());
+    // ==================== 树形结构 ====================
+
+    @Override
+    public List<DictionaryEntryDTO> getTree(String dictionaryCode, String version) {
+        log.debug("Getting entry tree for dictionary: {} with version: {}", dictionaryCode, version);
+
+        // 获取所有条目
+        List<DictionaryEntryDTO> allEntries = listByDictionary(dictionaryCode, version);
+
+        // 构建树形结构
+        return buildTree(allEntries, null);
     }
 
     @Override
-    public List<DictionaryEntryDTO> getTree(String dictionaryCode) {
-        List<DictionaryEntryDTO> allEntries = listByDictionaryCode(dictionaryCode);
+    public List<DictionaryEntryDTO> getChildren(String dictionaryCode, String parentCode, String version) {
+        log.debug("Getting children for parent: {} in dictionary: {}", parentCode, dictionaryCode);
 
-        // 构建树形结构
-        Map<String, List<DictionaryEntryDTO>> childrenMap = allEntries.stream()
-                .filter(e -> e.getParentCode() != null && !e.getParentCode().isEmpty())
-                .collect(Collectors.groupingBy(DictionaryEntryDTO::getParentCode));
-
-        // 找出根节点
-        List<DictionaryEntryDTO> rootEntries = allEntries.stream()
-                .filter(e -> e.getParentCode() == null || e.getParentCode().isEmpty())
-                .collect(Collectors.toList());
-
-        // 递归设置子节点
-        for (DictionaryEntryDTO root : rootEntries) {
-            setChildren(root, childrenMap);
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
         }
 
-        return rootEntries;
+        List<DictionaryEntry> entries;
+        if (version != null && !version.isEmpty()) {
+            entries = entryRepository.findByDictionaryCodeAndVersion(dictionaryCode, version);
+        } else {
+            entries = entryRepository.findByDictionaryCode(dictionaryCode);
+        }
+
+        // 过滤出指定父级的子条目
+        String effectiveParentCode = parentCode != null ? parentCode : "";
+        return entries.stream()
+                .filter(e -> effectiveParentCode.equals(e.getParentCode() != null ? e.getParentCode() : ""))
+                .sorted((e1, e2) -> {
+                    int sortCompare = Integer.compare(
+                            e1.getSortOrder() != null ? e1.getSortOrder() : 0,
+                            e2.getSortOrder() != null ? e2.getSortOrder() : 0);
+                    if (sortCompare != 0) return sortCompare;
+                    return e1.getName().compareTo(e2.getName());
+                })
+                .map(DictionaryEntryDTO::fromEntity)
+                .collect(Collectors.toList());
+    }
+
+    // ==================== 批量操作 ====================
+
+    @Override
+    @Transactional
+    public void batchCreate(String dictionaryCode, List<DictionaryEntryDTO> entries) {
+        log.info("Batch creating {} entries for dictionary: {}", entries.size(), dictionaryCode);
+
+        for (DictionaryEntryDTO dto : entries) {
+            create(dictionaryCode, dto);
+        }
+
+        log.info("Batch creation completed for dictionary: {}", dictionaryCode);
+    }
+
+    @Override
+    @Transactional
+    public void batchUpdate(String dictionaryCode, List<DictionaryEntryDTO> entries) {
+        log.info("Batch updating {} entries for dictionary: {}", entries.size(), dictionaryCode);
+
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
+        }
+
+        for (DictionaryEntryDTO dto : entries) {
+            if (dto.getId() != null) {
+                update(dictionaryCode, dto.getId(), dto);
+            }
+        }
+
+        log.info("Batch update completed for dictionary: {}", dictionaryCode);
+    }
+
+    @Override
+    @Transactional
+    public void batchDelete(String dictionaryCode, List<Long> entryIds) {
+        log.info("Batch deleting {} entries from dictionary: {}", entryIds.size(), dictionaryCode);
+
+        for (Long entryId : entryIds) {
+            delete(dictionaryCode, entryId);
+        }
+
+        log.info("Batch deletion completed for dictionary: {}", dictionaryCode);
+    }
+
+    @Override
+    @Transactional
+    public void batchEnable(String dictionaryCode, List<Long> entryIds, boolean enabled) {
+        log.info("Batch {} {} entries for dictionary: {}", enabled ? "enabling" : "disabling", entryIds.size(), dictionaryCode);
+
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
+        }
+
+        List<DictionaryEntry> entries = entryRepository.findAllById(entryIds);
+        if (entries.size() != entryIds.size()) {
+            // 找出缺失的条目 ID
+            List<Long> foundIds = entries.stream().map(DictionaryEntry::getId).collect(Collectors.toList());
+            List<Long> missingIds = entryIds.stream().filter(id -> !foundIds.contains(id)).collect(Collectors.toList());
+            throw new BusinessException("Entries not found: " + missingIds);
+        }
+
+        for (DictionaryEntry entity : entries) {
+            if (!dictionaryCode.equals(entity.getDictionaryCode())) {
+                throw new BusinessException("Entry " + entity.getId() + " does not belong to dictionary: " + dictionaryCode);
+            }
+        }
+
+        entries.forEach(e -> e.setIsEnabled(enabled));
+        entryRepository.saveAll(entries);
+
+        log.info("Batch enable/disable completed for dictionary: {}", dictionaryCode);
+    }
+
+    // ==================== 统计 ====================
+
+    @Override
+    public long countByDictionary(String dictionaryCode) {
+        log.debug("Counting entries for dictionary: {}", dictionaryCode);
+
+        // 检查字典是否存在
+        if (!dictionaryRepository.existsByCode(dictionaryCode)) {
+            throw new BusinessException("Dictionary not found: " + dictionaryCode);
+        }
+
+        return entryRepository.countByDictionaryCode(dictionaryCode);
+    }
+
+    // ==================== 辅助方法 ====================
+
+    /**
+     * 计算条目层级
+     */
+    private int calculateLevel(String parentCode, String dictionaryCode) {
+        if (parentCode == null || parentCode.isEmpty()) {
+            return 1;
+        }
+        DictionaryEntry parent = entryRepository.findByDictionaryCodeAndCode(dictionaryCode, parentCode)
+                .orElse(null);
+        if (parent == null) {
+            return 1;
+        }
+        return parent.getLevel() + 1;
     }
 
     /**
-     * 递归设置子节点
+     * 递归删除子条目
      */
-    private void setChildren(DictionaryEntryDTO parent, Map<String, List<DictionaryEntryDTO>> childrenMap) {
-        List<DictionaryEntryDTO> children = childrenMap.get(parent.getCode());
-        if (children != null && !children.isEmpty()) {
-            parent.setChildren(children);
-            parent.setHasChildren(true);
-            for (DictionaryEntryDTO child : children) {
-                setChildren(child, childrenMap);
+    private void deleteChildrenRecursive(String parentCode) {
+        List<DictionaryEntry> children = entryRepository.findByParentCode(parentCode);
+        for (DictionaryEntry child : children) {
+            deleteChildrenRecursive(child.getCode());
+            entryRepository.delete(child);
+        }
+    }
+
+    /**
+     * 构建树形结构
+     */
+    private List<DictionaryEntryDTO> buildTree(List<DictionaryEntryDTO> allEntries, String parentCode) {
+        List<DictionaryEntryDTO> result = new ArrayList<>();
+        String effectiveParentCode = parentCode != null ? parentCode : "";
+
+        for (DictionaryEntryDTO entry : allEntries) {
+            String entryParentCode = entry.getParentCode() != null ? entry.getParentCode() : "";
+            if (entryParentCode.equals(effectiveParentCode)) {
+                entry.setChildren(buildTree(allEntries, entry.getCode()));
+                result.add(entry);
             }
-        } else {
-            parent.setChildren(new ArrayList<>());
-            parent.setHasChildren(false);
-        }
-    }
-
-    @Override
-    public List<DictionaryEntryDTO> listByParentCode(String dictionaryCode, String parentCode) {
-        Dictionary dictionary = dictionaryService.getEntityByCode(dictionaryCode);
-        String version = dictionary.getCurrentVersion() != null ? dictionary.getCurrentVersion() : "1.0.0";
-
-        return entryRepository.findByDictionaryCodeAndParentCodeAndVersionOrderBySortOrder(
-                dictionaryCode, parentCode, version).stream()
-                .map(DictionaryEntryDTO::fromEntity)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    @Transactional
-    public DictionaryEntryDTO toggleEnabled(Long id, boolean enabled) {
-        log.info("切换条目启用状态: id={}, enabled={}", id, enabled);
-
-        DictionaryEntry entry = entryRepository.findById(id)
-                .orElseThrow(() -> new DictionaryEntryNotFoundException(id));
-
-        entry.setIsEnabled(enabled);
-        entry = entryRepository.save(entry);
-
-        return DictionaryEntryDTO.fromEntity(entry);
-    }
-
-    @Override
-    public boolean existsByCode(String dictionaryCode, String entryCode) {
-        Dictionary dictionary = dictionaryService.getEntityByCode(dictionaryCode);
-        String version = dictionary.getCurrentVersion() != null ? dictionary.getCurrentVersion() : "1.0.0";
-
-        return entryRepository.existsByDictionaryCodeAndCodeAndVersion(dictionaryCode, entryCode, version);
-    }
-
-    @Override
-    @Transactional
-    public void copyToVersion(String dictionaryCode, String fromVersion, String toVersion) {
-        log.info("复制条目到新版本: dictionaryCode={}, from={}, to={}", dictionaryCode, fromVersion, toVersion);
-
-        List<DictionaryEntry> sourceEntries = entryRepository.findByDictionaryCodeAndVersionOrderBySortOrder(
-                dictionaryCode, fromVersion);
-
-        for (DictionaryEntry source : sourceEntries) {
-            DictionaryEntry newEntry = new DictionaryEntry();
-            newEntry.setDictionaryCode(source.getDictionaryCode());
-            newEntry.setCode(source.getCode());
-            newEntry.setName(source.getName());
-            newEntry.setParentCode(source.getParentCode());
-            newEntry.setSortOrder(source.getSortOrder());
-            newEntry.setIsEnabled(source.getIsEnabled());
-            newEntry.setIsStandard(source.getIsStandard());
-            newEntry.setAttributes(source.getAttributes());
-            newEntry.setVersion(toVersion);
-            newEntry.setTenantId(source.getTenantId());
-
-            entryRepository.save(newEntry);
         }
 
-        log.info("条目复制完成: count={}", sourceEntries.size());
+        // 按排序号排序
+        result.sort((e1, e2) -> {
+            int sortCompare = Integer.compare(
+                    e1.getSortOrder() != null ? e1.getSortOrder() : 0,
+                    e2.getSortOrder() != null ? e2.getSortOrder() : 0);
+            if (sortCompare != 0) return sortCompare;
+            return e1.getName().compareTo(e2.getName());
+        });
+
+        return result;
     }
 
-    @Override
-    public long countByDictionaryCode(String dictionaryCode) {
-        Dictionary dictionary = dictionaryService.getEntityByCode(dictionaryCode);
-        String version = dictionary.getCurrentVersion() != null ? dictionary.getCurrentVersion() : "1.0.0";
-
-        return entryRepository.countByDictionaryCodeAndVersion(dictionaryCode, version);
+    /**
+     * 创建分页对象
+     */
+    private Pageable createPageable(DictionaryQueryRequest request) {
+        String sortField = request.getSortField() != null ? request.getSortField() : "sortOrder";
+        String sortOrder = request.getSortOrder() != null ? request.getSortOrder() : "ASC";
+        Sort sort = Sort.by("DESC".equalsIgnoreCase(sortOrder) ? Sort.Direction.DESC : Sort.Direction.ASC, sortField);
+        return PageRequest.of(request.getPageNum() - 1, request.getPageSize(), sort);
     }
 }

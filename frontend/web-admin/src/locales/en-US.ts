@@ -1594,6 +1594,29 @@ export default {
   },
   chronicDisease: {
     title: 'Chronic Disease Management',
+    // Config Center
+    configCenter: {
+      title: 'Config Center',
+      dashboard: 'Dashboard',
+      dictionary: 'Data Dictionary',
+      guideline: 'Guideline Files',
+      chronicDisease: 'Chronic Disease Config',
+      cdrModel: 'CDR Model',
+      tableModel: 'Table Model',
+      aiModel: 'AI Model',
+      settings: 'Global Settings',
+      groups: {
+        basic: 'Basic Config',
+        business: 'Business Config',
+        system: 'System'
+      },
+      stats: {
+        totalConfigs: 'Total Configs',
+        activeConfigs: 'Active Configs',
+        pendingChanges: 'Pending Changes',
+        lastUpdated: 'Last Updated'
+      }
+    },
     subtitle: 'Specialized management and monitoring of chronic diseases',
     stroke: 'Stroke',
     strokeDesc: 'Prevention, diagnosis and management of cerebrovascular disease',
@@ -1663,67 +1686,167 @@ export default {
     egfrTrend: 'eGFR Trend Chart',
     dialysisPlan: 'Dialysis Plan Manager'
   },
-  // Config Center
   configCenter: {
     title: 'Config Center',
-    dashboard: 'Dashboard',
-    dictionary: 'Data Dictionary',
-    dictionaryList: 'Dictionary List',
-    dictionaryDetail: 'Dictionary Detail',
-    guideline: 'Guidelines',
-    guidelineList: 'Guideline List',
-    guidelineDetail: 'Guideline Detail',
-    guidelineEdit: 'Edit Guideline',
-    chronicDisease: 'Chronic Disease Config',
-    cdrModel: 'CDR Model Config',
-    tableModel: 'Table Model Config',
-    aiModel: 'AI Model Config',
-    settings: 'Global Settings',
-    // Dashboard
-    stats: {
-      totalDictionaries: 'Total Dictionaries',
-      totalGuidelines: 'Guidelines',
-      totalChronicDiseases: 'Chronic Disease Configs',
-      pendingReview: 'Pending Review'
+    dashboard: {
+      title: 'Config Center Overview',
+      recentChanges: 'Recent Changes',
+      quickActions: 'Quick Actions',
+      thisMonth: 'this month',
+      stats: {
+        dictionaryCount: 'Dictionaries',
+        guidelineCount: 'Guidelines',
+        chronicDiseaseCount: 'Chronic Disease Configs',
+        pendingReviewCount: 'Pending Reviews'
+      },
+      status: {
+        published: 'Published',
+        draft: 'Draft'
+      },
+      actions: {
+        newDictionary: 'New Dictionary',
+        uploadGuideline: 'Upload Guideline',
+        configChronicDisease: 'Configure Disease',
+        viewReviews: 'View Reviews'
+      }
     },
-    recentChanges: 'Recent Changes',
-    quickActions: 'Quick Actions',
-    createDictionary: 'Create Dictionary',
-    createGuideline: 'Create Guideline',
-    viewAllDictionaries: 'View All Dictionaries',
-    viewAllGuidelines: 'View All Guidelines',
-    cdrModelList: 'CDR Model List',
-    tableModelList: 'Table Model List',
-    // Detail tabs
-    entryManagement: 'Entry Management',
-    versionHistory: 'Version History',
-    importExport: 'Import/Export',
-    // Entry
-    entryCode: 'Entry Code',
-    entryName: 'Entry Name',
-    parentCode: 'Parent Code',
-    sortOrder: 'Sort Order',
-    isEnabled: 'Enabled',
-    // Version
-    versionNumber: 'Version',
-    changeLog: 'Change Log',
-    publishedAt: 'Published At',
-    publishedBy: 'Published By',
-    // Import/Export
-    importMode: 'Import Mode',
-    importModeMerge: 'Merge (keep existing, update duplicates)',
-    importModeReplace: 'Replace (delete existing, import new)',
-    importModeIncrement: 'Increment (add new only)',
-    exportFormat: 'Export Format',
-    exportScope: 'Export Scope',
-    exportFields: 'Export Fields',
-    downloadTemplate: 'Download Template',
-    // Actions
-    publishNewVersion: 'Publish New Version',
-    rollbackVersion: 'Rollback Version',
-    viewSnapshot: 'View Snapshot',
-    batchEnable: 'Batch Enable',
-    batchDisable: 'Batch Disable',
-    batchDelete: 'Batch Delete'
+    nav: {
+      dashboard: 'Overview',
+      dictionary: 'Dictionaries',
+      guideline: 'Guidelines',
+      chronicDisease: 'Chronic Disease',
+      cdrModel: 'CDR Models',
+      tableModel: 'Table Models',
+      aiModel: 'AI Models',
+      settings: 'Settings'
+    },
+    dictionary: {
+      title: 'Data Dictionary Management',
+      subtitle: 'Manage system data dictionaries with category filtering, search, and version control',
+      searchPlaceholder: 'Search dictionary name or code',
+      stats: {
+        total: 'Total Dictionaries',
+        standard: 'Standard Dictionaries',
+        business: 'Business Dictionaries',
+        disease: 'Disease Dictionaries'
+      },
+      types: {
+        standard: 'Standard',
+        business: 'Business',
+        disease: 'Disease',
+        custom: 'Custom'
+      },
+      status: {
+        draft: 'Draft',
+        published: 'Published',
+        deprecated: 'Deprecated'
+      },
+      fields: {
+        name: 'Dictionary Name',
+        code: 'Code',
+        type: 'Type',
+        entryCount: 'Entries',
+        version: 'Version',
+        status: 'Status',
+        system: 'System'
+      },
+      actions: {
+        add: 'New Dictionary',
+        manage: 'Manage',
+        publish: 'Publish',
+        copy: 'Copy',
+        delete: 'Delete',
+        import: 'Import',
+        export: 'Export'
+      },
+      validation: {
+        codeRequired: 'Please enter dictionary code',
+        codeFormat: 'Dictionary code can only contain letters, numbers and and underscores',
+        nameRequired: 'Please enter dictionary name',
+        typeRequired: 'Please select dictionary type'
+      },
+      messages: {
+        publishConfirm: 'Are you sure you publish dictionary "{name}"? A new version will be created.',
+        publishSuccess: 'Dictionary published successfully',
+        deleteConfirm: 'Are you sure you delete dictionary "{name}"? This action cannot be undone.',
+        deleteSuccess: 'Dictionary deleted successfully',
+        duplicateSuccess: 'Dictionary duplicated successfully'
+      },
+      dialog: {
+        addTitle: 'New Dictionary',
+        editTitle: 'Edit Dictionary',
+        code: 'Dictionary Code',
+        codePlaceholder: 'Enter dictionary code, e.g., icd10',
+        name: 'Dictionary Name',
+        namePlaceholder: 'Enter dictionary name',
+        type: 'Dictionary Type',
+        selectType: 'Select dictionary type',
+        parentCode: 'Parent Dictionary',
+        selectParent: 'Select parent dictionary (optional)',
+        description: 'Description',
+        descriptionPlaceholder: 'Enter dictionary description'
+      },
+      detail: {
+        title: 'Dictionary Detail',
+        entryManagement: 'Entry Management',
+        versionHistory: 'Version History',
+        usageStatistics: 'Usage Statistics',
+        importExport: 'Import/Export',
+        searchCategory: 'Search category',
+        searchEntry: 'Search entry code or name',
+        showAll: 'Show All',
+        addEntry: 'Add Entry',
+        editEntry: 'Edit Entry',
+        code: 'Code',
+        codePlaceholder: 'Enter entry code',
+        codeRequired: 'Please enter entry code',
+        codeFormat: 'Code can only contain letters, numbers, underscores, dots and hyphens',
+        name: 'Name',
+        namePlaceholder: 'Enter entry name',
+        nameRequired: 'Please enter entry name',
+        parentCode: 'Parent Code',
+        selectParent: 'Select parent entry',
+        sortOrder: 'Sort Order',
+        enabled: 'Enabled',
+        disabled: 'Disabled',
+        standard: 'Standard',
+        batchOperation: 'Batch Operation',
+        batchEnable: 'Batch Enable',
+        batchDisable: 'Batch Disable',
+        batchDelete: 'Batch Delete',
+        batchConfirm: 'Are you sure to {action} {count} entries?',
+        selectAtLeastOne: 'Please select at least one entry',
+        deleteConfirm: 'Are you sure to delete entry "{name}"?',
+        deleteSuccess: 'Entry deleted successfully',
+        current: 'Current',
+        viewSnapshot: 'View Snapshot',
+        rollback: 'Rollback',
+        rollbackConfirm: 'Confirm Version Rollback',
+        rollbackWarning: 'Are you sure to rollback to version {version}? Unpublished changes will be lost.',
+        rollbackReasonPlaceholder: 'Enter rollback reason',
+        rollbackReasonRequired: 'Please enter rollback reason',
+        confirmRollback: 'Confirm Rollback',
+        rollbackSuccess: 'Version rolled back successfully',
+        entryCount: 'Entry Count',
+        changeLog: 'Change Log',
+        noVersions: 'No version history available',
+        snapshotNotAvailable: 'Snapshot file is not available',
+        importData: 'Import Data',
+        exportData: 'Export Data',
+        uploadHint: 'Drag file here, or <em>click to upload</em>',
+        uploadTip: 'Supports .xlsx, .xls, .json file formats',
+        startImport: 'Start Import',
+        startExport: 'Start Export',
+        importSuccess: 'Successfully imported {count} entries',
+        importErrors: '{count} entries failed to import',
+        exportSuccess: 'Export completed successfully',
+        dictName: 'Dictionary Name',
+        dictDescription: 'Dictionary Description',
+        extendedAttributes: 'Extended Attributes',
+        attributeKey: 'Attribute Key',
+        attributeValue: 'Attribute Value',
+        addAttribute: 'Add Attribute'
+      }
+    }
   }
 }

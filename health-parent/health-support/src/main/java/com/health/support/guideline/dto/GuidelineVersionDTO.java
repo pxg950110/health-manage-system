@@ -1,17 +1,25 @@
 package com.health.support.guideline.dto;
 
 import com.health.support.guideline.entity.GuidelineVersion;
+import com.health.support.guideline.enums.GuidelineStatus;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 /**
- * 指南文档版本 DTO
+ * 指南版本 DTO
+ * <p>
+ * 用于指南版本信息的数据传输，包含版本的基本信息和内容快照。
+ * </p>
  *
- * @author Health Manager System
- * @since 2026-03-27
+ * @author health-system
+ * @since 1.0.0
  */
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class GuidelineVersionDTO {
 
     /**
@@ -20,7 +28,7 @@ public class GuidelineVersionDTO {
     private Long id;
 
     /**
-     * 文档ID
+     * 所属文档ID
      */
     private Long documentId;
 
@@ -30,7 +38,7 @@ public class GuidelineVersionDTO {
     private String version;
 
     /**
-     * 内容快照(Markdown格式)
+     * 内容快照
      */
     private String content;
 
@@ -40,9 +48,14 @@ public class GuidelineVersionDTO {
     private String changeLog;
 
     /**
-     * 版本状态
+     * 状态
      */
-    private String status;
+    private GuidelineStatus status;
+
+    /**
+     * 状态标签
+     */
+    private String statusLabel;
 
     /**
      * 创建人
@@ -57,8 +70,8 @@ public class GuidelineVersionDTO {
     /**
      * 从实体转换为 DTO
      *
-     * @param entity 实体对象
-     * @return DTO对象
+     * @param entity 指南版本实体
+     * @return 指南版本 DTO
      */
     public static GuidelineVersionDTO fromEntity(GuidelineVersion entity) {
         if (entity == null) {
@@ -71,6 +84,9 @@ public class GuidelineVersionDTO {
         dto.setContent(entity.getContent());
         dto.setChangeLog(entity.getChangeLog());
         dto.setStatus(entity.getStatus());
+        if (entity.getStatus() != null) {
+            dto.setStatusLabel(entity.getStatus().getLabel());
+        }
         dto.setCreatedBy(entity.getCreatedBy());
         dto.setCreatedAt(entity.getCreatedAt());
         return dto;

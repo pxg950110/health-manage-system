@@ -1,9 +1,11 @@
 package com.health.support.guideline.entity;
 
+import com.health.support.guideline.enums.GuidelineStatus;
+import com.health.support.guideline.enums.GuidelineType;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
+import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -11,16 +13,26 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.LocalDateTime;
 
 /**
- * 指南文档实体 - 管理临床指南、操作手册、政策文件等
+ * 指南文档实体
+ * <p>
+ * 用于存储指南文件的基本信息，包括标题、类型、分类、内容、状态等。
+ * 支持版本管理、审核流程和多租户隔离。
+ * </p>
  *
- * <p>文档状态流转: DRAFT -> REVIEWING -> PUBLISHED -> ARCHIVED</p>
- *
- * @author Health Manager System
- * @since 2026-03-27
+ * @author health-system
+ * @since 1.0.0
  */
 @Data
 @Entity
-@Table(name = "sys_guideline_document")
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "sys_guideline_document", indexes = {
+    @Index(name = "idx_guideline_type", columnList = "type"),
+    @Index(name = "idx_guideline_category", columnList = "category"),
+    @Index(name = "idx_guideline_status", columnList = "status"),
+    @Index(name = "idx_guideline_tenant_id", columnList = "tenant_id"),
+    @Index(name = "idx_guideline_published_at", columnList = "published_at")
+})
 @EntityListeners(AuditingEntityListener.class)
 public class GuidelineDocument {
 
@@ -32,24 +44,22 @@ public class GuidelineDocument {
     private Long id;
 
     /**
-     * 文档标题
+     * 标题
      */
-    @Column(nullable = false, length = 256)
+    @Column(name = "title", nullable = false, length = 256)
     private String title;
 
     /**
-     * 文档类型
-     * CLINICAL_GUIDELINE - 临床指南
-     * OPERATION_MANUAL - 操作手册
-     * POLICY - 政策文件
+     * 类型：CLINICAL_GUIDELINE/OPERATION_MANUAL/POLICY
      */
-    @Column(nullable = false, length = 32)
-    private String type;
+    @Column(name = "type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
+    private GuidelineType type;
 
     /**
      * 分类
      */
-    @Column(length = 64)
+    @Column(name = "category", length = 64)
     private String category;
 
     /**
@@ -59,44 +69,40 @@ public class GuidelineDocument {
     private String subCategory;
 
     /**
-     * 文档内容(Markdown格式)
+     * 内容（Markdown格式）
      */
-    @Column(columnDefinition = "LONGTEXT")
+    @Column(name = "content", columnDefinition = "LONGTEXT")
     private String content;
 
     /**
-     * 关联专病代码列表(JSON数组)
+     * 关联专病代码列表（JSON格式）
      */
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "related_diseases")
+    @Column(name = "related_diseases", columnDefinition = "JSON")
     private String relatedDiseases;
 
     /**
      * 当前版本号
      */
     @Column(name = "current_version", length = 32)
-    private String currentVersion = "1.0.0";
+    private String currentVersion;
 
     /**
-     * 文档状态
-     * DRAFT - 草稿
-     * REVIEWING - 审核中
-     * PUBLISHED - 已发布
-     * ARCHIVED - 已归档
+     * 状态：DRAFT/REVIEWING/PUBLISHED/ARCHIVED
      */
-    @Column(length = 16)
-    private String status = "DRAFT";
+    @Column(name = "status", length = 16)
+    @Enumerated(EnumType.STRING)
+    private GuidelineStatus status = GuidelineStatus.DRAFT;
 
     /**
      * 作者
      */
-    @Column(length = 64)
+    @Column(name = "author", length = 64)
     private String author;
 
     /**
      * 审核人
      */
-    @Column(length = 64)
+    @Column(name = "reviewer", length = 64)
     private String reviewer;
 
     /**
@@ -112,22 +118,10 @@ public class GuidelineDocument {
     private LocalDateTime publishedAt;
 
     /**
-     * 租户ID(多租户支持)
+     * 租户ID，用于多租户隔离
      */
     @Column(name = "tenant_id")
     private Long tenantId;
-
-    /**
-     * 是否逻辑删除
-     */
-    @Column(name = "is_deleted")
-    private Boolean isDeleted = false;
-
-    /**
-     * 创建人
-     */
-    @Column(name = "created_by", length = 64)
-    private String createdBy;
 
     /**
      * 创建时间
@@ -137,12 +131,6 @@ public class GuidelineDocument {
     private LocalDateTime createdAt;
 
     /**
-     * 更新人
-     */
-    @Column(name = "updated_by", length = 64)
-    private String updatedBy;
-
-    /**
      * 更新时间
      */
     @LastModifiedDate
@@ -150,7 +138,19 @@ public class GuidelineDocument {
     private LocalDateTime updatedAt;
 
     /**
-     * 实体持久化前的回调
+     * 创建人
+     */
+    @Column(name = "created_by", length = 64)
+    private String createdBy;
+
+    /**
+     * 更新人
+     */
+    @Column(name = "updated_by", length = 64)
+    private String updatedBy;
+
+    /**
+     * 实体持久化前的回调方法
      */
     @PrePersist
     protected void onCreate() {
@@ -160,19 +160,10 @@ public class GuidelineDocument {
         if (updatedAt == null) {
             updatedAt = LocalDateTime.now();
         }
-        if (currentVersion == null) {
-            currentVersion = "1.0.0";
-        }
-        if (status == null) {
-            status = "DRAFT";
-        }
-        if (isDeleted == null) {
-            isDeleted = false;
-        }
     }
 
     /**
-     * 实体更新前的回调
+     * 实体更新前的回调方法
      */
     @PreUpdate
     protected void onUpdate() {

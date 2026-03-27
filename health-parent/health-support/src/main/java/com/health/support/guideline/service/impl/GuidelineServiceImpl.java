@@ -1,8 +1,13 @@
 package com.health.support.guideline.service.impl;
 
-import com.health.support.guideline.dto.*;
+import com.health.common.exception.BusinessException;
+import com.health.support.guideline.dto.GuidelineDocumentDTO;
+import com.health.support.guideline.dto.GuidelineQueryRequest;
+import com.health.support.guideline.dto.GuidelineVersionDTO;
 import com.health.support.guideline.entity.GuidelineDocument;
 import com.health.support.guideline.entity.GuidelineVersion;
+import com.health.support.guideline.enums.GuidelineStatus;
+import com.health.support.guideline.enums.GuidelineType;
 import com.health.support.guideline.repository.GuidelineDocumentRepository;
 import com.health.support.guideline.repository.GuidelineVersionRepository;
 import com.health.support.guideline.service.GuidelineService;
@@ -16,14 +21,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
  * 指南文档服务实现类
+ * <p>
+ * 提供指南文档的完整业务逻辑实现，包括文档的 CRUD 操作、审核发布、版本管理和归档功能。
+ * </p>
  *
- * @author Health Manager System
- * @since 2026-03-27
+ * @author health-system
+ * @since 1.0.0
  */
 @Slf4j
 @Service
@@ -33,402 +41,300 @@ public class GuidelineServiceImpl implements GuidelineService {
     private final GuidelineDocumentRepository documentRepository;
     private final GuidelineVersionRepository versionRepository;
 
-    /**
-     * 文档类型常量
-     */
-    private static final String TYPE_CLINICAL_GUIDELINE = "CLINICAL_GUIDELINE";
-    private static final String TYPE_OPERATION_MANUAL = "OPERATION_MANUAL";
-    private static final String TYPE_POLICY = "POLICY";
-
-    /**
-     * 文档状态常量
-     */
-    private static final String STATUS_DRAFT = "DRAFT";
-    private static final String STATUS_REVIEWING = "REVIEWING";
-    private static final String STATUS_PUBLISHED = "PUBLISHED";
-    private static final String STATUS_ARCHIVED = "ARCHIVED";
+    // ==================== CRUD 操作 ====================
 
     @Override
     @Transactional
-    public GuidelineDocumentDTO createDocument(GuidelineCreateRequest request) {
-        log.info("Creating guideline document with title: {}", request.getTitle());
+    public GuidelineDocumentDTO create(GuidelineDocumentDTO dto) {
+        log.info("Creating guideline document with title: {}", dto.getTitle());
 
-        // 创建文档实体
-        GuidelineDocument document = new GuidelineDocument();
-        document.setTitle(request.getTitle());
-        document.setType(request.getType());
-        document.setCategory(request.getCategory());
-        document.setSubCategory(request.getSubCategory());
-        document.setContent(request.getContent());
-        document.setRelatedDiseases(request.getRelatedDiseases());
-        document.setAuthor(request.getAuthor());
-        document.setStatus(STATUS_DRAFT);
-        document.setCurrentVersion("1.0.0");
-        document.setIsDeleted(false);
+        GuidelineDocument entity = dto.toEntity();
+        entity.setStatus(GuidelineStatus.DRAFT);
+        entity.setCurrentVersion(null);
 
-        // 保存文档
-        document = documentRepository.save(document);
+        GuidelineDocument saved = documentRepository.save(entity);
+        log.info("Guideline document created successfully with id: {}", saved.getId());
 
-        // 创建初始版本
-        createVersion(document.getId(), "1.0.0", document.getContent(), request.getChangeLog());
-
-        return convertToDTO(document);
+        return GuidelineDocumentDTO.fromEntity(saved);
     }
 
     @Override
     @Transactional
-    public GuidelineDocumentDTO updateDocument(Long id, GuidelineUpdateRequest request) {
+    public GuidelineDocumentDTO update(Long id, GuidelineDocumentDTO dto) {
         log.info("Updating guideline document with id: {}", id);
 
-        GuidelineDocument document = findDocumentById(id);
+        GuidelineDocument entity = documentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Guideline document not found: " + id));
 
         // 检查是否可以修改
-        if (STATUS_PUBLISHED.equals(document.getStatus())) {
-            throw new IllegalStateException("已发布的文档不能直接修改，请先创建新版本");
+        if (entity.getStatus() == GuidelineStatus.ARCHIVED) {
+            throw new BusinessException("Cannot update archived guideline document: " + id);
         }
+
+        // 如果是已发布状态，修改后变为草稿状态
+        boolean needNewVersion = entity.getStatus() == GuidelineStatus.PUBLISHED;
 
         // 更新字段
-        if (request.getTitle() != null) {
-            document.setTitle(request.getTitle());
+        if (dto.getTitle() != null) {
+            entity.setTitle(dto.getTitle());
         }
-        if (request.getType() != null) {
-            document.setType(request.getType());
+        if (dto.getType() != null) {
+            entity.setType(dto.getType());
         }
-        if (request.getCategory() != null) {
-            document.setCategory(request.getCategory());
+        if (dto.getCategory() != null) {
+            entity.setCategory(dto.getCategory());
         }
-        if (request.getSubCategory() != null) {
-            document.setSubCategory(request.getSubCategory());
+        if (dto.getSubCategory() != null) {
+            entity.setSubCategory(dto.getSubCategory());
         }
-        if (request.getContent() != null) {
-            document.setContent(request.getContent());
+        if (dto.getContent() != null) {
+            entity.setContent(dto.getContent());
         }
-        if (request.getRelatedDiseases() != null) {
-            document.setRelatedDiseases(request.getRelatedDiseases());
+        if (dto.getRelatedDiseases() != null) {
+            entity.setRelatedDiseases(dto.getRelatedDiseases());
         }
-        if (request.getAuthor() != null) {
-            document.setAuthor(request.getAuthor());
+        if (dto.getAuthor() != null) {
+            entity.setAuthor(dto.getAuthor());
+        }
+        if (dto.getTenantId() != null) {
+            entity.setTenantId(dto.getTenantId());
         }
 
-        // 递增版本号
-        String newVersion = incrementVersion(document.getCurrentVersion());
-        document.setCurrentVersion(newVersion);
+        // 如果是已发布状态修改，重置为草稿
+        if (needNewVersion) {
+            entity.setStatus(GuidelineStatus.DRAFT);
+            log.info("Published document modified, reset to DRAFT status: {}", id);
+        }
 
-        // 保存文档
-        document = documentRepository.save(document);
+        GuidelineDocument updated = documentRepository.save(entity);
+        log.info("Guideline document updated successfully: {}", id);
 
-        // 创建新版本记录
-        createVersion(document.getId(), newVersion, document.getContent(), request.getChangeLog());
-
-        return convertToDTO(document);
+        return GuidelineDocumentDTO.fromEntity(updated);
     }
 
     @Override
     @Transactional
-    public void deleteDocument(Long id) {
+    public void delete(Long id) {
         log.info("Deleting guideline document with id: {}", id);
 
-        GuidelineDocument document = findDocumentById(id);
+        GuidelineDocument entity = documentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Guideline document not found: " + id));
 
-        // 逻辑删除
-        document.setIsDeleted(true);
-        documentRepository.save(document);
+        // 检查是否可以删除
+        if (entity.getStatus() == GuidelineStatus.PUBLISHED) {
+            throw new BusinessException("Cannot delete published guideline document. Please archive it first: " + id);
+        }
+
+        // 删除所有版本
+        versionRepository.deleteByDocumentId(id);
+
+        // 删除文档
+        documentRepository.delete(entity);
+        log.info("Guideline document deleted successfully: {}", id);
     }
 
     @Override
-    public GuidelineDocumentDTO getDocumentById(Long id) {
-        GuidelineDocument document = findDocumentById(id);
-        return convertToDTO(document);
+    public GuidelineDocumentDTO getById(Long id) {
+        log.debug("Getting guideline document by id: {}", id);
+
+        GuidelineDocument entity = documentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Guideline document not found: " + id));
+
+        return GuidelineDocumentDTO.fromEntity(entity);
     }
 
     @Override
-    public Page<GuidelineDocumentDTO> queryDocuments(GuidelineQueryRequest request) {
+    public Page<GuidelineDocumentDTO> list(GuidelineQueryRequest request) {
+        log.debug("Listing guideline documents with request: {}", request);
+
         Pageable pageable = createPageable(request);
 
         Page<GuidelineDocument> page = documentRepository.findByConditions(
                 request.getType(),
-                request.getCategory(),
                 request.getStatus(),
+                request.getCategory(),
+                request.getSubCategory(),
+                request.getAuthor(),
+                request.getTenantId(),
                 request.getKeyword(),
-                pageable);
+                pageable
+        );
 
-        return page.map(this::convertToDTO);
+        return page.map(GuidelineDocumentDTO::fromEntity);
     }
 
-    @Override
-    public List<GuidelineDocumentDTO> getAllDocuments() {
-        return documentRepository.findByIsDeletedFalse(Pageable.unpaged())
-                .getContent()
-                .stream()
-                .map(this::convertToDTO)
-                .collect(Collectors.toList());
-    }
+    // ==================== 审核与发布 ====================
 
     @Override
     @Transactional
-    public GuidelineDocumentDTO submitForReview(Long id) {
-        log.info("Submitting guideline document for review, id: {}", id);
+    public GuidelineDocumentDTO submitReview(Long id, String reviewer) {
+        log.info("Submitting guideline document for review: id={}, reviewer={}", id, reviewer);
 
-        GuidelineDocument document = findDocumentById(id);
+        GuidelineDocument entity = documentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Guideline document not found: " + id));
 
-        // 只有草稿状态才能提交审核
-        if (!STATUS_DRAFT.equals(document.getStatus())) {
-            throw new IllegalStateException("只有草稿状态的文档才能提交审核");
+        // 检查是否可以提交审核
+        if (entity.getStatus() != GuidelineStatus.DRAFT) {
+            throw new BusinessException("Only DRAFT documents can be submitted for review. Current status: " + entity.getStatus());
         }
 
-        document.setStatus(STATUS_REVIEWING);
-        document = documentRepository.save(document);
+        entity.setStatus(GuidelineStatus.REVIEWING);
+        entity.setReviewer(reviewer);
 
-        return convertToDTO(document);
+        GuidelineDocument updated = documentRepository.save(entity);
+        log.info("Guideline document submitted for review: {}", id);
+
+        return GuidelineDocumentDTO.fromEntity(updated);
     }
 
     @Override
     @Transactional
-    public GuidelineDocumentDTO approveAndPublish(Long id, String reviewer) {
-        log.info("Approving and publishing guideline document, id: {}", id);
+    public GuidelineDocumentDTO publish(Long id, String changeLog) {
+        log.info("Publishing guideline document: id={}", id);
 
-        GuidelineDocument document = findDocumentById(id);
+        GuidelineDocument entity = documentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Guideline document not found: " + id));
 
-        // 只有审核中状态才能发布
-        if (!STATUS_REVIEWING.equals(document.getStatus())) {
-            throw new IllegalStateException("只有审核中状态的文档才能发布");
+        // 检查是否可以发布（草稿或审核中状态都可以发布）
+        if (entity.getStatus() != GuidelineStatus.DRAFT && entity.getStatus() != GuidelineStatus.REVIEWING) {
+            throw new BusinessException("Only DRAFT or REVIEWING documents can be published. Current status: " + entity.getStatus());
         }
 
-        document.setStatus(STATUS_PUBLISHED);
-        document.setReviewer(reviewer);
-        document.setReviewedAt(LocalDateTime.now());
-        document.setPublishedAt(LocalDateTime.now());
-        document = documentRepository.save(document);
+        // 生成版本号
+        String version = generateVersionNumber(entity.getCurrentVersion());
 
-        // 更新版本状态
-        Optional<GuidelineVersion> versionOpt = versionRepository.findByDocumentIdAndVersion(
-                document.getId(), document.getCurrentVersion());
-        versionOpt.ifPresent(version -> {
-            version.setStatus(STATUS_PUBLISHED);
-            versionRepository.save(version);
-        });
+        // 创建版本记录
+        GuidelineVersion versionEntity = new GuidelineVersion();
+        versionEntity.setDocumentId(id);
+        versionEntity.setVersion(version);
+        versionEntity.setContent(entity.getContent());
+        versionEntity.setChangeLog(changeLog);
+        versionEntity.setStatus(GuidelineStatus.PUBLISHED);
 
-        return convertToDTO(document);
+        versionRepository.save(versionEntity);
+
+        // 更新文档状态和版本
+        entity.setStatus(GuidelineStatus.PUBLISHED);
+        entity.setCurrentVersion(version);
+        entity.setPublishedAt(LocalDateTime.now());
+        entity.setReviewedAt(LocalDateTime.now());
+
+        GuidelineDocument updated = documentRepository.save(entity);
+        log.info("Guideline document published successfully: {} with version: {}", id, version);
+
+        return GuidelineDocumentDTO.fromEntity(updated);
     }
 
     @Override
     @Transactional
-    public GuidelineDocumentDTO reject(Long id, String reviewer, String reason) {
-        log.info("Rejecting guideline document, id: {}", id);
+    public GuidelineDocumentDTO archive(Long id) {
+        log.info("Archiving guideline document: id={}", id);
 
-        GuidelineDocument document = findDocumentById(id);
+        GuidelineDocument entity = documentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException("Guideline document not found: " + id));
 
-        // 只有审核中状态才能驳回
-        if (!STATUS_REVIEWING.equals(document.getStatus())) {
-            throw new IllegalStateException("只有审核中状态的文档才能驳回");
+        // 检查是否可以归档
+        if (entity.getStatus() == GuidelineStatus.DRAFT) {
+            throw new BusinessException("DRAFT documents cannot be archived. Please delete or publish them first.");
         }
 
-        document.setStatus(STATUS_DRAFT);
-        document.setReviewer(reviewer);
-        document.setReviewedAt(LocalDateTime.now());
-        document = documentRepository.save(document);
+        entity.setStatus(GuidelineStatus.ARCHIVED);
 
-        log.info("Document {} rejected by {}, reason: {}", id, reviewer, reason);
+        GuidelineDocument updated = documentRepository.save(entity);
+        log.info("Guideline document archived successfully: {}", id);
 
-        return convertToDTO(document);
+        return GuidelineDocumentDTO.fromEntity(updated);
     }
 
-    @Override
-    @Transactional
-    public GuidelineDocumentDTO archiveDocument(Long id) {
-        log.info("Archiving guideline document, id: {}", id);
-
-        GuidelineDocument document = findDocumentById(id);
-
-        document.setStatus(STATUS_ARCHIVED);
-        document = documentRepository.save(document);
-
-        return convertToDTO(document);
-    }
+    // ==================== 版本管理 ====================
 
     @Override
-    public Page<GuidelineVersionDTO> getDocumentVersions(Long documentId, int page, int size) {
+    public List<GuidelineVersionDTO> getVersionHistory(Long id) {
+        log.debug("Getting version history for guideline document: {}", id);
+
         // 检查文档是否存在
-        findDocumentById(documentId);
+        if (!documentRepository.existsById(id)) {
+            throw new BusinessException("Guideline document not found: " + id);
+        }
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
-        Page<GuidelineVersion> versionPage = versionRepository.findByDocumentIdOrderByCreatedAtDesc(documentId, pageable);
-        return versionPage.map(this::convertVersionToDTO);
-    }
-
-    @Override
-    public GuidelineVersionDTO getDocumentVersion(Long documentId, String version) {
-        GuidelineVersion guidelineVersion = versionRepository.findByDocumentIdAndVersion(documentId, version)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "版本不存在: documentId=" + documentId + ", version=" + version));
-        return convertVersionToDTO(guidelineVersion);
-    }
-
-    @Override
-    @Transactional
-    public GuidelineDocumentDTO rollbackToVersion(Long documentId, String version) {
-        log.info("Rolling back document {} to version {}", documentId, version);
-
-        GuidelineDocument document = findDocumentById(documentId);
-
-        // 获取目标版本
-        GuidelineVersion targetVersion = versionRepository.findByDocumentIdAndVersion(documentId, version)
-                .orElseThrow(() -> new IllegalArgumentException("目标版本不存在: " + version));
-
-        // 更新文档内容
-        document.setContent(targetVersion.getContent());
-        document.setCurrentVersion(version);
-        document = documentRepository.save(document);
-
-        return convertToDTO(document);
-    }
-
-    @Override
-    public GuidelineStatisticsDTO getStatistics() {
-        long total = documentRepository.countByStatusAndIsDeletedFalse(null);
-        long draft = documentRepository.countByStatusAndIsDeletedFalse(STATUS_DRAFT);
-        long reviewing = documentRepository.countByStatusAndIsDeletedFalse(STATUS_REVIEWING);
-        long published = documentRepository.countByStatusAndIsDeletedFalse(STATUS_PUBLISHED);
-        long archived = documentRepository.countByStatusAndIsDeletedFalse(STATUS_ARCHIVED);
-
-        // 按类型统计
-        Map<String, Long> byType = new HashMap<>();
-        byType.put(TYPE_CLINICAL_GUIDELINE, documentRepository.countByTypeAndIsDeletedFalse(TYPE_CLINICAL_GUIDELINE));
-        byType.put(TYPE_OPERATION_MANUAL, documentRepository.countByTypeAndIsDeletedFalse(TYPE_OPERATION_MANUAL));
-        byType.put(TYPE_POLICY, documentRepository.countByTypeAndIsDeletedFalse(TYPE_POLICY));
-
-        // 按分类统计 (暂时为空)
-        Map<String, Long> byCategory = new HashMap<>();
-
-        return new GuidelineStatisticsDTO(total, draft, reviewing, published, archived, byType, byCategory);
-    }
-
-    @Override
-    public List<GuidelineDocumentDTO> getDocumentsByType(String type) {
-        return documentRepository.findByTypeAndStatusAndIsDeletedFalse(type, STATUS_PUBLISHED)
-                .stream()
-                .map(this::convertToDTO)
+        List<GuidelineVersion> versions = versionRepository.findByDocumentIdOrderByCreatedAtDesc(id);
+        return versions.stream()
+                .map(GuidelineVersionDTO::fromEntity)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public List<GuidelineDocumentDTO> getDocumentsByStatus(String status) {
-        return documentRepository.findByStatusAndIsDeletedFalse(status)
-                .stream()
-                .map(this::convertToDTO)
+    public GuidelineVersionDTO getVersion(Long id, String version) {
+        log.debug("Getting version {} for guideline document: {}", version, id);
+
+        GuidelineVersion versionEntity = versionRepository.findByDocumentIdAndVersion(id, version)
+                .orElseThrow(() -> new BusinessException(
+                        "Version not found: " + version + " for document: " + id));
+
+        return GuidelineVersionDTO.fromEntity(versionEntity);
+    }
+
+    // ==================== 查询方法 ====================
+
+    @Override
+    public List<GuidelineDocumentDTO> listByType(GuidelineType type) {
+        log.debug("Listing guideline documents by type: {}", type);
+
+        List<GuidelineDocument> documents = documentRepository.findByType(type);
+        return documents.stream()
+                .map(GuidelineDocumentDTO::fromEntity)
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public List<GuidelineDocumentDTO> listByCategory(String category) {
+        log.debug("Listing guideline documents by category: {}", category);
+
+        List<GuidelineDocument> documents = documentRepository.findByCategory(category);
+        return documents.stream()
+                .map(GuidelineDocumentDTO::fromEntity)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<String> listAllCategories() {
+        log.debug("Listing all categories");
+        return documentRepository.findAllCategories();
+    }
+
+    @Override
+    public List<String> listSubCategories(String category) {
+        log.debug("Listing sub-categories for category: {}", category);
+        return documentRepository.findSubCategoriesByCategory(category);
+    }
+
+    // ==================== 辅助方法 ====================
+
     /**
-     * 根据ID查找文档
+     * 创建分页对象
      */
-    private GuidelineDocument findDocumentById(Long id) {
-        return documentRepository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new IllegalArgumentException("文档不存在: " + id));
+    private Pageable createPageable(GuidelineQueryRequest request) {
+        String sortField = request.getSortField() != null ? request.getSortField() : "createdAt";
+        String sortOrder = request.getSortOrder() != null ? request.getSortOrder() : "DESC";
+        Sort sort = Sort.by("DESC".equalsIgnoreCase(sortOrder) ? Sort.Direction.DESC : Sort.Direction.ASC, sortField);
+        return PageRequest.of(request.getPageNum() - 1, request.getPageSize(), sort);
     }
 
     /**
-     * 创建版本记录
+     * 生成新版本号
      */
-    private void createVersion(Long documentId, String version, String content, String changeLog) {
-        GuidelineVersion guidelineVersion = new GuidelineVersion();
-        guidelineVersion.setDocumentId(documentId);
-        guidelineVersion.setVersion(version);
-        guidelineVersion.setContent(content);
-        guidelineVersion.setChangeLog(changeLog);
-        guidelineVersion.setStatus(STATUS_DRAFT);
-        versionRepository.save(guidelineVersion);
-    }
-
-    /**
-     * 递增版本号
-     */
-    private String incrementVersion(String currentVersion) {
+    private String generateVersionNumber(String currentVersion) {
         if (currentVersion == null || currentVersion.isEmpty()) {
             return "1.0.0";
         }
-        String[] parts = currentVersion.split("\\.");
-        if (parts.length != 3) {
-            return "1.0.0";
-        }
         try {
+            String[] parts = currentVersion.split("\\.");
             int major = Integer.parseInt(parts[0]);
-            int minor = Integer.parseInt(parts[1]);
-            int patch = Integer.parseInt(parts[2]) + 1;
-            if (patch > 99) {
-                patch = 0;
-                minor++;
-            }
-            if (minor > 99) {
-                minor = 0;
-                major++;
-            }
-            return String.format("%d.%d.%d", major, minor, patch);
-        } catch (NumberFormatException e) {
+            int minor = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+            int patch = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
+            return major + "." + minor + "." + (patch + 1);
+        } catch (Exception e) {
             return "1.0.0";
         }
-    }
-
-    /**
-     * 创建分页参数
-     */
-    private Pageable createPageable(GuidelineQueryRequest request) {
-        String sortBy = request.getSortBy();
-        if (sortBy == null || sortBy.isEmpty()) {
-            sortBy = "createdAt";
-        }
-
-        Sort.Direction direction = Sort.Direction.DESC;
-        if ("ASC".equalsIgnoreCase(request.getSortOrder())) {
-            direction = Sort.Direction.ASC;
-        }
-
-        int page = request.getPage() != null ? request.getPage() : 0;
-        int size = request.getSize() != null ? request.getSize() : 20;
-        size = Math.min(size, 100); // 最大100条
-
-        return PageRequest.of(page, size, Sort.by(direction, sortBy));
-    }
-
-    /**
-     * 转换文档实体为DTO
-     */
-    private GuidelineDocumentDTO convertToDTO(GuidelineDocument entity) {
-        GuidelineDocumentDTO dto = new GuidelineDocumentDTO();
-        dto.setId(entity.getId());
-        dto.setTitle(entity.getTitle());
-        dto.setType(entity.getType());
-        dto.setCategory(entity.getCategory());
-        dto.setSubCategory(entity.getSubCategory());
-        dto.setContent(entity.getContent());
-        dto.setRelatedDiseases(entity.getRelatedDiseases());
-        dto.setCurrentVersion(entity.getCurrentVersion());
-        dto.setStatus(entity.getStatus());
-        dto.setAuthor(entity.getAuthor());
-        dto.setReviewer(entity.getReviewer());
-        dto.setReviewedAt(entity.getReviewedAt());
-        dto.setPublishedAt(entity.getPublishedAt());
-        dto.setTenantId(entity.getTenantId());
-        dto.setCreatedBy(entity.getCreatedBy());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setUpdatedBy(entity.getUpdatedBy());
-        dto.setUpdatedAt(entity.getUpdatedAt());
-        return dto;
-    }
-
-    /**
-     * 转换版本实体为DTO
-     */
-    private GuidelineVersionDTO convertVersionToDTO(GuidelineVersion entity) {
-        GuidelineVersionDTO dto = new GuidelineVersionDTO();
-        dto.setId(entity.getId());
-        dto.setDocumentId(entity.getDocumentId());
-        dto.setVersion(entity.getVersion());
-        dto.setContent(entity.getContent());
-        dto.setChangeLog(entity.getChangeLog());
-        dto.setStatus(entity.getStatus());
-        dto.setCreatedBy(entity.getCreatedBy());
-        dto.setCreatedAt(entity.getCreatedAt());
-        return dto;
     }
 }

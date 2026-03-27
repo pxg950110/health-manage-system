@@ -1,126 +1,160 @@
 package com.health.support.dictionary.service;
 
-import com.health.support.dictionary.common.PageResult;
-import com.health.support.dictionary.dto.*;
+import com.health.support.dictionary.dto.DictionaryEntryDTO;
+import com.health.support.dictionary.dto.DictionaryQueryRequest;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
 /**
- * 字典条目服务接口
+ * 数据字典条目服务接口
+ * <p>
+ * 提供数据字典条目的管理功能，包括条目的创建、更新、删除、查询等操作。
+ * 支持树形结构的条目管理和批量操作。
+ * </p>
+ *
+ * @author health-system
+ * @since 1.0.0
  */
 public interface DictionaryEntryService {
 
-    /**
-     * 创建条目
-     *
-     * @param request 创建请求
-     * @return 条目DTO
-     */
-    DictionaryEntryDTO create(CreateDictionaryEntryRequest request);
+    // ==================== CRUD 操作 ====================
 
     /**
-     * 更新条目
+     * 创建字典条目
      *
-     * @param id 条目ID
-     * @param request 更新请求
-     * @return 条目DTO
+     * @param dictionaryCode 字典编码
+     * @param dto            条目数据传输对象
+     * @return 创建后的条目信息
+     * @throws IllegalArgumentException 当字典不存在或参数无效时抛出
      */
-    DictionaryEntryDTO update(Long id, UpdateDictionaryEntryRequest request);
+    DictionaryEntryDTO create(String dictionaryCode, DictionaryEntryDTO dto);
 
     /**
-     * 根据ID获取条目
+     * 更新字典条目
      *
-     * @param id 条目ID
-     * @return 条目DTO
+     * @param dictionaryCode 字典编码
+     * @param entryId        条目ID
+     * @param dto            条目数据传输对象
+     * @return 更新后的条目信息
+     * @throws IllegalArgumentException 当字典或条目不存在时抛出
      */
-    DictionaryEntryDTO getById(Long id);
+    DictionaryEntryDTO update(String dictionaryCode, Long entryId, DictionaryEntryDTO dto);
 
     /**
-     * 删除条目
+     * 删除字典条目
+     * <p>
+     * 如果条目有子条目，将同时删除所有子条目。
+     * </p>
      *
-     * @param id 条目ID
+     * @param dictionaryCode 字典编码
+     * @param entryId        条目ID
+     * @throws IllegalArgumentException 当字典或条目不存在时抛出
      */
-    void delete(Long id);
+    void delete(String dictionaryCode, Long entryId);
 
     /**
-     * 批量删除条目
+     * 根据条目编码获取条目详情
      *
-     * @param ids 条目ID列表
+     * @param dictionaryCode 字典编码
+     * @param entryCode      条目编码
+     * @return 条目信息
+     * @throws IllegalArgumentException 当字典或条目不存在时抛出
      */
-    void batchDelete(List<Long> ids);
+    DictionaryEntryDTO getByCode(String dictionaryCode, String entryCode);
+
+    // ==================== 列表查询 ====================
 
     /**
      * 获取字典的所有条目
      *
-     * @param dictionaryCode 字典代码
+     * @param dictionaryCode 字典编码
+     * @param version        版本号（可选，为空则获取当前版本）
      * @return 条目列表
+     * @throws IllegalArgumentException 当字典不存在时抛出
      */
-    List<DictionaryEntryDTO> listByDictionaryCode(String dictionaryCode);
+    List<DictionaryEntryDTO> listByDictionary(String dictionaryCode, String version);
 
     /**
-     * 分页查询条目
+     * 分页查询字典条目
      *
-     * @param dictionaryCode 字典代码
-     * @param code 条目代码（模糊搜索）
-     * @param name 条目名称（模糊搜索）
-     * @param parentCode 父条目代码
-     * @param isEnabled 是否启用
-     * @param page 页码
-     * @param size 每页大小
+     * @param dictionaryCode 字典编码
+     * @param request        查询请求参数
      * @return 分页结果
+     * @throws IllegalArgumentException 当字典不存在时抛出
      */
-    PageResult<DictionaryEntryDTO> query(String dictionaryCode, String code, String name,
-                                          String parentCode, Boolean isEnabled, int page, int size);
+    Page<DictionaryEntryDTO> listPaged(String dictionaryCode, DictionaryQueryRequest request);
+
+    // ==================== 树形结构 ====================
 
     /**
-     * 获取树形结构的条目
+     * 获取字典条目的树形结构
      *
-     * @param dictionaryCode 字典代码
-     * @return 树形条目列表
+     * @param dictionaryCode 字典编码
+     * @param version        版本号（可选，为空则获取当前版本）
+     * @return 树形结构的条目列表
+     * @throws IllegalArgumentException 当字典不存在时抛出
      */
-    List<DictionaryEntryDTO> getTree(String dictionaryCode);
+    List<DictionaryEntryDTO> getTree(String dictionaryCode, String version);
 
     /**
-     * 获取子条目列表
+     * 获取指定父条目下的所有子条目
      *
-     * @param dictionaryCode 字典代码
-     * @param parentCode 父条目代码
+     * @param dictionaryCode 字典编码
+     * @param parentCode     父条目编码（为空则获取顶级条目）
+     * @param version        版本号（可选，为空则获取当前版本）
      * @return 子条目列表
+     * @throws IllegalArgumentException 当字典不存在时抛出
      */
-    List<DictionaryEntryDTO> listByParentCode(String dictionaryCode, String parentCode);
+    List<DictionaryEntryDTO> getChildren(String dictionaryCode, String parentCode, String version);
+
+    // ==================== 批量操作 ====================
 
     /**
-     * 切换条目启用状态
+     * 批量创建字典条目
      *
-     * @param id 条目ID
-     * @param enabled 是否启用
-     * @return 条目DTO
+     * @param dictionaryCode 字典编码
+     * @param entries        条目列表
+     * @throws IllegalArgumentException 当字典不存在或参数无效时抛出
      */
-    DictionaryEntryDTO toggleEnabled(Long id, boolean enabled);
+    void batchCreate(String dictionaryCode, List<DictionaryEntryDTO> entries);
 
     /**
-     * 检查条目代码是否存在
+     * 批量更新字典条目
      *
-     * @param dictionaryCode 字典代码
-     * @param entryCode 条目代码
-     * @return 是否存在
+     * @param dictionaryCode 字典编码
+     * @param entries        条目列表
+     * @throws IllegalArgumentException 当字典不存在或参数无效时抛出
      */
-    boolean existsByCode(String dictionaryCode, String entryCode);
+    void batchUpdate(String dictionaryCode, List<DictionaryEntryDTO> entries);
 
     /**
-     * 复制条目到新版本
+     * 批量删除字典条目
      *
-     * @param dictionaryCode 字典代码
-     * @param fromVersion 源版本
-     * @param toVersion 目标版本
+     * @param dictionaryCode 字典编码
+     * @param entryIds       条目ID列表
+     * @throws IllegalArgumentException 当字典不存在时抛出
      */
-    void copyToVersion(String dictionaryCode, String fromVersion, String toVersion);
+    void batchDelete(String dictionaryCode, List<Long> entryIds);
 
     /**
-     * 统计条目数量
+     * 批量启用/禁用字典条目
      *
-     * @param dictionaryCode 字典代码
+     * @param dictionaryCode 字典编码
+     * @param entryIds       条目ID列表
+     * @param enabled        是否启用
+     * @throws IllegalArgumentException 当字典不存在时抛出
+     */
+    void batchEnable(String dictionaryCode, List<Long> entryIds, boolean enabled);
+
+    // ==================== 统计 ====================
+
+    /**
+     * 统计字典的条目数量
+     *
+     * @param dictionaryCode 字典编码
      * @return 条目数量
+     * @throws IllegalArgumentException 当字典不存在时抛出
      */
-    long countByDictionaryCode(String dictionaryCode);
+    long countByDictionary(String dictionaryCode);
 }

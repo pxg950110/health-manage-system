@@ -13,100 +13,48 @@ import java.util.List;
 
 /**
  * 配置变更日志 Repository
- *
- * @author Health Manager System
- * @since 2026-03-27
  */
 @Repository
 public interface ConfigChangeLogRepository extends JpaRepository<ConfigChangeLog, Long> {
 
     /**
-     * 根据模块查询
-     *
-     * @param module   模块
-     * @param pageable 分页参数
-     * @return 日志列表
+     * 按模块查询
      */
-    Page<ConfigChangeLog> findByModuleOrderByOperatedAtDesc(String module, Pageable pageable);
+    Page<ConfigChangeLog> findByModule(String module, Pageable pageable);
 
     /**
-     * 根据实体类型和ID查询
-     *
-     * @param entityType 实体类型
-     * @param entityId   实体ID
-     * @param pageable   分页参数
-     * @return 日志列表
+     * 按实体类型和ID查询
      */
-    Page<ConfigChangeLog> findByEntityTypeAndEntityIdOrderByOperatedAtDesc(String entityType, String entityId, Pageable pageable);
+    List<ConfigChangeLog> findByEntityTypeAndEntityIdOrderByCreatedAtDesc(String entityType, String entityId);
 
     /**
-     * 根据操作人查询
-     *
-     * @param operator 操作人
-     * @param pageable 分页参数
-     * @return 日志列表
+     * 按操作人查询
      */
-    Page<ConfigChangeLog> findByOperatorOrderByOperatedAtDesc(String operator, Pageable pageable);
+    Page<ConfigChangeLog> findByOperatorId(Long operatorId, Pageable pageable);
 
     /**
-     * 根据时间范围查询
-     *
-     * @param startTime 开始时间
-     * @param endTime   结束时间
-     * @param pageable  分页参数
-     * @return 日志列表
+     * 按时间范围查询
      */
-    Page<ConfigChangeLog> findByOperatedAtBetweenOrderByOperatedAtDesc(LocalDateTime startTime, LocalDateTime endTime, Pageable pageable);
+    @Query("SELECT l FROM ConfigChangeLog l WHERE l.createdAt BETWEEN :start AND :end ORDER BY l.createdAt DESC")
+    List<ConfigChangeLog> findByCreatedAtBetween(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 
     /**
      * 多条件查询
-     *
-     * @param module     模块(可选)
-     * @param entityType 实体类型(可选)
-     * @param operator   操作人(可选)
-     * @param startTime  开始时间(可选)
-     * @param endTime    结束时间(可选)
-     * @param pageable   分页参数
-     * @return 日志列表
      */
     @Query("SELECT l FROM ConfigChangeLog l WHERE " +
            "(:module IS NULL OR l.module = :module) AND " +
            "(:entityType IS NULL OR l.entityType = :entityType) AND " +
-           "(:operator IS NULL OR l.operator LIKE CONCAT('%', :operator, '%')) AND " +
-           "(:startTime IS NULL OR l.operatedAt >= :startTime) AND " +
-           "(:endTime IS NULL OR l.operatedAt <= :endTime) " +
-           "ORDER BY l.operatedAt DESC")
-    Page<ConfigChangeLog> findByConditions(
-            @Param("module") String module,
-            @Param("entityType") String entityType,
-            @Param("operator") String operator,
-            @Param("startTime") LocalDateTime startTime,
-            @Param("endTime") LocalDateTime endTime,
-            Pageable pageable);
-
-    /**
-     * 查询最近的变更日志
-     *
-     * @param pageable 分页参数
-     * @return 日志列表
-     */
-    @Query("SELECT l FROM ConfigChangeLog l ORDER BY l.operatedAt DESC")
-    Page<ConfigChangeLog> findRecentLogs(Pageable pageable);
-
-    /**
-     * 统计模块操作次数
-     *
-     * @param module 模块
-     * @return 操作次数
-     */
-    long countByModule(String module);
-
-    /**
-     * 统计某个时间段内的操作次数
-     *
-     * @param startTime 开始时间
-     * @param endTime   结束时间
-     * @return 操作次数
-     */
-    long countByOperatedAtBetween(LocalDateTime startTime, LocalDateTime endTime);
+           "(:action IS NULL OR l.action = :action) AND " +
+           "(:operatorId IS NULL OR l.operatorId = :operatorId) AND " +
+           "(:startTime IS NULL OR l.createdAt >= :startTime) AND " +
+           "(:endTime IS NULL OR l.createdAt <= :endTime)")
+    Page<ConfigChangeLog> search(
+        @Param("module") String module,
+        @Param("entityType") String entityType,
+        @Param("action") String action,
+        @Param("operatorId") Long operatorId,
+        @Param("startTime") LocalDateTime startTime,
+        @Param("endTime") LocalDateTime endTime,
+        Pageable pageable
+    );
 }

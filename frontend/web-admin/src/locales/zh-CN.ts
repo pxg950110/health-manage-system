@@ -1581,6 +1581,29 @@ export default {
   },
   chronicDisease: {
     title: '专病管理',
+    // Config Center
+    configCenter: {
+      title: '配置中心',
+      dashboard: '概览',
+      dictionary: '数据字典',
+      guideline: '指南文件',
+      chronicDisease: '专病配置',
+      cdrModel: 'CDR模型',
+      tableModel: '表模型',
+      aiModel: 'AI模型',
+      settings: '全局设置',
+      groups: {
+        basic: '基础配置',
+        business: '业务配置',
+        system: '系统'
+      },
+      stats: {
+        totalConfigs: '配置总数',
+        activeConfigs: '启用配置',
+        pendingChanges: '待生效变更',
+        lastUpdated: '最后更新'
+      }
+    },
     subtitle: '专病专项管理和健康监测',
     stroke: '脑卒中',
     strokeDesc: '脑血管疾病的预防、诊断和管理',
@@ -1650,67 +1673,167 @@ export default {
     egfrTrend: 'eGFR趋势图',
     dialysisPlan: '透析计划管理'
   },
-  // 配置中心
   configCenter: {
     title: '配置中心',
-    dashboard: '概览',
-    dictionary: '数据字典',
-    dictionaryList: '字典列表',
-    dictionaryDetail: '字典详情',
-    guideline: '指南文件',
-    guidelineList: '文档列表',
-    guidelineDetail: '文档详情',
-    guidelineEdit: '编辑文档',
-    chronicDisease: '专病配置',
-    cdrModel: 'CDR模型配置',
-    tableModel: '表模型配置',
-    aiModel: 'AI模型配置',
-    settings: '全局设置',
-    // 仪表盘
-    stats: {
-      totalDictionaries: '字典总数',
-      totalGuidelines: '指南文档',
-      totalChronicDiseases: '专病配置',
-      pendingReview: '待审核'
+    dashboard: {
+      title: '配置中心概览',
+      recentChanges: '最近更新',
+      quickActions: '快捷操作',
+      thisMonth: '本月',
+      stats: {
+        dictionaryCount: '字典总数',
+        guidelineCount: '指南文档',
+        chronicDiseaseCount: '专病配置',
+        pendingReviewCount: '待审核'
+      },
+      status: {
+        published: '已发布',
+        draft: '草稿'
+      },
+      actions: {
+        newDictionary: '新建字典',
+        uploadGuideline: '上传指南',
+        configChronicDisease: '配置专病',
+        viewReviews: '查看审核'
+      }
     },
-    recentChanges: '最近更新',
-    quickActions: '快捷操作',
-    createDictionary: '新建字典',
-    createGuideline: '新建指南',
-    viewAllDictionaries: '查看全部字典',
-    viewAllGuidelines: '查看全部指南',
-    cdrModelList: 'CDR模型列表',
-    tableModelList: '表模型列表',
-    // 详情页标签
-    entryManagement: '条目管理',
-    versionHistory: '版本历史',
-    importExport: '导入导出',
-    // 条目
-    entryCode: '条目代码',
-    entryName: '条目名称',
-    parentCode: '父级代码',
-    sortOrder: '排序',
-    isEnabled: '是否启用',
-    // 版本
-    versionNumber: '版本号',
-    changeLog: '变更说明',
-    publishedAt: '发布时间',
-    publishedBy: '发布人',
-    // 导入导出
-    importMode: '导入模式',
-    importModeMerge: '合并（保留原有，更新相同）',
-    importModeReplace: '覆盖（删除原有，导入新数据）',
-    importModeIncrement: '增量（仅添加新数据）',
-    exportFormat: '导出格式',
-    exportScope: '导出范围',
-    exportFields: '导出字段',
-    downloadTemplate: '下载模板',
-    // 操作
-    publishNewVersion: '发布新版本',
-    rollbackVersion: '回滚版本',
-    viewSnapshot: '查看快照',
-    batchEnable: '批量启用',
-    batchDisable: '批量禁用',
-    batchDelete: '批量删除'
+    nav: {
+      dashboard: '概览',
+      dictionary: '数据字典',
+      guideline: '指南文件',
+      chronicDisease: '专病配置',
+      cdrModel: 'CDR模型',
+      tableModel: '表模型',
+      aiModel: 'AI模型',
+      settings: '全局设置'
+    },
+    dictionary: {
+      title: '数据字典管理',
+      subtitle: '管理系统数据字典和支持分类筛选、搜索和版本控制',
+      searchPlaceholder: '搜索字典名称或代码',
+      stats: {
+        total: '字典总数',
+        standard: '标准字典',
+        business: '业务字典',
+        disease: '专病字典'
+      },
+      types: {
+        standard: '标准字典',
+        business: '业务字典',
+        disease: '专病字典',
+        custom: '自定义'
+      },
+      status: {
+        draft: '草稿',
+        published: '已发布',
+        deprecated: '已归档'
+      },
+      fields: {
+        name: '字典名称',
+        code: '字典代码',
+        type: '类型',
+        entryCount: '数据量',
+        version: '版本',
+        status: '状态',
+        system: '系统'
+      },
+      actions: {
+        add: '新建字典',
+        manage: '管理',
+        publish: '发布',
+        copy: '复制',
+        delete: '删除',
+        import: '导入',
+        export: '导出'
+      },
+      validation: {
+        codeRequired: '请输入字典代码',
+        codeFormat: '字典代码只能包含字母、数字和下划线',
+        nameRequired: '请输入字典名称',
+        typeRequired: '请选择字典类型'
+      },
+      messages: {
+        publishConfirm: '确定要发布字典"{name}"吗？发布后将创建新版本。',
+        publishSuccess: '字典发布成功',
+        deleteConfirm: '确定要删除字典"{name}"吗？此操作不可撤销。',
+        deleteSuccess: '字典删除成功',
+        duplicateSuccess: '字典复制成功'
+      },
+      dialog: {
+        addTitle: '新建字典',
+        editTitle: '编辑字典',
+        code: '字典代码',
+        codePlaceholder: '请输入字典代码，如： icd10',
+        name: '字典名称',
+        namePlaceholder: '请输入字典名称',
+        type: '字典类型',
+        selectType: '请选择字典类型',
+        parentCode: '父字典',
+        selectParent: '请选择父字典(可选)',
+        description: '描述',
+        descriptionPlaceholder: '请输入字典描述'
+      },
+      detail: {
+        title: '字典详情',
+        entryManagement: '条目管理',
+        versionHistory: '版本历史',
+        usageStatistics: '使用统计',
+        importExport: '导入导出',
+        searchCategory: '搜索分类',
+        searchEntry: '搜索条目代码或名称',
+        showAll: '显示全部',
+        addEntry: '添加条目',
+        editEntry: '编辑条目',
+        code: '代码',
+        codePlaceholder: '请输入条目代码',
+        codeRequired: '请输入条目代码',
+        codeFormat: '代码只能包含字母、数字、下划线、点和中划线',
+        name: '名称',
+        namePlaceholder: '请输入条目名称',
+        nameRequired: '请输入条目名称',
+        parentCode: '父级代码',
+        selectParent: '选择父级条目',
+        sortOrder: '排序',
+        enabled: '启用',
+        disabled: '禁用',
+        standard: '标准',
+        batchOperation: '批量操作',
+        batchEnable: '批量启用',
+        batchDisable: '批量禁用',
+        batchDelete: '批量删除',
+        batchConfirm: '确定要对 {count} 个条目执行{action}吗？',
+        selectAtLeastOne: '请至少选择一个条目',
+        deleteConfirm: '确定要删除条目"{name}"吗？',
+        deleteSuccess: '条目删除成功',
+        current: '当前',
+        viewSnapshot: '查看快照',
+        rollback: '回滚',
+        rollbackConfirm: '版本回滚确认',
+        rollbackWarning: '确定要回滚到版本 {version} 吗？当前未发布的修改将会丢失。',
+        rollbackReasonPlaceholder: '请输入回滚原因',
+        rollbackReasonRequired: '请输入回滚原因',
+        confirmRollback: '确认回滚',
+        rollbackSuccess: '版本回滚成功',
+        entryCount: '条目数',
+        changeLog: '变更说明',
+        noVersions: '暂无版本历史',
+        snapshotNotAvailable: '快照文件暂不可用',
+        importData: '导入数据',
+        exportData: '导出数据',
+        uploadHint: '将文件拖到此处，或<em>点击上传</em>',
+        uploadTip: '支持 .xlsx, .xls, .json 格式文件',
+        startImport: '开始导入',
+        startExport: '开始导出',
+        importSuccess: '成功导入 {count} 条数据',
+        importErrors: '有 {count} 条数据导入失败',
+        exportSuccess: '导出成功',
+        dictName: '字典名称',
+        dictDescription: '字典描述',
+        extendedAttributes: '扩展属性',
+        attributeKey: '属性名',
+        attributeValue: '属性值',
+        addAttribute: '添加属性'
+      }
+    }
   }
 }

@@ -1,146 +1,166 @@
 package com.health.support.guideline.service;
 
-import com.health.support.guideline.dto.*;
+import com.health.support.guideline.dto.GuidelineDocumentDTO;
+import com.health.support.guideline.dto.GuidelineQueryRequest;
+import com.health.support.guideline.dto.GuidelineVersionDTO;
+import com.health.support.guideline.enums.GuidelineType;
 import org.springframework.data.domain.Page;
+
+import java.util.List;
 
 /**
  * 指南文档服务接口
+ * <p>
+ * 提供指南文档的管理功能，包括文档的创建、更新、删除、查询、发布、归档等操作。
+ * 支持文档的版本管理和审核流程。
+ * </p>
  *
- * @author Health Manager System
- * @since 2026-03-27
+ * @author health-system
+ * @since 1.0.0
  */
 public interface GuidelineService {
+
+    // ==================== CRUD 操作 ====================
 
     /**
      * 创建指南文档
      *
-     * @param request 创建请求
-     * @return 创建后的文档DTO
+     * @param dto 指南文档数据传输对象
+     * @return 创建后的指南文档信息
+     * @throws IllegalArgumentException 当参数无效时抛出
      */
-    GuidelineDocumentDTO createDocument(GuidelineCreateRequest request);
+    GuidelineDocumentDTO create(GuidelineDocumentDTO dto);
 
     /**
      * 更新指南文档
      *
-     * @param id      文档ID
-     * @param request 更新请求
-     * @return 更新后的文档DTO
+     * @param id  文档ID
+     * @param dto 指南文档数据传输对象
+     * @return 更新后的指南文档信息
+     * @throws IllegalArgumentException 当文档不存在或参数无效时抛出
      */
-    GuidelineDocumentDTO updateDocument(Long id, GuidelineUpdateRequest request);
+    GuidelineDocumentDTO update(Long id, GuidelineDocumentDTO dto);
 
     /**
-     * 根据ID获取文档详情
+     * 删除指南文档
+     * <p>
+     * 删除文档时，将同时删除该文档的所有版本信息。
+     * 已发布的文档不能直接删除，需要先归档。
+     * </p>
      *
      * @param id 文档ID
-     * @return 文档DTO
+     * @throws IllegalArgumentException 当文档不存在或文档状态不允许删除时抛出
      */
-    GuidelineDocumentDTO getDocumentById(Long id);
+    void delete(Long id);
 
     /**
-     * 删除文档(逻辑删除)
+     * 根据ID获取指南文档详情
      *
      * @param id 文档ID
+     * @return 指南文档信息
+     * @throws IllegalArgumentException 当文档不存在时抛出
      */
-    void deleteDocument(Long id);
+    GuidelineDocumentDTO getById(Long id);
 
     /**
-     * 分页查询文档列表
+     * 分页查询指南文档列表
      *
-     * @param request 查询请求
+     * @param request 查询请求参数
      * @return 分页结果
      */
-    Page<GuidelineDocumentDTO> queryDocuments(GuidelineQueryRequest request);
+    Page<GuidelineDocumentDTO> list(GuidelineQueryRequest request);
 
-    /**
-     * 获取所有文档列表(不分页)
-     *
-     * @return 文档列表
-     */
-    java.util.List<GuidelineDocumentDTO> getAllDocuments();
+    // ==================== 审核与发布 ====================
 
     /**
      * 提交审核
-     *
-     * @param id 文档ID
-     * @return 更新后的文档DTO
-     */
-    GuidelineDocumentDTO submitForReview(Long id);
-
-    /**
-     * 审核通过并发布
+     * <p>
+     * 将文档状态从草稿变更为审核中。
+     * </p>
      *
      * @param id       文档ID
      * @param reviewer 审核人
-     * @return 更新后的文档DTO
+     * @return 提交后的文档信息
+     * @throws IllegalArgumentException 当文档不存在或状态不允许提交时抛出
      */
-    GuidelineDocumentDTO approveAndPublish(Long id, String reviewer);
+    GuidelineDocumentDTO submitReview(Long id, String reviewer);
 
     /**
-     * 审核驳回
+     * 发布指南文档
+     * <p>
+     * 将文档状态从审核中变更为已发布，并创建一个新的版本记录。
+     * </p>
      *
-     * @param id       文档ID
-     * @param reviewer 审核人
-     * @param reason   驳回原因
-     * @return 更新后的文档DTO
+     * @param id        文档ID
+     * @param changeLog 变更日志
+     * @return 发布后的文档信息
+     * @throws IllegalArgumentException 当文档不存在或状态不允许发布时抛出
      */
-    GuidelineDocumentDTO reject(Long id, String reviewer, String reason);
+    GuidelineDocumentDTO publish(Long id, String changeLog);
 
     /**
-     * 归档文档
+     * 归档指南文档
+     * <p>
+     * 将文档状态变更为已归档，归档后的文档不再使用。
+     * </p>
      *
      * @param id 文档ID
-     * @return 更新后的文档DTO
+     * @return 归档后的文档信息
+     * @throws IllegalArgumentException 当文档不存在或状态不允许归档时抛出
      */
-    GuidelineDocumentDTO archiveDocument(Long id);
+    GuidelineDocumentDTO archive(Long id);
+
+    // ==================== 版本管理 ====================
 
     /**
-     * 获取文档版本历史
+     * 获取指南文档的版本历史
      *
-     * @param documentId 文档ID
-     * @param page       页码
-     * @param size       每页大小
-     * @return 版本历史分页
+     * @param id 文档ID
+     * @return 版本历史列表
+     * @throws IllegalArgumentException 当文档不存在时抛出
      */
-    Page<GuidelineVersionDTO> getDocumentVersions(Long documentId, int page, int size);
+    List<GuidelineVersionDTO> getVersionHistory(Long id);
 
     /**
-     * 获取特定版本详情
+     * 获取指南文档的指定版本
      *
-     * @param documentId 文档ID
-     * @param version    版本号
-     * @return 版本DTO
+     * @param id      文档ID
+     * @param version 版本号
+     * @return 版本信息
+     * @throws IllegalArgumentException 当文档或版本不存在时抛出
      */
-    GuidelineVersionDTO getDocumentVersion(Long documentId, String version);
+    GuidelineVersionDTO getVersion(Long id, String version);
+
+    // ==================== 查询方法 ====================
 
     /**
-     * 回滚到指定版本
+     * 根据类型获取指南文档列表
      *
-     * @param documentId 文档ID
-     * @param version    目标版本号
-     * @return 更新后的文档DTO
+     * @param type 指南类型
+     * @return 指南文档列表
      */
-    GuidelineDocumentDTO rollbackToVersion(Long documentId, String version);
+    List<GuidelineDocumentDTO> listByType(GuidelineType type);
 
     /**
-     * 获取统计数据
+     * 根据分类获取指南文档列表
      *
-     * @return 统计数据
+     * @param category 分类
+     * @return 指南文档列表
      */
-    GuidelineStatisticsDTO getStatistics();
+    List<GuidelineDocumentDTO> listByCategory(String category);
 
     /**
-     * 根据类型获取文档列表
+     * 获取所有分类列表
      *
-     * @param type 文档类型
-     * @return 文档列表
+     * @return 分类列表
      */
-    java.util.List<GuidelineDocumentDTO> getDocumentsByType(String type);
+    List<String> listAllCategories();
 
     /**
-     * 根据状态获取文档列表
+     * 根据分类获取子分类列表
      *
-     * @param status 文档状态
-     * @return 文档列表
+     * @param category 分类
+     * @return 子分类列表
      */
-    java.util.List<GuidelineDocumentDTO> getDocumentsByStatus(String status);
+    List<String> listSubCategories(String category);
 }

@@ -1,6 +1,8 @@
 package com.health.support.guideline.repository;
 
 import com.health.support.guideline.entity.GuidelineDocument;
+import com.health.support.guideline.enums.GuidelineStatus;
+import com.health.support.guideline.enums.GuidelineType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,181 +14,184 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * 指南文档 Repository
+ * 指南文档 Repository 接口
+ * <p>
+ * 提供指南文档实体的数据访问操作，包括基本的 CRUD 操作和自定义查询方法。
+ * 支持按类型、状态、分类、租户等条件进行查询，并提供分页查询功能。
+ * </p>
  *
- * @author Health Manager System
- * @since 2026-03-27
+ * @author health-system
+ * @since 1.0.0
  */
 @Repository
 public interface GuidelineDocumentRepository extends JpaRepository<GuidelineDocument, Long> {
 
     /**
-     * 根据ID查询(排除已删除)
+     * 根据ID查找指南文档
      *
-     * @param id 主键ID
-     * @return 文档实体
+     * @param id 文档ID
+     * @return 指南文档对象（可选）
      */
-    Optional<GuidelineDocument> findByIdAndIsDeletedFalse(Long id);
+    Optional<GuidelineDocument> findById(Long id);
 
     /**
-     * 根据状态查询
+     * 根据类型查找所有指南文档
+     *
+     * @param type 指南类型
+     * @return 指南文档列表
+     */
+    List<GuidelineDocument> findByType(GuidelineType type);
+
+    /**
+     * 根据类型和租户ID查找所有指南文档
+     *
+     * @param type     指南类型
+     * @param tenantId 租户ID
+     * @return 指南文档列表
+     */
+    List<GuidelineDocument> findByTypeAndTenantId(GuidelineType type, Long tenantId);
+
+    /**
+     * 根据状态查找所有指南文档
+     *
+     * @param status 状态
+     * @return 指南文档列表
+     */
+    List<GuidelineDocument> findByStatus(GuidelineStatus status);
+
+    /**
+     * 根据状态和租户ID查找所有指南文档
      *
      * @param status   状态
-     * @param pageable 分页参数
-     * @return 文档列表
+     * @param tenantId 租户ID
+     * @return 指南文档列表
      */
-    Page<GuidelineDocument> findByStatusAndIsDeletedFalse(String status, Pageable pageable);
+    List<GuidelineDocument> findByStatusAndTenantId(GuidelineStatus status, Long tenantId);
 
     /**
-     * 根据状态查询(不分页)
-     *
-     * @param status 状态
-     * @return 文档列表
-     */
-    List<GuidelineDocument> findByStatusAndIsDeletedFalse(String status);
-
-    /**
-     * 根据类型查询
-     *
-     * @param type     类型
-     * @param pageable 分页参数
-     * @return 文档列表
-     */
-    Page<GuidelineDocument> findByTypeAndIsDeletedFalse(String type, Pageable pageable);
-
-    /**
-     * 根据分类查询
+     * 根据分类查找所有指南文档
      *
      * @param category 分类
-     * @param pageable 分页参数
-     * @return 文档列表
+     * @return 指南文档列表
      */
-    Page<GuidelineDocument> findByCategoryAndIsDeletedFalse(String category, Pageable pageable);
+    List<GuidelineDocument> findByCategory(String category);
 
     /**
-     * 根据类型和分类查询
-     *
-     * @param type     类型
-     * @param category 分类
-     * @param pageable 分页参数
-     * @return 文档列表
-     */
-    Page<GuidelineDocument> findByTypeAndCategoryAndIsDeletedFalse(String type, String category, Pageable pageable);
-
-    /**
-     * 根据类型和状态查询
-     *
-     * @param type   类型
-     * @param status 状态
-     * @return 文档列表
-     */
-    List<GuidelineDocument> findByTypeAndStatusAndIsDeletedFalse(String type, String status);
-
-    /**
-     * 查询所有未删除的文档
-     *
-     * @param pageable 分页参数
-     * @return 文档列表
-     */
-    Page<GuidelineDocument> findByIsDeletedFalse(Pageable pageable);
-
-    /**
-     * 根据标题模糊搜索
-     *
-     * @param keyword  关键词
-     * @param pageable 分页参数
-     * @return 文档列表
-     */
-    @Query("SELECT d FROM GuidelineDocument d WHERE d.isDeleted = false AND " +
-           "(LOWER(d.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
-           "LOWER(d.category) LIKE LOWER(CONCAT('%', :keyword, '%')))")
-    Page<GuidelineDocument> searchByKeyword(@Param("keyword") String keyword, Pageable pageable);
-
-    /**
-     * 多条件查询
-     *
-     * @param type     类型(可选)
-     * @param category 分类(可选)
-     * @param status   状态(可选)
-     * @param keyword  关键词(可选)
-     * @param pageable 分页参数
-     * @return 文档列表
-     */
-    @Query("SELECT d FROM GuidelineDocument d WHERE d.isDeleted = false " +
-           "AND (:type IS NULL OR d.type = :type) " +
-           "AND (:category IS NULL OR d.category = :category) " +
-           "AND (:status IS NULL OR d.status = :status) " +
-           "AND (:keyword IS NULL OR LOWER(d.title) LIKE LOWER(CONCAT('%', :keyword, '%')))")
-    Page<GuidelineDocument> findByConditions(
-            @Param("type") String type,
-            @Param("category") String category,
-            @Param("status") String status,
-            @Param("keyword") String keyword,
-            Pageable pageable);
-
-    /**
-     * 根据租户查询
+     * 根据租户ID查找所有指南文档
      *
      * @param tenantId 租户ID
-     * @param pageable 分页参数
-     * @return 文档列表
+     * @return 指南文档列表
      */
-    Page<GuidelineDocument> findByTenantIdAndIsDeletedFalse(Long tenantId, Pageable pageable);
+    List<GuidelineDocument> findByTenantId(Long tenantId);
 
     /**
-     * 统计各状态文档数量
+     * 根据作者查找所有指南文档
+     *
+     * @param author 作者
+     * @return 指南文档列表
+     */
+    List<GuidelineDocument> findByAuthor(String author);
+
+    /**
+     * 根据作者和租户ID查找所有指南文档
+     *
+     * @param author   作者
+     * @param tenantId 租户ID
+     * @return 指南文档列表
+     */
+    List<GuidelineDocument> findByAuthorAndTenantId(String author, Long tenantId);
+
+    /**
+     * 多条件分页查询指南文档
+     * <p>
+     * 支持按类型、状态、分类、子分类、作者、租户ID和关键字进行组合查询。
+     * 关键词匹配标题和内容。
+     * </p>
+     *
+     * @param type        指南类型（可选）
+     * @param status      状态（可选）
+     * @param category    分类（可选）
+     * @param subCategory 子分类（可选）
+     * @param author      作者（可选）
+     * @param tenantId    租户ID（可选）
+     * @param keyword     搜索关键字（可选）
+     * @param pageable    分页参数
+     * @return 分页结果
+     */
+    @Query("SELECT g FROM GuidelineDocument g WHERE " +
+           "(:type IS NULL OR g.type = :type) AND " +
+           "(:status IS NULL OR g.status = :status) AND " +
+           "(:category IS NULL OR g.category = :category) AND " +
+           "(:subCategory IS NULL OR g.subCategory = :subCategory) AND " +
+           "(:author IS NULL OR g.author = :author) AND " +
+           "(:tenantId IS NULL OR g.tenantId = :tenantId) AND " +
+           "(:keyword IS NULL OR g.title LIKE %:keyword% OR g.content LIKE %:keyword%)")
+    Page<GuidelineDocument> findByConditions(
+        @Param("type") GuidelineType type,
+        @Param("status") GuidelineStatus status,
+        @Param("category") String category,
+        @Param("subCategory") String subCategory,
+        @Param("author") String author,
+        @Param("tenantId") Long tenantId,
+        @Param("keyword") String keyword,
+        Pageable pageable);
+
+    /**
+     * 根据关联专病查询指南文档
+     * <p>
+     * 使用 JSON 函数查询 related_diseases 字段中包含指定专病代码的文档
+     * </p>
+     *
+     * @param diseaseCode 专病代码
+     * @param pageable    分页参数
+     * @return 分页结果
+     */
+    @Query(value = "SELECT * FROM sys_guideline_document g WHERE " +
+           "JSON_CONTAINS(g.related_diseases, :diseaseCode)",
+           nativeQuery = true)
+    Page<GuidelineDocument> findByRelatedDisease(
+        @Param("diseaseCode") String diseaseCode,
+        Pageable pageable);
+
+    /**
+     * 检查指定ID的指南文档是否存在
+     *
+     * @param id 文档ID
+     * @return 存在返回 true，否则返回 false
+     */
+    boolean existsById(Long id);
+
+    /**
+     * 统计指定状态的指南文档数量
      *
      * @param status 状态
-     * @return 数量
+     * @return 文档数量
      */
-    long countByStatusAndIsDeletedFalse(String status);
+    long countByStatus(GuidelineStatus status);
 
     /**
-     * 统计各类型文档数量
+     * 统计指定类型和状态的指南文档数量
      *
-     * @param type 类型
-     * @return 数量
+     * @param type   指南类型
+     * @param status 状态
+     * @return 文档数量
      */
-    long countByTypeAndIsDeletedFalse(String type);
+    long countByTypeAndStatus(GuidelineType type, GuidelineStatus status);
 
     /**
-     * 查询已发布的文档(用于前端展示)
+     * 查找指定分类下的所有子分类
      *
-     * @param pageable 分页参数
-     * @return 文档列表
+     * @param category 分类
+     * @return 子分类列表
      */
-    @Query("SELECT d FROM GuidelineDocument d WHERE d.status = 'PUBLISHED' AND d.isDeleted = false ORDER BY d.publishedAt DESC")
-    Page<GuidelineDocument> findPublishedDocuments(Pageable pageable);
+    @Query("SELECT DISTINCT g.subCategory FROM GuidelineDocument g WHERE g.category = :category")
+    List<String> findSubCategoriesByCategory(@Param("category") String category);
 
     /**
-     * 查询最近的文档
+     * 查找所有分类
      *
-     * @param pageable 分页参数
-     * @return 文档列表
+     * @return 分类列表
      */
-    @Query("SELECT d FROM GuidelineDocument d WHERE d.isDeleted = false ORDER BY d.createdAt DESC")
-    Page<GuidelineDocument> findRecentDocuments(Pageable pageable);
-
-    /**
-     * 统计所有未删除的文档数量
-     *
-     * @return 总数
-     */
-    long countByIsDeletedFalse();
-
-    /**
-     * 按类型分组统计数量
-     *
-     * @return 类型与数量的映射
-     */
-    @Query("SELECT d.type, COUNT(d) FROM GuidelineDocument d WHERE d.isDeleted = false GROUP BY d.type")
-    List<Object[]> countGroupByType();
-
-    /**
-     * 按分类分组统计数量
-     *
-     * @return 分类与数量的映射
-     */
-    @Query("SELECT d.category, COUNT(d) FROM GuidelineDocument d WHERE d.isDeleted = false GROUP BY d.category")
-    List<Object[]> countGroupByCategory();
+    @Query("SELECT DISTINCT g.category FROM GuidelineDocument g WHERE g.category IS NOT NULL")
+    List<String> findAllCategories();
 }

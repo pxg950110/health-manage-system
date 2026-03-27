@@ -1,190 +1,148 @@
-// 配置中心路由模块
-import type { RouteRecordRaw } from 'vue-router'
-
-const configCenterRoutes: RouteRecordRaw[] = [
+// 配置中心路由
+export default [
   {
-    path: '/config-center',
+    path: 'config-center',
     name: 'ConfigCenter',
-    component: () => import('@/layouts/ConfigCenterLayout.vue'),
-    redirect: '/config-center/dashboard',
+    component: () => import('@/views/config-center/layout/ConfigCenterLayout.vue'),
+    redirect: '/config-center/',
     meta: {
       title: 'configCenter.title',
       icon: 'Setting',
-      order: 5
+      order: 10
     },
     children: [
-      // 概览仪表盘
+      // Dashboard 概览
       {
-        path: 'dashboard',
+        path: '',
         name: 'ConfigCenterDashboard',
-        component: () => import('@/views/config-center/Dashboard.vue'),
+        component: () => import('@/views/config-center/dashboard/index.vue'),
         meta: {
           title: 'configCenter.dashboard',
           icon: 'DataBoard',
           showInMenu: true,
-          order: 0
+          order: 1
         }
       },
-      // 数据字典管理
+      // 字典列表
       {
         path: 'dictionary',
-        name: 'ConfigCenterDictionary',
-        redirect: '/config-center/dictionary/list',
+        name: 'DictionaryList',
+        component: () => import('@/views/config-center/dictionary/list/index.vue'),
         meta: {
-          title: 'configCenter.dictionary',
+          title: 'configCenter.dictionary.list',
           icon: 'Collection',
           showInMenu: true,
-          order: 1
-        },
-        children: [
-          {
-            path: 'list',
-            name: 'DictionaryList',
-            component: () => import('@/views/config-center/dictionary/DictionaryList.vue'),
-            meta: {
-              title: 'configCenter.dictionaryList',
-              icon: 'List',
-              showInMenu: true
-            }
-          },
-          {
-            path: ':code',
-            name: 'DictionaryDetail',
-            component: () => import('@/views/config-center/dictionary/DictionaryDetail.vue'),
-            meta: {
-              title: 'configCenter.dictionaryDetail',
-              icon: 'Document',
-              showInMenu: false,
-              hidden: true
-            }
-          }
-        ]
+          order: 2
+        }
       },
-      // 指南文件管理
+      // 字典详情
+      {
+        path: 'dictionary/:code',
+        name: 'DictionaryDetail',
+        component: () => import('@/views/config-center/dictionary/detail/index.vue'),
+        meta: {
+          title: 'configCenter.dictionary.detail',
+          icon: 'Document',
+          showInMenu: false,
+          hidden: true
+        }
+      },
+      // 指南列表
       {
         path: 'guideline',
-        name: 'ConfigCenterGuideline',
-        redirect: '/config-center/guideline/list',
+        name: 'GuidelineList',
+        component: () => import('@/views/config-center/guideline/list/index.vue'),
         meta: {
-          title: 'configCenter.guideline',
-          icon: 'Notebook',
+          title: 'configCenter.guideline.list',
+          icon: 'Reading',
           showInMenu: true,
-          order: 2
-        },
-        children: [
-          {
-            path: 'list',
-            name: 'GuidelineList',
-            component: () => import('@/views/config-center/guideline/GuidelineList.vue'),
-            meta: {
-              title: 'configCenter.guidelineList',
-              icon: 'List',
-              showInMenu: true
-            }
-          },
-          {
-            path: ':id',
-            name: 'GuidelineDetail',
-            component: () => import('@/views/config-center/guideline/GuidelineDetail.vue'),
-            meta: {
-              title: 'configCenter.guidelineDetail',
-              icon: 'Document',
-              showInMenu: false,
-              hidden: true
-            }
-          },
-          {
-            path: ':id/edit',
-            name: 'GuidelineEdit',
-            component: () => import('@/views/config-center/guideline/GuidelineEditor.vue'),
-            meta: {
-              title: 'configCenter.guidelineEdit',
-              icon: 'Edit',
-              showInMenu: false,
-              hidden: true
-            }
-          }
-        ]
+          order: 3
+        }
       },
-      // 专病配置（整合现有）
+      // 指南详情
+      {
+        path: 'guideline/:id',
+        name: 'GuidelineDetail',
+        component: () => import('@/views/config-center/guideline/detail/index.vue'),
+        meta: {
+          title: 'configCenter.guideline.detail',
+          icon: 'Document',
+          showInMenu: false,
+          hidden: true
+        }
+      },
+      // 指南编辑
+      {
+        path: 'guideline/:id/edit',
+        name: 'GuidelineEditor',
+        component: () => import('@/views/config-center/guideline/editor/index.vue'),
+        meta: {
+          title: 'configCenter.guideline.editor',
+          icon: 'Edit',
+          showInMenu: false,
+          hidden: true
+        }
+      },
+      // 专病配置（复用现有模块）
       {
         path: 'chronic-disease',
-        name: 'ConfigCenterChronicDisease',
+        name: 'ChronicDiseaseConfig',
         component: () => import('@/views/config/ChronicDiseaseConfig/index.vue'),
         meta: {
           title: 'configCenter.chronicDisease',
           icon: 'FirstAidKit',
           showInMenu: true,
-          order: 3
-        }
-      },
-      // CDR模型配置（整合现有）
-      {
-        path: 'cdr-model',
-        name: 'ConfigCenterCdrModel',
-        component: () => import('@/views/config/CdrModel/index.vue'),
-        meta: {
-          title: 'configCenter.cdrModel',
-          icon: 'Database',
-          showInMenu: true,
           order: 4
         }
       },
-      // 表模型配置（整合现有）
+      // CDR 模型配置（复用现有模块）
+      {
+        path: 'cdr-model',
+        name: 'CdrModelConfig',
+        component: () => import('@/views/config/CdrModel/index.vue'),
+        meta: {
+          title: 'configCenter.cdrModel',
+          icon: 'DataAnalysis',
+          showInMenu: true,
+          order: 5
+        }
+      },
+      // 表模型配置（复用现有模块）
       {
         path: 'table-model',
-        name: 'ConfigCenterTableModel',
+        name: 'TableModelConfig',
         component: () => import('@/views/config/TableModel/index.vue'),
         meta: {
           title: 'configCenter.tableModel',
           icon: 'Grid',
           showInMenu: true,
-          order: 5
+          order: 6
         }
       },
-      // AI模型配置（整合现有）
+      // AI 模型配置（复用现有模块）
       {
         path: 'ai-model',
-        name: 'ConfigCenterAiModel',
+        name: 'AiModelConfig',
         component: () => import('@/views/config/AiModel/index.vue'),
         meta: {
           title: 'configCenter.aiModel',
           icon: 'Cpu',
           showInMenu: true,
-          order: 6
+          order: 7
         }
       },
-      // 全局设置
+      // 设置
       {
         path: 'settings',
         name: 'ConfigCenterSettings',
-        component: () => import('@/views/config-center/Settings.vue'),
+        component: () => import('@/views/config-center/settings/index.vue'),
         meta: {
           title: 'configCenter.settings',
           icon: 'Tools',
           showInMenu: true,
-          order: 7
+          order: 8
         }
       }
     ]
-  },
-  // 旧路径重定向（向后兼容）
-  {
-    path: '/config/table-models',
-    redirect: '/config-center/table-model'
-  },
-  {
-    path: '/config/cdr-models',
-    redirect: '/config-center/cdr-model'
-  },
-  {
-    path: '/config/ai-models',
-    redirect: '/config-center/ai-model'
-  },
-  {
-    path: '/config/chronic-disease',
-    redirect: '/config-center/chronic-disease'
   }
 ]
-
-export default configCenterRoutes
