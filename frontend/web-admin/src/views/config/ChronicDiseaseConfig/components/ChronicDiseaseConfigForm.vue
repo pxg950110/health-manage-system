@@ -232,6 +232,7 @@ import CdrBindingEditor from './CdrBindingEditor.vue'
 import IndicatorEditor from './IndicatorEditor.vue'
 import PatientIdRulesEditor from './PatientIdRulesEditor.vue'
 import { chronicDiseaseConfigApi } from '@/api/chronic-disease/config'
+import { guidelineApi } from '@/api/config-center'
 import type { ChronicDiseaseConfigV2 } from '@/api/chronic-disease/types'
 
 const props = defineProps<{
@@ -259,24 +260,24 @@ const statusText: Record<string, string> = {
 }
 
 // 可用指南列表
-const availableGuidelines = ref<Array<{ id: number; title: string; category?: string }>>([])
+const availableGuidelines = ref<Array<{ id: string; title: string; category?: string; status?: string }>>([])
 
 // 加载可用指南
 const loadGuidelines = async () => {
   try {
-    // TODO: 调用指南 API 获取列表
-    // const response = await guidelineApi.getList({ status: 'PUBLISHED', pageSize: 100 })
-    // availableGuidelines.value = response.data.data
-
-    // 临时 mock 数据
-    availableGuidelines.value = [
-      { id: 1, title: 'COPD诊疗指南 (2024版)', category: '呼吸系统' },
-      { id: 2, title: '2型糖尿病临床路径', category: '内分泌代谢' },
-      { id: 3, title: '高血压管理指南', category: '心血管' },
-      { id: 4, title: '脑卒中防治指南', category: '脑血管' }
-    ]
+    const response = await guidelineApi.getList({ status: 'PUBLISHED', size: 100 })
+    // 适配 API 响应格式
+    const list = response.list || response.data?.list || []
+    availableGuidelines.value = list.map((g: any) => ({
+      id: g.id,
+      title: g.title,
+      category: g.category || g.subCategory,
+      status: g.status
+    }))
   } catch (error) {
     console.warn('加载指南列表失败:', error)
+    // 如果 API 调用失败，使用空列表
+    availableGuidelines.value = []
   }
 }
 
@@ -319,7 +320,8 @@ const formData = reactive<Partial<ChronicDiseaseConfigV2>>({
     medium: [],
     high: []
   },
-  components: []
+  components: [],
+  linkedGuidelineIds: []
 })
 
 // 表单验证规则

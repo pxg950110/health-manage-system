@@ -406,6 +406,9 @@ export interface ChronicDiseaseConfigV2 {
     visible: boolean
   }>
 
+  // 关联指南
+  linkedGuidelineIds?: string[]
+
   // 状态与版本
   status: DiseaseConfigStatus
   version: string
