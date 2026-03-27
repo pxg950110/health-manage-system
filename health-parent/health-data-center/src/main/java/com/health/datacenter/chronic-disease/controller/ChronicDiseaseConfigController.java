@@ -146,6 +146,19 @@ public class ChronicDiseaseConfigController {
     }
 
     /**
+     * 切换状态
+     */
+    @PostMapping("/{id}/toggle-status")
+    @Operation(summary = "切换状态", description = "切换专病配置的发布/归档状态")
+    public Result<ChronicDiseaseConfigDTO> toggleStatus(
+            @Parameter(description = "配置ID") @PathVariable String id) {
+
+        String operator = String.valueOf(UserContext.getCurrentUserId());
+        ChronicDiseaseConfigDTO config = configService.toggleStatus(id, operator);
+        return Result.success("状态切换成功", config);
+    }
+
+    /**
      * 复制配置
      */
     @PostMapping("/{id}/duplicate")

@@ -95,6 +95,11 @@ public interface ChronicDiseaseConfigService {
     ChronicDiseaseConfigDTO rollback(String configId, String version, String operator);
 
     /**
+     * 切换状态（发布 ↔ 归档）
+     */
+    ChronicDiseaseConfigDTO toggleStatus(String configId, String operator);
+
+    /**
      * 版本历史 DTO
      */
     record ConfigVersionDTO(

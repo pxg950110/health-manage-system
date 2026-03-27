@@ -193,6 +193,33 @@ public class ChronicDiseaseConfigServiceImpl implements ChronicDiseaseConfigServ
 
     @Override
     @Transactional
+    public ChronicDiseaseConfigDTO toggleStatus(String configId, String operator) {
+        ChronicDiseaseConfig config = configRepository.findByConfigId(configId)
+                .orElseThrow(() -> new BusinessException("配置不存在: " + configId));
+
+        ChronicDiseaseConfig.ConfigStatus currentStatus = config.getStatus();
+        ChronicDiseaseConfig.ConfigStatus newStatus;
+
+        // 状态切换逻辑：published ↔ archived
+        if (currentStatus == ChronicDiseaseConfig.ConfigStatus.PUBLISHED) {
+            newStatus = ChronicDiseaseConfig.ConfigStatus.ARCHIVED;
+        } else if (currentStatus == ChronicDiseaseConfig.ConfigStatus.ARCHIVED) {
+            newStatus = ChronicDiseaseConfig.ConfigStatus.PUBLISHED;
+        } else {
+            // draft 状态不允许直接切换，需先发布
+            throw new BusinessException("草稿状态需先发布才能切换");
+        }
+
+        config.setStatus(newStatus);
+        config.setUpdatedBy(operator);
+        config = configRepository.save(config);
+
+        log.info("切换专病配置状态成功: {} -> {}", configId, newStatus);
+        return convertToDTO(config);
+    }
+
+    @Override
+    @Transactional
     public ChronicDiseaseConfigDTO duplicateConfig(String configId, String newName, String operator) {
         ChronicDiseaseConfig source = configRepository.findByConfigId(configId)
                 .orElseThrow(() -> new BusinessException("配置不存在: " + configId));
