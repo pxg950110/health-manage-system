@@ -708,7 +708,7 @@ git status
 - [x] 前端状态类型与后端一致
 - [x] 前端 Store 使用真实 API
 - [x] TypeScript 编译无错误 (build:dev 成功)
-- [ ] 后端编译无错误 (待验证)
+- [x] 后端编译无错误 (已验证)
 
 ---
 
@@ -718,6 +718,7 @@ git status
 > 执行状态：✅ 已完成
 
 ### 提交记录
+- `7624a953` fix(audit): align AuditLogController with AuditService interface
 - `e69a94d5` feat(store): connect chronic-disease store to real API
 - `0699c610` fix(types): update status type to match backend
 - `1740ca2e` fix(patient): remove mock data and dead code
@@ -730,4 +731,5 @@ git status
 - `guideline/editor/index.vue` - 模板结构损坏，已修复
 - `VersionHistory.vue` - 模板语法错误，已修复
 - `config-center.ts` - 缺少 `configCenterDashboardApi` 重新导出，已添加
+- `AuditLogController.java` - 与 AuditService 接口不匹配，已修复
 
