@@ -48,7 +48,7 @@ export interface ChronicDiseaseConfig {
   icon: string                  // 图标
   color: string                 // 主题色
   components: ComponentInstance[] // 包含的组件
-  status: 'active' | 'inactive' // 状态
+  status: 'draft' | 'published' | 'archived' // 状态
   createdAt: Date
   updatedAt: Date
 }
@@ -61,7 +61,7 @@ export interface ChronicDiseaseConfigRequest {
   icon: string
   color: string
   components: ComponentInstance[]
-  status: 'active' | 'inactive'
+  status?: 'draft' | 'published' | 'archived'
 }
 
 // 组件库创建/更新请求
@@ -79,7 +79,7 @@ export interface PaginationParams {
   page: number
   pageSize: number
   keyword?: string
-  status?: 'active' | 'inactive' | 'all'
+  status?: 'draft' | 'published' | 'archived' | 'all'
   category?: string
 }
 

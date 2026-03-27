@@ -350,7 +350,7 @@ export const mockChronicDiseases: ChronicDiseaseConfig[] = [
     description: '糖尿病患者的综合管理，包括血糖监测、并发症预防等',
     icon: 'Odometer',
     color: '#667eea',
-    status: 'active',
+    status: 'published',
     components: [
       {
         id: 'inst-1',
@@ -379,7 +379,7 @@ export const mockChronicDiseases: ChronicDiseaseConfig[] = [
     description: '高血压患者的血压管理和并发症预防',
     icon: 'Monitor',
     color: '#f5576c',
-    status: 'active',
+    status: 'published',
     components: [
       {
         id: 'inst-3',
