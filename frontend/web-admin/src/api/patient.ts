@@ -340,27 +340,27 @@ export const patientApi = {
   /**
    * 获取患者慢病记录
    */
-  getChronicDiseases: async (patientId: number | string): Promise<{ data: any[] }> => {
+  getChronicDiseases: async (_patientId: number | string): Promise<{ data: any[] }> => {
     // TODO: 后端接口待实现，暂时返回空数组
     return Promise.resolve({ data: [] })
-    // return request.get(`/management/patients/${patientId}/chronic-diseases`)
+    // return request.get(`/management/patients/${_patientId}/chronic-diseases`)
   },
 
   /**
    * 获取患者随访记录
    */
-  getFollowUps: async (patientId: number | string): Promise<{ data: any[] }> => {
+  getFollowUps: async (_patientId: number | string): Promise<{ data: any[] }> => {
     // TODO: 后端接口待实现，暂时返回空数组
     return Promise.resolve({ data: [] })
-    // return request.get(`/management/patients/${patientId}/follow-ups`)
+    // return request.get(`/management/patients/${_patientId}/follow-ups`)
   },
 
   /**
    * 获取患者健康档案
    */
-  getHealthRecords: async (patientId: number | string): Promise<{ data: any[] }> => {
+  getHealthRecords: async (_patientId: number | string): Promise<{ data: any[] }> => {
     // TODO: 后端接口待实现，暂时返回空数组
     return Promise.resolve({ data: [] })
-    // return request.get(`/management/patients/${patientId}/health-records`)
+    // return request.get(`/management/patients/${_patientId}/health-records`)
   }
 }
