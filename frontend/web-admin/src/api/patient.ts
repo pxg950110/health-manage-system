@@ -259,7 +259,6 @@ export const patientApi = {
    */
   getImportTemplate: async (): Promise<{ data: { templateUrl: string } }> => {
     return request.get('/management/patients/import/template')
-    return Promise.resolve({ data: { templateUrl: '/templates/patient_import_template.xlsx' } })
   },
 
   /**
@@ -340,27 +339,21 @@ export const patientApi = {
   /**
    * 获取患者慢病记录
    */
-  getChronicDiseases: async (_patientId: number | string): Promise<{ data: any[] }> => {
-    // TODO: 后端接口待实现，暂时返回空数组
-    return Promise.resolve({ data: [] })
-    // return request.get(`/management/patients/${_patientId}/chronic-diseases`)
+  getChronicDiseases: async (patientId: number | string): Promise<{ data: any[] }> => {
+    return request.get(`/management/patients/${patientId}/chronic-diseases`)
   },
 
   /**
    * 获取患者随访记录
    */
-  getFollowUps: async (_patientId: number | string): Promise<{ data: any[] }> => {
-    // TODO: 后端接口待实现，暂时返回空数组
-    return Promise.resolve({ data: [] })
-    // return request.get(`/management/patients/${_patientId}/follow-ups`)
+  getFollowUps: async (patientId: number | string): Promise<{ data: any[] }> => {
+    return request.get(`/management/patients/${patientId}/follow-ups`)
   },
 
   /**
    * 获取患者健康档案
    */
-  getHealthRecords: async (_patientId: number | string): Promise<{ data: any[] }> => {
-    // TODO: 后端接口待实现，暂时返回空数组
-    return Promise.resolve({ data: [] })
-    // return request.get(`/management/patients/${_patientId}/health-records`)
+  getHealthRecords: async (patientId: number | string): Promise<{ data: any[] }> => {
+    return request.get(`/management/patients/${patientId}/health-records`)
   }
 }
