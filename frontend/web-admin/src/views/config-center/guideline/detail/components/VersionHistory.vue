@@ -13,7 +13,7 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="changeLog" :label="t('configCenter.guideline.version.changeLog')" min-width="200" show-overflow-tooltip />
+      <el-table-column prop="changeLog" :label="t('configCenter.guideline.version.changeLog')" min-width="200" show-overflow-tooltip>
         <template #default="{ row }">
           {{ row.changeLog || '-' }}
         </template>

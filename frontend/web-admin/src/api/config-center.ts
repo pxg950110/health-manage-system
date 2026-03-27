@@ -275,6 +275,9 @@ export const guidelineApi = {
   }
 }
 
+// Re-export from config-center directory
+export { configCenterDashboardApi } from './config-center/index'
+
 export default {
   getDashboardStats,
   getRecentChanges,

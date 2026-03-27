@@ -25,7 +25,7 @@
           type="primary"
           @click="handleEdit"
         >
-          <el-icon><edit /></el-icon>
+          <el-icon><Edit /></el-icon>
           {{ t('common.edit') }}
         </el-button>
         <el-button
@@ -33,7 +33,7 @@
           type="success"
           @click="handleSubmitReview"
         >
-          <el-icon><document-checked /></el-icon>
+          <el-icon><DocumentChecked /></el-icon>
           {{ t('configCenter.guideline.detail.submitReview') }}
         </el-button>
         <el-button
@@ -41,93 +41,160 @@
           type="success"
           @click="handlePublish"
         >
-          <el-icon><promotion /></el-icon>
-          {{ t('configCenter.guideline.detail.publish') }
+          <el-icon><Promotion /></el-icon>
+          {{ t('configCenter.guideline.detail.publish') }}
         </el-button>
       </div>
-      <v-else-if="guideline?.status === 'DRAFT'"
-          type="primary"
-          @click="handleAdd"
-        >
-          router.push('/config-center/guideline/new')
-        }
-      }
-    }
-  } else {
-        guideline.value = formData
-        router.push('/config-center/guideline/new')
-      }
-    } else {
-      // Create新指南
-      router.push('/config-center/guideline/new/edit')
+    </div>
+
+    <!-- Editor Section -->
+    <div class="editor-section">
+      <el-empty v-if="!guideline" description="Loading..." />
+      <div v-else class="editor-content">
+        <el-input
+          v-model="editorContent"
+          type="textarea"
+          :rows="20"
+          :placeholder="t('configCenter.guideline.editor.contentPlaceholder')"
+        />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { ArrowLeft, Edit, DocumentChecked, Promotion } from '@element-plus/icons-vue'
+import { guidelineApi } from '@/api/config-center'
+
+const { t } = useI18n()
+const route = useRoute()
+const router = useRouter()
+
+const guideline = ref<any>(null)
+const editorContent = ref('')
+
+const getStatusTagType = (status?: string): 'info' | 'warning' | 'success' | 'danger' => {
+  const types: Record<string, 'info' | 'warning' | 'success' | 'danger'> = {
+    DRAFT: 'info',
+    REVIEWING: 'warning',
+    PUBLISHED: 'success',
+    ARCHIVED: 'danger'
+  }
+  return types[status || 'DRAFT'] || 'info'
+}
+
+const getStatusLabel = (status?: string): string => {
+  const labels: Record<string, string> = {
+    DRAFT: t('configCenter.guideline.status.draft'),
+    REVIEWING: t('configCenter.guideline.status.reviewing'),
+    PUBLISHED: t('configCenter.guideline.status.published'),
+    ARCHIVED: t('configCenter.guideline.status.archived')
+  }
+  return labels[status || 'DRAFT'] || status || ''
+}
+
+const handleBack = () => {
+  router.push('/config-center/guideline')
+}
+
+const handleEdit = () => {
+  const id = route.params.id
+  if (id) {
+    router.push(`/config-center/guideline/${id}/edit`)
+  }
+}
+
+const handleSubmitReview = async () => {
+  // TODO: Implement submit review logic
+}
+
+const handlePublish = async () => {
+  // TODO: Implement publish logic
+}
+
+const loadGuideline = async () => {
+  const id = route.params.id as string
+  if (id && id !== 'new') {
+    try {
+      const response = await guidelineApi.getDetail(id)
+      guideline.value = response
+      editorContent.value = response.content || ''
+    } catch (error) {
+      console.error('Failed to load guideline:', error)
     }
   }
 }
 
+onMounted(() => {
+  loadGuideline()
+})
 </script>
 
 <style scoped>
 .guideline-editor {
   padding: 24px;
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
 }
 
-.form-section {
-  width: 400px;
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.title-info {
+  flex: 1;
+}
+
+.title-info h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.version-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.header-right {
+  display: flex;
+  gap: 12px;
+}
+
+.editor-section {
+  flex: 1;
   background: #fff;
   border-radius: 8px;
   padding: 24px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
- .title-info {
-  flex: 1;
-    }
-  .meta-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-  }
-  .version-badge {
-        display: inline-block;
-        padding: 2px 8px;
-        background: #f3f4f6;
-        border-radius: 4px;
-        font-size: 12px;
-        color: #6b7280;
-      }
-    }
-  }
-        }
-      </div>
-    }
-  }
-        gap: 16px;
-      font-size: 14px
-    }
-  }
-}
 
-  .editor-section {
-            flex: 1;
-            background: #fff;
-            border-radius: 8px;
-            padding: 24px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-      }
-    }
-  }
-        </ Md-editor-v3 {
-          v-model="editorContent"
-          :theme="theme === 'light'"
-          @input
-          placeholder="t('configCenter.guideline.editor.contentPlaceholder')"
-        />
-
-      }
-    }
-  }
+.editor-content {
+  height: 100%;
 }
 </style>
