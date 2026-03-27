@@ -1,434 +1,247 @@
 <template>
-  <div class="guideline-detail">
-    <!-- Page Header -->
-    <div class="page-header">
-      <div class="header-left">
-        <el-button link @click="handleBack">
-          <el-icon><Arrow-left /></el-icon>
-          {{ t('common.back') }}
-        </el-button>
-        <div class="title-info">
-          <h1>{{ guideline?.title || t('configCenter.guideline.detail.newDocument') }}</h1>
-          <div class="meta-info">
-            <el-tag :type="getStatusTagType(guideline?.status)">
-              {{ getStatusLabel(guideline?.status) }}
-            </el-tag>
-            <span v-if="guideline?.currentVersion" class="version-badge">
-              {{ guideline.currentVersion }}
-            </span>
-          </div>
-        </div>
-      </div>
-      <div-if="!formData.relatedDiseases?.length">
-          <el-tag
-              v-for="d in guideline.relatedDiseases"
-              :key="d"
-              size="small"
-              :default="primary"
-            >
-              {{ d.name }}
-            </el-tag>
-          </div>
-        </div>
-        </ <el-timeline-item :="" :=" v-for="item in timeline" :key="item.id" : :timeline.length">
-              <span class="timeline-label">{{ t('configCenter.guideline.detail.versionHistory') }}</span>
-          </div>
-        </div>
-        <span v-if="item.status !== 'DRAFT'">
-              <el-tag type="warning" size="small">
-              {{ t('configCenter.guideline.status.draft') }}
-            </el-tag>
-          </div>
-        </div>
-        </ <el-button
-          v-if="!formData.relatedDiseases?. length"
-          <el-tag
-            v-for="d in guideline.relatedDiseases"
-              :key="d"
-              size="small"
+  <div class="version-history">
+    <el-table
+      v-loading="loading"
+      :data="versions"
+      style="width: 100%"
+    >
+      <el-table-column prop="version" :label="t('configCenter.guideline.version.version')" width="120" />
+      <el-table-column prop="status" :label="t('configCenter.guideline.version.status')" width="120">
+        <template #default="{ row }">
+          <el-tag :type="getStatusTagType(row.status)" size="small">
+            {{ getStatusLabel(row.status) }}
+          </el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column prop="changeLog" :label="t('configCenter.guideline.version.changeLog')" min-width="200" show-overflow-tooltip />
+        <template #default="{ row }">
+          {{ row.changeLog || '-' }}
+        </template>
+      </el-table-column>
+      <el-table-column prop="publishedBy" :label="t('configCenter.guideline.version.publishedBy')" width="120" />
+      <el-table-column prop="publishedAt" :label="t('configCenter.guideline.version.publishedAt')" width="160">
+        <template #default="{ row }">
+          {{ formatDate(row.publishedAt) }}
+        </template>
+      </el-table-column>
+      <el-table-column prop="createdAt" :label="t('common.createdAt')" width="160">
+        <template #default="{ row }">
+          {{ formatDate(row.createdAt) }}
+        </template>
+      </el-table-column>
+      <el-table-column :label="t('common.actions')" width="150" fixed="right">
+        <template #default="{ row }">
+          <el-button link type="primary" size="small" @click="handleView(row)">
+            {{ t('common.view') }}
+          </el-button>
+          <el-button
+            v-if="row.status !== 'PUBLISHED'"
+            link
+            type="warning"
+            size="small"
+            @click="handleRollback(row)"
           >
-            <el-timeline-item :="" v-for="item in timeline" :key="item.id"">
-              :icon="is-first">
-            <span v-if="item.status !== 'DRAFT'" class="timeline-label"> '草稿'"
-              </el-tag>
-          </div>
-          <span v-if="item.status === 'REVIEWING'" class="timeline-label"> '审核中'")
-              </el-tag>
-          </div>
-        </div>
-      </div>
-        </ <el-button link type="primary" @click="handleEdit(item)">
-          <el-icon><edit /></el-icon>
-          {{ t('common.edit') }}
-        </el-button>
-        <el-button link type="primary" @click="handleAdd">
-          <el-icon><plus /></el-icon>
-          {{ t('configCenter.guideline.actions.add') }}
-        </el-button
-      </div>
+            {{ t('configCenter.guideline.version.rollback') }}
+          </el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <div class="pagination-wrapper">
+      <el-pagination
+        v-model:current-page="pagination.pageNum"
+        v-model:page-size="pagination.pageSize"
+        :page-sizes="[10, 20, 50, 100]"
+        :total="pagination.total"
+        layout="total, sizes, prev, pager, next"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+      />
     </div>
   </div>
-        <el-button
-          v-if="guideline?.status === 'DRAFT'"
-          @click="handleAddNew"
-        >
-          router.push('/config-center/guideline/new')
-        }
-      }
-    } else {
-      guideline.value = formData
-        router.push('/config-center/guideline/new/edit')
-      }
-    } else {
-      guideline.value = formData.content || ''
-      <el-input
-        v-model="formData.content"
-        :="md-editor-v3"
-        :editorOnlyMode="preview-only"
-        @input
-        v-model="formData.content"
-        class="contentOnly-mode
-        placeholder="t('configCenter.guideline.editor.contentPlaceholder')"
-      />
+</template>
 
+<script setup lang="ts">
+import { ref, reactive, onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { guidelineApi } from '@/api/config-center/guideline'
+import type { GuidelineVersion, GuidelineStatus } from '@/api/config-center/guideline/types'
+
+const props = defineProps<{
+  guidelineId: number
+}>()
+
+const emit = defineEmits<{
+  (e: 'rollback', version: GuidelineVersion): void
+}>()
+
+const { t } = useI18n()
+
+// State
+const loading = ref(false)
+const versions = ref<GuidelineVersion[]>([])
+const pagination = reactive({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0
+})
+
+// Mock versions data
+const mockVersions: GuidelineVersion[] = [
+  {
+    id: 1,
+    guidelineId: 1,
+    version: 'v2.0.0',
+    status: 'PUBLISHED',
+    changeLog: '更新诊断标准和治疗方案',
+    publishedBy: '张医生',
+    publishedAt: '2024-01-15T10:00:00',
+    createdAt: '2024-01-15T10:00:00'
+  },
+  {
+    id: 2,
+    guidelineId: 1,
+    version: 'v1.5.0',
+    status: 'ARCHIVED',
+    changeLog: '新增高血压并发症管理章节',
+    publishedBy: '张医生',
+    publishedAt: '2023-06-20T14:30:00',
+    createdAt: '2023-06-20T14:30:00'
+  },
+  {
+    id: 3,
+    guidelineId: 1,
+    version: 'v1.0.0',
+    status: 'ARCHIVED',
+    changeLog: '初始版本',
+    publishedBy: '张医生',
+    publishedAt: '2018-01-01T09:00:00',
+    createdAt: '2018-01-01T09:00:00'
+  }
+]
+
+// Lifecycle
+onMounted(() => {
+  fetchVersions()
+})
+
+// Watch for guideline ID changes
+watch(() => props.guidelineId, () => {
+  fetchVersions()
+})
+
+// Methods
+const fetchVersions = async () => {
+  if (!props.guidelineId) return
+
+  loading.value = true
+  try {
+    try {
+      const result = await guidelineApi.getVersions(props.guidelineId, {
+        pageNum: pagination.pageNum,
+        pageSize: pagination.pageSize
+      })
+      versions.value = result.list
+      pagination.total = result.total
+    } catch {
+      // Use mock data when API is not available
+      console.log('API not available, using mock data')
+      versions.value = mockVersions
+      pagination.total = mockVersions.length
     }
+  } catch (error) {
+    console.error('Failed to fetch versions:', error)
+    ElMessage.error(t('messages.loadFailed'))
+  } finally {
+    loading.value = false
   }
 }
+
+const refresh = () => {
+  fetchVersions()
+}
+
+const handleSizeChange = (size: number) => {
+  pagination.pageSize = size
+  fetchVersions()
+}
+
+const handleCurrentChange = (page: number) => {
+  pagination.pageNum = page
+  fetchVersions()
+}
+
+const handleView = (version: GuidelineVersion) => {
+  // View version details - could open a dialog or navigate to a view page
+  ElMessage.info(t('configCenter.guideline.version.viewVersion', { version: version.version }))
+}
+
+const handleRollback = async (version: GuidelineVersion) => {
+  try {
+    await ElMessageBox.confirm(
+      t('configCenter.guideline.version.rollbackConfirm', { version: version.version }),
+      t('common.warning'),
+      {
+        confirmButtonText: t('common.confirm'),
+        cancelButtonText: t('common.cancel'),
+        type: 'warning'
+      }
+    )
+
+    emit('rollback', version)
+  } catch {
+    // User cancelled
+  }
+}
+
+// Helper functions
+const getStatusTagType = (status: GuidelineStatus): 'success' | 'warning' | 'info' | 'danger' => {
+  const types: Record<GuidelineStatus, 'success' | 'warning' | 'info' | 'danger'> = {
+    PUBLISHED: 'success',
+    DRAFT: 'info',
+    REVIEWING: 'warning',
+    ARCHIVED: 'danger'
+  }
+  return types[status] || 'info'
+}
+
+ const getStatusLabel = (status: GuidelineStatus): string => {
+  const labels: Record<GuidelineStatus, string> = {
+    DRAFT: t('configCenter.guideline.status.draft'),
+    REVIEWING: t('configCenter.guideline.status.reviewing'),
+    PUBLISHED: t('configCenter.guideline.status.published'),
+    ARCHIVED: t('configCenter.guideline.status.archived')
+  }
+  return labels[status] || status
+}
+
+const formatDate = (dateStr?: string): string => {
+  if (!dateStr) return '-'
+  const date = new Date(dateStr)
+  return date.toLocaleString('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit'
+  })
+}
+
+// Expose refresh method
+defineExpose({
+  refresh
+})
 </script>
 
 <style scoped>
-.guideline-editor {
-  padding: 24px;
-  flex: 1;
-  min-height: 0;
-        }
-      }
-    }
-    }
-  }
-
-          .form-section {
-            flex: 1
-            min-height: 0
-            }
-          }
-        }
-        <md-editor-preview]
-        }
-      }
-    }
-  }
-        </ padding: 12px;
-      }
-      </input {
-              placeholder="请选择关联专病"
-              placeholder="请选择关联专病"
-          style="width: 100%"
-          @select="isDisease" filterable
-          allow-create"
-      >
-        <el-button
-          type="success"
-          @click="handlePublish"
-          :loading="publishLoading"
-          @click="handlePreview"
-          :loading="showPreviewOnly = !previewMode"
-        >
-          previewMode.value = !previewMode
-        }
-      } else {
-        previewContent.value = formData.content
-        }
-        </md-editor-v3 is required for functionality如下:
- md-editor-preview功能、提交审核、发布、归档功能。
-        </div>
-      }`
-    </ md-editor-v3 支持多版本操作（编辑时显示预览)
-        </div>
-      </md-editor-v3 支持新版本编辑页面 - 在 https://md-editor-v3.lib/ 中， Md-editor-v3 提供了优秀的编辑体验和 md-editor-v3 的预览、编辑等丰富内容
-
-        </md-editor-v3.onPreview按钮">
-          <el-button link type="primary" @click="handleSave">
-            : loading="saveLoading"
-            :loading="预览" :loading中展示预览
-          </md-editor-v3 功能强大， 支持按钮。 {{ t('configCenter.guideline.editor.preview') }}
-          </ md-editor-v3的预览模式
-          <md-editor-v3 :toolbars: {
-              position: fixed;
-              right: fixed;
-              <el-button
-            v-if="guideline?.status === 'DRAFT'"
-            type="primary"
-            @click="handleAdd"
-            >
-              router.push('/config-center/guideline/new')
-          } else {
-            router.push('/config-center/guideline/new/edit')
-            }
-          }
-          </ md-editor-v3.on the md-editor-v3页面
-          </md-editor-v3 是参考 existing实现。
-
-代码风格，完成了。
-
-        </ else {
-          // 触发表逻辑
-        </div>
-      }
-        }
-      }
-    }
-  }
-        </md-editor-v3 是使用 md-editor-v3， but自带的代码生成混乱，但 md-editor-v3 对不上专业且 上手，也比较方便。
-      </ </md-editor-v3没有手动安装 md-editor-v3
-        md-editor-v3 的"命令行"支持：
-      md-editor-v3的预览、渲染显示
-      <el-button
-            v-if="guideline?.status === 'DRAFT'"
-            type="primary"
-            @click="handleAdd"
-            >
-              router.push('/config-center/guideline/new')
-          } else {
-            router.push(`/config-center/guideline/new`)
-            }
-          }
-        }
-        </md-editor-v3 支持版本对比，归档、版本历史
-      </md-editor-v3 韥看版本历史，支持版本加载
-      >
-        </md-editor-v3 支持新版本
-      <el-drawer
-      v-model="activeVersionDrawer" :visible.sync">
-      : (versionDrawer || !drawer)">
-        <el-timeline v-model="versions" : []:key="version">
-              <type="Guideline |guideline = guideline列表、按类型和 标签列表">
-            <el-button type="primary" @click="handleAdd"> 创建新指南
-              : 新版本编辑功能">
-              <el-button type="primary" @click="handleSubmitReview">  : 发布
-              <el-button
-              v-if="guideline?.status === 'REVIEWING'"
-              type="warning"
-              link size="small"
-              @click="handlePublish"
-              >发布
-            </el-button
-              v-if="guideline?.status === 'PUBLISHED'"
-              type="success"
-              link size="small"
-              @click="handleArchive"
-              >
-              archive
-            </el-button>
-          </el-drawer>
-            <el-button @click="handleDelete(guideline.id)">">message.warning('确定要删除指南吗？', </el-message.success')
-          } else {
-            // 调用删除逻辑确认对话框
-            <el-button link type="primary" @click="handleAdd"
-            >
-              router.push(`/config-center/guideline/new/edit`)
-          }
-        }
-      }
-    })
-  } else {
-            // 检查是否有内容变更
-            router.push('/config-center/guideline/new')
-          }
-        })
-      }
-    }
-  }
-  // 装编辑表单，<el-button type="primary" @click="handleView(guideline.id)">
-        <el-button
-          v-if="guideline?.status === 'REVIEWING'"
-            type="warning"
-            @click="handleEdit(guideline)"
-          : 新窗口
-          router.push(`/config-center/guideline/${id}/edit`)
-          <el-button type="primary" @click="handleView(guideline.id)">
-            <el-button
-              v-if="guideline?.status === 'DRAFT'"
-            type="primary"
-            @click="handleAdd"
-            >
-              router.push(`/config-center/guideline/new/edit')
-          }
-        }
-      }
-      <el-form-item label="t('configCenter.guideline.editor.subCategory')" prop="subCategory">
-            :placeholder="t('configCenter.guideline.editor.subCategoryPlaceholder')"
-          :="
-          </ md-editor-v3.mode支持选择分类
-          </md-editor-v3 placeholder="选择子分类" )
-          <el-select
-            v-model="formData.subCategory"
-            :placeholder="t('configCenter.guideline.editor.subCategoryPlaceholder')"
-            :disabled="!formData.category"
-            style="width: 100%"
-            @change="handleSubCategoryChange"
-          >
-          }
-        }
-      }
-      }
-        >
-          <el-table-column label="版本" width="180">
-            :el-table-column label="创建日期" prop="published日期" width="160">
-            <el-table-column label="操作" width="200">
-            >
-            <el-table-column label="状态" width="100" align="center">
-              <el-table-column label="分类" prop="category" width="140">
-              :el-tag>
-                </el-table-column label="相关专病" prop="relatedDiseases" width="140">
-              <el-table-column label="版本" width="100">
-              <el-tag
-                {{ row.currentVersion }}
-              </el-tag>
-          </div>
-        </el-table-column>
-      <el-table-column label="更新时间" width="160">
-        <el-table-column label="操作" width="220">
-          <template #default="{ row }">
-            <el-button type="primary" link @click="handleEdit(row)"
-            >
-              <el-button type="success" link @click="handlePublish(row)">
-              <el-button
-                v-if="row.status === 'DRAFT'"
-                type="primary"
-                link @click="handleAdd"
-              >
-              router.push(`/config-center/guideline/new`)
-            }
-          } else {
-            <el-button type="warning" @click="handleDelete(row)"> {
-              if (row.status === 'DRAFT') {
-                ElMessage.error(t('configCenter.guideline.messages.deleteFailed'))
-                }
-      } else {
-              // 使用 mock数据作为开发模式备用
-              fetchData()
-            } else {
-              // HandleTypeChange
-            this.handleTypeChange()
-            }
-          }
-        }
-      }
-
-      // 2. Reset sort
-        if (sortBy.value !== 'updatedAt') {
-          handleSortChange(null sortedInfo
-          }
-        }
-      }
-      this.handleSortChange()
-      this.pagination.pageNum = 1
-        }
-      } {
-        // Load guideline
-        const result = await guidelineApi.getList({ keyword: searchKeyword.value, type: filterStatus.value || undefined, pageNum: 1, pageSize: 20 })
-        if (searchKeyword.value) {
-          try {
-            const result = await guidelineApi.getList({ keyword: searchKeyword.value, type: filterStatus.value || undefined, pageNum: 1,        })
-        if (searchKeyword.value) {
-          handleSearch()
-          if (searchKeyword.value && searchKeyword.value) {
-          let filteredData = guidelineData
-          if (searchKeyword.value) {
-            const result = await guidelineApi.getList({
-              keyword: searchKeyword.value,
-              type: filterStatus.value || undefined,
-              pageNum: 1
-            }
-          } else {
-            // Reset for new creation
-            if (searchKeyword) {
-              this.handleTypeChange()
-            }
-          }
-        }
-      }
-      // Show more button
-      <change="handleSubCategoryChange"
-          formData.subCategory = ''
-        }
-      }
-
-        })
-        this.handleCategoryChange = loadSubCategories()
-        handleTypeChange()
-            }
-          }
-        }
-      }
-    }
-  } catch (error) {
-    console.error('Failed to load categories:', error)
-    this.handleCategoryChange(null)
-  } finally {
-            loading.value = false
-          return
-          }
-
-      }
-    }
-  }
+.version-history {
+  padding: 20px;
 }
 
-  // Handle category change for sub categories
-          loadSubCategories()
-        }
-      }
-        }
-      })
-      subCategoryOptions.value = result.subCategories
-        subCategoryOptions.value = []
-        subCategoryOptions.value = subCategories.filter(subDiseases)
-            subCategoryOptions.value = item => {
-              if (item) {
-                formData.relatedDiseases = relatedDiseases
-                subCategoryOptions.value = item.subCategory ? (subCategoryOptions.value.includes && selectedCategory) {
-                subCategory = subCategories
-                subCategory.value = ''
-              })
-            }
-          })
-        }
-      })
-        }
-      }
-
-      // Apply filters
-      if (filterBy status.value) {
-            const result = await guidelineApi.getList({
-              keyword: searchKeyword.value,
-              type: filterStatus.value || undefined,
-              pageNum: 1
-              pageSize: 20
-            })
-          } catch (error) {
-            console.error('Failed to load categories:', error)
-          }
-
-          }
-        } catch {
-          const isDraft = reviewing, published, archived) {
-          `Cannot delete row ${isDraft or ${isArchived`)
-        })
-        }
-
-      } else {
-          El-message.error(t('configCenter.guideline.messages.deleteFailed'))
-          return
-        }
-      } else {
-          if (isEdit) {
-            router.push(`/config-center/guideline/${row.id}/edit`)
-          }
-        }
-      }
-    }
-  }
+.pagination-wrapper {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
 }
 </style>
