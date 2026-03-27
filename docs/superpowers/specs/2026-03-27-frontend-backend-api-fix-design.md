@@ -48,7 +48,15 @@
 
 ```typescript
 // 修复后的类型定义 (types/chronic-disease.ts)
+
+// ChronicDiseaseConfig 接口
 status: 'draft' | 'published' | 'archived'
+
+// ChronicDiseaseConfigRequest 接口
+status?: 'draft' | 'published' | 'archived'
+
+// PaginationParams 接口
+status?: 'draft' | 'published' | 'archived' | 'all'
 ```
 
 ---
@@ -102,6 +110,8 @@ public ChronicDiseaseConfigDTO toggleStatus(String id, String operator) {
 
 **文件：** `frontend/web-admin/src/types/chronic-disease.ts`
 
+需要修复所有涉及 status 字段的类型：
+
 ```typescript
 // 修复前
 status: 'active' | 'inactive'
@@ -110,7 +120,17 @@ status: 'active' | 'inactive'
 status: 'draft' | 'published' | 'archived'
 ```
 
-同时更新 `stores/chronic-disease.ts` 中的计算属性：
+同时修复 `ChronicDiseaseConfigRequest` 和 `PaginationParams` 中的 status：
+
+```typescript
+// ChronicDiseaseConfigRequest
+status?: 'draft' | 'published' | 'archived'
+
+// PaginationParams（查询参数）
+status?: 'draft' | 'published' | 'archived' | 'all'
+```
+
+更新 `stores/chronic-disease.ts` 中的计算属性：
 
 ```typescript
 // 修复前
@@ -122,6 +142,30 @@ const activeDiseases = computed(() =>
 const activeDiseases = computed(() =>
   chronicDiseases.value.filter(d => d.status === 'published')
 )
+```
+
+更新 `stores/chronic-disease.ts` 中的 toggleStatus Mock 逻辑：
+
+```typescript
+// 修复前（第218-219行）
+chronicDiseases.value[index].status =
+  chronicDiseases.value[index].status === 'active' ? 'inactive' : 'active'
+
+// 修复后（与后端行为一致：published ↔ archived，draft 不允许切换）
+const currentStatus = chronicDiseases.value[index].status
+if (currentStatus === 'draft') {
+  throw new Error('草稿状态需先发布才能切换')
+}
+chronicDiseases.value[index].status =
+  currentStatus === 'published' ? 'archived' : 'published'
+```
+
+**注意：** 后端返回大写枚举值（DRAFT/PUBLISHED/ARCHIVED），前端需转换为小写：
+
+```typescript
+// API 响应处理
+const normalizedStatus = response.status.toLowerCase()
+```
 ```
 
 ### 1.3 患者相关后端接口实现
@@ -205,13 +249,13 @@ getChronicDiseases: async (patientId: number | string): Promise<{ data: any[] }>
 
 同样修复 `getFollowUps` 和 `getHealthRecords`。
 
-**死代码清理（第262行）：**
+**死代码清理（第262行第二个 return 语句）：**
 
 ```typescript
 // 修复前
 getImportTemplate: async (): Promise<{ data: { templateUrl: string } }> => {
   return request.get('/management/patients/import/template')
-  return Promise.resolve({ data: { templateUrl: '/templates/patient_import_template.xlsx' } })  // 删除此行
+  return Promise.resolve({ data: { templateUrl: '/templates/patient_import_template.xlsx' } })  // 删除此行（死代码）
 },
 
 // 修复后
