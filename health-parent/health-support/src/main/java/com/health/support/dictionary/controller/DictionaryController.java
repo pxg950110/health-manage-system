@@ -3,6 +3,7 @@ package com.health.support.dictionary.controller;
 import com.health.support.dictionary.dto.DictionaryDTO;
 import com.health.support.dictionary.dto.DictionaryQueryRequest;
 import com.health.support.dictionary.dto.DictionaryVersionDTO;
+import com.health.support.dictionary.service.DictionaryImportService;
 import com.health.support.dictionary.service.DictionaryService;
 import com.health.support.metadata.common.Result;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,9 +13,12 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 数据字典管理 Controller
@@ -33,6 +37,7 @@ import java.util.List;
 public class DictionaryController {
 
     private final DictionaryService dictionaryService;
+    private final DictionaryImportService dictionaryImportService;
 
     // ==================== CRUD 操作 ====================
 
@@ -219,16 +224,77 @@ public class DictionaryController {
      * 从文件导入字典数据，支持 JSON 和 Excel 格式。
      * </p>
      *
-     * @param code 字典编码
+     * @param code      字典编码
+     * @param file      上传的文件
+     * @param overwrite 是否覆盖已有数据
      * @return 导入结果
      */
-    @Operation(summary = "导入字典数据", description = "从文件导入字典数据（待实现）")
-    @PostMapping("/{code}/import")
-    public Result<DictionaryDTO> importDictionary(
-            @Parameter(description = "字典编码") @PathVariable String code) {
-        log.info("导入字典数据: code={}", code);
-        // TODO: 实现导入功能
-        return Result.error(501, "导入功能暂未实现");
+    @Operation(summary = "导入字典数据", description = "从文件导入字典数据，支持 JSON 格式")
+    @PostMapping(value = "/{code}/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Result<DictionaryImportService.ImportResult> importDictionary(
+            @Parameter(description = "字典编码") @PathVariable String code,
+            @Parameter(description = "上传文件") @RequestParam("file") MultipartFile file,
+            @Parameter(description = "是否覆盖") @RequestParam(defaultValue = "false") boolean overwrite) {
+        log.info("导入字典数据: code={}, file={}, overwrite={}", code, file.getOriginalFilename(), overwrite);
+        try {
+            String content = new String(file.getBytes());
+            DictionaryImportService.ImportResult result = dictionaryImportService.importFromJson(content, code, overwrite);
+            return Result.success("导入完成", result);
+        } catch (Exception e) {
+            log.error("导入字典数据失败", e);
+            return Result.error(500, "导入失败: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 从服务器目录导入字典
+     * <p>
+     * 从服务器指定目录批量导入字典数据。
+     * </p>
+     *
+     * @param directoryPath 目录路径
+     * @return 导入结果
+     */
+    @Operation(summary = "批量导入字典", description = "从服务器目录批量导入字典数据")
+    @PostMapping("/import-directory")
+    public Result<Map<String, DictionaryImportService.ImportResult>> importFromDirectory(
+            @Parameter(description = "目录路径") @RequestParam String directoryPath) {
+        log.info("批量导入字典: directoryPath={}", directoryPath);
+        Map<String, DictionaryImportService.ImportResult> results = dictionaryImportService.importFromDirectory(directoryPath);
+        return Result.success("批量导入完成", results);
+    }
+
+    /**
+     * 导入标准字典
+     * <p>
+     * 导入系统预置的标准字典（ICD-10、手术操作等）。
+     * </p>
+     *
+     * @param type   字典类型（icd10/surgery/patient-attributes）
+     * @param filePath 文件路径
+     * @return 导入结果
+     */
+    @Operation(summary = "导入标准字典", description = "导入系统预置的标准字典")
+    @PostMapping("/import-standard")
+    public Result<DictionaryImportService.ImportResult> importStandardDictionary(
+            @Parameter(description = "字典类型") @RequestParam String type,
+            @Parameter(description = "文件路径") @RequestParam String filePath) {
+        log.info("导入标准字典: type={}, filePath={}", type, filePath);
+        DictionaryImportService.ImportResult result;
+        switch (type.toLowerCase()) {
+            case "icd10":
+                result = dictionaryImportService.importIcd10(filePath);
+                break;
+            case "surgery":
+                result = dictionaryImportService.importSurgery(filePath);
+                break;
+            case "patient-attributes":
+                result = dictionaryImportService.importPatientAttributes(filePath);
+                break;
+            default:
+                return Result.error(400, "不支持的字典类型: " + type);
+        }
+        return Result.success("导入完成", result);
     }
 
     /**
@@ -242,7 +308,7 @@ public class DictionaryController {
      * @param format  导出格式（json/excel）
      * @return 导出的数据
      */
-    @Operation(summary = "导出字典数据", description = "导出字典及其条目数据（待实现）")
+    @Operation(summary = "导出字典数据", description = "导出字典及其条目数据")
     @GetMapping("/{code}/export")
     public Result<Object> exportDictionary(
             @Parameter(description = "字典编码") @PathVariable String code,

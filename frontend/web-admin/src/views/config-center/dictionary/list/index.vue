@@ -295,7 +295,7 @@ import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'elem
 import { Folder, Document, Briefcase, FirstAidKit, Plus, Upload, Download } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { dictionaryApi } from '@/api/config-center/dictionary'
-import type { Dictionary, DictionaryDTO, DictionaryType, DictionaryStatus } } from '@/api/config-center/dictionary/types'
+import type { Dictionary, DictionaryDTO, DictionaryType, DictionaryStatus } from '@/api/config-center/dictionary/types'
 
 const { t } = useI18n()
 const router = useRouter()
