@@ -362,5 +362,31 @@ public class PatientController {
         List<MergeHistoryDTO> history = patientMergeService.getMergeHistoryForPatient(id);
         return Result.success(history);
     }
+
+    // ==================== 患者健康数据相关接口 ====================
+
+    @Operation(summary = "获取患者慢病记录", description = "获取患者的慢性病记录列表")
+    @GetMapping("/{id}/chronic-diseases")
+    public Result<List<?>> getChronicDiseases(
+            @Parameter(description = "患者ID") @PathVariable Long id) {
+        // 临时返回空列表， 后续对接 health-data-center 的服务
+        return Result.success(java.util.Collections.emptyList());
+    }
+
+    @Operation(summary = "获取患者随访记录", description = "获取患者的随访记录列表")
+    @GetMapping("/{id}/follow-ups")
+    public Result<List<?>> getFollowUps(
+            @Parameter(description = "患者ID") @PathVariable Long id) {
+        // 临时返回空列表， 后续对接 health-data-center 的服务
+        return Result.success(java.util.Collections.emptyList());
+    }
+
+    @Operation(summary = "获取患者健康档案", description = "获取患者的健康档案列表")
+    @GetMapping("/{id}/health-records")
+    public Result<List<?>> getHealthRecords(
+            @Parameter(description = "患者ID") @PathVariable Long id) {
+        // 临时返回空列表， 后续对接 health-data-center 的服务
+        return Result.success(java.util.Collections.emptyList());
+    }
 }
 
