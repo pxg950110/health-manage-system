@@ -545,3 +545,82 @@ export interface DiseaseDashboardDataV2 {
   }>
   recentTrends: Array<{ date: string; value: number }>
 }
+
+/** 患者历史数据 */
+export interface PatientHistory {
+  diagnoses: Array<{
+    date: string
+    diagnosis: string
+    hospital?: string
+    doctor?: string
+  }>
+  medications: Array<{
+    name: string
+    dosage: string
+    frequency: string
+    startDate: string
+    endDate?: string
+  }>
+  labResults: Array<{
+    date: string
+    testName: string
+    value: string
+    unit?: string
+    isAbnormal: boolean
+  }>
+  visits: Array<{
+    date: string
+    type: "outpatient" | "inpatient" | "emergency"
+    department?: string
+    doctor?: string
+  }>
+  surgeries: Array<{
+    date: string
+    name: string
+    type?: string
+  }>
+  vitalSigns: Array<{
+    date: string
+    bloodPressure?: { systolic: number; diastolic: number }
+    heartRate?: number
+    temperature?: number
+    respiratoryRate?: number
+    weight?: number
+    bloodGlucose?: number
+  }>
+  allergies?: string[]
+  familyHistory?: Array<{
+    relation: string
+    condition: string
+  }>
+}
+
+/** 指标趋势数据 */
+export interface IndicatorTrend {
+  code: string
+  name: string
+  unit?: string
+  data: Array<{
+    date: string
+    value: number
+    status?: IndicatorStatus
+  }>
+  referenceRange?: {
+    min?: number
+    max?: number
+  }
+  trend: TrendDirection
+  statistics?: {
+    min: number
+    max: number
+    average: number
+    count: number
+  }
+  latestValue?: number
+  latestDate?: string
+}
+
+
+/** 指标趋势数据 (别名) */
+export type IndicatorTrendData = IndicatorTrend
+

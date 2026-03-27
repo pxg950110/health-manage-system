@@ -196,12 +196,12 @@ export interface StrokeRehabilitation extends BaseEntity {
     progress?: string
   }
   
-  assessments: RehabAssessment[]
+  assessments: StrokeRehabAssessment[]
   notes?: string
 }
 
-/** 康复评估 */
-export interface RehabAssessment extends BaseEntity {
+/** 脑卒中康复评估 */
+export interface StrokeRehabAssessment extends BaseEntity {
   assessmentDate: string
   assessmentType: string
   scores: Record<string, number>
@@ -328,7 +328,7 @@ export const strokeApi = {
     apiClient.post<StrokeRehabilitation>(`/management/stroke/${recordId}/rehabilitation`, data),
 
   /** 添加康复评估 */
-  addRehabAssessment: (recordId: number, data: Omit<RehabAssessment, 'id' | 'createdAt' | 'updatedAt'>) =>
+  addRehabAssessment: (recordId: number, data: Omit<StrokeRehabAssessment, 'id' | 'createdAt' | 'updatedAt'>) =>
     apiClient.post(`/management/stroke/${recordId}/rehabilitation/assessment`, data),
 
   /** 获取康复进度 */

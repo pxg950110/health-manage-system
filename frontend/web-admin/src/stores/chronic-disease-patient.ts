@@ -9,7 +9,7 @@ import type {
   PatientDiseaseRecordV2,
   IndicatorValue,
   PatientHistory,
-  IndicatorTrend,
+  IndicatorTrendData,
   RiskLevel,
   TrendDirection
 } from '@/api/chronic-disease/types'
@@ -27,7 +27,7 @@ export const useChronicDiseasePatientStore = defineStore('chronic-disease-patien
   const patientHistory = ref<PatientHistory | null>(null)
 
   /** 指标趋势数据 */
-  const indicatorTrends = ref<Record<string, IndicatorTrend>>({})
+  const indicatorTrends = ref<Record<string, IndicatorTrendData>>({})
 
   /** 加载状态 */
   const loading = ref(false)
@@ -178,7 +178,7 @@ export const useChronicDiseasePatientStore = defineStore('chronic-disease-patien
 
       // 临时Mock
       await new Promise(resolve => setTimeout(resolve, 200))
-      const trends: Record<string, IndicatorTrend> = {}
+      const trends: Record<string, IndicatorTrendData> = {}
       indicatorCodes.forEach(code => {
         trends[code] = generateMockIndicatorTrend(code)
       })
@@ -439,7 +439,7 @@ function generateMockPatientHistory(): PatientHistory {
   }
 }
 
-function generateMockIndicatorTrend(code: string): IndicatorTrend {
+function generateMockIndicatorTrend(code: string): IndicatorTrendData {
   const data = []
   const baseValue = 50 + Math.random() * 30
 

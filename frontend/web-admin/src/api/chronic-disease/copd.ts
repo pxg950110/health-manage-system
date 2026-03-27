@@ -198,8 +198,8 @@ export interface RespiratoryRehabPlan extends BaseEntity {
   notes?: string
 }
 
-/** 康复效果评估 */
-export interface RehabAssessment extends BaseEntity {
+/** COPD康复效果评估 */
+export interface COPDRehabAssessment extends BaseEntity {
   assessmentDate: string
   sixMinuteWalkDistance?: number
   dyspneaScore?: number
@@ -362,7 +362,7 @@ export const copdApi = {
   saveRehabPlan: (recordId: number, data: Omit<RespiratoryRehabPlan, 'id' | 'recordId' | 'patientId' | 'createdAt' | 'updatedAt'>) =>
     apiClient.post<RespiratoryRehabPlan>(`/management/copd/${recordId}/rehabilitation`, data),
 
-  addRehabAssessment: (recordId: number, data: Omit<RehabAssessment, 'id' | 'createdAt' | 'updatedAt'>) =>
+  addRehabAssessment: (recordId: number, data: Omit<COPDRehabAssessment, 'id' | 'createdAt' | 'updatedAt'>) =>
     apiClient.post(`/management/copd/${recordId}/rehabilitation/assessment`, data),
 
   getRehabProgress: (recordId: number, params?: { months?: number }) =>
