@@ -1,6 +1,6 @@
-# 健康管理系统 (Health Management System)
+# 健康管理系统 (Health Manager System)
 
-基于 Spring Cloud 微服务架构的慢性病健康管理系统，提供健康记录管理、问卷调查、AI分析等功能。
+基于 Spring Cloud 微服务架构的慢性病健康管理系统，整合患者管理、健康档案、慢病随访、AI 智能分析等功能，为医疗机构提供全方位的健康管理解决方案。
 
 ## 系统架构
 
@@ -8,7 +8,7 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                         API Gateway (8080)                       │
+│                    API Gateway (health-gateway:8080)             │
 │                    (Spring Cloud Gateway)                        │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -16,108 +16,303 @@
         │                     │                     │
         ▼                     ▼                     ▼
 ┌───────────────┐   ┌─────────────────┐   ┌─────────────────┐
-│ Auth Service  │   │ User Service    │   │ Health Service  │
+│ Auth Service  │   │ User Center     │   │ Data Center     │
 │   (8081)      │   │   (8082)        │   │   (8083)        │
 └───────────────┘   └─────────────────┘   └─────────────────┘
-                                                     │
-        ┌────────────────────────────────────────────┼─────────────────┐
-        │                                            │                 │
-        ▼                                            ▼                 ▼
+        │                     │                     │
+        └─────────────────────┼─────────────────────┘
+                              │
+        ┌─────────────────────┼─────────────────────┐
+        │                     │                     │
+        ▼                     ▼                     ▼
 ┌───────────────┐   ┌─────────────────┐   ┌─────────────────┐
-│Questionnaire  │   │ AI Service      │   │ PostgreSQL      │
-│ Service       │   │ (Python)        │   │   (5432)        │
+│ Intelligence  │   │ Support Service │   │ Infrastructure  │
 │   (8084)      │   │   (8085)        │   │                 │
-└───────────────┘   └─────────────────┘   └─────────────────┘
-        │
-        ▼
-┌───────────────┐
-│ Nacos (8848)  │
-└───────────────┘
+└───────────────┘   └─────────────────┘   ├─────────────────┤
+                                          │ Nacos (8848)    │
+                                          │ PostgreSQL      │
+                                          │ Redis           │
+                                          │ Kafka           │
+                                          └─────────────────┘
 ```
+
+### 服务说明
+
+| 服务 | 端口 | 职责 |
+|------|------|------|
+| health-gateway | 8080 | API 网关，路由转发、统一鉴权、限流熔断 |
+| health-auth-service | 8081 | 认证服务，JWT 令牌管理、用户登录注册 |
+| health-user-center | 8082 | 用户中心，用户管理、患者管理、仪表盘 |
+| health-data-center | 8083 | 数据中心，健康档案、问卷管理、记录管理 |
+| health-intelligence | 8084 | AI 智能服务，健康分析、风险评估、智能问答 |
+| health-support | 8085 | 支持服务，通知提醒、预警管理、知识库 |
 
 ### 技术栈
 
-| 组件 | 技术栈 |
-|------|--------|
-| 网关 | Spring Cloud Gateway |
-| 注册中心 | Nacos 2.3.x |
-| Java 服务 | Spring Boot 3.2.x + Spring Cloud 2023.x |
-| 数据库 | PostgreSQL 16 |
-| ORM | MyBatis-Plus 3.5.x |
-| AI 服务 | Python FastAPI + Claude API |
-| 前端 | Vue 3 + TypeScript + Element Plus + Vite |
-| 容器化 | Docker + Docker Compose |
+| 层级 | 技术 | 版本 |
+|------|------|------|
+| **后端框架** | Spring Boot | 3.2.2 |
+| **微服务** | Spring Cloud | 2023.0.0 |
+| **微服务(阿里)** | Spring Cloud Alibaba | 2023.0.3.3 |
+| **网关** | Spring Cloud Gateway | - |
+| **注册中心** | Nacos | 2.3.x |
+| **数据库** | PostgreSQL | 16 |
+| **缓存** | Redis | 7.x |
+| **消息队列** | Kafka | - |
+| **ORM** | Spring Data JPA | - |
+| **前端框架** | Vue | 3.4.x |
+| **UI 组件** | Element Plus | 2.5.x |
+| **图表** | ECharts | 6.x |
+| **状态管理** | Pinia | 2.x |
+| **构建工具** | Vite | 5.x |
+| **容器化** | Docker / Docker Compose | - |
 
 ## 项目结构
 
 ```
-health-management-system/
-├── services/                      # 后端服务
-│   ├── api-gateway/              # API网关
-│   ├── auth-service/             # 认证服务
-│   ├── user-service/             # 用户服务
-│   ├── health-service/           # 健康管理服务
-│   ├── questionnaire-service/    # 问卷服务
-│   ├── ai-service/               # AI服务 (Python)
-│   ├── common/                   # 公共模块
-│   ├── database/                 # 数据库初始化脚本
-│   └── pom.xml                   # Maven父项目配置
+health-manager-system/
+├── health-parent/                 # Maven 父项目
+│   ├── health-common/            # 公共模块 (工具类、通用配置)
+│   ├── health-gateway/           # API 网关 (8080)
+│   ├── health-auth-service/      # 认证服务 (8081)
+│   ├── health-user-center/       # 用户中心 (8082)
+│   ├── health-data-center/       # 数据中心 (8083)
+│   ├── health-intelligence/      # AI 智能服务 (8084)
+│   ├── health-support/           # 支持服务 (8085)
+│   └── pom.xml                   # 父 POM 配置
 ├── frontend/                     # 前端项目
-│   ├── src/
-│   │   ├── api/                 # API调用
-│   │   ├── components/          # 组件
-│   │   ├── locales/             # 国际化文件
-│   │   ├── router/              # 路由
-│   │   ├── stores/              # 状态管理
-│   │   ├── views/               # 页面
-│   │   └── main.ts
-│   ├── package.json
-│   └── vite.config.ts
-├── docker-compose.yml            # Docker编排配置
+│   ├── web-admin/               # Web 管理端 (Vue 3)
+│   │   ├── src/
+│   │   │   ├── api/             # API 调用
+│   │   │   ├── components/      # 组件
+│   │   │   ├── views/           # 页面
+│   │   │   ├── stores/          # 状态管理
+│   │   │   └── router/          # 路由配置
+│   │   └── package.json
+│   └── mobile/health-app/       # 移动端 (UniApp)
+├── database/                     # 数据库脚本
+│   ├── init/                    # 初始化脚本
+│   ├── migrations/              # 迁移脚本
+│   └── test/                    # 测试数据
+├── docker/                       # Docker 配置
+│   ├── docker-compose.yml       # 完整部署
+│   ├── docker-compose.local.yml # 本地开发
+│   └── docker-compose.infra.yml # 基础设施
+├── scripts/                      # 启动脚本
+│   ├── start-local.bat          # Windows 启动
+│   └── start-local.sh           # Linux/Mac 启动
+├── docs/                         # 项目文档
 └── README.md
 ```
 
 ## 功能特性
 
-- **用户认证**: 基于JWT的用户认证，支持刷新令牌
-- **用户管理**: 用户信息管理、个人资料更新、偏好设置
-- **健康记录**: 生命体征、症状、检验结果、用药记录
-- **疾病管理**: 疾病类型库，包含症状、风险因素、推荐检查
-- **问卷系统**: 问卷模板管理、用户问卷填写
-- **AI分析**: 健康风险评估、诊断建议、问卷答案分析
-- **国际化**: 支持中文和英文界面切换
+### 核心功能
+
+- **用户认证**: JWT 令牌认证、刷新机制、会话管理
+- **患者管理**: 患者档案、慢病状态跟踪、批量导入导出
+- **健康档案**: 生命体征、检验报告、就诊记录、用药记录
+- **慢病管理**: 慢病类型库、风险评估、随访计划
+- **问卷系统**: 问卷模板、在线填写、AI 分析
+- **AI 智能**: 健康风险评估、诊断建议、智能问答
+- **提醒通知**: 随访提醒、用药提醒、健康预警
+- **数据可视化**: 健康仪表盘、趋势图表、统计报表
+
+### 系统特性
+
+- **微服务架构**: 服务独立部署、水平扩展
+- **服务发现**: Nacos 注册中心，自动服务注册与发现
+- **API 网关**: 统一入口、路由转发、限流熔断
+- **分布式缓存**: Redis 缓存加速热点数据访问
+- **消息队列**: Kafka 异步处理，解耦服务间通信
+- **国际化**: 中英文切换支持
 
 ## 快速开始
 
 ### 前置要求
 
-- Docker 20.10+
-- Docker Compose 2.0+
-- Java 17+ (本地开发)
-- Python 3.11+ (本地开发)
-- Node.js 18+ (前端开发)
+- JDK 17+
+- Maven 3.8+
+- Node.js 18+
+- Docker & Docker Compose
+- PostgreSQL 16 (或使用 Docker)
+- Redis 7.x (或使用 Docker)
 
-### 1. 克隆项目
+### 本地开发启动
+
+#### 1. 克隆项目
 
 ```bash
 git clone <repository-url>
-cd health-management-system
+cd health-manager-system
 ```
 
-### 2. 选择启动方式
-
-#### 方式一：Docker Compose (推荐)
-
-创建 `.env` 文件：
+#### 2. 启动基础设施
 
 ```bash
-# Anthropic API Key (用于Claude AI)
-ANTHROPIC_API_KEY=your_api_key_here
+cd docker
+docker-compose -f docker-compose.infra.yml up -d
 ```
 
-启动所有服务：
+这将启动:
+- Nacos (端口 8848)
+- PostgreSQL (端口 5432)
+- Redis (端口 6379)
+- Kafka (端口 9092)
+
+#### 3. 初始化数据库
 
 ```bash
+# 连接 PostgreSQL 执行初始化脚本
+psql -h localhost -U postgres -f database/init/01-init-database.sql
+psql -h localhost -U postgres -f database/init/02-create-tables.sql
+```
+
+#### 4. 启动后端服务
+
+```bash
+cd health-parent
+
+# 编译所有模块
+mvn clean install -DskipTests
+
+# 按顺序启动服务 (在不同终端窗口)
+# 1. 网关
+cd health-gateway && mvn spring-boot:run
+
+# 2. 认证服务
+cd health-auth-service && mvn spring-boot:run
+
+# 3. 用户中心
+cd health-user-center && mvn spring-boot:run
+
+# 4. 数据中心
+cd health-data-center && mvn spring-boot:run
+
+# 5. AI 服务
+cd health-intelligence && mvn spring-boot:run
+
+# 6. 支持服务
+cd health-support && mvn spring-boot:run
+```
+
+或使用启动脚本:
+
+```bash
+# Windows
+scripts\start-local.bat
+
+# Linux/Mac
+./scripts/start-local.sh
+```
+
+#### 5. 启动前端
+
+```bash
+cd frontend/web-admin
+npm install
+npm run dev
+```
+
+### 访问地址
+
+| 服务 | 地址 | 说明 |
+|------|------|------|
+| 前端应用 | http://localhost:3000 | Vue3 管理端 |
+| API 网关 | http://localhost:8080 | 统一 API 入口 |
+| Swagger UI | http://localhost:8080/swagger-ui.html | API 文档 |
+| Nacos 控制台 | http://localhost:8848/nacos | 服务注册中心 |
+
+**默认账号**:
+- Nacos: nacos / nacos
+- 系统: admin / admin123
+
+## API 接口
+
+### 认证服务 (health-auth-service)
+
+路径前缀: `/api/auth`
+
+| 接口 | 方法 | 描述 |
+|------|------|------|
+| `/login` | POST | 用户登录 |
+| `/register` | POST | 用户注册 |
+| `/refresh` | POST | 刷新令牌 |
+| `/validate` | GET | 验证令牌 |
+| `/logout` | POST | 用户登出 |
+
+### 用户中心 (health-user-center)
+
+路径前缀: `/api/user`, `/api/management`, `/api/dashboard`
+
+| 接口 | 方法 | 描述 |
+|------|------|------|
+| `/profile` | GET | 获取用户信息 |
+| `/profile` | PUT | 更新用户信息 |
+| `/management/patients` | GET | 获取患者列表 |
+| `/management/patients/{id}` | GET | 获取患者详情 |
+| `/dashboard/stats` | GET | 获取仪表盘统计 |
+
+### 数据中心 (health-data-center)
+
+路径前缀: `/api/health`, `/api/questionnaire`, `/api/records`
+
+| 接口 | 方法 | 描述 |
+|------|------|------|
+| `/records` | GET | 获取健康记录列表 |
+| `/records` | POST | 创建健康记录 |
+| `/records/{id}` | GET | 获取记录详情 |
+| `/questionnaire/templates` | GET | 问卷模板列表 |
+| `/questionnaire/templates/{id}` | GET | 模板详情 |
+| `/questionnaire/submit` | POST | 提交问卷 |
+
+### AI 智能服务 (health-intelligence)
+
+路径前缀: `/api/ai`, `/api/analyze`
+
+| 接口 | 方法 | 描述 |
+|------|------|------|
+| `/risk` | POST | 健康风险评估 |
+| `/diagnosis` | POST | 诊断建议 |
+| `/chat` | POST | AI 智能问答 |
+| `/health-advice` | POST | 健康建议生成 |
+
+### 支持服务 (health-support)
+
+路径前缀: `/api/support`, `/api/alert`, `/api/notification`
+
+| 接口 | 方法 | 描述 |
+|------|------|------|
+| `/notifications` | GET | 获取通知列表 |
+| `/notifications/{id}/read` | PUT | 标记已读 |
+| `/alerts` | GET | 获取预警列表 |
+| `/knowledge` | GET | 获取知识库列表 |
+
+## 数据库
+
+### 核心数据表
+
+| 表名 | 描述 |
+|------|------|
+| `users` | 用户表 |
+| `patients` | 患者表 |
+| `health_records` | 健康记录 |
+| `chronic_diseases` | 慢病类型 |
+| `questionnaire_templates` | 问卷模板 |
+| `user_questionnaires` | 用户问卷 |
+| `ai_analyses` | AI 分析记录 |
+| `notifications` | 通知记录 |
+| `alerts` | 预警记录 |
+
+详细数据库结构见 `database/` 目录。
+
+## 部署
+
+### Docker Compose 部署
+
+```bash
+cd docker
+
 # 启动所有服务
 docker-compose up -d
 
@@ -128,319 +323,48 @@ docker-compose ps
 docker-compose logs -f
 ```
 
-#### 方式二：本地开发环境
+### 生产环境配置
 
-详见 [环境配置说明](docs/ENVIRONMENT_SETUP.md)
+1. 修改各服务的配置文件中的数据库、Redis 连接信息
+2. 配置 Nacos 生产环境地址
+3. 设置 JWT 密钥等安全配置
+4. 配置 Kafka 集群地址
 
-**启动步骤：**
+详细部署指南见 [docs/DOCKER-INFRA-GUIDE.md](docs/DOCKER-INFRA-GUIDE.md)
 
-1. **启动基础设施** (PostgreSQL, Redis) - 使用外部Nacos
-   ```bash
-   docker-compose -f docker-compose.local.yml up -d
-   ```
-
-2. **验证服务**
-   ```bash
-   # 访问 Nacos 控制台
-   # http://localhost:8848/nacos (nacos/fGEhhdnFdh)
-   ```
-
-3. **启动应用服务**
-
-   **Windows:**
-   ```cmd
-   # CMD
-   scripts\start-local.bat
-
-   # PowerShell
-   scripts\start-local.ps1
-   ```
-
-   **Linux/Mac:**
-   ```bash
-   chmod +x scripts/start-local.sh scripts/stop-local.sh
-   ./scripts/start-local.sh
-   ```
-
-### 4. 访问服务
-
-| 服务 | 地址 | 说明 |
-|------|------|------|
-| 前端 | http://localhost | Vue3前端 |
-| API网关 | http://localhost:8080 | 统一入口 |
-| Nacos控制台 | http://host:30848/nacos | 服务注册中心 (nacos/fGEhhdnFdh) |
-| Swagger-Health | http://localhost:8083/swagger-ui.html | 健康服务API |
-| Swagger-Auth | http://localhost:8081/swagger-ui.html | 认证服务API |
-
-**服务注册**: 启动后服务会自动注册到 Nacos，可在控制台查看
-
-**本地开发环境配置：**
-- Nacos: `localhost:30848`
-- 数据库: `localhost:5432`
-- Redis: `localhost:6379`
-
-Nacos 默认账号/密码: `nacos/fGEhhdnFdh`
-
-### 5. 初始化数据
-
-数据库会在首次启动时自动初始化，包括：
-- 表结构创建
-- 疾病类型数据（高血压、糖尿病、冠心病等）
-- 问卷模板数据
-
-### 6. 测试用户注册
-
-```bash
-curl -X POST http://localhost:8080/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"test","email":"test@example.com","password":"password123"}'
-```
-
-## 本地开发
-
-> 详细的环境配置说明请参考：[环境配置指南](docs/ENVIRONMENT_SETUP.md)
-> 服务命名统一标准请参考：[服务命名标准](docs/SERVICE_NAMING_STANDARDS.md)
-> 当前服务命名分析请参考：[服务命名分析](docs/SERVICE_NAMING_ANALYSIS.md)
-
-### 2. 配置环境变量
-
-创建 `.env` 文件配置外部服务地址：
-
-```bash
-# 复制环境变量示例文件
-cp .env.example .env
-
-# 编辑 .env 文件，配置以下信息：
-# - DB_HOST, DB_PORT, DB_NAME: PostgreSQL 配置
-# - REDIS_HOST, REDIS_PORT: Redis 配置
-# - ANTHROPIC_API_KEY: Claude AI API Key（可选）
-```
-
-**注意：** `.env` 文件包含敏感信息，请勿提交到版本控制
-
-### 快速启动
-
-1. **启动基础设施** (PostgreSQL, Redis) - 使用外部Nacos
-   ```bash
-   docker-compose -f docker-compose.local.yml up -d
-   ```
-
-2. **初始化数据库**
-   ```bash
-   # Windows
-   psql -h localhost -U postgres -d postgres -f services/database/init.sql
-
-   # Linux/Mac
-   psql -h localhost -U postgres -d postgres -f services/database/init.sql
-   ```
-
-3. **启动Java服务**
-   - Windows: `scripts\start-local.bat`
-   - Linux/Mac: `./scripts/start-local.sh`
-
-4. **访问服务**
-   - API Gateway: http://localhost:8080
-   - Health Service: http://localhost:8083/swagger-ui.html
-
-### 单个服务开发
-
-```bash
-# 进入服务目录
-cd services/auth-service
-
-# 指定环境启动
-mvn spring-boot:run -Dspring-boot.run.profiles=local
-
-# 或使用IDE启动，设置环境变量: SPRING_PROFILES_ACTIVE=local
-
-### Python AI服务开发
-
-```bash
-cd services/ai-service
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 配置API Key
-cp .env.example .env
-# 编辑 .env 文件，添加 ANTHROPIC_API_KEY
-
-# 运行服务
-python -m uvicorn app.main:app --reload
-```
-
-### 前端开发
-
-```bash
-cd frontend
-
-# 安装依赖
-npm install
-
-# 运行开发服务器
-npm run dev
-
-# 构建生产版本
-npm run build
-```
-
-## API接口
-
-### 认证服务 (Auth Service)
-
-| 接口 | 方法 | 描述 |
-|------|------|------|
-| `/api/auth/register` | POST | 用户注册 |
-| `/api/auth/login` | POST | 用户登录 |
-| `/api/auth/refresh` | POST | 刷新Token |
-| `/api/auth/validate` | GET | 验证Token |
-| `/api/auth/logout` | POST | 用户登出 |
-
-### 用户服务 (User Service)
-
-| 接口 | 方法 | 描述 |
-|------|------|------|
-| `/api/user/profile` | GET | 获取当前用户信息 |
-| `/api/user/profile/{userId}` | GET | 获取指定用户信息 |
-| `/api/user/profile` | PUT | 更新用户信息 |
-| `/api/user/preferences` | PUT | 更新用户偏好 |
-
-### 健康管理服务 (Health Service)
-
-| 接口 | 方法 | 描述 |
-|------|------|------|
-| `/api/health/records` | POST | 创建健康记录 |
-| `/api/health/records` | GET | 获取健康记录列表 |
-| `/api/health/records/{recordId}` | GET | 获取记录详情 |
-| `/api/health/records/{recordId}` | PUT | 更新记录 |
-| `/api/health/records/{recordId}` | DELETE | 删除记录 |
-| `/api/health/diseases` | GET | 获取疾病类型列表 |
-| `/api/health/analyses` | GET | 获取AI分析记录 |
-| `/api/health/analyses/risk-assessment` | POST | 执行风险评估 |
-
-### 问卷服务 (Questionnaire Service)
-
-| 接口 | 方法 | 描述 |
-|------|------|------|
-| `/api/questionnaire/templates` | GET | 获取问卷模板列表 |
-| `/api/questionnaire/templates/{templateId}` | GET | 获取模板详情 |
-| `/api/questionnaire/submit` | POST | 提交问卷答案 |
-| `/api/questionnaire/user` | GET | 获取用户问卷列表 |
-| `/api/questionnaire/analyze/{questionnaireId}` | POST | 分析问卷答案 |
-
-### AI服务 (AI Service)
-
-| 接口 | 方法 | 描述 |
-|------|------|------|
-| `/api/ai/analyze/risk` | POST | 健康风险评估 |
-| `/api/ai/analyze/diagnosis` | POST | 诊断建议 |
-| `/api/ai/analyze/questionnaire` | POST | 问卷答案分析 |
-| `/api/ai/analyze/health-advice` | POST | 健康建议生成 |
-
-## 数据库模型
-
-### 核心表结构
-
-| 表名 | 描述 |
-|------|------|
-| `users` | 用户表 |
-| `refresh_tokens` | 刷新令牌表 |
-| `health_records` | 健康记录表 |
-| `disease_types` | 疾病类型表 |
-| `questionnaire_templates` | 问卷模板表 |
-| `user_questionnaires` | 用户问卷表 |
-| `ai_analyses` | AI分析记录表 |
-
-详细的数据库初始化脚本见 `services/database/init.sql`
-
-## 国际化
-
-系统支持中文和英文两种语言，支持运行时切换：
-
-```typescript
-import { setLanguage } from '@/locales'
-
-// 切换到中文
-setLanguage('zh-CN')
-
-// 切换到英文
-setLanguage('en-US')
-```
-
-## 部署
-
-### 生产环境部署
-
-1. 修改配置文件中的敏感信息
-2. 构建生产镜像
-3. 使用 `docker-compose.prod.yml` 部署
-
-```bash
-docker-compose -f docker-compose.prod.yml up -d
-```
-
-### 环境变量配置
+### 环境变量
 
 | 变量名 | 描述 | 默认值 |
 |--------|------|--------|
-| `ANTHROPIC_API_KEY` | Claude AI API密钥 | - |
-| `JWT_SECRET` | JWT签名密钥 | (默认值) |
-| `POSTGRES_PASSWORD` | 数据库密码 | postgres |
+| `NACOS_SERVER_ADDR` | Nacos 服务地址 | localhost:8848 |
+| `DB_HOST` | 数据库地址 | localhost |
+| `DB_PORT` | 数据库端口 | 5432 |
+| `DB_NAME` | 数据库名称 | health_manager |
+| `DB_USERNAME` | 数据库用户名 | postgres |
+| `DB_PASSWORD` | 数据库密码 | 123456 |
+| `REDIS_HOST` | Redis 地址 | localhost |
+| `REDIS_PORT` | Redis 端口 | 6379 |
+| `JWT_SECRET` | JWT 密钥 | (生产环境必须修改) |
 
-## 常见问题
+## 文档
 
-### 1. 服务启动失败
-
-检查服务依赖是否正常启动：
-```bash
-docker-compose logs postgres
-docker-compose logs nacos
-```
-
-### 2. AI服务无响应
-
-确保配置了正确的 `ANTHROPIC_API_KEY`：
-```bash
-docker-compose logs ai-service
-```
-
-### 3. Nacos无法访问
-
-等待Nacos完全启动（约30秒），检查健康状态：
-```bash
-curl http://localhost:8848/nacos/
-```
-
-## 测试数据
-
-系统初始化时会创建以下测试数据：
-
-### 疾病类型
-- 高血压
-- 糖尿病
-- 冠心病
-- 慢性阻塞性肺疾病
-- 慢性肾病
-
-### 问卷模板
-- 高血压风险评估问卷
-- 糖尿病风险评估问卷
+- [环境配置指南](docs/ENVIRONMENT_SETUP.md)
+- [架构设计](docs/architecture/)
+- [API 设计](docs/architecture/api-design.md)
+- [开发指南](docs/DEV-GUIDE.md)
+- [测试指南](docs/testing/)
 
 ## 贡献指南
 
 1. Fork 本仓库
 2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+3. 提交更改 (`git commit -m 'feat: Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 创建 Pull Request
 
 ## 许可证
 
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
-
-## 联系方式
-
-如有问题或建议，请创建 Issue 或联系项目维护者。
+MIT License
 
 ---
 
