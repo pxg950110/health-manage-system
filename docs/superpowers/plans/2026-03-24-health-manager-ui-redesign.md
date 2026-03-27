@@ -1,5 +1,13 @@
 # 健康管理系统UI重设计实施计划
 
+> ⚠️ **已废弃 - DEPRECATED**
+>
+> **废弃日期**: 2026-03-28
+> **废弃原因**: 历史任务清理
+> **状态**: 此计划已停止执行，不再维护
+>
+> ---
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 使用Pencil重新设计健康管理系统的所有页面，创建用于评审的高质量UI设计稿，设计需与现有HTML设计稿保持一致

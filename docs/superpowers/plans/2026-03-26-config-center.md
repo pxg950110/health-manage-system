@@ -1,5 +1,13 @@
 # 统一配置中心实现计划
 
+> ⚠️ **已废弃 - DEPRECATED**
+>
+> **废弃日期**: 2026-03-28
+> **废弃原因**: 历史任务清理
+> **状态**: 此计划已停止执行，不再维护
+>
+> ---
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Use the checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 构建统一配置平台，整合现有配置模块，新增数据字典管理和指南文件管理功能

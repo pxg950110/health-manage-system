@@ -1,5 +1,13 @@
 # 注册页重新设计实现计划
 
+> ⚠️ **已废弃 - DEPRECATED**
+>
+> **废弃日期**: 2026-03-28
+> **废弃原因**: 历史任务清理
+> **状态**: 此计划已停止执行，不再维护
+>
+> ---
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 优化现有科技风格注册页，提升视觉体验和性能，保持现有表单字段不变

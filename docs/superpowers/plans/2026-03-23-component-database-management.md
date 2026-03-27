@@ -1,5 +1,13 @@
 # 组件后台数据库管理 实施计划
 
+> ⚠️ **已废弃 - DEPRECATED**
+>
+> **废弃日期**: 2026-03-28
+> **废弃原因**: 历史任务清理
+> **状态**: 此计划已停止执行，不再维护
+>
+> ---
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 将专病组件配置存储到数据库，实现动态加载和管理，替代前端硬编码的组件注册机制。

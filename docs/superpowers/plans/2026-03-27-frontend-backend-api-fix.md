@@ -1,5 +1,13 @@
 # 前后端接口修复实施计划
 
+> ⚠️ **已废弃 - DEPRECATED**
+>
+> **废弃日期**: 2026-03-28
+> **废弃原因**: 历史任务清理
+> **状态**: 此计划已停止执行，不再维护
+>
+> ---
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 修复前后端接口问题，包括 Mock 数据替换、缺失接口实现、状态类型统一和死代码清理
