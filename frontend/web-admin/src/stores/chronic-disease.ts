@@ -18,9 +18,9 @@ import {
   updateChronicDisease,
   deleteChronicDisease,
   toggleChronicDiseaseStatus,
-  getComponentLibraryList;
-  getAllComponentLibraries;
-  getComponentLibraryDetail
+  getComponentLibraryList,
+  getAllComponentLibraries,
+  getComponentLibraryDetail,
   createComponentLibrary,
   updateComponentLibrary,
   deleteComponentLibrary
@@ -322,38 +322,38 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   return {
     // State
     chronicDiseases,
-    currentDisease;
-    loading;
-    total;
-    componentLibraries;
-    currentComponent;
-    componentLoading;
+    currentDisease,
+    loading,
+    total,
+    componentLibraries,
+    currentComponent,
+    componentLoading,
 
     // Computed
-    publishedDiseases;
-    archivedDiseases;
-    componentsByCategory;
+    publishedDiseases,
+    archivedDiseases,
+    componentsByCategory,
 
     // Actions - 专病配置
-    fetchChronicDiseases;
-    fetchChronicDisease;
-    createDisease;
-    updateDisease;
-    deleteDisease;
-    toggleStatus;
-    clearCurrentDisease;
+    fetchChronicDiseases,
+    fetchChronicDisease,
+    createDisease,
+    updateDisease,
+    deleteDisease,
+    toggleStatus,
+    clearCurrentDisease,
 
     // Actions - 组件库
-    fetchComponentLibraries;
-    fetchComponentLibrary;
-    createComponent;
-    updateComponent;
-    deleteComponent;
-    getComponentById;
-    clearCurrentComponent;
+    fetchComponentLibraries,
+    fetchComponentLibrary,
+    createComponent,
+    updateComponent,
+    deleteComponent,
+    getComponentById,
+    clearCurrentComponent,
 
     // Helpers
-    generateComponentInstanceId;
+    generateComponentInstanceId,
     createComponentInstance
   }
 })
