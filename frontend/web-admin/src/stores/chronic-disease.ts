@@ -18,38 +18,36 @@ import {
   updateChronicDisease,
   deleteChronicDisease,
   toggleChronicDiseaseStatus,
-  getComponentLibraryList,
-  getAllComponentLibraries,
-  getComponentLibraryDetail,
+  getComponentLibraryList;
+  getAllComponentLibraries;
+  getComponentLibraryDetail
   createComponentLibrary,
   updateComponentLibrary,
-  deleteComponentLibrary,
-  mockChronicDiseases,
-  mockComponentLibraries
+  deleteComponentLibrary
 } from '@/api/chronic-disease-config'
 
 export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   // ==================== 专病配置相关状态 ====================
-  
+
   const chronicDiseases = ref<ChronicDiseaseConfig[]>([])
   const currentDisease = ref<ChronicDiseaseConfig | null>(null)
   const loading = ref(false)
   const total = ref(0)
 
   // ==================== 组件库相关状态 ====================
-  
+
   const componentLibraries = ref<ComponentLibrary[]>([])
   const currentComponent = ref<ComponentLibrary | null>(null)
   const componentLoading = ref(false)
 
   // ==================== 计算属性 ====================
 
-  const activeDiseases = computed(() => 
-    chronicDiseases.value.filter(d => d.status === 'active')
+  const publishedDiseases = computed(() =>
+    chronicDiseases.value.filter(d => d.status === 'published')
   )
 
-  const inactiveDiseases = computed(() => 
-    chronicDiseases.value.filter(d => d.status === 'inactive')
+  const archivedDiseases = computed(() =>
+    chronicDiseases.value.filter(d => d.status === 'archived')
   )
 
   const componentsByCategory = computed(() => {
@@ -75,17 +73,13 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function fetchChronicDiseases(params?: { page?: number; pageSize?: number; keyword?: string }) {
     loading.value = true
     try {
-      // TODO: 对接真实API
-      // const response = await getChronicDiseaseList(params)
-      // chronicDiseases.value = response.list
-      // total.value = response.total
-      
-      // 临时使用Mock数据
-      await new Promise(resolve => setTimeout(resolve, 300))
-      chronicDiseases.value = mockChronicDiseases
-      total.value = mockChronicDiseases.length
+      const response = await getChronicDiseaseList(params)
+      chronicDiseases.value = response.list || response.records || []
+      total.value = response.total
     } catch (error) {
       console.error('Failed to fetch chronic diseases:', error)
+      chronicDiseases.value = []
+      total.value = 0
       throw error
     } finally {
       loading.value = false
@@ -98,14 +92,10 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function fetchChronicDisease(id: string) {
     loading.value = true
     try {
-      // TODO: 对接真实API
-      // currentDisease.value = await getChronicDiseaseDetail(id)
-      
-      // 临时使用Mock数据
-      await new Promise(resolve => setTimeout(resolve, 200))
-      currentDisease.value = mockChronicDiseases.find(d => d.id === id) || null
+      currentDisease.value = await getChronicDiseaseDetail(id)
     } catch (error) {
       console.error('Failed to fetch chronic disease:', error)
+      currentDisease.value = null
       throw error
     } finally {
       loading.value = false
@@ -118,19 +108,7 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function createDisease(data: ChronicDiseaseConfigRequest) {
     loading.value = true
     try {
-      // TODO: 对接真实API
-      // const newDisease = await createChronicDisease(data)
-      // chronicDiseases.value.push(newDisease)
-      // return newDisease
-      
-      // 临时Mock
-      await new Promise(resolve => setTimeout(resolve, 300))
-      const newDisease: ChronicDiseaseConfig = {
-        ...data,
-        id: `disease-${Date.now()}`,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      }
+      const newDisease = await createChronicDisease(data)
       chronicDiseases.value.push(newDisease)
       return newDisease
     } catch (error) {
@@ -147,27 +125,12 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function updateDisease(id: string, data: ChronicDiseaseConfigRequest) {
     loading.value = true
     try {
-      // TODO: 对接真实API
-      // const updated = await updateChronicDisease(id, data)
-      // const index = chronicDiseases.value.findIndex(d => d.id === id)
-      // if (index !== -1) {
-      //   chronicDiseases.value[index] = updated
-      // }
-      // return updated
-      
-      // 临时Mock
-      await new Promise(resolve => setTimeout(resolve, 300))
+      const updated = await updateChronicDisease(id, data)
       const index = chronicDiseases.value.findIndex(d => d.id === id)
       if (index !== -1) {
-        const updated: ChronicDiseaseConfig = {
-          ...chronicDiseases.value[index],
-          ...data,
-          updatedAt: new Date()
-        }
         chronicDiseases.value[index] = updated
-        return updated
       }
-      throw new Error('Disease not found')
+      return updated
     } catch (error) {
       console.error('Failed to update chronic disease:', error)
       throw error
@@ -182,12 +145,7 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function deleteDisease(id: string) {
     loading.value = true
     try {
-      // TODO: 对接真实API
-      // await deleteChronicDisease(id)
-      // chronicDiseases.value = chronicDiseases.value.filter(d => d.id !== id)
-      
-      // 临时Mock
-      await new Promise(resolve => setTimeout(resolve, 300))
+      await deleteChronicDisease(id)
       chronicDiseases.value = chronicDiseases.value.filter(d => d.id !== id)
     } catch (error) {
       console.error('Failed to delete chronic disease:', error)
@@ -203,24 +161,12 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function toggleStatus(id: string) {
     loading.value = true
     try {
-      // TODO: 对接真实API
-      // const updated = await toggleChronicDiseaseStatus(id)
-      // const index = chronicDiseases.value.findIndex(d => d.id === id)
-      // if (index !== -1) {
-      //   chronicDiseases.value[index] = updated
-      // }
-      // return updated
-      
-      // 临时Mock
-      await new Promise(resolve => setTimeout(resolve, 200))
+      const updated = await toggleChronicDiseaseStatus(id)
       const index = chronicDiseases.value.findIndex(d => d.id === id)
       if (index !== -1) {
-        chronicDiseases.value[index].status = 
-          chronicDiseases.value[index].status === 'active' ? 'inactive' : 'active'
-        chronicDiseases.value[index].updatedAt = new Date()
-        return chronicDiseases.value[index]
+        chronicDiseases.value[index] = updated
       }
-      throw new Error('Disease not found')
+      return updated
     } catch (error) {
       console.error('Failed to toggle disease status:', error)
       throw error
@@ -244,14 +190,10 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function fetchComponentLibraries() {
     componentLoading.value = true
     try {
-      // TODO: 对接真实API
-      // componentLibraries.value = await getAllComponentLibraries()
-      
-      // 临时使用Mock数据
-      await new Promise(resolve => setTimeout(resolve, 300))
-      componentLibraries.value = mockComponentLibraries
+      componentLibraries.value = await getAllComponentLibraries()
     } catch (error) {
       console.error('Failed to fetch component libraries:', error)
+      componentLibraries.value = []
       throw error
     } finally {
       componentLoading.value = false
@@ -264,14 +206,10 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function fetchComponentLibrary(id: string) {
     componentLoading.value = true
     try {
-      // TODO: 对接真实API
-      // currentComponent.value = await getComponentLibraryDetail(id)
-      
-      // 临时使用Mock数据
-      await new Promise(resolve => setTimeout(resolve, 200))
-      currentComponent.value = mockComponentLibraries.find(c => c.id === id) || null
+      currentComponent.value = await getComponentLibraryDetail(id)
     } catch (error) {
       console.error('Failed to fetch component library:', error)
+      currentComponent.value = null
       throw error
     } finally {
       componentLoading.value = false
@@ -284,19 +222,7 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function createComponent(data: ComponentLibraryRequest) {
     componentLoading.value = true
     try {
-      // TODO: 对接真实API
-      // const newComponent = await createComponentLibrary(data)
-      // componentLibraries.value.push(newComponent)
-      // return newComponent
-      
-      // 临时Mock
-      await new Promise(resolve => setTimeout(resolve, 300))
-      const newComponent: ComponentLibrary = {
-        ...data,
-        id: `component-${Date.now()}`,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      }
+      const newComponent = await createComponentLibrary(data)
       componentLibraries.value.push(newComponent)
       return newComponent
     } catch (error) {
@@ -313,27 +239,12 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function updateComponent(id: string, data: ComponentLibraryRequest) {
     componentLoading.value = true
     try {
-      // TODO: 对接真实API
-      // const updated = await updateComponentLibrary(id, data)
-      // const index = componentLibraries.value.findIndex(c => c.id === id)
-      // if (index !== -1) {
-      //   componentLibraries.value[index] = updated
-      // }
-      // return updated
-      
-      // 临时Mock
-      await new Promise(resolve => setTimeout(resolve, 300))
+      const updated = await updateComponentLibrary(id, data)
       const index = componentLibraries.value.findIndex(c => c.id === id)
       if (index !== -1) {
-        const updated: ComponentLibrary = {
-          ...componentLibraries.value[index],
-          ...data,
-          updatedAt: new Date()
-        }
         componentLibraries.value[index] = updated
-        return updated
       }
-      throw new Error('Component not found')
+      return updated
     } catch (error) {
       console.error('Failed to update component:', error)
       throw error
@@ -348,12 +259,7 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   async function deleteComponent(id: string) {
     componentLoading.value = true
     try {
-      // TODO: 对接真实API
-      // await deleteComponentLibrary(id)
-      // componentLibraries.value = componentLibraries.value.filter(c => c.id !== id)
-      
-      // 临时Mock
-      await new Promise(resolve => setTimeout(resolve, 300))
+      await deleteComponentLibrary(id)
       componentLibraries.value = componentLibraries.value.filter(c => c.id !== id)
     } catch (error) {
       console.error('Failed to delete component:', error)
@@ -416,38 +322,38 @@ export const useChronicDiseaseStore = defineStore('chronic-disease', () => {
   return {
     // State
     chronicDiseases,
-    currentDisease,
-    loading,
-    total,
-    componentLibraries,
-    currentComponent,
-    componentLoading,
-    
+    currentDisease;
+    loading;
+    total;
+    componentLibraries;
+    currentComponent;
+    componentLoading;
+
     // Computed
-    activeDiseases,
-    inactiveDiseases,
-    componentsByCategory,
-    
+    publishedDiseases;
+    archivedDiseases;
+    componentsByCategory;
+
     // Actions - 专病配置
-    fetchChronicDiseases,
-    fetchChronicDisease,
-    createDisease,
-    updateDisease,
-    deleteDisease,
-    toggleStatus,
-    clearCurrentDisease,
-    
+    fetchChronicDiseases;
+    fetchChronicDisease;
+    createDisease;
+    updateDisease;
+    deleteDisease;
+    toggleStatus;
+    clearCurrentDisease;
+
     // Actions - 组件库
-    fetchComponentLibraries,
-    fetchComponentLibrary,
-    createComponent,
-    updateComponent,
-    deleteComponent,
-    getComponentById,
-    clearCurrentComponent,
-    
+    fetchComponentLibraries;
+    fetchComponentLibrary;
+    createComponent;
+    updateComponent;
+    deleteComponent;
+    getComponentById;
+    clearCurrentComponent;
+
     // Helpers
-    generateComponentInstanceId,
+    generateComponentInstanceId;
     createComponentInstance
   }
 })
