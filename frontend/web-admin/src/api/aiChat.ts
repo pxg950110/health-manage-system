@@ -90,7 +90,7 @@ export const aiChatApi = {
     })
   },
 
-  async sendMessage(sessionId: string, message: string): Promise<ChatSession> {
+  async sendSessionMessage(sessionId: string, message: string): Promise<ChatSession> {
     return request({
       url: `/management/patients/chat/${encodeURIComponent(sessionId)}/message`,
       method: 'POST',

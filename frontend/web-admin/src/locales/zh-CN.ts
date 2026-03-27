@@ -1681,6 +1681,44 @@ export default {
     viewAllGuidelines: '查看全部指南',
     quickActions: '快捷操作',
     createDictionary: '新建字典',
-    createGuideline: '新建指南'
+    createGuideline: '新建指南',
+    cdrModel: 'CDR模型配置',
+    cdrModelList: 'CDR模型列表',
+    tableModel: '表模型配置',
+    tableModelList: '表模型列表',
+    dictionaryDetail: '字典详情',
+    guidelineDetail: '指南详情',
+    guidelineEdit: '编辑指南',
+    // 详情页标签
+    entryManagement: '条目管理',
+    versionHistory: '版本历史',
+    importExport: '导入导出',
+    // 条目
+    entryCode: '条目代码',
+    entryName: '条目名称',
+    parentCode: '父级代码',
+    sortOrder: '排序',
+    isEnabled: '是否启用',
+    // 版本
+    versionNumber: '版本号',
+    changeLog: '变更说明',
+    publishedAt: '发布时间',
+    publishedBy: '发布人',
+    // 导入导出
+    importMode: '导入模式',
+    importModeMerge: '合并（保留原有，更新相同）',
+    importModeReplace: '覆盖（删除原有，导入新数据）',
+    importModeIncrement: '增量（仅添加新数据）',
+    exportFormat: '导出格式',
+    exportScope: '导出范围',
+    exportFields: '导出字段',
+    downloadTemplate: '下载模板',
+    // 操作
+    publishNewVersion: '发布新版本',
+    rollbackVersion: '回滚版本',
+    viewSnapshot: '查看快照',
+    batchEnable: '批量启用',
+    batchDisable: '批量禁用',
+    batchDelete: '批量删除'
   }
 }

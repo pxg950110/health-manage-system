@@ -1694,6 +1694,44 @@ export default {
     viewAllGuidelines: 'View All Guidelines',
     quickActions: 'Quick Actions',
     createDictionary: 'Create Dictionary',
-    createGuideline: 'Create Guideline'
+    createGuideline: 'Create Guideline',
+    cdrModel: 'CDR Model Config',
+    cdrModelList: 'CDR Model List',
+    tableModel: 'Table Model Config',
+    tableModelList: 'Table Model List',
+    dictionaryDetail: 'Dictionary Detail',
+    guidelineDetail: 'Guideline Detail',
+    guidelineEdit: 'Edit Guideline',
+    // Detail tabs
+    entryManagement: 'Entry Management',
+    versionHistory: 'Version History',
+    importExport: 'Import/Export',
+    // Entry
+    entryCode: 'Entry Code',
+    entryName: 'Entry Name',
+    parentCode: 'Parent Code',
+    sortOrder: 'Sort Order',
+    isEnabled: 'Enabled',
+    // Version
+    versionNumber: 'Version',
+    changeLog: 'Change Log',
+    publishedAt: 'Published At',
+    publishedBy: 'Published By',
+    // Import/Export
+    importMode: 'Import Mode',
+    importModeMerge: 'Merge (keep existing, update duplicates)',
+    importModeReplace: 'Replace (delete existing, import new)',
+    importModeIncrement: 'Increment (add new only)',
+    exportFormat: 'Export Format',
+    exportScope: 'Export Scope',
+    exportFields: 'Export Fields',
+    downloadTemplate: 'Download Template',
+    // Actions
+    publishNewVersion: 'Publish New Version',
+    rollbackVersion: 'Rollback Version',
+    viewSnapshot: 'View Snapshot',
+    batchEnable: 'Batch Enable',
+    batchDisable: 'Batch Disable',
+    batchDelete: 'Batch Delete'
   }
 }

@@ -1,9 +1,10 @@
 /**
  * 配置中心 API
  */
-// import request from './client' // TODO: 连接后端时取消注释
+import request from './client'
 
-// 统计数据类型
+// ==================== 仪表盘相关 ====================
+
 export interface DashboardStats {
   totalDictionaries: number
   totalGuidelines: number
@@ -11,7 +12,6 @@ export interface DashboardStats {
   pendingReview: number
 }
 
-// 最近变更记录
 export interface RecentChange {
   id: string
   module: string
@@ -23,81 +23,17 @@ export interface RecentChange {
   operatedAt: string
 }
 
-// 获取仪表盘统计数据
 export async function getDashboardStats(): Promise<DashboardStats> {
-  // TODO: 连接后端 API
-  // return request.get('/api/config-center/stats')
-
-  // 模拟数据
-  return {
-    totalDictionaries: 12,
-    totalGuidelines: 8,
-    totalChronicDiseases: 5,
-    pendingReview: 3
-  }
+  const response = await request.get('/api/config-center/stats')
+  return response.data
 }
 
-// 获取最近变更记录
-export async function getRecentChanges(_limit: number = 10): Promise<RecentChange[]> {
-  // TODO: 连接后端 API
-  // return request.get('/api/config-center/recent-changes', { params: { limit } })
-
-  // 模拟数据
-  return [
-    {
-      id: '1',
-      module: 'dictionary',
-      moduleTitle: 'configCenter.dictionary',
-      action: 'update',
-      actionTitle: '更新',
-      entityName: 'ICD-10 疾病诊断字典',
-      operator: '管理员',
-      operatedAt: new Date(Date.now() - 1000 * 60 * 30).toISOString()
-    },
-    {
-      id: '2',
-      module: 'guideline',
-      moduleTitle: 'configCenter.guideline',
-      action: 'publish',
-      actionTitle: '发布',
-      entityName: '高血压诊疗指南 v2.0',
-      operator: '张医生',
-      operatedAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString()
-    },
-    {
-      id: '3',
-      module: 'chronic-disease',
-      moduleTitle: 'configCenter.chronicDisease',
-      action: 'create',
-      actionTitle: '创建',
-      entityName: '糖尿病专病配置',
-      operator: '李医生',
-      operatedAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString()
-    },
-    {
-      id: '4',
-      module: 'dictionary',
-      moduleTitle: 'configCenter.dictionary',
-      action: 'create',
-      actionTitle: '创建',
-      entityName: '检验项目字典',
-      operator: '管理员',
-      operatedAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString()
-    },
-    {
-      id: '5',
-      module: 'guideline',
-      moduleTitle: 'configCenter.guideline',
-      action: 'update',
-      actionTitle: '更新',
-      entityName: 'COPD管理指南',
-      operator: '王医生',
-      operatedAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString()
-    }
-  ]
+export async function getRecentChanges(limit: number = 10): Promise<RecentChange[]> {
+  const response = await request.get('/api/config-center/recent-changes', { params: { limit } })
+  return response.data
 }
 
-// 数据字典相关 API
+// ==================== 数据字典相关 ====================
 
 export interface Dictionary {
   code: string
@@ -111,6 +47,34 @@ export interface Dictionary {
   updatedAt: string
 }
 
+export interface DictionaryEntry {
+  id: string
+  dictionaryCode: string
+  code: string
+  name: string
+  parentCode?: string
+  sortOrder: number
+  isEnabled: boolean
+  isStandard: boolean
+  attributes?: Record<string, unknown>
+  version: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface DictionaryVersion {
+  id: string
+  dictionaryCode: string
+  version: string
+  status: 'DRAFT' | 'PUBLISHED' | 'DEPRECATED'
+  changeLog?: string
+  snapshotUrl?: string
+  entryCount: number
+  publishedAt?: string
+  publishedBy?: string
+  createdAt: string
+}
+
 export interface DictionaryQueryParams {
   keyword?: string
   type?: string
@@ -119,22 +83,101 @@ export interface DictionaryQueryParams {
   size?: number
 }
 
-export async function getDictionaryList(_params: DictionaryQueryParams): Promise<{
-  data: Dictionary[]
-  total: number
-  page: number
-  size: number
-}> {
-  // TODO: 连接后端 API
-  return {
-    data: [],
-    total: 0,
-    page: 1,
-    size: 10
+export interface DictionaryEntryQueryParams {
+  keyword?: string
+  parentCode?: string
+  isEnabled?: boolean
+  version?: string
+  page?: number
+  size?: number
+}
+
+// 字典 API
+export const dictionaryApi = {
+  getList: async (params: DictionaryQueryParams) => {
+    const response = await request.get('/api/config-center/dictionaries', { params })
+    return response.data
+  },
+
+  getDetail: async (code: string): Promise<Dictionary> => {
+    const response = await request.get(`/api/config-center/dictionaries/${code}`)
+    return response.data
+  },
+
+  create: async (data: Partial<Dictionary>): Promise<Dictionary> => {
+    const response = await request.post('/api/config-center/dictionaries', data)
+    return response.data
+  },
+
+  update: async (code: string, data: Partial<Dictionary>): Promise<Dictionary> => {
+    const response = await request.put(`/api/config-center/dictionaries/${code}`, data)
+    return response.data
+  },
+
+  delete: async (code: string): Promise<void> => {
+    await request.delete(`/api/config-center/dictionaries/${code}`)
+  },
+
+  publish: async (code: string, changeLog?: string): Promise<DictionaryVersion> => {
+    const response = await request.post(`/api/config-center/dictionaries/${code}/publish`, { changeLog })
+    return response.data
+  },
+
+  getVersions: async (code: string): Promise<DictionaryVersion[]> => {
+    const response = await request.get(`/api/config-center/dictionaries/${code}/versions`)
+    return response.data
+  },
+
+  importEntries: async (code: string, file: File, mode: 'REPLACE' | 'MERGE' | 'INCREMENT' = 'MERGE') => {
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('mode', mode)
+    const response = await request.post(`/api/config-center/dictionaries/${code}/import`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return response.data
+  },
+
+  exportEntries: async (code: string, format: 'JSON' | 'EXCEL' = 'JSON') => {
+    const response = await request.get(`/api/config-center/dictionaries/${code}/export`, {
+      params: { format },
+      responseType: 'blob'
+    })
+    return response.data
   }
 }
 
-// 指南文件相关 API
+// 字典条目 API
+export const entryApi = {
+  getList: async (dictionaryCode: string, params: DictionaryEntryQueryParams) => {
+    const response = await request.get(`/api/config-center/dictionaries/${dictionaryCode}/entries`, { params })
+    return response.data
+  },
+
+  create: async (dictionaryCode: string, data: Partial<DictionaryEntry>): Promise<DictionaryEntry> => {
+    const response = await request.post(`/api/config-center/dictionaries/${dictionaryCode}/entries`, data)
+    return response.data
+  },
+
+  update: async (dictionaryCode: string, id: string, data: Partial<DictionaryEntry>): Promise<DictionaryEntry> => {
+    const response = await request.put(`/api/config-center/dictionaries/${dictionaryCode}/entries/${id}`, data)
+    return response.data
+  },
+
+  delete: async (dictionaryCode: string, id: string): Promise<void> => {
+    await request.delete(`/api/config-center/dictionaries/${dictionaryCode}/entries/${id}`)
+  },
+
+  batchOperation: async (dictionaryCode: string, operation: 'ENABLE' | 'DISABLE' | 'DELETE', ids: string[]) => {
+    const response = await request.post(`/api/config-center/dictionaries/${dictionaryCode}/entries/batch`, {
+      operation,
+      ids
+    })
+    return response.data
+  }
+}
+
+// ==================== 指南文件相关 ====================
 
 export interface Guideline {
   id: string
@@ -142,14 +185,27 @@ export interface Guideline {
   type: 'CLINICAL_GUIDELINE' | 'OPERATION_MANUAL' | 'POLICY'
   category: string
   subCategory?: string
+  content?: string
+  relatedDiseases?: string[]
   currentVersion: string
   status: 'DRAFT' | 'REVIEWING' | 'PUBLISHED' | 'ARCHIVED'
   author: string
   reviewer?: string
-  relatedDiseases: string[]
+  reviewedAt?: string
+  publishedAt?: string
   createdAt: string
   updatedAt: string
-  publishedAt?: string
+}
+
+export interface GuidelineVersion {
+  id: string
+  documentId: string
+  version: string
+  content?: string
+  changeLog?: string
+  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED'
+  createdBy: string
+  createdAt: string
 }
 
 export interface GuidelineQueryParams {
@@ -157,28 +213,72 @@ export interface GuidelineQueryParams {
   type?: string
   category?: string
   status?: string
+  author?: string
   page?: number
   size?: number
 }
 
-export async function getGuidelineList(_params: GuidelineQueryParams): Promise<{
-  data: Guideline[]
-  total: number
-  page: number
-  size: number
-}> {
-  // TODO: 连接后端 API
-  return {
-    data: [],
-    total: 0,
-    page: 1,
-    size: 10
+// 指南 API
+export const guidelineApi = {
+  getList: async (params: GuidelineQueryParams) => {
+    const response = await request.get('/api/config-center/guidelines', { params })
+    return response.data
+  },
+
+  getDetail: async (id: string): Promise<Guideline> => {
+    const response = await request.get(`/api/config-center/guidelines/${id}`)
+    return response.data
+  },
+
+  create: async (data: Partial<Guideline>): Promise<Guideline> => {
+    const response = await request.post('/api/config-center/guidelines', data)
+    return response.data
+  },
+
+  update: async (id: string, data: Partial<Guideline>): Promise<Guideline> => {
+    const response = await request.put(`/api/config-center/guidelines/${id}`, data)
+    return response.data
+  },
+
+  delete: async (id: string): Promise<void> => {
+    await request.delete(`/api/config-center/guidelines/${id}`)
+  },
+
+  submitReview: async (id: string): Promise<Guideline> => {
+    const response = await request.post(`/api/config-center/guidelines/${id}/submit-review`)
+    return response.data
+  },
+
+  publish: async (id: string): Promise<Guideline> => {
+    const response = await request.post(`/api/config-center/guidelines/${id}/publish`)
+    return response.data
+  },
+
+  archive: async (id: string): Promise<Guideline> => {
+    const response = await request.post(`/api/config-center/guidelines/${id}/archive`)
+    return response.data
+  },
+
+  getVersions: async (id: string): Promise<GuidelineVersion[]> => {
+    const response = await request.get(`/api/config-center/guidelines/${id}/versions`)
+    return response.data
+  },
+
+  getVersionContent: async (id: string, version: string): Promise<GuidelineVersion> => {
+    const response = await request.get(`/api/config-center/guidelines/${id}/versions/${version}`)
+    return response.data
+  },
+
+  getStatistics: async () => {
+    const response = await request.get('/api/config-center/guidelines/statistics')
+    return response.data
   }
 }
 
 export default {
   getDashboardStats,
   getRecentChanges,
-  getDictionaryList,
-  getGuidelineList
+  dictionaryApi,
+  entryApi,
+  guidelineApi
 }
