@@ -38,6 +38,14 @@ public interface GuidelineDocumentRepository extends JpaRepository<GuidelineDocu
     Page<GuidelineDocument> findByStatusAndIsDeletedFalse(String status, Pageable pageable);
 
     /**
+     * 根据状态查询(不分页)
+     *
+     * @param status 状态
+     * @return 文档列表
+     */
+    List<GuidelineDocument> findByStatusAndIsDeletedFalse(String status);
+
+    /**
      * 根据类型查询
      *
      * @param type     类型

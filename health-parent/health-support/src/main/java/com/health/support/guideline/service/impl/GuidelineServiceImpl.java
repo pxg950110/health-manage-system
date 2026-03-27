@@ -247,14 +247,13 @@ public class GuidelineServiceImpl implements GuidelineService {
     }
 
     @Override
-    public List<GuidelineVersionDTO> getDocumentVersions(Long documentId) {
+    public Page<GuidelineVersionDTO> getDocumentVersions(Long documentId, int page, int size) {
         // 检查文档是否存在
         findDocumentById(documentId);
 
-        List<GuidelineVersion> versions = versionRepository.findByDocumentIdOrderByCreatedAtDesc(documentId);
-        return versions.stream()
-                .map(this::convertVersionToDTO)
-                .collect(Collectors.toList());
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
+        Page<GuidelineVersion> versionPage = versionRepository.findByDocumentIdOrderByCreatedAtDesc(documentId, pageable);
+        return versionPage.map(this::convertVersionToDTO);
     }
 
     @Override
@@ -298,7 +297,10 @@ public class GuidelineServiceImpl implements GuidelineService {
         byType.put(TYPE_OPERATION_MANUAL, documentRepository.countByTypeAndIsDeletedFalse(TYPE_OPERATION_MANUAL));
         byType.put(TYPE_POLICY, documentRepository.countByTypeAndIsDeletedFalse(TYPE_POLICY));
 
-        return new GuidelineStatisticsDTO(total, draft, reviewing, published, archived, byType);
+        // 按分类统计 (暂时为空)
+        Map<String, Long> byCategory = new HashMap<>();
+
+        return new GuidelineStatisticsDTO(total, draft, reviewing, published, archived, byType, byCategory);
     }
 
     @Override

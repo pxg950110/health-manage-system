@@ -1,6 +1,8 @@
 package com.health.support.guideline.controller;
 
 import com.health.support.guideline.common.Result;
+import com.health.support.guideline.dto.*;
+import com.health.support.guideline.service.GuidelineService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -202,9 +204,11 @@ public class GuidelineController {
      */
     @Operation(summary = "获取指南文件版本历史")
     @GetMapping("/{id}/versions")
-    public ResponseEntity<List<GuidelineVersionDTO>> getDocumentVersions(
-            @Parameter(description = "文档ID") @PathVariable Long id) {
-        List<GuidelineVersionDTO> versions = guidelineService.getDocumentVersions(id);
+    public ResponseEntity<Page<GuidelineVersionDTO>> getDocumentVersions(
+            @Parameter(description = "文档ID") @PathVariable Long id,
+            @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
+            @Parameter(description = "每页大小") @RequestParam(defaultValue = "20") int size) {
+        Page<GuidelineVersionDTO> versions = guidelineService.getDocumentVersions(id, page, size);
         return ResponseEntity.ok(versions);
     }
 

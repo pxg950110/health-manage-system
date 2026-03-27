@@ -114,12 +114,4 @@ public interface DictionaryService {
      * @return 字典实体
      */
     Dictionary getEntityByCode(String code);
-
-    /**
-     * 检查字典代码是否存在
-     *
-     * @param code 字典代码
-     * @return 是否存在
-     */
-    boolean existsByCode(String code);
 }
