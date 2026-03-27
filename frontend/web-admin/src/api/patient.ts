@@ -10,6 +10,15 @@ export interface Patient {
   phone?: string
   managementStatus: 'pending_follow_up' | 'in_management' | 'not_managed'
   chronicDiseases?: ChronicDiseaseTag[]
+  // Additional form fields
+  birthDate?: string
+  idCard?: string
+  bloodType?: string
+  emergencyContact?: string
+  emergencyPhone?: string
+  address?: string
+  allergies?: string[]
+  departmentName?: string
   // Note: status, riskLevel, tags fields are removed
 }
 
@@ -321,6 +330,7 @@ export const patientApi = {
   generateTestData: async (count: number, options?: {
     riskDistribution?: 'normal' | 'high' | 'low'
     withAllergies?: boolean
+    randomManagementStatus?: boolean
   }): Promise<{ data: { created: number } }> => {
     return request.post('/management/patients/test-data/generate', null, {
       params: { count, ...options }

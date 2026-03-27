@@ -7,4 +7,4 @@ export { default as DataTable } from './DataTable.vue'
 export { default as FormDialog } from './FormDialog.vue'
 export { default as InfoDescriptions } from './InfoDescriptions.vue'
 export { default as StatusTag } from './StatusTag.vue'
-export { default as RiskScore } from './RiskScore.vue'
+// RiskScore moved to alert/index.ts to avoid duplicate export

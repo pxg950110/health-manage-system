@@ -286,7 +286,7 @@
                   {{ $t('common.reset') }}
                 </el-button>
               </div>
-              <div class="message-time">{{ formatTime(msg.timestamp) }}</div>
+              <div class="message-time">{{ formatTime(msg.timestamp || Date.now()) }}</div>
             </div>
           </div>
           <div v-if="chatTyping" class="chat-message assistant typing">
@@ -368,9 +368,11 @@
         <el-form-item label="数据选项">
           <el-checkbox-group v-model="testDataOptions">
             <el-checkbox label="randomAge">随机年龄</el-checkbox>
+            <el-checkbox label="randomManagementStatus">随机管理状态</el-checkbox>
             <el-checkbox label="withAllergies">包含过敏史</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
+      </el-form>
 
       <template #footer>
         <el-button @click="showTestDataDialog = false">取消</el-button>
@@ -397,7 +399,7 @@ import {
 import PageActions from '@/components/common/PageActions.vue'
 import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
-import { patientApi, type Patient, type PatientFormData, type PatientStatistics, type ChatSession, type ChatMessage } from '@/api/patient'
+import { patientApi, type Patient, type PatientFormData, type PatientStatistics, type PatientQuery, type ChatSession, type ChatMessage } from '@/api/patient'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -441,7 +443,7 @@ const quickQueries = ref([
 // 测试数据生成状态
 const showTestDataDialog = ref(false)
 const testDataCount = ref(10)
-const testDataOptions = ref(['randomAge', 'withAllergies'])
+const testDataOptions = ref(['randomAge', 'randomManagementStatus', 'withAllergies'])
 const testDataGenerating = ref(false)
 
 // 搜索表单
@@ -503,8 +505,11 @@ function getManagementStatusLabel(status: string): string {
 async function loadData() {
   loading.value = true
   try {
-    const params = {
-      ...searchForm,
+    const params: PatientQuery = {
+      name: searchForm.name || undefined,
+      patientNo: searchForm.patientNo || undefined,
+      phone: searchForm.phone || undefined,
+      managementStatus: searchForm.managementStatus as PatientQuery['managementStatus'] || undefined,
       page: pagination.page - 1,
       size: pagination.size
     }
@@ -524,7 +529,9 @@ async function loadData() {
 async function loadStatistics() {
   try {
     const response = await patientApi.getStatistics()
-    statistics.value = response || statistics
+    if (response && response.data) {
+      statistics.value = response.data
+    }
   } catch (error) {
     console.error('Failed to load statistics:', error)
   }
@@ -551,8 +558,9 @@ function handleReset() {
 async function generateTestData() {
   testDataGenerating.value = true
   try {
-    await patientApi.generateTestData(testDataCount.value, {
-      withAllergies: testDataOptions.value.includes('withAllergies')
+    const response = await patientApi.generateTestData(testDataCount.value, {
+      withAllergies: testDataOptions.value.includes('withAllergies'),
+      randomManagementStatus: testDataOptions.value.includes('randomManagementStatus')
     })
 
     ElMessage.success(`成功创建 ${response?.data?.created || testDataCount.value} 条测试数据`)
