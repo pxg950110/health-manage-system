@@ -15,6 +15,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * 配置审计日志 Controller
@@ -38,7 +39,8 @@ public class AuditLogController {
     public Result<Page<ConfigChangeLogDTO>> queryLogs(
             @Parameter(description = "模块") @RequestParam(required = false) String module,
             @Parameter(description = "实体类型") @RequestParam(required = false) String entityType,
-            @Parameter(description = "操作人") @RequestParam(required = false) String operator,
+            @Parameter(description = "操作类型") @RequestParam(required = false) String action,
+            @Parameter(description = "操作人ID") @RequestParam(required = false) Long operatorId,
             @Parameter(description = "开始时间") @RequestParam(required = false)
             @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") LocalDateTime startTime,
             @Parameter(description = "结束时间") @RequestParam(required = false)
@@ -47,7 +49,7 @@ public class AuditLogController {
             @Parameter(description = "每页大小") @RequestParam(defaultValue = "20") int size) {
 
         Pageable pageable = PageRequest.of(page, size, Sort.by("operatedAt").descending());
-        Page<ConfigChangeLogDTO> logs = auditService.queryLogs(module, entityType, operator, startTime, endTime, pageable);
+        Page<ConfigChangeLogDTO> logs = auditService.search(module, entityType, action, operatorId, startTime, endTime, pageable);
         return Result.success(logs);
     }
 
@@ -56,14 +58,11 @@ public class AuditLogController {
      */
     @Operation(summary = "查询实体变更历史")
     @GetMapping("/entity/{entityType}/{entityId}")
-    public Result<Page<ConfigChangeLogDTO>> getEntityHistory(
+    public Result<List<ConfigChangeLogDTO>> getEntityHistory(
             @Parameter(description = "实体类型") @PathVariable String entityType,
-            @Parameter(description = "实体ID") @PathVariable String entityId,
-            @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "每页大小") @RequestParam(defaultValue = "20") int size) {
+            @Parameter(description = "实体ID") @PathVariable String entityId) {
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by("operatedAt").descending());
-        Page<ConfigChangeLogDTO> logs = auditService.getEntityHistory(entityType, entityId, pageable);
+        List<ConfigChangeLogDTO> logs = auditService.getEntityHistory(entityType, entityId);
         return Result.success(logs);
     }
 
@@ -72,23 +71,12 @@ public class AuditLogController {
      */
     @Operation(summary = "查询最近变更日志")
     @GetMapping("/recent")
-    public Result<Page<ConfigChangeLogDTO>> getRecentLogs(
-            @Parameter(description = "页码") @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "每页大小") @RequestParam(defaultValue = "20") int size) {
+    public Result<List<ConfigChangeLogDTO>> getRecentChanges(
+            @Parameter(description = "模块") @RequestParam(required = false) String module,
+            @Parameter(description = "数量限制") @RequestParam(defaultValue = "20") int limit) {
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by("operatedAt").descending());
-        Page<ConfigChangeLogDTO> logs = auditService.getRecentLogs(pageable);
+        List<ConfigChangeLogDTO> logs = auditService.getRecentChanges(module, limit);
         return Result.success(logs);
     }
 
-    /**
-     * 获取模块统计
-     */
-    @Operation(summary = "获取模块统计")
-    @GetMapping("/stats/{module}")
-    public Result<Long> getModuleStats(
-            @Parameter(description = "模块") @PathVariable String module) {
-        long count = auditService.getModuleStats(module);
-        return Result.success(count);
-    }
 }
