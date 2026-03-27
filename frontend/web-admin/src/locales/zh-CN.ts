@@ -1649,5 +1649,38 @@ export default {
     renalFunction: '肾功能监测',
     egfrTrend: 'eGFR趋势图',
     dialysisPlan: '透析计划管理'
+  },
+  // 配置中心
+  configCenter: {
+    title: '配置中心',
+    dashboard: '概览',
+    dictionary: '数据字典',
+    dictionaryList: '字典列表',
+    dictionaryDetail: '字典详情',
+    guideline: '指南文件',
+    guidelineList: '文档列表',
+    guidelineDetail: '文档详情',
+    guidelineEdit: '编辑文档',
+    chronicDisease: '专病配置',
+    cdrModel: 'CDR模型配置',
+    tableModel: '表模型配置',
+    aiModel: 'AI模型配置',
+    settings: '全局设置',
+    // 仪表盘
+    stats: {
+      totalDictionaries: '字典总数',
+      totalGuidelines: '指南文档',
+      totalChronicDiseases: '专病配置',
+      pendingReview: '待审核'
+    },
+    recentChanges: '最近更新',
+    quickActions: '快捷操作',
+    createDictionary: '新建字典',
+    createGuideline: '新建指南',
+    viewAllDictionaries: '查看全部字典',
+    viewAllGuidelines: '查看全部指南',
+    quickActions: '快捷操作',
+    createDictionary: '新建字典',
+    createGuideline: '新建指南'
   }
 }
