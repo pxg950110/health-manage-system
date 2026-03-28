@@ -74,6 +74,7 @@ export default {
     loadError: 'Failed to load, please try again later',
     copy: 'Copy',
     close: 'Close',
+    sidebarTheme: 'Sidebar Theme',
   },
   nav: {
     mainMenu: 'Main Menu',
@@ -1848,5 +1849,13 @@ export default {
         addAttribute: 'Add Attribute'
       }
     }
+  },
+  sidebarTheme: {
+    dark: 'Dark',
+    light: 'Light',
+    teal: 'Teal',
+    blue: 'Blue',
+    purple: 'Purple',
+    orange: 'Orange'
   }
 }

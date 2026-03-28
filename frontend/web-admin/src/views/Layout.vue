@@ -136,7 +136,58 @@
             <span>{{ $t(pageTitle) }}</span>
           </div>
         </div>
+
+        <!-- Tab页签区域整合到Header -->
+        <div class="header-tabs">
+          <div class="tabs-wrapper">
+            <div
+              v-for="tab in tabsStore.tabs"
+              :key="tab.path"
+              class="tab-item"
+              :class="{ active: tab.path === tabsStore.activeTabPath }"
+              @click="handleTabClick(tab)"
+              @contextmenu.prevent="showContextMenu($event, tab)"
+            >
+              <el-icon v-if="tab.icon" class="tab-icon"><component :is="tab.icon" /></el-icon>
+              <span class="tab-title">{{ $t(tab.title) }}</span>
+              <button
+                v-if="tab.closable"
+                class="tab-close"
+                @click.stop="handleTabClose(tab)"
+              >
+                <el-icon><Close /></el-icon>
+              </button>
+            </div>
+          </div>
+          <el-dropdown trigger="click" @command="handleTabsCommand" class="tabs-dropdown">
+            <button class="tabs-more-btn">
+              <el-icon><ArrowDown /></el-icon>
+            </button>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="refresh">
+                  <el-icon><Refresh /></el-icon>
+                  {{ $t('tabs.refresh') }}
+                </el-dropdown-item>
+                <el-dropdown-item command="closeOther">
+                  <el-icon><Close /></el-icon>
+                  {{ $t('tabs.closeOther') }}
+                </el-dropdown-item>
+                <el-dropdown-item command="closeRight">
+                  <el-icon><DArrowRight /></el-icon>
+                  {{ $t('tabs.closeRight') }}
+                </el-dropdown-item>
+                <el-dropdown-item divided command="closeAll">
+                  <el-icon><CircleClose /></el-icon>
+                  {{ $t('tabs.closeAll') }}
+                </el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
+
         <div class="header-right">
+          <SidebarThemeSelector />
           <ThemeToggle />
           <LanguageSwitcher />
           <el-dropdown trigger="click" @command="handleUserCommand">
@@ -165,56 +216,6 @@
           </el-dropdown>
         </div>
       </header>
-
-      <div class="tabs-container">
-        <div class="tabs-wrapper">
-          <div
-            v-for="tab in tabsStore.tabs"
-            :key="tab.path"
-            class="tab-item"
-            :class="{ active: tab.path === tabsStore.activeTabPath }"
-            @click="handleTabClick(tab)"
-            @contextmenu.prevent="showContextMenu($event, tab)"
-          >
-            <el-icon v-if="tab.icon" class="tab-icon"><component :is="tab.icon" /></el-icon>
-            <span class="tab-title">{{ $t(tab.title) }}</span>
-            <button
-              v-if="tab.closable"
-              class="tab-close"
-              @click.stop="handleTabClose(tab)"
-            >
-              <el-icon><Close /></el-icon>
-            </button>
-          </div>
-        </div>
-        <div class="tabs-actions">
-          <el-dropdown trigger="click" @command="handleTabsCommand">
-            <button class="tabs-more-btn">
-              <el-icon><ArrowDown /></el-icon>
-            </button>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="refresh">
-                  <el-icon><Refresh /></el-icon>
-                  {{ $t('tabs.refresh') }}
-                </el-dropdown-item>
-                <el-dropdown-item command="closeOther">
-                  <el-icon><Close /></el-icon>
-                  {{ $t('tabs.closeOther') }}
-                </el-dropdown-item>
-                <el-dropdown-item command="closeRight">
-                  <el-icon><DArrowRight /></el-icon>
-                  {{ $t('tabs.closeRight') }}
-                </el-dropdown-item>
-                <el-dropdown-item divided command="closeAll">
-                  <el-icon><CircleClose /></el-icon>
-                  {{ $t('tabs.closeAll') }}
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </div>
-      </div>
 
       <main class="app-main">
         <router-view v-slot="{ Component, route }">
@@ -267,6 +268,7 @@ import { cancelAllRequests } from '@/api/client'
 import { getMenuRoutes, getRouteMetaMaps } from '@/router'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+import SidebarThemeSelector from '@/components/SidebarThemeSelector.vue'
 
 interface MenuItem {
   path: string
@@ -480,7 +482,7 @@ onUnmounted(() => {
 }
 
 .sidebar {
-  width: 260px;
+  width: 180px;
   background: var(--sidebar-bg);
   display: flex;
   flex-direction: column;
@@ -725,7 +727,7 @@ onUnmounted(() => {
 }
 
 .app-header {
-  height: 56px;
+  height: 44px;
   background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border-light);
@@ -780,7 +782,7 @@ onUnmounted(() => {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
 }
 
 .user-dropdown-btn {
@@ -808,114 +810,123 @@ onUnmounted(() => {
   color: #ff6b6b;
 }
 
-.tabs-container {
-  display: flex;
-  align-items: center;
-  background: var(--color-bg-elevated);
-  border-bottom: 1px solid var(--color-border-light);
-  padding: 0 12px 4px;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.tabs-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+// Header内的Tab样式
+.header-tabs {
   flex: 1;
-  overflow-x: auto;
-  padding: 4px 0;
-}
-
-.tabs-wrapper::-webkit-scrollbar {
-  height: 4px;
-}
-
-.tabs-wrapper::-webkit-scrollbar-thumb {
-  background: var(--color-border-light);
-  border-radius: 2px;
-}
-
-.tab-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  background: var(--color-bg-secondary);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  height: 28px;
-  color: var(--color-text-secondary);
+  gap: 8px;
+  padding: 0 16px;
+  overflow: hidden;
+
+  .tabs-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    overflow-x: auto;
+    padding: 4px 0;
+
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--color-border-light);
+      border-radius: 2px;
+    }
+  }
+
+  .tab-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: var(--color-bg-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    height: 26px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+
+    &:hover {
+      background: var(--color-bg-tertiary);
+    }
+
+    &.active {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.25);
+    }
+  }
+
+  .tab-icon {
+    font-size: 12px;
+  }
+
+  .tab-title {
+    font-size: 12px;
+    font-weight: 500;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tab-close {
+    width: 14px;
+    height: 14px;
+    border: none;
+    background: transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    opacity: 0.6;
+    transition: all 0.2s;
+
+    &:hover {
+      opacity: 1;
+      background: var(--hover-overlay);
+    }
+  }
+
+  .tab-item.active .tab-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .tabs-dropdown {
+    flex-shrink: 0;
+  }
+
+  .tabs-more-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    transition: all 0.2s;
+
+    &:hover {
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+    }
+  }
 }
 
-.tab-item:hover {
-  background: var(--color-bg-tertiary);
-}
-
-.tab-item.active {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
-}
-
-.tab-icon {
-  font-size: 14px;
-}
-
-.tab-title {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.tab-close {
-  width: 16px;
-  height: 16px;
-  border: none;
-  background: transparent;
-  border-radius: 4px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: inherit;
-  opacity: 0.6;
-  transition: all 0.2s;
-}
-
-.tab-close:hover {
-  opacity: 1;
-  background: var(--hover-overlay);
-}
-
-.tab-item.active .tab-close:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.tabs-actions {
-  display: flex;
-  align-items: center;
-}
-
-.tabs-more-btn {
-  width: 26px;
-  height: 26px;
-  border: none;
-  background: transparent;
-  border-radius: 6px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-secondary);
-  transition: all 0.2s;
-}
-
-.tabs-more-btn:hover {
-  background: var(--color-bg-secondary);
-  color: var(--color-text-primary);
+// 移动端隐藏header-tabs
+@media (max-width: 768px) {
+  .header-tabs {
+    display: none;
+  }
 }
 
 .app-main {

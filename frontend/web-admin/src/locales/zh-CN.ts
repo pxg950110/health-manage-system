@@ -72,6 +72,7 @@ export default {
     loadError: '加载失败，请稍后重试',
     copy: '复制',
     close: '关闭',
+    sidebarTheme: '侧边栏主题',
   },
   nav: {
     mainMenu: '主菜单',
@@ -1835,5 +1836,13 @@ export default {
         addAttribute: '添加属性'
       }
     }
+  },
+  sidebarTheme: {
+    dark: '深色',
+    light: '浅色',
+    teal: '青绿',
+    blue: '蓝色',
+    purple: '紫色',
+    orange: '橙色'
   }
 }
