@@ -413,24 +413,24 @@ public class MetadataTableService {
         List<MetadataTable> allTables = tableRepository.findAll();
 
         long total = allTables.stream()
-                .filter(t -> !t.getIsDeleted())
+                .filter(t -> !Boolean.TRUE.equals(t.getIsDeleted()))
                 .count();
 
         long draft = allTables.stream()
-                .filter(t -> !t.getIsDeleted() && "draft".equals(t.getStatus()))
+                .filter(t -> !Boolean.TRUE.equals(t.getIsDeleted()) && "draft".equals(t.getStatus()))
                 .count();
 
         long published = allTables.stream()
-                .filter(t -> !t.getIsDeleted() && "published".equals(t.getStatus()))
+                .filter(t -> !Boolean.TRUE.equals(t.getIsDeleted()) && "published".equals(t.getStatus()))
                 .count();
 
         long archived = allTables.stream()
-                .filter(t -> !t.getIsDeleted() && "archived".equals(t.getStatus()))
+                .filter(t -> !Boolean.TRUE.equals(t.getIsDeleted()) && "archived".equals(t.getStatus()))
                 .count();
 
         // 按模块分组统计
         java.util.Map<String, Long> byModule = allTables.stream()
-                .filter(t -> !t.getIsDeleted())
+                .filter(t -> !Boolean.TRUE.equals(t.getIsDeleted()))
                 .collect(java.util.stream.Collectors.groupingBy(
                         t -> t.getModuleCode() != null ? t.getModuleCode() : "unknown",
                         java.util.stream.Collectors.counting()

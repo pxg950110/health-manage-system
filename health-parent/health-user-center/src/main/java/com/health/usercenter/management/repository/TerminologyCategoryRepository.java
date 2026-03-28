@@ -3,6 +3,7 @@ package com.health.usercenter.management.repository;
 import com.health.usercenter.management.entity.TerminologyCategory;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -25,6 +26,6 @@ public interface TerminologyCategoryRepository extends JpaRepository<Terminology
     List<TerminologyCategory> findAllActiveOrderBySortOrder();
 
     @Query("SELECT COUNT(t) FROM Terminology t WHERE t.categoryId = :categoryId AND t.isActive = true")
-    long countActiveTerminologiesByCategoryId(Long categoryId);
+    long countActiveTerminologiesByCategoryId(@Param("categoryId") Long categoryId);
 }
 

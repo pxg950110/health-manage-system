@@ -26,10 +26,10 @@ public interface TerminologyRepository extends JpaRepository<Terminology, Long> 
     
     @Query("SELECT t FROM Terminology t WHERE " +
            "(:categoryId IS NULL OR t.categoryId = :categoryId) AND " +
-           "(:keyword IS NULL OR LOWER(t.name) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
-           "OR LOWER(t.englishName) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
-           "OR LOWER(t.code) LIKE LOWER(CONCAT('%', :keyword, '%'))) AND " +
-           "(:isActive IS NULL OR t.isActive = :isActive)")
+           "(COALESCE(:keyword, '') = '' OR LOWER(t.name) LIKE LOWER(CONCAT('%', COALESCE(:keyword, ''), '%')) " +
+           "OR LOWER(t.englishName) LIKE LOWER(CONCAT('%', COALESCE(:keyword, ''), '%')) " +
+           "OR LOWER(t.code) LIKE LOWER(CONCAT('%', COALESCE(:keyword, ''), '%'))) AND " +
+           "(:isActive IS NULL OR t.isActive = :isActive) ORDER BY t.name ASC")
     Page<Terminology> searchTerminologies(
         @Param("categoryId") Long categoryId,
         @Param("keyword") String keyword,

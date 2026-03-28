@@ -35,11 +35,6 @@ export default defineConfig({
       ]
     },
     proxy: {
-      '/api/metadata': {
-        target: 'http://localhost:8089',
-        changeOrigin: true,
-        rewrite: (path) => path
-      },
       '/api/auth': {
         target: 'http://localhost:8081',
         changeOrigin: true,

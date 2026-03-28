@@ -294,49 +294,49 @@ export const questionnaireApi = {
   
   // 获取填写记录列表
   getFills: (params?: QuestionnaireFillSearchParams) => 
-    apiClient.get('/questionnaires/fills', { params }),
+    apiClient.get('/questionnaire/fills', { params }),
 
   // 获取填写记录详情
   getFill: (id: number) => 
-    apiClient.get<QuestionnaireFill>(`/questionnaires/fills/${id}`),
+    apiClient.get<QuestionnaireFill>(`/questionnaire/fills/${id}`),
 
   // 开始填写问卷
   startFill: (questionnaireId: number, patientId?: number) => 
-    apiClient.post<QuestionnaireFill>(`/questionnaires/${questionnaireId}/start`, { patientId }),
+    apiClient.post<QuestionnaireFill>(`/questionnaire/${questionnaireId}/start`, { patientId }),
 
   // 保存草稿
   saveDraft: (fillId: number, answers: Answer[]) => 
-    apiClient.post(`/questionnaires/fills/${fillId}/draft`, { answers }),
+    apiClient.post(`/questionnaire/fills/${fillId}/draft`, { answers }),
 
   // 提交问卷
   submitFill: (fillId: number, answers: Answer[]) => 
-    apiClient.post(`/questionnaires/fills/${fillId}/submit`, { answers }),
+    apiClient.post(`/questionnaire/fills/${fillId}/submit`, { answers }),
 
   // AI 分析问卷
   analyzeFill: (fillId: number) => 
-    apiClient.post<AIAnalysis>(`/questionnaires/fills/${fillId}/analyze`),
+    apiClient.post<AIAnalysis>(`/questionnaire/fills/${fillId}/analyze`),
 
   // 获取患者的填写记录
   getPatientFills: (patientId: number, params?: { page?: number; size?: number }) => 
-    apiClient.get(`/questionnaires/fills/patient/${patientId}`, { params }),
+    apiClient.get(`/questionnaire/fills/patient/${patientId}`, { params }),
 
   // 删除填写记录
   deleteFill: (id: number) => 
-    apiClient.delete(`/questionnaires/fills/${id}`),
+    apiClient.delete(`/questionnaire/fills/${id}`),
 
   // 导出填写记录
   exportFill: (id: number) => 
-    apiClient.get(`/questionnaires/fills/${id}/export`, { responseType: 'blob' }),
+    apiClient.get(`/questionnaire/fills/${id}/export`, { responseType: 'blob' }),
 
   // ========== 预览 ==========
   
   // 预览问卷
   previewQuestionnaire: (id: number) => 
-    apiClient.get<Questionnaire>(`/questionnaires/${id}/preview`),
+    apiClient.get<Questionnaire>(`/questionnaire/${id}/preview`),
 
   // 计算得分预览
   calculateScore: (questionnaireId: number, answers: Answer[]) => 
-    apiClient.post(`/questionnaires/${questionnaireId}/calculate-score`, { answers }),
+    apiClient.post(`/questionnaire/${questionnaireId}/calculate-score`, { answers }),
 }
 
 export default questionnaireApi

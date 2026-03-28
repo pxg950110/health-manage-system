@@ -190,20 +190,20 @@ public class PatientServiceImpl implements PatientService {
     public Map<String, Long> getPatientStatistics() {
         Map<String, Long> stats = new HashMap<>();
 
-        // 患者总数
-        stats.put("total", patientRepository.count());
+        long totalCount = patientRepository.count();
+        stats.put("total", totalCount);
 
-        // 住院人次 - 统计住院记录数
-        long inpatientVisits = inpatientAdmissionRepository.count();
-        stats.put("inpatientVisits", inpatientVisits);
+        // 待随访 - 精神状态为 pending_follow_up 的患者
+        long pendingFollowUp = patientRepository.countByStatus("pending_follow_up");
+        stats.put("pendingFollowUp", pendingFollowUp);
 
-        // 门诊人次 - 统计门诊就诊记录数
-        long outpatientVisits = outpatientVisitRepository.count();
-        stats.put("outpatientVisits", outpatientVisits);
+        // 已纳入管理 - 精神状态为 in_management 的患者
+        long inManagement = patientRepository.countByStatus("in_management");
+        stats.put("inManagement", inManagement);
 
-        // 体检人次 - 统计体检记录数
-        long healthExamVisits = healthExamRepository.count();
-        stats.put("healthExamVisits", healthExamVisits);
+        // 未纳入管理 - 精神状态为 not_managed 的患者
+        long notManaged = patientRepository.countByStatus("not_managed");
+        stats.put("notManaged", notManaged);
 
         return stats;
     }
