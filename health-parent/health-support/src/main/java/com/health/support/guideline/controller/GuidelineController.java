@@ -28,7 +28,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/config-center/guidelines")
+@RequestMapping("/config-center/guidelines")
 @RequiredArgsConstructor
 @Tag(name = "指南文档管理", description = "指南文档的增删改查、审核发布和版本管理")
 public class GuidelineController {

@@ -120,7 +120,7 @@ export const gamificationApi = {
   // 勋章相关
   async getBadges(category?: string): Promise<Badge[]> {
     return request({
-      url: '/api/gamification/badges',
+      url: '/gamification/badges',
       method: 'GET'
     })
   },
@@ -149,7 +149,7 @@ export const gamificationApi = {
   // 任务相关
   async getDailyTasks(): Promise<Task[]> {
     return request({
-      url: '/api/gamification/tasks/daily',
+      url: '/gamification/tasks/daily',
       method: 'GET'
     })
   },
@@ -180,7 +180,7 @@ export const gamificationApi = {
   // 排行榜相关
   async getLeaderboard(type: 'POINTS' | 'BADGES' | 'STREAK' = 'POINTS', period: 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'ALL_TIME' = 'ALL_TIME', limit = 100): Promise<LeaderboardEntry[]> {
     return request({
-      url: '/api/gamification/leaderboard',
+      url: '/gamification/leaderboard',
       method: 'GET',
       params: { type, period, limit }
     })
@@ -197,7 +197,7 @@ export const gamificationApi = {
   // 商城相关
   async getRewards(): Promise<Product[]> {
     return request({
-      url: '/api/gamification/rewards',
+      url: '/gamification/rewards',
       method: 'GET'
     })
   },

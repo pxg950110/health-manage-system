@@ -18,7 +18,7 @@ import java.util.List;
  */
 @Tag(name = "元数据字段管理", description = "元数据字段相关接口")
 @RestController
-@RequestMapping("/api/metadata/fields")
+@RequestMapping("/metadata/fields")
 @RequiredArgsConstructor
 public class MetadataFieldController {
 

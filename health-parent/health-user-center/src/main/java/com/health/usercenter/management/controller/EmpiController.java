@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/empi")
+@RequestMapping("/empi")
 @RequiredArgsConstructor
 public class EmpiController {
 

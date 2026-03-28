@@ -17,7 +17,7 @@ import jakarta.validation.Valid;
  */
 @Tag(name = "AI Health Consultation", description = "AI-powered health consultation API")
 @RestController
-@RequestMapping("/api/consultations")
+@RequestMapping("/consultations")
 @RequiredArgsConstructor
 @Validated
 public class ConsultationController {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, computed } from 'vue'
 import {
   Grid, Plus, Upload, Refresh, Search, Filter,
   Document, CircleCheck, Warning, FolderOpened,
@@ -47,6 +47,17 @@ const router = useRouter()
 const handleGoBack = () => {
   router.back()
 }
+
+// Computed statistics
+const publishedPercent = computed(() => {
+  const total = statistics.total || 0
+  if (total === 0) return '0%'
+  return Math.round(((statistics.published || 0) / total) * 100) + '%'
+})
+
+const totalFieldCount = computed(() => {
+  return tableList.value.reduce((sum, table) => sum + (table.fieldCount || 0), 0)
+})
 
 onMounted(() => {
   init()
@@ -98,7 +109,7 @@ onMounted(() => {
         <div class="stat-content">
           <div class="stat-value">{{ statistics.total || 0 }}</div>
           <div class="stat-label">数据表总数</div>
-          <div class="stat-trend success">+12 本月新增</div>
+          <div class="stat-trend success">{{ statistics.total || 0 }} 个表</div>
         </div>
       </div>
 
@@ -110,7 +121,7 @@ onMounted(() => {
         <div class="stat-content">
           <div class="stat-value">{{ statistics.published || 0 }}</div>
           <div class="stat-label">已发布</div>
-          <div class="stat-trend info">75%</div>
+          <div class="stat-trend info">{{ publishedPercent }}</div>
         </div>
       </div>
 
@@ -132,9 +143,9 @@ onMounted(() => {
           <el-icon :size="32"><Grid /></el-icon>
         </div>
         <div class="stat-content">
-          <div class="stat-value">1,847</div>
+          <div class="stat-value">{{ totalFieldCount || 0 }}</div>
           <div class="stat-label">字段总数</div>
-          <div class="stat-trend">平均每表 14 字段</div>
+          <div class="stat-trend">{{ statistics.total ? Math.round(totalFieldCount / statistics.total) : 0 }} 字段/表</div>
         </div>
       </div>
     </div>

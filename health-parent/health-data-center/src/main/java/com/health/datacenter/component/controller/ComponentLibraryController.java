@@ -31,6 +31,15 @@ public class ComponentLibraryController {
     }
 
     /**
+     * 获取所有组件（不限状态）
+     */
+    @Operation(summary = "获取所有组件", description = "获取所有组件库配置，不限发布状态")
+    @GetMapping("/all")
+    public Result<List<ComponentLibraryDTO>> getAll() {
+        return Result.success(service.getAll());
+    }
+
+    /**
      * 获取所有已发布组件
      * 前端初始化时调用，获取所有可用的组件配置
      */

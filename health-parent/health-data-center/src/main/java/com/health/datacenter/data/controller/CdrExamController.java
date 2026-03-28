@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/cdr/exam")
+@RequestMapping("/cdr/exam")
 @RequiredArgsConstructor
 @Validated
 @Tag(name = "CDR检查报告同步接口", description = "提供检查报告和检查申请的同步、查询、数据清洗和去重功能")

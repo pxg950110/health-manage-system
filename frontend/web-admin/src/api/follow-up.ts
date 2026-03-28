@@ -62,22 +62,22 @@ export interface FollowUpAdvice {
 
 // AI生成随访模板
 export function generateFollowUpTemplate(data: FollowUpTemplateInput) {
-  return request.post<FollowUpTemplateOutput>('/api/ai/follow-up/template/generate', data)
+  return request.post<FollowUpTemplateOutput>('/ai/follow-up/template/generate', data)
 }
 
 // 预览随访模板
 export function previewFollowUpTemplate(data: FollowUpTemplateInput) {
-  return request.post<FollowUpTemplateOutput>('/api/ai/follow-up/template/preview', data)
+  return request.post<FollowUpTemplateOutput>('/ai/follow-up/template/preview', data)
 }
 
 // 获取选项
 export function getOptions(type: 'categories' | 'purposes' | 'frequencies' | 'methods') {
-  return request.get(`/api/ai/follow-up/options/${type}`)
+  return request.get(`/ai/follow-up/options/${type}`)
 }
 
 // 保存模板
 export function saveFollowUpTemplate(data: FollowUpTemplateOutput) {
-  return request.post('/api/management/follow-up/templates', data)
+  return request.post('/management/follow-up/templates', data)
 }
 
 // 获取模板列表
@@ -86,15 +86,15 @@ export function getFollowUpTemplates(params?: {
   size?: number
   diseaseCategory?: string 
 }) {
-  return request.get('/api/management/follow-up/templates', { params })
+  return request.get('/management/follow-up/templates', { params })
 }
 
 // 获取模板详情
 export function getFollowUpTemplate(id: number) {
-  return request.get<FollowUpTemplateOutput>(`/api/management/follow-up/templates/${id}`)
+  return request.get<FollowUpTemplateOutput>(`/management/follow-up/templates/${id}`)
 }
 
 // 删除模板
 export function deleteFollowUpTemplate(id: number) {
-  return request.delete(`/api/management/follow-up/templates/${id}`)
+  return request.delete(`/management/follow-up/templates/${id}`)
 }

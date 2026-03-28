@@ -223,7 +223,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         }
 
         // 获取最近的检验报告
-        List<CdrLabReport> labReports = labReportRepository.findByEmpiOrderByReportDateDesc(empi);
+        List<CdrLabReport> labReports = labReportRepository.findByPatientIdOrderByReportDateDesc(empi);
 
         for (var indicatorDef : config.getIndicators()) {
             if ("lab".equals(indicatorDef.getDataSource()) && indicatorDef.getLabItemCode() != null) {
@@ -251,7 +251,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
             return new ArrayList<>();
         }
 
-        List<CdrLabReport> labReports = labReportRepository.findByEmpiOrderByReportDateDesc(empi);
+        List<CdrLabReport> labReports = labReportRepository.findByPatientIdOrderByReportDateDesc(empi);
 
         return labReports.stream()
                 .flatMap(report -> report.getResults().stream()
@@ -337,7 +337,7 @@ public class PatientChronicDiseaseServiceImpl implements PatientChronicDiseaseSe
         }
 
         if (types == null || types.isEmpty() || types.contains("lab")) {
-            List<CdrLabReport> labReports = labReportRepository.findByEmpiOrderByReportDateDesc(empi);
+            List<CdrLabReport> labReports = labReportRepository.findByPatientIdOrderByReportDateDesc(empi);
             history.setLabReports(labReports.stream()
                     .limit(limit)
                     .map(r -> {

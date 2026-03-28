@@ -26,7 +26,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/config-center/dictionaries/{code}/entries")
+@RequestMapping("/config-center/dictionaries/{code}/entries")
 @RequiredArgsConstructor
 @Tag(name = "数据字典条目管理", description = "数据字典条目的增删改查和批量操作")
 public class DictionaryEntryController {

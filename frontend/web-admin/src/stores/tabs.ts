@@ -27,12 +27,47 @@ export const useTabsStore = defineStore('tabs', () => {
     return tabs.value.find(tab => tab.path === activeTabPath.value) || homeTab
   })
 
-  function initTabs() {
+  async function initTabs() {
+    const MAX_TABS = 20
+
     // 确保状态一致性：如果tabs为空但activeTabPath有值，或tabs不为空但activeTabPath无效
     if (tabs.value.length === 0) {
       tabs.value = [homeTab]
       activeTabPath.value = '/'
     } else {
+      // Remove stale tabs whose routes no longer exist
+      try {
+        const { default: router } = await import('@/router')
+        const validPaths = router.getRoutes().map(r => r.path)
+        // Keep parametric routes: strip dynamic segments for prefix matching
+        const staticPaths = new Set(validPaths.filter(p => !p.includes(':')))
+        // Also keep paths that match a static route or whose prefix matches a parametric route
+        const isRouteValid = (path: string) => {
+          if (staticPaths.has(path) || path === '/') return true
+          // Check if path matches any parametric route pattern
+          return validPaths.some(routePath => {
+            if (!routePath.includes(':')) return false
+            const pattern = routePath.replace(/:[^/]+/g, '[^/]+')
+            try {
+              return new RegExp(`^${pattern}$`).test(path)
+            } catch {
+              return false
+            }
+          })
+        }
+        tabs.value = tabs.value.filter(tab => !tab.closable || isRouteValid(tab.path))
+      } catch {
+        // If router is not available, skip stale tab removal
+      }
+
+      // Limit max tab count: keep all non-closable tabs + most recent closable tabs
+      if (tabs.value.length > MAX_TABS) {
+        const nonClosable = tabs.value.filter(t => !t.closable)
+        const closable = tabs.value.filter(t => t.closable)
+        const keepClosable = closable.slice(-(MAX_TABS - nonClosable.length))
+        tabs.value = [...nonClosable, ...keepClosable]
+      }
+
       // 检查activeTabPath是否指向有效的tab
       const activeExists = tabs.value.find(t => t.path === activeTabPath.value)
       if (!activeExists) {

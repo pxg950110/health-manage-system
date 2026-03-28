@@ -203,7 +203,7 @@ export const chronicDiseasePatientApi = {
    */
   list: (params: PatientSearchParams) =>
     apiClient.get<ApiResponse<PaginatedResponse<PatientDiseaseRecordV2>>>(
-      '/api/chronic-disease-patients',
+      '/chronic-disease-patients',
       { params }
     ),
 
@@ -230,7 +230,7 @@ export const chronicDiseasePatientApi = {
    */
   getSummaries: (empis: string[], diseaseId: string) =>
     apiClient.post<ApiResponse<Record<string, PatientSummary>>>(
-      '/api/chronic-disease-patients/summaries',
+      '/chronic-disease-patients/summaries',
       { empis, diseaseId }
     ),
 
@@ -354,7 +354,7 @@ export const chronicDiseasePatientApi = {
       totalCount: number
       scannedAt: string
     }>>(
-      '/api/chronic-disease-patients/scan',
+      '/chronic-disease-patients/scan',
       { diseaseId }
     ),
 
@@ -372,7 +372,7 @@ export const chronicDiseasePatientApi = {
    */
   batchRefreshPatientData: (diseaseId: string) =>
     apiClient.post<ApiResponse<{ refreshed: number; failed: number }>>(
-      '/api/chronic-disease-patients/batch-refresh',
+      '/chronic-disease-patients/batch-refresh',
       { diseaseId }
     ),
 
@@ -396,7 +396,7 @@ export const chronicDiseasePatientApi = {
         trend: TrendDirection
       }>
     }>>(
-      `/api/chronic-disease/${diseaseId}/statistics`,
+      `/chronic-disease/${diseaseId}/statistics`,
       { params }
     ),
 
@@ -411,7 +411,7 @@ export const chronicDiseasePatientApi = {
       nextFollowUpDate: string
       overdue: boolean
     }>>>(
-      `/api/chronic-disease/${diseaseId}/pending-follow-ups`,
+      `/chronic-disease/${diseaseId}/pending-follow-ups`,
       { params }
     ),
 
@@ -425,7 +425,7 @@ export const chronicDiseasePatientApi = {
     format?: 'csv' | 'excel'
   }) =>
     apiClient.get<Blob>(
-      `/api/chronic-disease/${diseaseId}/patients/export`,
+      `/chronic-disease/${diseaseId}/patients/export`,
       { params, responseType: 'blob' }
     ),
 

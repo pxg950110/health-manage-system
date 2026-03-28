@@ -27,7 +27,7 @@ import java.util.List;
  * 预警Controller
  */
 @RestController
-@RequestMapping("/api/alerts")
+@RequestMapping("/alerts")
 @RequiredArgsConstructor
 @Tag(name = "预警管理", description = "健康数据预警相关接口")
 public class AlertController {

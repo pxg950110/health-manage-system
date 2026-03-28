@@ -81,7 +81,7 @@ export interface ExamStatistics {
 
 // 获取体检列表
 export function getHealthExamList(params: HealthExamListParams) {
-  return request.get<HealthExamListResult>('/api/management/health-exams', { params })
+  return request.get<HealthExamListResult>('/management/health-exams', { params })
 }
 
 // 获取体检详情
@@ -91,14 +91,14 @@ export function getHealthExamDetail(id: number) {
 
 // 获取最新体检
 export function getLatestHealthExam(patientId: number) {
-  return request.get<HealthExamDetailDTO>('/api/management/health-exams/latest', { 
+  return request.get<HealthExamDetailDTO>('/management/health-exams/latest', { 
     params: { patientId } 
   })
 }
 
 // 获取体检统计
 export function getHealthExamStatistics(patientId: number) {
-  return request.get<ExamStatistics>('/api/management/health-exams/statistics', {
+  return request.get<ExamStatistics>('/management/health-exams/statistics', {
     params: { patientId }
   })
 }

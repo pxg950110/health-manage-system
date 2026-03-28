@@ -22,7 +22,7 @@ import java.util.List;
  * 预警处理Controller
  */
 @RestController
-@RequestMapping("/api/handlings")
+@RequestMapping("/handlings")
 @RequiredArgsConstructor
 @Tag(name = "预警处理管理", description = "预警处理记录相关接口")
 public class AlertHandlingController {

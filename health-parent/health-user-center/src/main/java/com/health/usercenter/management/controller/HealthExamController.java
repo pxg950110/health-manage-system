@@ -20,7 +20,7 @@ import java.util.Map;
  * 体检管理Controller
  */
 @RestController
-@RequestMapping("/api/management/health-exams")
+@RequestMapping("/management/health-exams")
 @RequiredArgsConstructor
 public class HealthExamController {
     

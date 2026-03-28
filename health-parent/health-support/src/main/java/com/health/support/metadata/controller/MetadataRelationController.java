@@ -18,7 +18,7 @@ import java.util.List;
  */
 @Tag(name = "元数据关联关系管理", description = "元数据关联关系相关接口")
 @RestController
-@RequestMapping("/api/metadata/relations")
+@RequestMapping("/metadata/relations")
 @RequiredArgsConstructor
 public class MetadataRelationController {
 

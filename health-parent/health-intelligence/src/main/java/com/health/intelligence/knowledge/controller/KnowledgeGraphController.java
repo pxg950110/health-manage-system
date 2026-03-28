@@ -17,7 +17,7 @@ import java.util.List;
  */
 @Tag(name = "Knowledge Graph", description = "健康知识图谱API")
 @RestController
-@RequestMapping("/api/knowledge")
+@RequestMapping("/knowledge")
 @RequiredArgsConstructor
 public class KnowledgeGraphController {
 

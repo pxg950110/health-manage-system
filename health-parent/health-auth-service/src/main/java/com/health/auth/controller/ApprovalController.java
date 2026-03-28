@@ -26,7 +26,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/approval")
+@RequestMapping("/approval")
 @RequiredArgsConstructor
 @Tag(name = "审批管理", description = "审批流程相关接口")
 public class ApprovalController {

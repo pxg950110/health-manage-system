@@ -17,7 +17,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/health/trend")
+@RequestMapping("/health/trend")
 @Tag(name = "健康趋势图表", description = "健康数据趋势图表接口")
 public class HealthTrendController {
 

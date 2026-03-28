@@ -25,7 +25,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/cdr/prescription")
+@RequestMapping("/cdr/prescription")
 @RequiredArgsConstructor
 @Validated
 @Tag(name = "CDR处方数据同步接口", description = "提供处方的同步、查询、用药提醒和药物相互作用检测功能")

@@ -19,7 +19,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/cdr/schedule")
+@RequestMapping("/cdr/schedule")
 @RequiredArgsConstructor
 public class ScheduleManagementController {
 

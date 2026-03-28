@@ -18,7 +18,7 @@ import java.util.List;
  */
 @Tag(name = "Gamification", description = "健康激励系统API")
 @RestController
-@RequestMapping("/api/gamification")
+@RequestMapping("/gamification")
 @RequiredArgsConstructor
 public class GamificationController {
 

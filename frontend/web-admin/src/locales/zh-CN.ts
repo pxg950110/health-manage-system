@@ -73,6 +73,7 @@ export default {
     copy: '复制',
     close: '关闭',
     sidebarTheme: '侧边栏主题',
+    actions: '操作',
   },
   nav: {
     mainMenu: '主菜单',
@@ -1676,7 +1677,18 @@ export default {
   },
   configCenter: {
     title: '配置中心',
-    dashboard: {
+    dashboard: '仪表板',
+    chronicDisease: '专病管理',
+    cdrModel: 'CDR模型',
+    tableModel: '表结构管理',
+    aiModel: 'AI模型',
+    settings: '系统设置',
+    dictionary: {
+    },
+    guideline: {
+      list: '指南文件'
+    },
+    dashboardPage: {
       title: '配置中心概览',
       recentChanges: '最近更新',
       quickActions: '快捷操作',
@@ -1709,6 +1721,7 @@ export default {
       settings: '全局设置'
     },
     dictionary: {
+      list: '数据字典',
       title: '数据字典管理',
       subtitle: '管理系统数据字典和支持分类筛选、搜索和版本控制',
       searchPlaceholder: '搜索字典名称或代码',

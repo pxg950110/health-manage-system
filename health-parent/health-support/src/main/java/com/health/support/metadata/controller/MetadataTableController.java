@@ -20,7 +20,7 @@ import java.util.List;
  */
 @Tag(name = "元数据表管理", description = "元数据表相关接口")
 @RestController
-@RequestMapping("/api/metadata")
+@RequestMapping("/metadata")
 @RequiredArgsConstructor
 public class MetadataTableController {
 

@@ -6,7 +6,7 @@ export const tableModelApi = {
   // 获取表模型列表
   getList(params: any) {
     return request({
-      url: '/api/config/table-models',
+      url: '/config/table-models',
       method: 'get',
       params
     })
@@ -23,7 +23,7 @@ export const tableModelApi = {
   // 创建表模型
   create(data: any) {
     return request({
-      url: '/api/config/table-models',
+      url: '/config/table-models',
       method: 'post',
       data
     })
@@ -69,7 +69,7 @@ export const aiModelApi = {
   // 获取AI模型列表
   getList(params: any) {
     return request({
-      url: '/api/config/ai-models',
+      url: '/config/ai-models',
       method: 'get',
       params
     })
@@ -86,7 +86,7 @@ export const aiModelApi = {
   // 创建AI模型
   create(data: any) {
     return request({
-      url: '/api/config/ai-models',
+      url: '/config/ai-models',
       method: 'post',
       data
     })

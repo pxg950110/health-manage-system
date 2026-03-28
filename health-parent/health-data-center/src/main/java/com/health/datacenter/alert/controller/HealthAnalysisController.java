@@ -20,7 +20,7 @@ import java.util.Map;
  */
 @Tag(name = "健康数据分析", description = "健康数据的聚合统计和分析API")
 @RestController
-@RequestMapping("/api/analysis")
+@RequestMapping("/analysis")
 public class HealthAnalysisController {
 
     private final HealthAnalysisService analysisService;

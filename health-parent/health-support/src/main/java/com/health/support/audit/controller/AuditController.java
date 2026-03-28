@@ -23,7 +23,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/config-center/audit")
+@RequestMapping("/config-center/audit")
 @RequiredArgsConstructor
 @Tag(name = "审计日志", description = "配置变更审计日志管理")
 public class AuditController {

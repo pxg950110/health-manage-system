@@ -23,7 +23,7 @@ import java.util.Map;
  * CDR费用管理Controller
  */
 @RestController
-@RequestMapping("/api/management/cdr/cost")
+@RequestMapping("/management/cdr/cost")
 @RequiredArgsConstructor
 public class CdrCostController {
     

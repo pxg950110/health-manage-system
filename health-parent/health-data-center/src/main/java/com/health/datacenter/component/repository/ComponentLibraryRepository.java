@@ -40,16 +40,16 @@ public interface ComponentLibraryRepository extends JpaRepository<ComponentLibra
     List<ComponentLibrary> findByStatusOrderBySortOrderAsc(ComponentStatus status);
 
     /**
-     * 根据疾病代码和状态查询
+     * 根据疾病代码和状态查询 (native query for JSON column)
      */
-    @Query("SELECT c FROM ComponentLibrary c WHERE :diseaseCode MEMBER OF c.diseaseCodes AND c.status = :status ORDER BY c.sortOrder ASC")
-    List<ComponentLibrary> findByDiseaseCodeAndStatus(@Param("diseaseCode") String diseaseCode, @Param("status") ComponentStatus status);
+    @Query(value = "SELECT * FROM component_library WHERE EXISTS (SELECT 1 FROM jsonb_array_elements_text(disease_codes) elem WHERE elem = :diseaseCode) AND status = :status ORDER BY sort_order ASC", nativeQuery = true)
+    List<ComponentLibrary> findByDiseaseCodeAndStatus(@Param("diseaseCode") String diseaseCode, @Param("status") String status);
 
     /**
-     * 查询适用于指定疾病的所有组件（包括通用组件）
+     * 查询适用于指定疾病的所有组件（包括通用组件）(native query for JSON column)
      */
-    @Query("SELECT c FROM ComponentLibrary c WHERE (c.diseaseCodes IS NULL OR c.diseaseCodes IS EMPTY OR :diseaseCode MEMBER OF c.diseaseCodes) AND c.status = :status ORDER BY c.sortOrder ASC")
-    List<ComponentLibrary> findAvailableForDisease(@Param("diseaseCode") String diseaseCode, @Param("status") ComponentStatus status);
+    @Query(value = "SELECT * FROM component_library WHERE (disease_codes IS NULL OR jsonb_array_length(disease_codes) = 0 OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(disease_codes) elem WHERE elem = :diseaseCode)) AND status = :status ORDER BY sort_order ASC", nativeQuery = true)
+    List<ComponentLibrary> findAvailableForDisease(@Param("diseaseCode") String diseaseCode, @Param("status") String status);
 
     /**
      * 查询所有已发布的组件类型

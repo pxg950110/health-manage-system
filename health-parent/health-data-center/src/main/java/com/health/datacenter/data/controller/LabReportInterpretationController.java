@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/cdr/lab")
+@RequestMapping("/cdr/lab")
 @RequiredArgsConstructor
 @Validated
 @Tag(name = "检验报告智能解读接口", description = "提供检验报告智能解读、异常分析、趋势分析和健康建议功能")

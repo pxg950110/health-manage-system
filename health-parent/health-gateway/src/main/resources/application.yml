@@ -36,7 +36,7 @@ spring:
         - id: health-auth-service
           uri: lb://health-auth-service
           predicates:
-            - Path=/api/auth/**
+            - Path=/api/auth/**,/api/approval/**
           filters:
             - StripPrefix=1
 
@@ -44,7 +44,7 @@ spring:
         - id: health-user-center
           uri: lb://health-user-center
           predicates:
-            - Path=/api/user/**,/api/management/**,/api/dashboard/**
+            - Path=/api/user/**,/api/management/**,/api/dashboard/**,/api/departments/**,/api/staff/**,/api/dict/**,/api/empi/**,/api/tags/**,/api/health-data/**,/api/health-exams/**,/api/health/trend/**
           filters:
             - StripPrefix=1
 
@@ -52,7 +52,7 @@ spring:
         - id: health-data-center
           uri: lb://health-data-center
           predicates:
-            - Path=/api/health/**,/api/questionnaire/**,/api/records/**
+            - Path=/api/health/**,/api/questionnaire/**,/api/records/**,/api/chronic-disease-config/**,/api/cdr/**,/api/analysis/**,/api/alerts/**,/api/rules/**,/api/handlings/**,/api/statistics/**,/api/chronic-disease-patients/**,/api/consultations/**
           filters:
             - StripPrefix=1
 
@@ -60,7 +60,7 @@ spring:
         - id: health-intelligence
           uri: lb://health-intelligence
           predicates:
-            - Path=/api/ai/**,/api/analyze/**
+            - Path=/api/ai/**,/api/analyze/**,/api/knowledge/**
           filters:
             - StripPrefix=1
 
@@ -68,7 +68,7 @@ spring:
         - id: health-support
           uri: lb://health-support
           predicates:
-            - Path=/api/support/**,/api/alert/**,/api/notification/**
+            - Path=/api/support/**,/api/alert/**,/api/notification/**,/api/config-center/**,/api/metadata/**,/api/gamification/**,/api/disease/**,/api/integration/**
           filters:
             - StripPrefix=1
 
@@ -138,19 +138,19 @@ springdoc:
   # 聚合各个微服务的OpenAPI文档
   group-configs:
     - group: health-auth-service
-      paths-to-match: /api/auth/**
+      paths-to-match: /api/auth/**,/api/approval/**
       display-name: 认证服务
     - group: health-user-center
-      paths-to-match: /api/user/**,/api/management/**,/api/dashboard/**
+      paths-to-match: /api/user/**,/api/management/**,/api/dashboard/**,/api/departments/**,/api/staff/**,/api/dict/**,/api/empi/**,/api/tags/**,/api/health-data/**,/api/health-exams/**,/api/health/trend/**
       display-name: 用户中心
     - group: health-data-center
-      paths-to-match: /api/health/**,/api/questionnaire/**,/api/records/**
+      paths-to-match: /api/health/**,/api/questionnaire/**,/api/records/**,/api/chronic-disease-config/**,/api/cdr/**,/api/analysis/**,/api/alerts/**,/api/rules/**,/api/handlings/**,/api/statistics/**,/api/chronic-disease-patients/**,/api/consultations/**
       display-name: 数据中心
     - group: health-intelligence
-      paths-to-match: /api/ai/**,/api/analyze/**
+      paths-to-match: /api/ai/**,/api/analyze/**,/api/knowledge/**
       display-name: AI智能服务
     - group: health-support
-      paths-to-match: /api/support/**,/api/alert/**,/api/notification/**
+      paths-to-match: /api/support/**,/api/alert/**,/api/notification/**,/api/config-center/**,/api/metadata/**,/api/gamification/**,/api/disease/**,/api/integration/**
       display-name: 支持服务
   # 配置各个服务的OpenAPI文档地址
   webjars:

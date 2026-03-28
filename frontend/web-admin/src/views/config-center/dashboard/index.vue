@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="dashboard-header">
       <div class="header-left">
-        <h1 class="page-title">{{ t('configCenter.dashboard.title') }}</h1>
+        <h1 class="page-title">{{ t('configCenter.dashboardPage.title') }}</h1>
         <p class="page-date">{{ formatDate(new Date()) }}</p>
       </div>
       <div class="header-right">
@@ -30,7 +30,7 @@
                 <el-icon :size="12">
                   <component :is="stat.trend > 0 ? 'Top' : 'Bottom'" />
                 </el-icon>
-                <span>{{ stat.trend > 0 ? '+' : '' }}{{ stat.trend }} {{ t('configCenter.dashboard.thisMonth') }}</span>
+                <span>{{ stat.trend > 0 ? '+' : '' }}{{ stat.trend }} {{ t('configCenter.dashboardPage.thisMonth') }}</span>
               </div>
               <div class="stat-card__status" v-else-if="stat.status">
                 {{ stat.status }}
@@ -47,7 +47,7 @@
         <div class="card-header">
           <div class="card-header__left">
             <el-icon :size="20"><Clock /></el-icon>
-            <span class="card-title">{{ t('configCenter.dashboard.recentChanges') }}</span>
+            <span class="card-title">{{ t('configCenter.dashboardPage.recentChanges') }}</span>
           </div>
           <el-button link type="primary" @click="handleViewAllChanges">
             {{ t('common.more') }}
@@ -88,7 +88,7 @@
         <div class="card-header">
           <div class="card-header__left">
             <el-icon :size="20"><Operation /></el-icon>
-            <span class="card-title">{{ t('configCenter.dashboard.quickActions') }}</span>
+            <span class="card-title">{{ t('configCenter.dashboardPage.quickActions') }}</span>
           </div>
         </div>
       </template>
@@ -152,7 +152,7 @@ const statsCards = computed(() => {
       iconBg: 'rgba(64, 158, 255, 0.1)',
       color: 'primary',
       value: stats.value.dictionaryCount,
-      label: t('configCenter.dashboard.stats.dictionaryCount'),
+      label: t('configCenter.dashboardPage.stats.dictionaryCount'),
       trend: stats.value.dictionaryChange,
       path: '/config-center/dictionary'
     },
@@ -163,7 +163,7 @@ const statsCards = computed(() => {
       iconBg: 'rgba(103, 194, 58, 0.1)',
       color: 'success',
       value: stats.value.guidelineCount,
-      label: t('configCenter.dashboard.stats.guidelineCount'),
+      label: t('configCenter.dashboardPage.stats.guidelineCount'),
       trend: stats.value.guidelineChange,
       path: '/config-center/guideline'
     },
@@ -174,10 +174,10 @@ const statsCards = computed(() => {
       iconBg: 'rgba(230, 162, 60, 0.1)',
       color: 'warning',
       value: stats.value.chronicDiseaseCount,
-      label: t('configCenter.dashboard.stats.chronicDiseaseCount'),
+      label: t('configCenter.dashboardPage.stats.chronicDiseaseCount'),
       status: stats.value.chronicDiseaseStatus === 'published'
-        ? t('configCenter.dashboard.status.published')
-        : t('configCenter.dashboard.status.draft'),
+        ? t('configCenter.dashboardPage.status.published')
+        : t('configCenter.dashboardPage.status.draft'),
       path: '/config-center/chronic-disease'
     },
     {
@@ -187,7 +187,7 @@ const statsCards = computed(() => {
       iconBg: 'rgba(245, 108, 108, 0.1)',
       color: 'danger',
       value: stats.value.pendingReviewCount,
-      label: t('configCenter.dashboard.stats.pendingReviewCount'),
+      label: t('configCenter.dashboardPage.stats.pendingReviewCount'),
       status: stats.value.pendingDescription,
       path: '/config-center/settings'
     }
@@ -198,28 +198,28 @@ const statsCards = computed(() => {
 const quickActions = computed<QuickAction[]>(() => [
   {
     id: 'new-dictionary',
-    label: t('configCenter.dashboard.actions.newDictionary'),
+    label: t('configCenter.dashboardPage.actions.newDictionary'),
     icon: Collection,
     path: '/config-center/dictionary?action=create',
     type: 'primary'
   },
   {
     id: 'upload-guideline',
-    label: t('configCenter.dashboard.actions.uploadGuideline'),
+    label: t('configCenter.dashboardPage.actions.uploadGuideline'),
     icon: Upload,
     path: '/config-center/guideline?action=upload',
     type: 'success'
   },
   {
     id: 'config-chronic-disease',
-    label: t('configCenter.dashboard.actions.configChronicDisease'),
+    label: t('configCenter.dashboardPage.actions.configChronicDisease'),
     icon: FirstAidKit,
     path: '/config-center/chronic-disease',
     type: 'warning'
   },
   {
     id: 'view-reviews',
-    label: t('configCenter.dashboard.actions.viewReviews'),
+    label: t('configCenter.dashboardPage.actions.viewReviews'),
     icon: Checked,
     path: '/config-center/settings?tab=reviews',
     type: 'info'

@@ -61,7 +61,7 @@ export const chronicDiseaseConfigApi = {
    */
   list: (params?: ConfigSearchParams) =>
     apiClient.get<ApiResponse<PaginatedResponse<ChronicDiseaseConfigV2>>>(
-      '/api/chronic-disease-config',
+      '/chronic-disease-config',
       { params }
     ),
 
@@ -86,7 +86,7 @@ export const chronicDiseaseConfigApi = {
    */
   create: (data: CreateConfigRequest) =>
     apiClient.post<ApiResponse<ChronicDiseaseConfigV2>>(
-      '/api/chronic-disease-config',
+      '/chronic-disease-config',
       data
     ),
 
@@ -160,7 +160,7 @@ export const chronicDiseaseConfigApi = {
    */
   getDiseaseList: () =>
     apiClient.get<ApiResponse<DiseaseListItemV2[]>>(
-      '/api/chronic-disease-config/list'
+      '/chronic-disease-config/list'
     ),
 
   /**
@@ -187,7 +187,7 @@ export const chronicDiseaseConfigApi = {
    */
   validateCode: (code: string, excludeId?: string) =>
     apiClient.get<ApiResponse<{ valid: boolean; message?: string }>>(
-      '/api/chronic-disease-config/validate-code',
+      '/chronic-disease-config/validate-code',
       { params: { code, excludeId } }
     ),
 
@@ -196,7 +196,7 @@ export const chronicDiseaseConfigApi = {
    */
   validateIcdRanges: (icdRanges: string[]) =>
     apiClient.post<ApiResponse<{ valid: boolean; invalidCodes: string[] }>>(
-      '/api/chronic-disease-config/validate-icd',
+      '/chronic-disease-config/validate-icd',
       { icdRanges }
     ),
 
@@ -218,7 +218,7 @@ export const chronicDiseaseConfigApi = {
     const formData = new FormData()
     formData.append('file', file)
     return apiClient.post<ApiResponse<ChronicDiseaseConfigV2>>(
-      '/api/chronic-disease-config/import',
+      '/chronic-disease-config/import',
       formData,
       { headers: { 'Content-Type': 'multipart/form-data' } }
     )
@@ -231,7 +231,7 @@ export const chronicDiseaseConfigApi = {
    */
   preview: (data: CreateConfigRequest) =>
     apiClient.post<ApiResponse<DiseaseDashboardDataV2>>(
-      '/api/chronic-disease-config/preview',
+      '/chronic-disease-config/preview',
       data
     ),
 

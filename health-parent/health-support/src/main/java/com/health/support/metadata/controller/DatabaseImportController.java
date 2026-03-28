@@ -17,7 +17,7 @@ import java.util.List;
  */
 @Tag(name = "数据库表导入", description = "数据库表导入相关接口")
 @RestController
-@RequestMapping("/api/metadata/database")
+@RequestMapping("/metadata/database")
 @RequiredArgsConstructor
 public class DatabaseImportController {
 

@@ -24,12 +24,12 @@ export interface RecentChange {
 }
 
 export async function getDashboardStats(): Promise<DashboardStats> {
-  const response = await request.get('/api/config-center/stats')
+  const response = await request.get('/config-center/stats')
   return response.data
 }
 
 export async function getRecentChanges(limit: number = 10): Promise<RecentChange[]> {
-  const response = await request.get('/api/config-center/recent-changes', { params: { limit } })
+  const response = await request.get('/config-center/recent-changes', { params: { limit } })
   return response.data
 }
 
@@ -95,7 +95,7 @@ export interface DictionaryEntryQueryParams {
 // 字典 API
 export const dictionaryApi = {
   getList: async (params: DictionaryQueryParams) => {
-    const response = await request.get('/api/config-center/dictionaries', { params })
+    const response = await request.get('/config-center/dictionaries', { params })
     return response.data
   },
 
@@ -105,7 +105,7 @@ export const dictionaryApi = {
   },
 
   create: async (data: Partial<Dictionary>): Promise<Dictionary> => {
-    const response = await request.post('/api/config-center/dictionaries', data)
+    const response = await request.post('/config-center/dictionaries', data)
     return response.data
   },
 
@@ -221,7 +221,7 @@ export interface GuidelineQueryParams {
 // 指南 API
 export const guidelineApi = {
   getList: async (params: GuidelineQueryParams) => {
-    const response = await request.get('/api/config-center/guidelines', { params })
+    const response = await request.get('/config-center/guidelines', { params })
     return response.data
   },
 
@@ -231,7 +231,7 @@ export const guidelineApi = {
   },
 
   create: async (data: Partial<Guideline>): Promise<Guideline> => {
-    const response = await request.post('/api/config-center/guidelines', data)
+    const response = await request.post('/config-center/guidelines', data)
     return response.data
   },
 
@@ -270,7 +270,7 @@ export const guidelineApi = {
   },
 
   getStatistics: async () => {
-    const response = await request.get('/api/config-center/guidelines/statistics')
+    const response = await request.get('/config-center/guidelines/statistics')
     return response.data
   }
 }

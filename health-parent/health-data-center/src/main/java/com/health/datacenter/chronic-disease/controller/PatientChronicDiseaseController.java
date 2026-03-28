@@ -24,7 +24,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/chronic-disease-patients")
+@RequestMapping("/chronic-disease-patients")
 @RequiredArgsConstructor
 @Tag(name = "患者专病管理", description = "基于CDR的患者专病管理接口")
 @SecurityRequirement(name = "bearer-auth")

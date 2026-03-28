@@ -54,7 +54,7 @@
           <div class="followup-meta">
             <div class="meta-item">
               <span class="label">{{ $t('followup.followUpDate') }}</span>
-              <span class="value">{{ followUp.followUpDate }}</span>
+              <span class="value">{{ formatDate(followUp.followUpDate) }}</span>
             </div>
             <div class="meta-item">
               <span class="label">{{ $t('followup.follower') }}</span>
@@ -77,7 +77,7 @@
             <span v-else>-</span>
           </el-descriptions-item>
           <el-descriptions-item :label="$t('followup.nextFollowUpDate')">
-            {{ followUp.nextFollowUpDate || '-' }}
+            {{ followUp.nextFollowUpDate ? formatDate(followUp.nextFollowUpDate) : '-' }}
           </el-descriptions-item>
         </el-descriptions>
       </el-card>
@@ -242,6 +242,7 @@ import { ArrowLeft, Edit, CircleCheck, User, FirstAidKit, Phone, House, ChatDotR
 import FormDialog from '@/components/common/FormDialog.vue'
 import { followUpApi, type FollowUpRecord } from '@/api/followup'
 import PageActions from '@/components/common/PageActions.vue'
+import { formatDate } from '@/utils/date'
 
 const { t } = useI18n()
 const route = useRoute()

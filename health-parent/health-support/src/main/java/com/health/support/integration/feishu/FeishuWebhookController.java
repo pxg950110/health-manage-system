@@ -27,7 +27,7 @@ import java.util.Base64;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/integration/feishu")
+@RequestMapping("/integration/feishu")
 @RequiredArgsConstructor
 @Tag(name = "飞书集成", description = "飞书多维表格集成相关接口")
 public class FeishuWebhookController {

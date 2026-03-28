@@ -22,7 +22,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/cdr/diagnosis")
+@RequestMapping("/cdr/diagnosis")
 @RequiredArgsConstructor
 @Validated
 @Tag(name = "CDR诊断数据同步接口", description = "提供诊断数据的同步、查询和管理功能")

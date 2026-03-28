@@ -191,7 +191,7 @@ export const chronicDiseaseResearchApi = {
    */
   getSummary: (params: ResearchSummaryParams) =>
     apiClient.get<ApiResponse<ResearchSummaryV2>>(
-      '/api/chronic-disease-research/summary',
+      '/chronic-disease-research/summary',
       { params }
     ),
 
@@ -227,7 +227,7 @@ export const chronicDiseaseResearchApi = {
    */
   getIndicatorDistribution: (params: IndicatorDistributionParams) =>
     apiClient.get<ApiResponse<IndicatorDistribution>>(
-      '/api/chronic-disease-research/distribution',
+      '/chronic-disease-research/distribution',
       { params }
     ),
 
@@ -250,7 +250,7 @@ export const chronicDiseaseResearchApi = {
    */
   analyzeCohort: (params: CohortAnalysisParams) =>
     apiClient.post<ApiResponse<CohortAnalysisResult>>(
-      '/api/chronic-disease-research/cohort',
+      '/chronic-disease-research/cohort',
       params
     ),
 
@@ -261,7 +261,7 @@ export const chronicDiseaseResearchApi = {
    */
   analyzeCorrelation: (params: CorrelationAnalysisParams) =>
     apiClient.post<ApiResponse<CorrelationAnalysisResult>>(
-      '/api/chronic-disease-research/correlation',
+      '/chronic-disease-research/correlation',
       params
     ),
 
@@ -272,7 +272,7 @@ export const chronicDiseaseResearchApi = {
    */
   analyzeTrend: (params: TrendAnalysisParams) =>
     apiClient.post<ApiResponse<TrendAnalysisResult>>(
-      '/api/chronic-disease-research/trend',
+      '/chronic-disease-research/trend',
       params
     ),
 
@@ -297,7 +297,7 @@ export const chronicDiseaseResearchApi = {
    */
   createExportTask: (params: ExportParams) =>
     apiClient.post<ApiResponse<ExportTask>>(
-      '/api/chronic-disease-research/export',
+      '/chronic-disease-research/export',
       params
     ),
 
@@ -314,7 +314,7 @@ export const chronicDiseaseResearchApi = {
    */
   getExportHistory: (diseaseId?: string, params?: PaginationParams) =>
     apiClient.get<ApiResponse<{ tasks: ExportTask[]; total: number }>>(
-      '/api/chronic-disease-research/export/history',
+      '/chronic-disease-research/export/history',
       { params: { diseaseId, ...params } }
     ),
 

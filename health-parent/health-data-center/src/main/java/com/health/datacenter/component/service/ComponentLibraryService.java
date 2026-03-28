@@ -29,6 +29,16 @@ public class ComponentLibraryService {
     }
 
     /**
+     * 获取所有组件（不限状态）
+     */
+    public List<ComponentLibraryDTO> getAll() {
+        return repository.findAll(Sort.by("sortOrder").ascending())
+                .stream()
+                .map(this::toDTO)
+                .collect(Collectors.toList());
+    }
+
+    /**
      * 获取所有已发布的组件
      */
     public List<ComponentLibraryDTO> getAllPublished() {
@@ -42,7 +52,7 @@ public class ComponentLibraryService {
      * 根据疾病代码获取可用组件
      */
     public List<ComponentLibraryDTO> getComponentsForDisease(String diseaseCode) {
-        return repository.findAvailableForDisease(diseaseCode, ComponentStatus.PUBLISHED)
+        return repository.findAvailableForDisease(diseaseCode, ComponentStatus.PUBLISHED.name())
                 .stream()
                 .map(this::toDTO)
                 .collect(Collectors.toList());

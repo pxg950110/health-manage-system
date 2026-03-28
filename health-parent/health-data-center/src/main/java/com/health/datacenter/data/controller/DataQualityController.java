@@ -19,7 +19,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/cdr/quality")
+@RequestMapping("/cdr/quality")
 @RequiredArgsConstructor
 public class DataQualityController {
 

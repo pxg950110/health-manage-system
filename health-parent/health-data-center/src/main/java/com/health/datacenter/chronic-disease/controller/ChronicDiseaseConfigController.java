@@ -21,7 +21,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/chronic-disease-config")
+@RequestMapping("/chronic-disease-config")
 @RequiredArgsConstructor
 @Tag(name = "专病配置管理", description = "基于CDR的专病配置管理接口")
 @SecurityRequirement(name = "bearer-auth")

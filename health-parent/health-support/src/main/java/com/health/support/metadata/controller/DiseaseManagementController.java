@@ -20,7 +20,7 @@ import java.util.Map;
  */
 @Tag(name = "专病管理", description = "专病管理相关接口")
 @RestController
-@RequestMapping("/api/disease")
+@RequestMapping("/disease")
 @RequiredArgsConstructor
 public class DiseaseManagementController {
 

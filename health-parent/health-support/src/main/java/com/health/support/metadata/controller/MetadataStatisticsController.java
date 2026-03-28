@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @Tag(name = "元数据统计", description = "元数据统计相关接口")
 @RestController
-@RequestMapping("/api/metadata/stats")
+@RequestMapping("/metadata/stats")
 @RequiredArgsConstructor
 public class MetadataStatisticsController {
 

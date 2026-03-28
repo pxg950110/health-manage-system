@@ -31,7 +31,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestController
-@RequestMapping("/api/config-center/dictionaries")
+@RequestMapping("/config-center/dictionaries")
 @RequiredArgsConstructor
 @Tag(name = "数据字典管理", description = "数据字典的增删改查和版本管理")
 public class DictionaryController {

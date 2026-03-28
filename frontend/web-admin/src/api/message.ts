@@ -5,7 +5,7 @@ export const messageApi = {
   // 发送消息
   send(data: any) {
     return request({
-      url: '/api/message/send',
+      url: '/message/send',
       method: 'post',
       data
     })
@@ -14,7 +14,7 @@ export const messageApi = {
   // 批量发送
   batchSend(data: any) {
     return request({
-      url: '/api/message/batch-send',
+      url: '/message/batch-send',
       method: 'post',
       data
     })
@@ -23,7 +23,7 @@ export const messageApi = {
   // 发送随访提醒
   sendFollowUpReminder(userId: string, message: string) {
     return request({
-      url: '/api/message/followup-reminder',
+      url: '/message/followup-reminder',
       method: 'post',
       params: { userId, message }
     })
@@ -32,7 +32,7 @@ export const messageApi = {
   // 发送健康提醒
   sendHealthReminder(userId: string, type: string, message: string) {
     return request({
-      url: '/api/message/health-reminder',
+      url: '/message/health-reminder',
       method: 'post',
       params: { userId, type, message }
     })
@@ -41,7 +41,7 @@ export const messageApi = {
   // 获取消息历史
   getHistory(params: any) {
     return request({
-      url: '/api/message/history',
+      url: '/message/history',
       method: 'get',
       params
     })
@@ -58,7 +58,7 @@ export const messageApi = {
   // 获取未读数量
   getUnreadCount(userId: string) {
     return request({
-      url: '/api/message/unread-count',
+      url: '/message/unread-count',
       method: 'get',
       params: { userId }
     })

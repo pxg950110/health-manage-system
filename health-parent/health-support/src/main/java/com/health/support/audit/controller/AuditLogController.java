@@ -25,7 +25,7 @@ import java.util.List;
  */
 @Tag(name = "配置审计日志", description = "配置变更审计日志接口")
 @RestController
-@RequestMapping("/api/config-center/audit-logs")
+@RequestMapping("/config-center/audit-logs")
 @RequiredArgsConstructor
 public class AuditLogController {
 
