@@ -18,7 +18,7 @@ export const menuItems: MenuGroup[] = [
     title: '', // No group title for overview
     items: [
       {
-        path: '/config-center',
+        path: '/config-center/dashboard',
         title: 'configCenter.dashboard',
         icon: 'DataBoard'
       }

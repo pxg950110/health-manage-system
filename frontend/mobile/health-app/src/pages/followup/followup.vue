@@ -190,13 +190,14 @@ onMounted(() => {
     padding: 20rpx 0;
     font-size: 28rpx;
     color: #666;
-    border-radius: 12rpx;
+    border-radius: 50rpx;
     transition: all 0.3s;
 
     &.active {
       background: #4F95FF;
       color: #FFFFFF;
       font-weight: bold;
+      box-shadow: 0 4rpx 12rpx rgba(79, 149, 255, 0.3);
     }
 
     .count {
@@ -217,6 +218,7 @@ onMounted(() => {
   padding: 30rpx;
   margin-bottom: 20rpx;
   box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  border-left: 6rpx solid #4F95FF;
 
   .item-header {
     display: flex;
@@ -235,24 +237,24 @@ onMounted(() => {
     }
 
     .item-status {
-      padding: 8rpx 16rpx;
-      border-radius: 8rpx;
+      padding: 8rpx 20rpx;
+      border-radius: 50rpx;
       font-size: 24rpx;
       white-space: nowrap;
 
       &.pending {
-        background: rgba(250, 173, 20, 0.1);
+        background: rgba(250, 173, 20, 0.15);
         color: #FAAD14;
       }
 
       &.completed {
-        background: rgba(82, 196, 26, 0.1);
+        background: rgba(82, 196, 26, 0.15);
         color: #52C41A;
       }
 
       &.cancelled,
       &.expired {
-        background: rgba(153, 153, 153, 0.1);
+        background: rgba(153, 153, 153, 0.15);
         color: #999;
       }
     }

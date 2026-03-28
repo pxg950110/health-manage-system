@@ -75,13 +75,16 @@
     {
       "path": "pages/consult/consult",
       "style": {
-        "navigationBarTitleText": "AI健康咨询"
+        "navigationBarTitleText": "AI健康咨询",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": false
       }
     },
     {
       "path": "pages/report/list",
       "style": {
         "navigationBarTitleText": "检查报告",
+        "navigationStyle": "custom",
         "enablePullDownRefresh": true
       }
     },
@@ -89,6 +92,42 @@
       "path": "pages/report/detail",
       "style": {
         "navigationBarTitleText": "报告详情"
+      }
+    },
+    {
+      "path": "pages/special-disease/list",
+      "style": {
+        "navigationBarTitleText": "专病管理",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/special-disease/detail",
+      "style": {
+        "navigationBarTitleText": "专病详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/special-disease/assessment",
+      "style": {
+        "navigationBarTitleText": "风险评估",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/special-disease/indicator",
+      "style": {
+        "navigationBarTitleText": "指标监测",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/special-disease/education",
+      "style": {
+        "navigationBarTitleText": "健康教育",
+        "navigationStyle": "custom"
       }
     }
   ],

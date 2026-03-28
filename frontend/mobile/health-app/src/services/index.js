@@ -7,6 +7,7 @@ import followup from './followup'
 import questionnaire from './questionnaire'
 import cdr from './cdr'
 import ai from './ai'
+import specialDisease from './special-disease'
 
 export default {
   auth,
@@ -14,5 +15,6 @@ export default {
   followup,
   questionnaire,
   cdr,
-  ai
+  ai,
+  specialDisease
 }

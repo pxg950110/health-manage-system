@@ -205,8 +205,8 @@ public class EmpiServiceImpl implements EmpiService {
     public List<EmpiMasterDTO> searchEmpi(String keyword, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         return empiMasterRepository.findAll(pageable).stream()
-            .filter(m -> m.getIsActive())
-            .filter(m -> keyword == null || m.getName().contains(keyword))
+            .filter(m -> Boolean.TRUE.equals(m.getIsActive()))
+            .filter(m -> keyword == null || (m.getName() != null && m.getName().contains(keyword)))
             .map(this::convertToDTO)
             .collect(Collectors.toList());
     }

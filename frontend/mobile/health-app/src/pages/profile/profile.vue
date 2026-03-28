@@ -3,8 +3,14 @@
     <scroll-view class="profile-content" scroll-y>
       <!-- 用户信息卡片 -->
       <view class="user-card">
+        <!-- 装饰圆圈 -->
+        <view class="decoration-circle circle-1"></view>
+        <view class="decoration-circle circle-2"></view>
+
         <view class="user-info" @click="goToEditProfile">
-          <image class="avatar" :src="userStore.avatar" mode="aspectFill"></image>
+          <view class="avatar-wrapper">
+            <text class="avatar-emoji">👤</text>
+          </view>
           <view class="info">
             <text class="name">{{ userStore.userName }}</text>
             <text class="phone">{{ userInfo.phone || '' }}</text>
@@ -27,16 +33,19 @@
       <!-- 健康数据概览 -->
       <view class="stats-card">
         <view class="stat-item">
+          <text class="stat-icon">📋</text>
           <text class="stat-value">{{ healthStats.followupCount || 0 }}</text>
           <text class="stat-label">随访次数</text>
         </view>
         <view class="stat-divider"></view>
         <view class="stat-item">
+          <text class="stat-icon">📊</text>
           <text class="stat-value">{{ healthStats.recordCount || 0 }}</text>
           <text class="stat-label">健康记录</text>
         </view>
         <view class="stat-divider"></view>
         <view class="stat-item">
+          <text class="stat-icon">💊</text>
           <text class="stat-value">{{ healthStats.questionnaireCount || 0 }}</text>
           <text class="stat-label">已填问卷</text>
         </view>
@@ -46,7 +55,7 @@
       <view class="menu-section">
         <view class="menu-item" @click="goToPage('/pages/profile/edit')">
           <view class="menu-icon" style="background: rgba(79, 149, 255, 0.1)">
-            <text class="icon icon-user"></text>
+            <text class="icon-emoji">👤</text>
           </view>
           <text class="menu-label">个人信息</text>
           <text class="menu-arrow">›</text>
@@ -54,7 +63,7 @@
 
         <view class="menu-item" @click="goToPage('/pages/profile/health-info')">
           <view class="menu-icon" style="background: rgba(82, 196, 26, 0.1)">
-            <text class="icon icon-health"></text>
+            <text class="icon-emoji">❤️</text>
           </view>
           <text class="menu-label">健康信息</text>
           <text class="menu-arrow">›</text>
@@ -62,7 +71,7 @@
 
         <view class="menu-item" @click="goToPage('/pages/profile/tags')">
           <view class="menu-icon" style="background: rgba(250, 173, 20, 0.1)">
-            <text class="icon icon-tag"></text>
+            <text class="icon-emoji">🏷️</text>
           </view>
           <text class="menu-label">健康标签</text>
           <text class="menu-arrow">›</text>
@@ -73,7 +82,7 @@
       <view class="menu-section">
         <view class="menu-item" @click="goToPage('/pages/profile/devices')">
           <view class="menu-icon" style="background: rgba(255, 77, 79, 0.1)">
-            <text class="icon icon-device"></text>
+            <text class="icon-emoji">📱</text>
           </view>
           <text class="menu-label">绑定设备</text>
           <text class="menu-desc">已绑定{{ deviceCount }}台设备</text>
@@ -82,7 +91,7 @@
 
         <view class="menu-item" @click="goToPage('/pages/profile/family')">
           <view class="menu-icon" style="background: rgba(114, 46, 209, 0.1)">
-            <text class="icon icon-family"></text>
+            <text class="icon-emoji">👨‍👩‍👧‍👦</text>
           </view>
           <text class="menu-label">家庭成员</text>
           <text class="menu-arrow">›</text>
@@ -93,7 +102,7 @@
       <view class="menu-section">
         <view class="menu-item" @click="goToPage('/pages/profile/settings')">
           <view class="menu-icon" style="background: rgba(153, 153, 153, 0.1)">
-            <text class="icon icon-settings"></text>
+            <text class="icon-emoji">⚙️</text>
           </view>
           <text class="menu-label">设置</text>
           <text class="menu-arrow">›</text>
@@ -101,7 +110,7 @@
 
         <view class="menu-item" @click="goToPage('/pages/profile/about')">
           <view class="menu-icon" style="background: rgba(153, 153, 153, 0.1)">
-            <text class="icon icon-about"></text>
+            <text class="icon-emoji">ℹ️</text>
           </view>
           <text class="menu-label">关于</text>
           <text class="menu-desc">v{{ appVersion }}</text>
@@ -208,20 +217,54 @@ onMounted(() => {
 }
 
 .user-card {
+  position: relative;
   background: linear-gradient(135deg, #4F95FF 0%, #6BA8FF 100%);
   padding: 60rpx 30rpx 40rpx;
+  overflow: hidden;
+
+  .decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+
+    &.circle-1 {
+      width: 200rpx;
+      height: 200rpx;
+      top: -50rpx;
+      right: -50rpx;
+    }
+
+    &.circle-2 {
+      width: 150rpx;
+      height: 150rpx;
+      bottom: 20rpx;
+      left: -30rpx;
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
 
   .user-info {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     margin-bottom: 30rpx;
 
-    .avatar {
+    .avatar-wrapper {
       width: 120rpx;
       height: 120rpx;
       border-radius: 50%;
-      border: 6rpx solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.3);
+      border: 6rpx solid rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-right: 24rpx;
+
+      .avatar-emoji {
+        font-size: 64rpx;
+      }
     }
 
     .info {
@@ -249,6 +292,8 @@ onMounted(() => {
   }
 
   .health-tags {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 16rpx;
@@ -276,6 +321,11 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    .stat-icon {
+      font-size: 40rpx;
+      margin-bottom: 8rpx;
+    }
 
     .stat-value {
       font-size: 48rpx;
@@ -321,9 +371,8 @@ onMounted(() => {
       justify-content: center;
       margin-right: 20rpx;
 
-      .icon {
-        width: 32rpx;
-        height: 32rpx;
+      .icon-emoji {
+        font-size: 36rpx;
       }
     }
 
@@ -354,9 +403,9 @@ onMounted(() => {
     height: 88rpx;
     background: #FFFFFF;
     color: #FF4D4F;
+    border: 2rpx solid #FF4D4F;
     border-radius: 44rpx;
     font-size: 32rpx;
-    border: none;
 
     &::after {
       border: none;
@@ -371,36 +420,6 @@ onMounted(() => {
   text {
     font-size: 24rpx;
     color: #CCC;
-  }
-}
-
-.icon {
-  &.icon-user {
-    background: url('/static/icons/user.png') center/cover no-repeat;
-  }
-
-  &.icon-health {
-    background: url('/static/icons/health.png') center/cover no-repeat;
-  }
-
-  &.icon-tag {
-    background: url('/static/icons/tag.png') center/cover no-repeat;
-  }
-
-  &.icon-device {
-    background: url('/static/icons/device.png') center/cover no-repeat;
-  }
-
-  &.icon-family {
-    background: url('/static/icons/family.png') center/cover no-repeat;
-  }
-
-  &.icon-settings {
-    background: url('/static/icons/settings.png') center/cover no-repeat;
-  }
-
-  &.icon-about {
-    background: url('/static/icons/about.png') center/cover no-repeat;
   }
 }
 </style>

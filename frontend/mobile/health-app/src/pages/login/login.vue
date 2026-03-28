@@ -3,7 +3,7 @@
     <!-- 顶部装饰 -->
     <view class="login-header">
       <view class="logo-wrapper">
-        <image class="logo" src="/static/images/logo.png" mode="aspectFit"></image>
+        <text class="logo-emoji">🏥</text>
       </view>
       <text class="app-name">健康管家</text>
       <text class="app-slogan">您的智能健康助手</text>
@@ -13,7 +13,7 @@
     <view class="login-form">
       <view class="form-item">
         <view class="input-wrapper">
-          <text class="icon icon-phone"></text>
+          <text class="icon-emoji">📱</text>
           <input
             class="input"
             type="number"
@@ -26,7 +26,7 @@
 
       <view class="form-item">
         <view class="input-wrapper">
-          <text class="icon icon-code"></text>
+          <text class="icon-emoji">🔐</text>
           <input
             class="input"
             type="number"
@@ -54,7 +54,7 @@
           <text class="divider-text">其他登录方式</text>
         </view>
         <button class="wechat-btn" open-type="getUserInfo" @getuserinfo="handleWechatLogin">
-          <text class="icon-wechat"></text>
+          <text class="icon-wechat">💬</text>
           微信一键登录
         </button>
       </view>
@@ -75,6 +75,9 @@
 
     <!-- 底部装饰 -->
     <view class="login-footer">
+      <view class="decoration-circle circle-1"></view>
+      <view class="decoration-circle circle-2"></view>
+      <view class="decoration-circle circle-3"></view>
       <text class="copyright">© 2024 健康管理系统 All Rights Reserved</text>
     </view>
   </view>
@@ -248,7 +251,7 @@ const goToAgreement = (type) => {
 <style lang="scss" scoped>
 .login-page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #4F95FF 0%, #F8F9FA 40%);
+  background: linear-gradient(180deg, #4F95FF 0%, #6BA8FF 100%);
   padding: 0 60rpx;
   display: flex;
   flex-direction: column;
@@ -270,9 +273,8 @@ const goToAgreement = (type) => {
     justify-content: center;
     box-shadow: 0 8rpx 24rpx rgba(79, 149, 255, 0.3);
 
-    .logo {
-      width: 120rpx;
-      height: 120rpx;
+    .logo-emoji {
+      font-size: 96rpx;
     }
   }
 
@@ -307,18 +309,9 @@ const goToAgreement = (type) => {
       height: 100rpx;
       box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
 
-      .icon {
-        width: 40rpx;
-        height: 40rpx;
+      .icon-emoji {
+        font-size: 40rpx;
         margin-right: 20rpx;
-
-        &.icon-phone {
-          background: url('/static/icons/phone.png') center/cover no-repeat;
-        }
-
-        &.icon-code {
-          background: url('/static/icons/code.png') center/cover no-repeat;
-        }
       }
 
       .input {
@@ -397,10 +390,8 @@ const goToAgreement = (type) => {
       border: none;
 
       .icon-wechat {
-        width: 40rpx;
-        height: 40rpx;
+        font-size: 32rpx;
         margin-right: 16rpx;
-        background: url('/static/icons/wechat.png') center/cover no-repeat;
       }
 
       &::after {
@@ -432,12 +423,45 @@ const goToAgreement = (type) => {
 }
 
 .login-footer {
+  position: relative;
   padding: 40rpx 0;
   text-align: center;
+  overflow: hidden;
+
+  .decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+
+    &.circle-1 {
+      width: 300rpx;
+      height: 300rpx;
+      bottom: -100rpx;
+      left: -100rpx;
+    }
+
+    &.circle-2 {
+      width: 200rpx;
+      height: 200rpx;
+      bottom: -50rpx;
+      right: -50rpx;
+    }
+
+    &.circle-3 {
+      width: 100rpx;
+      height: 100rpx;
+      bottom: 100rpx;
+      right: 100rpx;
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
 
   .copyright {
+    position: relative;
+    z-index: 1;
     font-size: 24rpx;
-    color: #999;
+    color: rgba(255, 255, 255, 0.6);
   }
 }
 </style>

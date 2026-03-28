@@ -23,11 +23,31 @@ onHide(() => {
 /* 全局样式 */
 @import '@/static/styles/common.scss';
 
+:root {
+  --color-primary: #4F95FF;
+  --color-primary-light: #EFF6FF;
+  --color-secondary: #0EA5E9;
+  --color-success: #10B981;
+  --color-success-light: #ECFDF5;
+  --color-warning: #F59E0B;
+  --color-warning-light: #FFFBEB;
+  --color-danger: #EF4444;
+  --color-danger-light: #FEF2F2;
+  --color-bg: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-text: #18181B;
+  --color-text-secondary: #71717A;
+  --color-text-tertiary: #A1A1AA;
+  --color-border: #E4E4E7;
+  --color-border-light: #F4F4F5;
+}
+
 page {
-  background-color: #F8F9FA;
+  background-color: var(--color-bg);
   font-size: 14px;
   line-height: 1.6;
-  color: #333;
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* 重置样式 */
@@ -144,18 +164,18 @@ page {
 }
 
 .tag-success {
-  background-color: rgba(82, 196, 26, 0.1);
-  color: #52C41A;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10B981;
 }
 
 .tag-warning {
-  background-color: rgba(250, 173, 20, 0.1);
-  color: #FAAD14;
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #F59E0B;
 }
 
 .tag-danger {
-  background-color: rgba(255, 77, 79, 0.1);
-  color: #FF4D4F;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
 }
 
 /* 分割线 */

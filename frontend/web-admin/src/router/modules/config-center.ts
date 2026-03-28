@@ -4,7 +4,7 @@ export default [
     path: 'config-center',
     name: 'ConfigCenter',
     component: () => import('@/views/config-center/layout/ConfigCenterLayout.vue'),
-    redirect: '/config-center/',
+    redirect: '/config-center/dashboard',
     meta: {
       title: 'configCenter.title',
       icon: 'Setting',
@@ -14,6 +14,17 @@ export default [
       // Dashboard 概览
       {
         path: '',
+        name: 'ConfigCenterDashboardIndex',
+        component: () => import('@/views/config-center/dashboard/index.vue'),
+        meta: {
+          title: 'configCenter.dashboard',
+          icon: 'DataBoard',
+          showInMenu: false,
+          hidden: true
+        }
+      },
+      {
+        path: 'dashboard',
         name: 'ConfigCenterDashboard',
         component: () => import('@/views/config-center/dashboard/index.vue'),
         meta: {

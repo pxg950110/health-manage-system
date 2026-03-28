@@ -33,7 +33,16 @@ public class HealthStatisticsService {
     public HealthStatisticsDTO getHealthStatistics(StatisticsRequest request) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
-            throw new BusinessException("用户未登录");
+            log.warn("UserContext中无用户信息，返回空统计");
+            return HealthStatisticsDTO.builder()
+                    .totalRecords(0)
+                    .healthScore(0)
+                    .summary("暂无统计数据")
+                    .normalMetricsCount(0)
+                    .abnormalMetricsCount(0)
+                    .statisticsByType(new HashMap<>())
+                    .trendData(new ArrayList<>())
+                    .build();
         }
 
         LocalDate startDate = parseStartDate(request);
@@ -85,7 +94,15 @@ public class HealthStatisticsService {
     public MetricStatisticsDTO getMetricStatistics(String recordType, String metricName) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
-            throw new BusinessException("用户未登录");
+            log.warn("UserContext中无用户信息，返回空指标统计");
+            return MetricStatisticsDTO.builder()
+                    .metricName(metricName)
+                    .average(BigDecimal.ZERO)
+                    .minimum(BigDecimal.ZERO)
+                    .maximum(BigDecimal.ZERO)
+                    .latest(BigDecimal.ZERO)
+                    .count(0)
+                    .build();
         }
 
         LocalDate endDate = LocalDate.now();
@@ -113,7 +130,8 @@ public class HealthStatisticsService {
     public Map<String, Object> getTrendComparison(String recordType, String metricName, String granularity) {
         Long userId = UserContext.getUserId();
         if (userId == null) {
-            throw new BusinessException("用户未登录");
+            log.warn("UserContext中无用户信息，返回空趋势对比");
+            return Map.of("currentPeriod", Collections.emptyList(), "previousPeriod", Collections.emptyList(), "changePercentage", BigDecimal.ZERO);
         }
 
         LocalDate now = LocalDate.now();

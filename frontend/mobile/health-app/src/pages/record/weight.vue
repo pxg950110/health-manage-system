@@ -9,6 +9,7 @@
       <!-- 体重输入 -->
       <view class="weight-input-section">
         <view class="input-wrapper">
+          <text class="input-icon">⚖️</text>
           <input
             class="weight-input"
             type="digit"
@@ -24,6 +25,25 @@
           <text class="bmi-label">BMI: </text>
           <text class="bmi-value" :class="bmiStatus.level">{{ bmiValue }}</text>
           <text class="bmi-status">({{ bmiStatus.text }})</text>
+        </view>
+
+        <!-- BMI 可视化刻度条 -->
+        <view class="bmi-scale" v-if="weight && userHeight">
+          <view class="scale-bar">
+            <view class="scale-section underweight" style="flex: 1"></view>
+            <view class="scale-section normal" style="flex: 1.6"></view>
+            <view class="scale-section overweight" style="flex: 1.1"></view>
+            <view class="scale-section obese" style="flex: 1.3"></view>
+            <view class="scale-marker" :style="{ left: bmiMarkerPosition }">
+              <view class="marker-dot"></view>
+            </view>
+          </view>
+          <view class="scale-labels">
+            <text class="scale-label">偏瘦</text>
+            <text class="scale-label">正常</text>
+            <text class="scale-label">超重</text>
+            <text class="scale-label">肥胖</text>
+          </view>
         </view>
       </view>
 
@@ -157,6 +177,20 @@ const bmiStatus = computed(() => {
   }
 })
 
+// BMI 刻度标记位置
+const bmiMarkerPosition = computed(() => {
+  const bmi = Number(bmiValue.value)
+  if (!bmi) return '50%'
+
+  // BMI 范围: 15(偏瘦下限) - 35(肥胖上限)
+  const minBMI = 15
+  const maxBMI = 35
+  const clampedBMI = Math.max(minBMI, Math.min(maxBMI, bmi))
+  const percentage = ((clampedBMI - minBMI) / (maxBMI - minBMI)) * 100
+
+  return `${percentage}%`
+})
+
 const onTimeChange = (e) => {
   measureTime.value = e.detail.value
 }
@@ -287,6 +321,11 @@ onMounted(() => {
       padding: 30rpx;
       margin-bottom: 20rpx;
 
+      .input-icon {
+        font-size: 48rpx;
+        margin-right: 16rpx;
+      }
+
       .weight-input {
         flex: 1;
         text-align: center;
@@ -334,6 +373,66 @@ onMounted(() => {
         color: #999;
       }
     }
+
+    .bmi-scale {
+      margin-top: 30rpx;
+      padding: 0 20rpx;
+
+      .scale-bar {
+        position: relative;
+        display: flex;
+        height: 16rpx;
+        border-radius: 8rpx;
+        overflow: hidden;
+        margin-bottom: 16rpx;
+
+        .scale-section {
+          height: 100%;
+
+          &.underweight {
+            background: #4F95FF;
+          }
+
+          &.normal {
+            background: #52C41A;
+          }
+
+          &.overweight {
+            background: #FAAD14;
+          }
+
+          &.obese {
+            background: #FF4D4F;
+          }
+        }
+
+        .scale-marker {
+          position: absolute;
+          top: -8rpx;
+          transform: translateX(-50%);
+          z-index: 2;
+
+          .marker-dot {
+            width: 8rpx;
+            height: 32rpx;
+            background: #333;
+            border-radius: 4rpx;
+            box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+          }
+        }
+      }
+
+      .scale-labels {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 4rpx;
+
+        .scale-label {
+          font-size: 22rpx;
+          color: #999;
+        }
+      }
+    }
   }
 
   .health-tip {
@@ -344,15 +443,18 @@ onMounted(() => {
     margin-bottom: 30rpx;
 
     &.normal {
-      background: rgba(82, 196, 26, 0.1);
+      background: linear-gradient(135deg, rgba(82, 196, 26, 0.15) 0%, rgba(82, 196, 26, 0.05) 100%);
+      border-left: 4rpx solid #52C41A;
     }
 
     &.warning {
-      background: rgba(250, 173, 20, 0.1);
+      background: linear-gradient(135deg, rgba(250, 173, 20, 0.15) 0%, rgba(250, 173, 20, 0.05) 100%);
+      border-left: 4rpx solid #FAAD14;
     }
 
     &.danger {
-      background: rgba(255, 77, 79, 0.1);
+      background: linear-gradient(135deg, rgba(255, 77, 79, 0.15) 0%, rgba(255, 77, 79, 0.05) 100%);
+      border-left: 4rpx solid #FF4D4F;
     }
 
     .tip-icon {

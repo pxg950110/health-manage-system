@@ -4,15 +4,17 @@
     <view class="custom-navbar" :style="{ paddingTop: statusBarHeight + 'px' }">
       <view class="navbar-content">
         <view class="user-info" @click="goToProfile">
-          <image class="avatar" :src="userStore.avatar" mode="aspectFill"></image>
+          <view class="avatar-wrap">
+            <text class="avatar-text">{{ (userStore.userName || '用')[0] }}</text>
+          </view>
           <view class="info">
             <text class="greeting">{{ greeting }}</text>
-            <text class="name">{{ userStore.userName }}</text>
+            <text class="name">{{ userStore.userName || '用户' }}</text>
           </view>
         </view>
         <view class="navbar-actions">
           <view class="icon-btn" @click="goToNotifications">
-            <text class="icon-bell"></text>
+            <text class="navbar-icon">&#x1F514;</text>
             <view class="badge" v-if="unreadCount > 0">{{ unreadCount }}</view>
           </view>
         </view>
@@ -24,13 +26,18 @@
       <!-- 健康概览卡片 -->
       <view class="health-overview-card">
         <view class="card-header">
-          <text class="title">健康概览</text>
+          <view class="header-left">
+            <view class="header-icon">
+              <text class="heart-icon">&#x2764;</text>
+            </view>
+            <text class="title">健康概览</text>
+          </view>
           <text class="more" @click="goToHealth">查看详情 ></text>
         </view>
         <view class="health-metrics">
           <view class="metric-item" @click="goToRecord('bp')">
-            <view class="metric-icon" style="background: rgba(255, 77, 79, 0.1)">
-              <text class="icon icon-bp"></text>
+            <view class="metric-icon bp-icon">
+              <text class="metric-emoji">&#x1FA78;</text>
             </view>
             <view class="metric-content">
               <text class="metric-value">{{ latestBP || '--/--' }}</text>
@@ -42,8 +49,8 @@
           </view>
 
           <view class="metric-item" @click="goToRecord('bs')">
-            <view class="metric-icon" style="background: rgba(82, 196, 26, 0.1)">
-              <text class="icon icon-bs"></text>
+            <view class="metric-icon bs-icon">
+              <text class="metric-emoji">&#x1F9EE;</text>
             </view>
             <view class="metric-content">
               <text class="metric-value">{{ latestBS || '--' }}</text>
@@ -55,8 +62,8 @@
           </view>
 
           <view class="metric-item" @click="goToRecord('weight')">
-            <view class="metric-icon" style="background: rgba(79, 149, 255, 0.1)">
-              <text class="icon icon-weight"></text>
+            <view class="metric-icon weight-icon">
+              <text class="metric-emoji">&#x2696;</text>
             </view>
             <view class="metric-content">
               <text class="metric-value">{{ latestWeight || '--' }}</text>
@@ -72,26 +79,26 @@
       <!-- 快捷功能 -->
       <view class="quick-actions">
         <view class="action-item" @click="goToRecord('bp')">
-          <view class="action-icon">
-            <text class="icon icon-bp"></text>
+          <view class="action-icon bp-bg">
+            <text class="action-emoji">&#x1FA78;</text>
           </view>
           <text>记录血压</text>
         </view>
         <view class="action-item" @click="goToRecord('bs')">
-          <view class="action-icon">
-            <text class="icon icon-bs"></text>
+          <view class="action-icon bs-bg">
+            <text class="action-emoji">&#x1F9EE;</text>
           </view>
           <text>记录血糖</text>
         </view>
         <view class="action-item" @click="goToRecord('weight')">
-          <view class="action-icon">
-            <text class="icon icon-weight"></text>
+          <view class="action-icon weight-bg">
+            <text class="action-emoji">&#x2696;</text>
           </view>
           <text>记录体重</text>
         </view>
         <view class="action-item" @click="goToConsult">
-          <view class="action-icon">
-            <text class="icon icon-ai"></text>
+          <view class="action-icon ai-bg">
+            <text class="action-emoji">&#x1F916;</text>
           </view>
           <text>AI咨询</text>
         </view>
@@ -111,7 +118,7 @@
             @click="goToFollowupDetail(item.id)"
           >
             <view class="todo-icon">
-              <text class="icon icon-followup"></text>
+              <text class="todo-emoji">&#x1F4CB;</text>
             </view>
             <view class="todo-content">
               <text class="todo-title">{{ item.title }}</text>
@@ -156,7 +163,7 @@
             @click="goToFillQuestionnaire(item.id)"
           >
             <view class="questionnaire-icon">
-              <text class="icon icon-qn"></text>
+              <text class="qn-emoji">&#x1F4DD;</text>
             </view>
             <text class="questionnaire-title">{{ item.title }}</text>
             <text class="questionnaire-desc">{{ item.description }}</text>
@@ -420,12 +427,22 @@ onMounted(() => {
       display: flex;
       align-items: center;
 
-      .avatar {
+      .avatar-wrap {
         width: 80rpx;
         height: 80rpx;
         border-radius: 50%;
         margin-right: 20rpx;
         border: 4rpx solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .avatar-text {
+          font-size: 32rpx;
+          font-weight: bold;
+          color: #FFFFFF;
+        }
       }
 
       .info {
@@ -457,10 +474,8 @@ onMounted(() => {
         align-items: center;
         justify-content: center;
 
-        .icon-bell {
-          width: 36rpx;
-          height: 36rpx;
-          background: url('/static/icons/bell.png') center/cover no-repeat;
+        .navbar-icon {
+          font-size: 32rpx;
         }
 
         .badge {
@@ -489,11 +504,11 @@ onMounted(() => {
 }
 
 .health-overview-card {
-  background: #FFFFFF;
+  background: linear-gradient(135deg, #4F95FF 0%, #6BA8FF 100%);
   border-radius: 24rpx;
   padding: 30rpx;
   margin-bottom: 30rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 30rpx rgba(79, 149, 255, 0.3);
 
   .card-header {
     display: flex;
@@ -501,15 +516,32 @@ onMounted(() => {
     align-items: center;
     margin-bottom: 30rpx;
 
+    .header-left {
+      display: flex;
+      align-items: center;
+
+      .header-icon {
+        width: 48rpx;
+        height: 48rpx;
+        margin-right: 12rpx;
+
+        .heart-icon {
+          font-size: 36rpx;
+          color: #FF6B8A;
+          animation: heartbeat 1.5s ease-in-out infinite;
+        }
+      }
+    }
+
     .title {
       font-size: 32rpx;
       font-weight: bold;
-      color: #333;
+      color: #FFFFFF;
     }
 
     .more {
       font-size: 26rpx;
-      color: #999;
+      color: rgba(255, 255, 255, 0.8);
     }
   }
 
@@ -517,25 +549,38 @@ onMounted(() => {
     .metric-item {
       display: flex;
       align-items: center;
-      padding: 24rpx 0;
-      border-bottom: 1rpx solid #F0F0F0;
+      padding: 20rpx 24rpx;
+      margin-bottom: 16rpx;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 16rpx;
 
       &:last-child {
-        border-bottom: none;
+        margin-bottom: 0;
       }
 
       .metric-icon {
-        width: 80rpx;
-        height: 80rpx;
-        border-radius: 16rpx;
+        width: 72rpx;
+        height: 72rpx;
+        border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         margin-right: 20rpx;
 
-        .icon {
-          width: 40rpx;
-          height: 40rpx;
+        &.bp-icon {
+          background: rgba(255, 77, 79, 0.2);
+        }
+
+        &.bs-icon {
+          background: rgba(82, 196, 26, 0.2);
+        }
+
+        &.weight-icon {
+          background: rgba(255, 255, 255, 0.2);
+        }
+
+        .metric-emoji {
+          font-size: 32rpx;
         }
       }
 
@@ -547,38 +592,44 @@ onMounted(() => {
         .metric-value {
           font-size: 36rpx;
           font-weight: bold;
-          color: #333;
-          margin-bottom: 8rpx;
+          color: #FFFFFF;
+          margin-bottom: 4rpx;
         }
 
         .metric-label {
           font-size: 24rpx;
-          color: #999;
+          color: rgba(255, 255, 255, 0.7);
         }
       }
 
       .metric-status {
         padding: 8rpx 16rpx;
-        border-radius: 8rpx;
+        border-radius: 20rpx;
         font-size: 24rpx;
+        font-weight: 500;
 
         &.normal {
-          background: rgba(82, 196, 26, 0.1);
-          color: #52C41A;
+          background: rgba(82, 196, 26, 0.2);
+          color: #B7FF6E;
         }
 
         &.warning {
-          background: rgba(250, 173, 20, 0.1);
-          color: #FAAD14;
+          background: rgba(250, 173, 20, 0.2);
+          color: #FFD666;
         }
 
         &.danger {
-          background: rgba(255, 77, 79, 0.1);
-          color: #FF4D4F;
+          background: rgba(255, 77, 79, 0.2);
+          color: #FF9999;
         }
       }
     }
   }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
 }
 
 .quick-actions {
@@ -598,16 +649,30 @@ onMounted(() => {
     .action-icon {
       width: 96rpx;
       height: 96rpx;
-      background: linear-gradient(135deg, #4F95FF 0%, #6BA8FF 100%);
       border-radius: 24rpx;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 16rpx;
 
-      .icon {
-        width: 48rpx;
-        height: 48rpx;
+      &.bp-bg {
+        background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+      }
+
+      &.bs-bg {
+        background: linear-gradient(135deg, #52C41A, #73D13D);
+      }
+
+      &.weight-bg {
+        background: linear-gradient(135deg, #4F95FF, #6BA8FF);
+      }
+
+      &.ai-bg {
+        background: linear-gradient(135deg, #9B59B6, #B07CD8);
+      }
+
+      .action-emoji {
+        font-size: 40rpx;
       }
     }
 
@@ -655,6 +720,7 @@ onMounted(() => {
     background: #F8F9FA;
     border-radius: 16rpx;
     margin-bottom: 16rpx;
+    border-left: 6rpx solid #4F95FF;
 
     &:last-child {
       margin-bottom: 0;
@@ -663,16 +729,15 @@ onMounted(() => {
     .todo-icon {
       width: 64rpx;
       height: 64rpx;
-      background: #4F95FF;
+      background: rgba(79, 149, 255, 0.1);
       border-radius: 12rpx;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-right: 20rpx;
 
-      .icon {
-        width: 32rpx;
-        height: 32rpx;
+      .todo-emoji {
+        font-size: 28rpx;
       }
     }
 
@@ -695,7 +760,7 @@ onMounted(() => {
 
     .todo-status {
       padding: 8rpx 16rpx;
-      border-radius: 8rpx;
+      border-radius: 20rpx;
       font-size: 24rpx;
 
       &.pending {
@@ -729,7 +794,6 @@ onMounted(() => {
       width: 32rpx;
       height: 32rpx;
       margin-right: 16rpx;
-      background: url('/static/icons/warning.png') center/cover no-repeat;
     }
 
     .reminder-text {
@@ -758,16 +822,15 @@ onMounted(() => {
     .questionnaire-icon {
       width: 64rpx;
       height: 64rpx;
-      background: #52C41A;
+      background: linear-gradient(135deg, #52C41A, #73D13D);
       border-radius: 12rpx;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 16rpx;
 
-      .icon {
-        width: 32rpx;
-        height: 32rpx;
+      .qn-emoji {
+        font-size: 28rpx;
       }
     }
 
@@ -836,33 +899,6 @@ onMounted(() => {
         color: #CCC;
       }
     }
-  }
-}
-
-// 图标占位样式
-.icon {
-  &.icon-bp {
-    background: url('/static/icons/bp.png') center/cover no-repeat;
-  }
-
-  &.icon-bs {
-    background: url('/static/icons/bs.png') center/cover no-repeat;
-  }
-
-  &.icon-weight {
-    background: url('/static/icons/weight.png') center/cover no-repeat;
-  }
-
-  &.icon-ai {
-    background: url('/static/icons/ai.png') center/cover no-repeat;
-  }
-
-  &.icon-followup {
-    background: url('/static/icons/followup.png') center/cover no-repeat;
-  }
-
-  &.icon-qn {
-    background: url('/static/icons/questionnaire.png') center/cover no-repeat;
   }
 }
 </style>

@@ -233,7 +233,14 @@
       "Bash(sort -nr -k1,2)",
       "Bash(\"E:/appData/health-manager-system/frontend/web-admin/src/api/chronic-disease/types.ts\")",
       "Bash(C:\\\\Users\\\\Administrator\\\\.claude\\\\plugins\\\\cache\\\\claude-plugins-official\\\\superpowers\\\\5.0.5\\\\skills\\\\brainstorming\\\\scripts\\\\start-server.sh --project-dir \"E:\\\\appData\\\\health-manager-system\")",
-      "Bash(npx playwright:*)"
+      "Bash(npx playwright:*)",
+      "mcp__zai-mcp-server__analyze_image",
+      "Bash(PGPASSWORD=123456 psql -h localhost -U postgres -c \"SELECT status, count\\(*\\) FROM patients GROUP BY status;\")",
+      "Bash(mv 7bDPr.png P01-登录页.png)",
+      "Bash(mv oExAR.png P02-首页.png)",
+      "Bash(mv CrMxg.png P03-健康档案.png)",
+      "Bash(mv KtEP4.png P04-随访管理.png)",
+      "Bash(mv 6uNil.png P05-个人中心.png)"
     ]
   }
 }

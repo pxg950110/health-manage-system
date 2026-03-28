@@ -268,11 +268,11 @@ async function loadStatistics() {
     const startDate = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
 
     const data = await statisticsApi.getHealthStatistics({
-      start_date: dateRange.value?.[0] || startDate,
-      end_date: dateRange.value?.[1] || endDate,
-      time_granularity: filterForm.granularity,
-      include_trends: true,
-      compare_with_previous: true
+      startDate: dateRange.value?.[0] || startDate,
+      endDate: dateRange.value?.[1] || endDate,
+      timeGranularity: filterForm.granularity,
+      includeTrends: true,
+      compareWithPrevious: true
     })
 
     overview.healthScore = data.health_score

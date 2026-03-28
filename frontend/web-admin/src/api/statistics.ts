@@ -1,12 +1,12 @@
 import apiClient from './client'
 
 export interface StatisticsRequest {
-  start_date?: string
-  end_date?: string
-  data_type?: string
-  time_granularity?: string
-  include_trends?: boolean
-  compare_with_previous?: boolean
+  startDate?: string
+  endDate?: string
+  dataType?: string
+  timeGranularity?: string
+  includeTrends?: boolean
+  compareWithPrevious?: boolean
   limit?: number
 }
 
@@ -77,26 +77,26 @@ export interface FollowUpStatistics {
 
 export const statisticsApi = {
   getHealthStatistics: async (data: StatisticsRequest): Promise<HealthStatistics> => {
-    const response = await apiClient.post('/health-statistics', data)
+    const response = await apiClient.post('/statistics', data)
     return response.data
   },
 
   getMetricStatistics: async (dataType: string, metricName?: string): Promise<MetricStatistics> => {
-    const response = await apiClient.get(`/health-statistics/metrics/${dataType}`, {
+    const response = await apiClient.get(`/statistics/metrics/${dataType}`, {
       params: { metric_name: metricName }
     })
     return response.data
   },
 
   getTrends: async (dataType: string, metricName?: string, granularity?: string): Promise<Record<string, unknown>> => {
-    const response = await apiClient.get(`/health-statistics/trends/${dataType}`, {
+    const response = await apiClient.get(`/statistics/trends/${dataType}`, {
       params: { metric_name: metricName, granularity }
     })
     return response.data
   },
 
   getSummary: async (days?: number): Promise<Record<string, unknown>> => {
-    const response = await apiClient.get('/health-statistics/summary', {
+    const response = await apiClient.get('/statistics/summary', {
       params: { days }
     })
     return response.data

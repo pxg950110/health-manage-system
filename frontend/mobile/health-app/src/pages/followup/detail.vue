@@ -572,6 +572,8 @@ onMounted(() => {
     font-weight: bold;
     color: #333;
     margin-bottom: 24rpx;
+    padding-left: 16rpx;
+    border-left: 6rpx solid #4F95FF;
   }
 }
 
@@ -699,7 +701,7 @@ onMounted(() => {
     border: none;
 
     &.primary {
-      background: #4F95FF;
+      background: linear-gradient(135deg, #4F95FF 0%, #3B7FD5 100%);
       color: #FFFFFF;
     }
 
@@ -768,7 +770,7 @@ onMounted(() => {
   .action-btn {
     width: 100%;
     height: 88rpx;
-    background: #4F95FF;
+    background: linear-gradient(135deg, #4F95FF 0%, #3B7FD5 100%);
     color: #FFFFFF;
     border-radius: 44rpx;
     font-size: 32rpx;

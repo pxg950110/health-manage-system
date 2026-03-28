@@ -32,8 +32,8 @@
           </view>
         </view>
         <view class="bp-labels">
-          <text class="label">收缩压 (高压)</text>
-          <text class="label">舒张压 (低压)</text>
+          <text class="label"><text class="label-icon">🩸</text> 收缩压 (高压)</text>
+          <text class="label"><text class="label-icon">❤️</text> 舒张压 (低压)</text>
         </view>
       </view>
 
@@ -104,13 +104,18 @@
       <view class="history-list">
         <view
           class="history-item"
+          :class="'status-' + item.status"
           v-for="item in historyList"
           :key="item.id"
         >
-          <view class="history-value">{{ item.systolic }}/{{ item.diastolic }}</view>
+          <view class="history-value">
+            <text class="bp-icon">🩸</text> {{ item.systolic }}/{{ item.diastolic }}
+          </view>
           <view class="history-info">
-            <text class="history-time">{{ item.measureTime }}</text>
-            <text class="history-date">{{ item.measureDate }}</text>
+            <text class="history-time">
+              <text class="heart-icon">❤️</text> {{ item.pulse || '--' }} bpm
+            </text>
+            <text class="history-date">{{ item.measureTime }} {{ item.measureDate }}</text>
           </view>
           <view class="history-status" :class="item.status">
             {{ item.statusText }}
@@ -369,6 +374,24 @@ onMounted(() => {
       .label {
         font-size: 24rpx;
         color: #999;
+
+        .label-icon {
+          margin-right: 4rpx;
+        }
+      }
+    }
+
+    .heart-icon {
+      display: inline-block;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
       }
     }
   }
@@ -381,15 +404,18 @@ onMounted(() => {
     margin-bottom: 40rpx;
 
     &.normal {
-      background: rgba(82, 196, 26, 0.1);
+      background: linear-gradient(135deg, rgba(82, 196, 26, 0.15) 0%, rgba(82, 196, 26, 0.05) 100%);
+      border-left: 4rpx solid #52C41A;
     }
 
     &.warning {
-      background: rgba(250, 173, 20, 0.1);
+      background: linear-gradient(135deg, rgba(250, 173, 20, 0.15) 0%, rgba(250, 173, 20, 0.05) 100%);
+      border-left: 4rpx solid #FAAD14;
     }
 
     &.danger {
-      background: rgba(255, 77, 79, 0.1);
+      background: linear-gradient(135deg, rgba(255, 77, 79, 0.15) 0%, rgba(255, 77, 79, 0.05) 100%);
+      border-left: 4rpx solid #FF4D4F;
     }
 
     .status-icon {
@@ -510,9 +536,19 @@ onMounted(() => {
       align-items: center;
       padding: 24rpx 0;
       border-bottom: 1rpx solid #F0F0F0;
+      border-left: 4rpx solid transparent;
+      padding-left: 16rpx;
 
       &:last-child {
         border-bottom: none;
+      }
+
+      &.status-normal {
+        border-left-color: #52C41A;
+      }
+
+      &.status-warning {
+        border-left-color: #FAAD14;
       }
 
       .history-value {

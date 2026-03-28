@@ -427,7 +427,7 @@ onMounted(() => {
 <style lang="scss" scoped>
 .health-page {
   min-height: 100vh;
-  background: #F8F9FA;
+  background: #F8FAFC;
 }
 
 .tabs {
@@ -475,10 +475,11 @@ onMounted(() => {
 
 .indicators-card {
   .indicator-item {
-    background: #FFFFFF;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
     border-radius: 24rpx;
     padding: 30rpx;
     margin-bottom: 30rpx;
+    box-shadow: 0 4rpx 12rpx rgba(79, 149, 255, 0.08);
 
     .indicator-header {
       display: flex;
@@ -489,6 +490,14 @@ onMounted(() => {
       .label {
         font-size: 28rpx;
         color: #666;
+        display: flex;
+        align-items: center;
+        gap: 8rpx;
+
+        &::before {
+          content: '❤️';
+          font-size: 24rpx;
+        }
       }
 
       .value {
@@ -503,7 +512,7 @@ onMounted(() => {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #F8F9FA;
+      background: #F8FAFC;
       border-radius: 16rpx;
 
       .chart-placeholder {
@@ -780,7 +789,7 @@ onMounted(() => {
 }
 
 .record-menu {
-  background: #F8F9FA;
+  background: #F8FAFC;
   border-radius: 32rpx 32rpx 0 0;
   padding: 30rpx;
 

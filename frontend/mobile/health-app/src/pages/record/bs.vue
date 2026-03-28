@@ -9,6 +9,7 @@
       <!-- 血糖输入 -->
       <view class="bs-input-section">
         <view class="input-wrapper">
+          <text class="input-icon">🩸</text>
           <input
             class="bs-input"
             type="digit"
@@ -94,9 +95,9 @@
       </view>
 
       <view class="history-list">
-        <view class="history-item" v-for="item in historyList" :key="item.id">
+        <view class="history-item" :class="'status-' + item.status" v-for="item in historyList" :key="item.id">
           <view class="history-value">
-            <text class="value">{{ item.value }}</text>
+            <text class="value">🩸 {{ item.value }}</text>
             <text class="unit">mmol/L</text>
           </view>
           <view class="history-info">
@@ -332,6 +333,11 @@ onMounted(() => {
       padding: 30rpx;
       margin-bottom: 30rpx;
 
+      .input-icon {
+        font-size: 48rpx;
+        margin-right: 16rpx;
+      }
+
       .bs-input {
         flex: 1;
         text-align: center;
@@ -363,8 +369,9 @@ onMounted(() => {
         transition: all 0.3s;
 
         &.active {
-          background: rgba(82, 196, 26, 0.1);
+          background: linear-gradient(135deg, rgba(82, 196, 26, 0.15) 0%, rgba(82, 196, 26, 0.05) 100%);
           border-color: #52C41A;
+          box-shadow: 0 2rpx 8rpx rgba(82, 196, 26, 0.2);
         }
 
         .type-icon {
@@ -388,15 +395,18 @@ onMounted(() => {
     margin-bottom: 30rpx;
 
     &.normal {
-      background: rgba(82, 196, 26, 0.1);
+      background: linear-gradient(135deg, rgba(82, 196, 26, 0.15) 0%, rgba(82, 196, 26, 0.05) 100%);
+      border-left: 4rpx solid #52C41A;
     }
 
     &.warning {
-      background: rgba(250, 173, 20, 0.1);
+      background: linear-gradient(135deg, rgba(250, 173, 20, 0.15) 0%, rgba(250, 173, 20, 0.05) 100%);
+      border-left: 4rpx solid #FAAD14;
     }
 
     &.danger {
-      background: rgba(255, 77, 79, 0.1);
+      background: linear-gradient(135deg, rgba(255, 77, 79, 0.15) 0%, rgba(255, 77, 79, 0.05) 100%);
+      border-left: 4rpx solid #FF4D4F;
     }
 
     .status-icon {
@@ -554,10 +564,24 @@ onMounted(() => {
       display: flex;
       align-items: center;
       padding: 24rpx 0;
+      padding-left: 16rpx;
       border-bottom: 1rpx solid #F0F0F0;
+      border-left: 4rpx solid transparent;
 
       &:last-child {
         border-bottom: none;
+      }
+
+      &.status-normal {
+        border-left-color: #52C41A;
+      }
+
+      &.status-warning {
+        border-left-color: #FAAD14;
+      }
+
+      &.status-danger {
+        border-left-color: #FF4D4F;
       }
 
       .history-value {
