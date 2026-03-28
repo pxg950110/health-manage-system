@@ -83,7 +83,7 @@ public class CdrImplantRecord {
     /**
      * 单价
      */
-    @Column(name = "unit_price", precision = 12, scale = 2)
+    @Column(name = "unit_price", precision = 12)
     private Double unitPrice;
 
     /**

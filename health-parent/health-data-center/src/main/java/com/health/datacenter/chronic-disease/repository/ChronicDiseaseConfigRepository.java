@@ -67,10 +67,11 @@ public interface ChronicDiseaseConfigRepository extends JpaRepository<ChronicDis
 
     /**
      * 查找包含指定 ICD 前缀的配置
+     * 使用 native query 查询 JSON 字段
      */
-    @Query("SELECT c FROM ChronicDiseaseConfig c WHERE c.status = 'PUBLISHED' AND " +
-           "EXISTS (SELECT 1 FROM c.patientIdentification p WHERE :icdPrefix MEMBER OF p.primaryIcdRanges)")
-    List<ChronicDiseaseConfig> findByIcdPrefix(@Param("icdPrefix") String icdPrefix);
+    @Query(value = "SELECT * FROM chronic_disease_config WHERE status = 'PUBLISHED' AND " +
+           "patient_identification @> CAST(:jsonFilter AS jsonb)", nativeQuery = true)
+    List<ChronicDiseaseConfig> findByIcdPrefix(@Param("jsonFilter") String jsonFilter);
 
     /**
      * 获取所有专病代码列表

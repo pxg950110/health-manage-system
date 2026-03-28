@@ -36,7 +36,7 @@ public interface PatientFamilyHistoryRepository extends JpaRepository<PatientFam
      * 查询有遗传病史的家族成员
      */
     @Query("SELECT pfh FROM PatientFamilyHistory pfh WHERE pfh.patientId = :patientId AND pfh.diseaseName IN " +
-           "(SELECT dt.diseaseName FROM DiseaseType dt WHERE dt.isHereditary = true)")
+           "(SELECT dt.name FROM DiseaseType dt)")
     List<PatientFamilyHistory> findHereditaryDiseases(@Param("patientId") Long patientId);
 
     /**

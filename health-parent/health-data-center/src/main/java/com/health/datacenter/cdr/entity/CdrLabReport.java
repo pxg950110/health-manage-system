@@ -10,12 +10,8 @@ import java.util.List;
  * CDR检验报告实体
  */
 @Data
-@Entity
-@Table(name = "cdr_lab_report", indexes = {
-    @Index(name = "idx_lab_empi", columnList = "empi"),
-    @Index(name = "idx_lab_date", columnList = "reportDate"),
-    @Index(name = "idx_lab_type", columnList = "examType")
-})
+//@Entity - Disabled: duplicate entity, use com.health.datacenter.data.entity.CdrLabReport instead
+//@Table(name = "cdr_lab_report")
 public class CdrLabReport {
 
     @Id

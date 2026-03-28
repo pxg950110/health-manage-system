@@ -305,7 +305,6 @@ public class ComponentLibrary {
     /**
      * 属性配置项
      */
-    @Embeddable
     public static class PropsSchemaItem {
         private String name;
         private String type;

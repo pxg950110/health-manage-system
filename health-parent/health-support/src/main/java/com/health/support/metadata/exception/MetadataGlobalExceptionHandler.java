@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 @Slf4j
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class MetadataGlobalExceptionHandler {
 
     /**
      * 处理所有未捕获的异常

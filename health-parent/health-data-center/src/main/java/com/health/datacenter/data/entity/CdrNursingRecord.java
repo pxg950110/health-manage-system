@@ -84,7 +84,7 @@ public class CdrNursingRecord {
     /**
      * 体温
      */
-    @Column(name = "temperature", precision = 4, scale = 1)
+    @Column(name = "temperature", precision = 4)
     private Double temperature;
 
     /**

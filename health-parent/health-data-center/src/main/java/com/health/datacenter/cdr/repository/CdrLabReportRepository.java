@@ -14,7 +14,8 @@ import java.util.List;
 /**
  * CDR检验报告 Repository
  */
-@Repository
+// Disabled: legacy repository, use data.repository.CdrLabReportRepository instead
+// @Repository
 public interface CdrLabReportRepository extends JpaRepository<CdrLabReport, Long> {
 
     /**

@@ -17,7 +17,7 @@ import java.util.Map;
  */
 @Slf4j
 @RestControllerAdvice(basePackages = "com.health.support.dictionary")
-public class GlobalExceptionHandler {
+public class DictionaryGlobalExceptionHandler {
 
     /**
      * 处理字典异常

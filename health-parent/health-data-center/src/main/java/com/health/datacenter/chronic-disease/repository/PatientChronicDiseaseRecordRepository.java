@@ -109,7 +109,7 @@ public interface PatientChronicDiseaseRecordRepository extends JpaRepository<Pat
     @Query("SELECT p FROM PatientChronicDiseaseRecord p WHERE " +
            "p.diseaseCode = :diseaseCode AND " +
            "p.status = 'ACTIVE' AND " +
-           "p.followUpStatus.nextFollowUpDate <= :date")
+           "p.nextFollowUpDate <= :date")
     List<PatientChronicDiseaseRecord> findPatientsWithDueFollowUp(
             @Param("diseaseCode") String diseaseCode,
             @Param("date") String date);
@@ -120,7 +120,7 @@ public interface PatientChronicDiseaseRecordRepository extends JpaRepository<Pat
     @Query("SELECT p FROM PatientChronicDiseaseRecord p WHERE " +
            "p.diseaseCode = :diseaseCode AND " +
            "p.status = 'ACTIVE' AND " +
-           "p.followUpStatus.nextFollowUpDate < :today")
+           "p.nextFollowUpDate < :today")
     List<PatientChronicDiseaseRecord> findOverdueFollowUpPatients(
             @Param("diseaseCode") String diseaseCode,
             @Param("today") String today);
