@@ -232,7 +232,8 @@
       "Bash(npx eslint:*)",
       "Bash(sort -nr -k1,2)",
       "Bash(\"E:/appData/health-manager-system/frontend/web-admin/src/api/chronic-disease/types.ts\")",
-      "Bash(C:\\\\Users\\\\Administrator\\\\.claude\\\\plugins\\\\cache\\\\claude-plugins-official\\\\superpowers\\\\5.0.5\\\\skills\\\\brainstorming\\\\scripts\\\\start-server.sh --project-dir \"E:\\\\appData\\\\health-manager-system\")"
+      "Bash(C:\\\\Users\\\\Administrator\\\\.claude\\\\plugins\\\\cache\\\\claude-plugins-official\\\\superpowers\\\\5.0.5\\\\skills\\\\brainstorming\\\\scripts\\\\start-server.sh --project-dir \"E:\\\\appData\\\\health-manager-system\")",
+      "Bash(npx playwright:*)"
     ]
   }
 }
