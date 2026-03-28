@@ -1,0 +1,60 @@
+<h2>颜色方案配置</h2>
+<p class="subtitle">Header快捷切换支持的颜色方案范围</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="dark-light" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>深色 + 浅色侧边栏</h3>
+      <p>2种基础方案：深色侧边栏 / 浅色侧边栏</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="preset-colors" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>预设品牌色方案</h3>
+      <p>5-6种预设色：深色、浅色、青绿(医疗)、蓝色(科技)、紫色(高端)、橙色(活力)</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="custom-primary" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>自定义主色调</h3>
+      <p>用户可选择任意颜色作为侧边栏主色，系统自动生成配套的深浅变体</p>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:20px;color:var(--color-text-secondary);font-size:14px;">可选择多个（点击切换选中状态），完成后在终端告诉我。</p>
+
+<hr style="margin:24px 0;border:none;border-top:1px solid var(--color-border-light);">
+
+<h3>预设颜色方案示例</h3>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+  <div style="text-align:center;">
+    <div style="width:48px;height:48px;background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);border-radius:8px;margin-bottom:6px;"></div>
+    <span style="font-size:12px;color:var(--color-text-secondary);">深色</span>
+  </div>
+  <div style="text-align:center;">
+    <div style="width:48px;height:48px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:6px;"></div>
+    <span style="font-size:12px;color:var(--color-text-secondary);">浅色</span>
+  </div>
+  <div style="text-align:center;">
+    <div style="width:48px;height:48px;background:linear-gradient(180deg,#0d9488 0%,#0f766e 100%);border-radius:8px;margin-bottom:6px;"></div>
+    <span style="font-size:12px;color:var(--color-text-secondary);">青绿</span>
+  </div>
+  <div style="text-align:center;">
+    <div style="width:48px;height:48px;background:linear-gradient(180deg,#2563eb 0%,#1d4ed8 100%);border-radius:8px;margin-bottom:6px;"></div>
+    <span style="font-size:12px;color:var(--color-text-secondary);">蓝色</span>
+  </div>
+  <div style="text-align:center;">
+    <div style="width:48px;height:48px;background:linear-gradient(180deg,#7c3aed 0%,#6d28d9 100%);border-radius:8px;margin-bottom:6px;"></div>
+    <span style="font-size:12px;color:var(--color-text-secondary);">紫色</span>
+  </div>
+  <div style="text-align:center;">
+    <div style="width:48px;height:48px;background:linear-gradient(180deg,#ea580c 0%,#c2410c 100%);border-radius:8px;margin-bottom:6px;"></div>
+    <span style="font-size:12px;color:var(--color-text-secondary);">橙色</span>
+  </div>
+</div>

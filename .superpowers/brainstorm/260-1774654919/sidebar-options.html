@@ -1,0 +1,133 @@
+<h2>侧边栏交互方式</h2>
+<p class="subtitle">180px侧边栏的展开/收起如何交互？</p>
+
+<div class="cards">
+  <div class="card" data-choice="hover-expand" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="display:flex;height:140px;background:#f8fafc;">
+          <div style="width:56px;background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:6px;position:relative;">
+            <div style="width:32px;height:32px;background:#00d4aa;border-radius:8px;margin-bottom:4px;"></div>
+            <div style="width:28px;height:28px;background:#00d4aa;border-radius:6px;"></div>
+            <div style="width:28px;height:28px;background:rgba(255,255,255,0.1);border-radius:6px;"></div>
+            <div style="width:28px;height:28px;background:rgba(255,255,255,0.1);border-radius:6px;"></div>
+            <div style="width:28px;height:28px;background:rgba(255,255,255,0.1);border-radius:6px;"></div>
+            <div style="position:absolute;left:52px;top:40px;width:160px;background:#1e293b;border-radius:0 8px 8px 0;padding:8px;box-shadow:4px 0 12px rgba(0,0,0,0.2);">
+              <div style="color:rgba(255,255,255,0.6);font-size:11px;margin-bottom:6px;">菜单名称</div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="height:24px;background:rgba(255,255,255,0.1);border-radius:4px;"></div>
+                <div style="height:24px;background:rgba(255,255,255,0.1);border-radius:4px;"></div>
+                <div style="height:24px;background:rgba(255,255,255,0.1);border-radius:4px;"></div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="height:44px;background:#fff;border-bottom:1px solid #e5e7eb;"></div>
+            <div style="height:32px;background:#fff;border-bottom:1px solid #e5e7eb;"></div>
+            <div style="flex:1;padding:12px;">
+              <div style="background:#fff;border-radius:8px;height:100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>悬停展开 (推荐)</h3>
+      <p>默认收起56px，鼠标悬停时展开子菜单</p>
+      <ul style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+        <li>节省空间，56px宽度</li>
+        <li>悬停时浮出子菜单</li>
+        <li>点击一级菜单直接跳转</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" data-choice="toggle-sidebar" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="display:flex;height:140px;background:#f8fafc;">
+          <div style="width:180px;background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);display:flex;flex-direction:column;padding:10px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <div style="width:28px;height:28px;background:#00d4aa;border-radius:6px;"></div>
+              <div style="width:70px;height:14px;background:rgba(255,255,255,0.3);border-radius:4px;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="height:30px;background:#00d4aa;border-radius:6px;display:flex;align-items:center;padding:0 10px;">
+                <div style="width:14px;height:14px;background:rgba(255,255,255,0.5);border-radius:3px;margin-right:8px;"></div>
+                <div style="width:50px;height:10px;background:rgba(255,255,255,0.8);border-radius:2px;"></div>
+              </div>
+              <div style="height:30px;background:rgba(255,255,255,0.1);border-radius:6px;"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.1);border-radius:6px;"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.1);border-radius:6px;"></div>
+            </div>
+            <div style="flex:1;"></div>
+            <div style="height:28px;background:rgba(255,255,255,0.1);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+              <div style="width:16px;height:12px;background:rgba(255,255,255,0.3);"></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="height:44px;background:#fff;border-bottom:1px solid #e5e7eb;"></div>
+            <div style="height:32px;background:#fff;border-bottom:1px solid #e5e7eb;"></div>
+            <div style="flex:1;padding:12px;">
+              <div style="background:#fff;border-radius:8px;height:100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>手动切换展开/收起</h3>
+      <p>点击按钮切换180px/56px宽度</p>
+      <ul style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+        <li>展开时显示完整菜单名</li>
+        <li>用户可自由控制状态</li>
+        <li>收起时悬停显示子菜单</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" data-choice="always-expand" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="display:flex;height:140px;background:#f8fafc;">
+          <div style="width:200px;background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);display:flex;flex-direction:column;padding:12px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+              <div style="width:32px;height:32px;background:#00d4aa;border-radius:8px;"></div>
+              <div style="width:80px;height:16px;background:rgba(255,255,255,0.3);border-radius:4px;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="height:36px;background:#00d4aa;border-radius:8px;display:flex;align-items:center;padding:0 12px;">
+                <div style="width:16px;height:16px;background:rgba(255,255,255,0.5);border-radius:4px;margin-right:10px;"></div>
+                <div style="width:60px;height:12px;background:rgba(255,255,255,0.8);border-radius:3px;"></div>
+              </div>
+              <div style="height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;padding:0 12px;">
+                <div style="width:16px;height:16px;background:rgba(255,255,255,0.2);border-radius:4px;margin-right:10px;"></div>
+                <div style="width:60px;height:12px;background:rgba(255,255,255,0.2);border-radius:3px;"></div>
+              </div>
+              <div style="height:36px;background:rgba(255,255,255,0.08);border-radius:8px;"></div>
+              <div style="height:36px;background:rgba(255,255,255,0.08);border-radius:8px;"></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="height:44px;background:#fff;border-bottom:1px solid #e5e7eb;"></div>
+            <div style="height:32px;background:#fff;border-bottom:1px solid #e5e7eb;"></div>
+            <div style="flex:1;padding:12px;">
+              <div style="background:#fff;border-radius:8px;height:100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>始终展开</h3>
+      <p>固定200px宽度，不收起</p>
+      <ul style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+        <li>最易用的方式</li>
+        <li>菜单名始终可见</li>
+        <li>适合宽屏显示器</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:24px;color:var(--color-text-secondary);font-size:14px;">点击选择侧边栏交互方式。</p>

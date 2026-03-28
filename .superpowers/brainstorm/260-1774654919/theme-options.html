@@ -1,0 +1,117 @@
+<h2>视觉风格选择</h2>
+<p class="subtitle">侧边栏和整体界面的配色风格</p>
+
+<div class="cards">
+  <div class="card" data-choice="dark-sidebar" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="display:flex;height:140px;background:#f1f5f9;">
+          <div style="width:160px;background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);display:flex;flex-direction:column;padding:10px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <div style="width:28px;height:28px;background:linear-gradient(135deg,#00d4aa 0%,#00b894 100%);border-radius:6px;"></div>
+              <div style="width:70px;height:14px;background:rgba(255,255,255,0.3);border-radius:4px;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="height:30px;background:linear-gradient(135deg,#00d4aa 0%,#00b894 100%);border-radius:6px;box-shadow:0 4px 12px rgba(0,212,170,0.3);"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.08);border-radius:6px;"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.08);border-radius:6px;"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.08);border-radius:6px;"></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="height:44px;background:#fff;border-bottom:1px solid #e2e8f0;"></div>
+            <div style="height:32px;background:#fff;border-bottom:1px solid #e2e8f0;"></div>
+            <div style="flex:1;padding:12px;">
+              <div style="background:#fff;border-radius:10px;height:100%;box-shadow:0 1px 3px rgba(0,0,0,0.06);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>深色侧边栏 (推荐)</h3>
+      <p>深色侧边栏 + 浅色内容区</p>
+      <ul style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+        <li>专业感强，层次分明</li>
+        <li>侧边栏视觉聚焦</li>
+        <li>当前系统已有类似风格</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" data-choice="light-sidebar" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="display:flex;height:140px;background:#f8fafc;">
+          <div style="width:160px;background:#fff;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;padding:10px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <div style="width:28px;height:28px;background:linear-gradient(135deg,#00d4aa 0%,#00b894 100%);border-radius:6px;"></div>
+              <div style="width:70px;height:14px;background:#e2e8f0;border-radius:4px;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="height:30px;background:linear-gradient(135deg,#00d4aa 0%,#00b894 100%);border-radius:6px;box-shadow:0 4px 12px rgba(0,212,170,0.25);"></div>
+              <div style="height:30px;background:#f1f5f9;border-radius:6px;"></div>
+              <div style="height:30px;background:#f1f5f9;border-radius:6px;"></div>
+              <div style="height:30px;background:#f1f5f9;border-radius:6px;"></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="height:44px;background:#fff;border-bottom:1px solid #e2e8f0;"></div>
+            <div style="height:32px;background:#fff;border-bottom:1px solid #e2e8f0;"></div>
+            <div style="flex:1;padding:12px;">
+              <div style="background:#fff;border-radius:10px;height:100%;box-shadow:0 1px 3px rgba(0,0,0,0.06);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>浅色侧边栏</h3>
+      <p>整体浅色调，简洁明快</p>
+      <ul style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+        <li>整体更轻盈</li>
+        <li>适合长时间使用</li>
+        <li>与内容区融为一体</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" data-choice="brand-color" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="display:flex;height:140px;background:#f0fdfa;">
+          <div style="width:160px;background:linear-gradient(180deg,#0d9488 0%,#0f766e 100%);display:flex;flex-direction:column;padding:10px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+              <div style="width:28px;height:28px;background:rgba(255,255,255,0.95);border-radius:6px;"></div>
+              <div style="width:70px;height:14px;background:rgba(255,255,255,0.5);border-radius:4px;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="height:30px;background:rgba(255,255,255,0.95);border-radius:6px;"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.15);border-radius:6px;"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.15);border-radius:6px;"></div>
+              <div style="height:30px;background:rgba(255,255,255,0.15);border-radius:6px;"></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;">
+            <div style="height:44px;background:#fff;border-bottom:1px solid #99f6e4;"></div>
+            <div style="height:32px;background:#fff;border-bottom:1px solid #99f6e4;"></div>
+            <div style="flex:1;padding:12px;">
+              <div style="background:#fff;border-radius:10px;height:100%;box-shadow:0 1px 3px rgba(0,0,0,0.06);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>品牌色侧边栏</h3>
+      <p>使用品牌色（青绿色）作为侧边栏背景</p>
+      <ul style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+        <li>品牌识别度高</li>
+        <li>医疗健康感强</li>
+        <li>独特的视觉风格</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:24px;color:var(--color-text-secondary);font-size:14px;">点击选择视觉风格。</p>
