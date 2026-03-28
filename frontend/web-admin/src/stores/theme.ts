@@ -1,7 +1,55 @@
 import { defineStore } from 'pinia'
-import { ref, watch, computed } from 'vue'
+import { ref, computed } from 'vue'
 
 export type ThemeMode = 'light' | 'dark' | 'auto'
+
+// 侧边栏主题类型
+export type SidebarTheme = 'dark' | 'light' | 'teal' | 'blue' | 'purple' | 'orange'
+
+// 侧边栏主题配置
+export const SIDEBAR_THEMES: Record<SidebarTheme, {
+  label: string
+  labelEn: string
+  primary: string
+  secondary: string
+}> = {
+  dark: {
+    label: '深色',
+    labelEn: 'Dark',
+    primary: '#1e293b',
+    secondary: '#0f172a'
+  },
+  light: {
+    label: '浅色',
+    labelEn: 'Light',
+    primary: '#ffffff',
+    secondary: '#f8fafc'
+  },
+  teal: {
+    label: '青绿',
+    labelEn: 'Teal',
+    primary: '#0d9488',
+    secondary: '#0f766e'
+  },
+  blue: {
+    label: '蓝色',
+    labelEn: 'Blue',
+    primary: '#2563eb',
+    secondary: '#1d4ed8'
+  },
+  purple: {
+    label: '紫色',
+    labelEn: 'Purple',
+    primary: '#7c3aed',
+    secondary: '#6d28d9'
+  },
+  orange: {
+    label: '橙色',
+    labelEn: 'Orange',
+    primary: '#ea580c',
+    secondary: '#c2410c'
+  }
+}
 
 export const useThemeStore = defineStore('theme', () => {
   // 当前主题模式
@@ -9,6 +57,11 @@ export const useThemeStore = defineStore('theme', () => {
 
   // 实际应用的主题（auto模式下根据系统设置决定）
   const currentTheme = ref<'light' | 'dark'>('light')
+
+  // 侧边栏主题
+  const sidebarTheme = ref<SidebarTheme>(
+    (localStorage.getItem('sidebar-theme') as SidebarTheme) || 'teal'
+  )
 
   // 颜色配置 - 亮色主题
   const lightColors = {
@@ -177,6 +230,41 @@ export const useThemeStore = defineStore('theme', () => {
     setTimeout(() => {
       root.style.transition = ''
     }, 300)
+  }
+
+  // 应用侧边栏主题
+  const applySidebarTheme = () => {
+    const root = document.documentElement
+    const theme = SIDEBAR_THEMES[sidebarTheme.value]
+    const isLight = sidebarTheme.value === 'light'
+
+    // 设置侧边栏背景
+    if (isLight) {
+      root.style.setProperty('--sidebar-bg', theme.primary)
+      root.style.setProperty('--sidebar-text', '#1e293b')
+      root.style.setProperty('--sidebar-text-muted', '#64748b')
+      root.style.setProperty('--sidebar-item-hover', '#f1f5f9')
+      root.style.setProperty('--sidebar-border', '#e2e8f0')
+      root.style.setProperty('--sidebar-scrollbar-thumb', 'rgba(0, 0, 0, 0.2)')
+      root.style.setProperty('--sidebar-scrollbar-thumb-hover', 'rgba(0, 0, 0, 0.3)')
+    } else {
+      root.style.setProperty('--sidebar-bg', `linear-gradient(180deg, ${theme.primary} 0%, ${theme.secondary} 100%)`)
+      root.style.setProperty('--sidebar-text', 'rgba(255, 255, 255, 0.9)')
+      root.style.setProperty('--sidebar-text-muted', 'rgba(255, 255, 255, 0.6)')
+      root.style.setProperty('--sidebar-item-hover', 'rgba(255, 255, 255, 0.1)')
+      root.style.setProperty('--sidebar-border', 'rgba(255, 255, 255, 0.1)')
+      root.style.setProperty('--sidebar-scrollbar-thumb', 'rgba(255, 255, 255, 0.2)')
+      root.style.setProperty('--sidebar-scrollbar-thumb-hover', 'rgba(255, 255, 255, 0.3)')
+    }
+
+    root.setAttribute('data-sidebar-theme', sidebarTheme.value)
+  }
+
+  // 设置侧边栏主题
+  const setSidebarTheme = (theme: SidebarTheme) => {
+    sidebarTheme.value = theme
+    localStorage.setItem('sidebar-theme', theme)
+    applySidebarTheme()
   }
 
   // 更新Element Plus主题变量
@@ -466,14 +554,20 @@ export const useThemeStore = defineStore('theme', () => {
 
     // 应用初始主题
     updateCurrentTheme()
+
+    // 应用侧边栏主题
+    applySidebarTheme()
   }
 
   return {
     mode,
     currentTheme,
     colors,
+    sidebarTheme,
     setTheme,
     toggleTheme,
+    setSidebarTheme,
+    SIDEBAR_THEMES,
     init
   }
 }, {
