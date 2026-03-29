@@ -81,6 +81,66 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   config.global.components[key] = component
 }
 
+// Mock Canvas API for ECharts
+const canvasCtxMock = {
+  fillRect: vi.fn(),
+  clearRect: vi.fn(),
+  getImageData: vi.fn(() => ({ data: new Uint8ClampedArray(4) })),
+  putImageData: vi.fn(),
+  createImageData: vi.fn(() => ({ data: new Uint8ClampedArray(4) })),
+  setTransform: vi.fn(),
+  drawImage: vi.fn(),
+  save: vi.fn(),
+  fillText: vi.fn(),
+  strokeText: vi.fn(),
+  restore: vi.fn(),
+  beginPath: vi.fn(),
+  moveTo: vi.fn(),
+  lineTo: vi.fn(),
+  closePath: vi.fn(),
+  stroke: vi.fn(),
+  translate: vi.fn(),
+  scale: vi.fn(),
+  rotate: vi.fn(),
+  arc: vi.fn(),
+  arcTo: vi.fn(),
+  fill: vi.fn(),
+  measureText: vi.fn(() => ({ width: 0 })),
+  transform: vi.fn(),
+  rect: vi.fn(),
+  clip: vi.fn(),
+  quadraticCurveTo: vi.fn(),
+  bezierCurveTo: vi.fn(),
+  createLinearGradient: vi.fn(() => ({
+    addColorStop: vi.fn()
+  })),
+  createRadialGradient: vi.fn(() => ({
+    addColorStop: vi.fn()
+  })),
+  createPattern: vi.fn(() => null),
+  setLineDash: vi.fn(),
+  getLineDash: vi.fn(() => []),
+  globalAlpha: 1,
+  globalCompositeOperation: 'source-over',
+  lineWidth: 1,
+  lineCap: 'butt',
+  lineJoin: 'miter',
+  font: '10px sans-serif',
+  textAlign: 'start',
+  textBaseline: 'alphabetic',
+  shadowBlur: 0,
+  shadowColor: 'rgba(0, 0, 0, 0)',
+  shadowOffsetX: 0,
+  shadowOffsetY: 0,
+  fillStyle: '#000000',
+  strokeStyle: '#000000',
+  canvas: { width: 800, height: 600, style: {} }
+}
+HTMLCanvasElement.prototype.getContext = vi.fn().mockImplementation((contextId: string) => {
+  if (contextId === '2d') return canvasCtxMock
+  return null
+}) as any
+
 // Mock IntersectionObserver
 global.IntersectionObserver = vi.fn().mockImplementation(() => ({
   observe: vi.fn(),

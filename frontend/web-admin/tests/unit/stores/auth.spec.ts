@@ -2,6 +2,16 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { useAuthStore } from '@/stores/auth'
 
+// Mock router（logout 调用 router.push）
+vi.mock('@/router', () => ({
+  default: { push: vi.fn() }
+}))
+
+// Mock element-plus
+vi.mock('element-plus', () => ({
+  ElMessage: { error: vi.fn(), success: vi.fn() }
+}))
+
 // Mock dependencies
 vi.mock('@/utils/request', () => ({
   default: {
@@ -10,28 +20,29 @@ vi.mock('@/utils/request', () => ({
   }
 }))
 
+// Mock authApi - 返回值与 store 的响应拦截器解包后的结构一致（无 data 包装）
 vi.mock('@/api/auth', () => ({
   authApi: {
     login: vi.fn().mockResolvedValue({
-      data: {
-        accessToken: 'test-token',
-        refreshToken: 'test-refresh-token',
-        userId: '1',
-        username: 'admin',
-        email: 'admin@example.com',
-        roles: ['admin'],
-        permissions: ['*']
-      }
+      accessToken: 'test-token',
+      refreshToken: 'test-refresh-token',
+      userId: '1',
+      username: 'admin',
+      email: 'admin@example.com',
+      roles: ['admin'],
+      permissions: ['*']
     }),
     logout: vi.fn().mockResolvedValue(undefined),
     getUserInfo: vi.fn().mockResolvedValue({
-      data: { id: '1', username: 'admin', name: '管理员' }
+      id: '1',
+      username: 'admin',
+      name: '管理员',
+      roles: ['admin'],
+      permissions: ['*']
     }),
     refreshToken: vi.fn().mockResolvedValue({
-      data: {
-        accessToken: 'new-token',
-        refreshToken: 'new-refresh-token'
-      }
+      accessToken: 'new-token',
+      refreshToken: 'new-refresh-token'
     })
   }
 }))

@@ -84,7 +84,7 @@ export default {
     aiAnalysis: 'AI Analysis',
     diseaseCenter: 'Disease Center',
     userCenter: 'User Center',
-    settings: 'Settings',
+    settings: 'Config Center',
     patientManagement: 'Patient Management',
     specialDiseaseManagement: 'Special Disease',
     specialDiseaseTypes: 'Special Disease Types',
@@ -1711,14 +1711,27 @@ export default {
         viewReviews: 'View Reviews'
       }
     },
+    groups: {
+      basic: 'Basic Config',
+      business: 'Business Config',
+      organization: 'Organization',
+      system: 'System'
+    },
     nav: {
       dashboard: 'Overview',
       dictionary: 'Dictionaries',
+      terminology: 'Terminology',
+      tagManagement: 'Tags',
       guideline: 'Guidelines',
       chronicDisease: 'Chronic Disease',
       cdrModel: 'CDR Models',
       tableModel: 'Table Models',
       aiModel: 'AI Models',
+      followupTemplate: 'Follow-up Templates',
+      department: 'Departments',
+      staff: 'Staff',
+      empi: 'EMPI Management',
+      statistics: 'Statistics',
       settings: 'Settings'
     },
     dictionary: {

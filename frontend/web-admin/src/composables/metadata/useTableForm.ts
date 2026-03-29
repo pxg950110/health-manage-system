@@ -229,7 +229,7 @@ export function useTableForm(options: UseTableFormOptions = {}) {
     try {
       const data = await metadataApi.cloneTable(tableData.value.id)
       ElMessage.success(t('tableStructure.cloneSuccess'))
-      router.push(`/settings/table-structure/edit/${data.id}`)
+      router.push(`/config-center/table-model`)
     } catch (error) {
       console.error('Failed to clone table:', error)
       ElMessage.error(t('messages.operationFailed'))

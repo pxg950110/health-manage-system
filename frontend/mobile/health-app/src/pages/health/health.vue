@@ -297,29 +297,6 @@ const weightChartOpts = {
   dataPointShapeType: 'solid'
 }
 
-const bpChartOpts = {
-  color: ['#FF4D4F'],
-  padding: [10, 10, 0, 10],
-  enableScroll: false,
-  legend: {},
-  xAxis: { disableGrid: true },
-  yAxis: { gridType: 'dash', dashLength: 2 }
-}
-
-const bsChartOpts = {
-  color: ['#52C41A'],
-  padding: [10, 10, 0, 10],
-  enableScroll: false,
-  xAxis: { disableGrid: true }
-}
-
-const weightChartOpts = {
-  color: ['#4F95FF'],
-  padding: [10, 10, 0, 10],
-  enableScroll: false,
-  xAxis: { disableGrid: true }
-}
-
 // 报告相关
 const reportFilter = ref('all')
 const reportTypes = [

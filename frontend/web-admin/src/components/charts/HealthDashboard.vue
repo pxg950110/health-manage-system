@@ -86,8 +86,8 @@
       <div class="section-header">
         <h4 class="section-title">健康趋势总览</h4>
         <el-radio-group v-model="trendPeriod" size="small" @change="updateTrendChart">
-          <el-radio-button label="7">7天</el-radio-button>
-          <el-radio-button label="30">30天</el-radio-button>
+          <el-radio-button value="7">7天</el-radio-button>
+          <el-radio-button value="30">30天</el-radio-button>
         </el-radio-group>
       </div>
       <div ref="trendChartRef" class="trend-chart"></div>

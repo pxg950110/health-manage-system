@@ -14,7 +14,7 @@ export interface ApiError {
 }
 
 // Specialized disease types
-export {
+export type {
   ComponentType,
   ComponentConfig,
   DiseaseInfo,

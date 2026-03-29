@@ -299,7 +299,8 @@ async function loadDiseases() {
   loading.value = true
   try {
     const response = await chronicDiseaseConfigApi.getDiseaseList()
-    diseases.value = response.data.data || []
+    // 拦截器已自动提取 result.data，response 直接是数组
+    diseases.value = response.data || response || []
   } catch (error) {
     console.error('加载专病列表失败:', error)
     ElMessage.error('加载专病列表失败')

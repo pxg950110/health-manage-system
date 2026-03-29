@@ -4,20 +4,19 @@ export * from './client'
 
 // 患者 API
 export * from './patient'
-export { default as patientApi } from './patient'
 
 // 随访 API
 export * from './followup'
-export { default as followUpApi } from './followup'
 
 // 问卷 API
 export * from './questionnaire'
-export { default as questionnaireApi } from './questionnaire'
 
 // 仪表盘 API
 export * from './dashboard'
-export { default as dashboardApi } from './dashboard'
 
-// 管理 API (兼容旧代码)
-export * from './management'
-export { default as managementApi } from './management'
+// 管理 API (兼容旧代码) - 显式重命名冲突的类型
+export type {
+  Tag as ManagementTag,
+  Patient as ManagementPatient,
+  FollowUpRecord as ManagementFollowUpRecord
+} from './management'

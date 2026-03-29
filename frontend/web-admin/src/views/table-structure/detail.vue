@@ -57,7 +57,7 @@ const loadData = async () => {
 
 // Edit table
 const handleEdit = () => {
-  router.push(`/settings/table-structure/edit/${tableId.value}`)
+  router.push(`/config-center/table-model`)
 }
 
 // Delete table

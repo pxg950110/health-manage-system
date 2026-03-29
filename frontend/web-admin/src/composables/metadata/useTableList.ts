@@ -115,15 +115,15 @@ export function useTableList() {
   }
 
   const handleCreate = () => {
-    router.push('/settings/table-structure/create')
+    router.push('/config-center/table-model')
   }
 
   const handleEdit = (row: MetadataTable) => {
-    router.push(`/settings/table-structure/edit/${row.id}`)
+    router.push(`/config-center/table-model`)
   }
 
   const handleView = (row: MetadataTable) => {
-    router.push(`/settings/table-structure/detail/${row.id}`)
+    router.push(`/config-center/table-model`)
   }
 
   const handleDelete = async (row: MetadataTable) => {

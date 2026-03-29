@@ -240,7 +240,8 @@
       "Bash(mv oExAR.png P02-首页.png)",
       "Bash(mv CrMxg.png P03-健康档案.png)",
       "Bash(mv KtEP4.png P04-随访管理.png)",
-      "Bash(mv 6uNil.png P05-个人中心.png)"
+      "Bash(mv 6uNil.png P05-个人中心.png)",
+      "Bash(npx uni:*)"
     ]
   }
 }

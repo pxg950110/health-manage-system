@@ -4,9 +4,9 @@
       <h3 class="chart-title">{{ title }}</h3>
       <div class="chart-actions">
         <el-radio-group v-model="timeRange" size="small" @change="handleTimeRangeChange">
-          <el-radio-button label="7">7天</el-radio-button>
-          <el-radio-button label="30">30天</el-radio-button>
-          <el-radio-button label="90">90天</el-radio-button>
+          <el-radio-button value="7">7天</el-radio-button>
+          <el-radio-button value="30">30天</el-radio-button>
+          <el-radio-button value="90">90天</el-radio-button>
         </el-radio-group>
         <el-button size="small" @click="handleExport">
           <el-icon><Download /></el-icon>

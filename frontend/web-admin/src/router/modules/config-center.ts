@@ -8,7 +8,8 @@ export default [
     meta: {
       title: 'configCenter.title',
       icon: 'Setting',
-      order: 10
+      order: 10,
+      hideChildrenInMenu: true
     },
     children: [
       // Dashboard 概览
@@ -142,16 +143,100 @@ export default [
           order: 7
         }
       },
+      // 术语管理（从设置迁移）
+      {
+        path: 'terminology',
+        name: 'ConfigCenterTerminology',
+        component: () => import('@/views/TerminologyManagement.vue'),
+        meta: {
+          title: 'configCenter.nav.terminology',
+          icon: 'Reading',
+          showInMenu: true,
+          order: 8
+        }
+      },
+      // 标签管理（从设置迁移）
+      {
+        path: 'tag-management',
+        name: 'ConfigCenterTagManagement',
+        component: () => import('@/views/TagManagementPage.vue'),
+        meta: {
+          title: 'configCenter.nav.tagManagement',
+          icon: 'PriceTag',
+          showInMenu: true,
+          order: 9
+        }
+      },
+      // 随访模板管理（从设置迁移）
+      {
+        path: 'followup-template',
+        name: 'ConfigCenterFollowupTemplate',
+        component: () => import('@/views/follow-up/template-list.vue'),
+        meta: {
+          title: 'configCenter.nav.followupTemplate',
+          icon: 'Tickets',
+          showInMenu: true,
+          order: 10
+        }
+      },
+      // 部门管理（从设置迁移）
+      {
+        path: 'department',
+        name: 'ConfigCenterDepartment',
+        component: () => import('@/views/DepartmentManagement.vue'),
+        meta: {
+          title: 'configCenter.nav.department',
+          icon: 'OfficeBuilding',
+          showInMenu: true,
+          order: 11
+        }
+      },
+      // 员工管理（从设置迁移）
+      {
+        path: 'staff',
+        name: 'ConfigCenterStaff',
+        component: () => import('@/views/StaffManagement.vue'),
+        meta: {
+          title: 'configCenter.nav.staff',
+          icon: 'Avatar',
+          showInMenu: true,
+          order: 12
+        }
+      },
+      // 主索引管理（从设置迁移）
+      {
+        path: 'empi',
+        name: 'ConfigCenterEmpi',
+        component: () => import('@/views/EmpiManagement.vue'),
+        meta: {
+          title: 'configCenter.nav.empi',
+          icon: 'UserFilled',
+          showInMenu: true,
+          order: 13
+        }
+      },
+      // 数据统计（从设置迁移）
+      {
+        path: 'statistics',
+        name: 'ConfigCenterStatistics',
+        component: () => import('@/views/StatisticsPage.vue'),
+        meta: {
+          title: 'configCenter.nav.statistics',
+          icon: 'TrendCharts',
+          showInMenu: true,
+          order: 14
+        }
+      },
       // 设置
       {
         path: 'settings',
         name: 'ConfigCenterSettings',
         component: () => import('@/views/config-center/settings/index.vue'),
         meta: {
-          title: 'configCenter.settings',
+          title: 'configCenter.nav.settings',
           icon: 'Tools',
           showInMenu: true,
-          order: 8
+          order: 15
         }
       }
     ]

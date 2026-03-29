@@ -2,9 +2,9 @@
   <div class="alert-list">
     <div class="alert-list__filter">
       <el-radio-group v-model="filterStatus" size="small" @change="handleFilterChange">
-        <el-radio-button label="all">全部 ({{ summary.total_alerts }})</el-radio-button>
-        <el-radio-button label="unread">未读 ({{ summary.unread_alerts }})</el-radio-button>
-        <el-radio-button label="critical">紧急 ({{ summary.critical_alerts }})</el-radio-button>
+        <el-radio-button value="all">全部 ({{ summary.total_alerts }})</el-radio-button>
+        <el-radio-button value="unread">未读 ({{ summary.unread_alerts }})</el-radio-button>
+        <el-radio-button value="critical">紧急 ({{ summary.critical_alerts }})</el-radio-button>
       </el-radio-group>
       <el-button v-if="unreadCount > 0" size="small" @click="handleMarkAllRead">
         全部已读

@@ -11,12 +11,15 @@ export default defineConfig({
     // 全局变量
     globals: true,
     
-    // 测试文件匹配
-    include: ['tests/**/*.{test,spec}.{js,ts}'],
+    // 测试文件匹配（包含 tests 目录和 src 下的 __tests__ 目录）
+    include: ['tests/**/*.{test,spec}.{js,ts}', 'src/**/__tests__/**/*.{test,spec}.{js,ts}'],
+
+    // 排除文件（e2e 测试由 Playwright 运行，不由 vitest 运行）
+    exclude: ['node_modules', 'dist', 'tests/e2e/**'],
     
-    // 排除文件
-    exclude: ['node_modules', 'dist'],
-    
+    // Setup 文件
+    setupFiles: ['./tests/setup/echarts-mock.ts'],
+
     // 覆盖率配置
     coverage: {
       provider: 'v8',

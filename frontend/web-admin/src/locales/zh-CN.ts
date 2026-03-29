@@ -83,7 +83,7 @@ export default {
     aiAnalysis: 'AI分析',
     diseaseCenter: '疾病中心',
     userCenter: '个人中心',
-    settings: '配置管理',
+    settings: '配置中心',
     patientManagement: '患者管理',
     specialDiseaseManagement: '专病管理',
     specialDiseaseTypes: '专病类型配置',
@@ -1710,14 +1710,27 @@ export default {
         viewReviews: '查看审核'
       }
     },
+    groups: {
+      basic: '基础配置',
+      business: '业务配置',
+      organization: '组织管理',
+      system: '系统'
+    },
     nav: {
       dashboard: '概览',
       dictionary: '数据字典',
+      terminology: '术语管理',
+      tagManagement: '标签管理',
       guideline: '指南文件',
       chronicDisease: '专病配置',
       cdrModel: 'CDR模型',
       tableModel: '表模型',
       aiModel: 'AI模型',
+      followupTemplate: '随访模板',
+      department: '科室管理',
+      staff: '员工管理',
+      empi: '主索引管理',
+      statistics: '数据统计',
       settings: '全局设置'
     },
     dictionary: {

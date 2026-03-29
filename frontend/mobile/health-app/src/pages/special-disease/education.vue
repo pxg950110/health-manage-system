@@ -65,7 +65,7 @@ const categories = ['全部', '饮食管理', '运动指导', '用药知识']
 const activeCategory = ref(0)
 
 // Mock education articles
-const mockArticleList = [
+const mockArticleList = ref([
   {
     id: 1,
     title: '高血压患者饮食指南：低盐饮食的正确方法',
@@ -136,9 +136,9 @@ const mockArticleList = [
     tag: '运动指导',
     date: '2026-03-14',
     thumbColor: 'linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%)',
-    thumbIcon: '🌬️'
+    thumbIcon: '💨'
   }
-])
+]);
 
 // Education articles list
 const articleList = ref([])

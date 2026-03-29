@@ -194,175 +194,6 @@ const routes: MenuRoute[] = [
         }
       },
       {
-        path: 'settings',
-        name: 'Settings',
-        meta: {
-          title: 'nav.settings',
-          icon: 'Setting',
-          showInMenu: true,
-          order: 8
-        },
-        children: [
-          {
-            path: 'terminology',
-            name: 'Terminology',
-            component: () => import('@/views/TerminologyManagement.vue'),
-            meta: {
-              title: 'nav.terminology',
-              icon: 'Collection',
-              showInMenu: true,
-              order: 1
-            }
-          },
-          {
-            path: 'tag-management',
-            name: 'TagManagementPage',
-            component: () => import('@/views/TagManagementPage.vue'),
-            meta: {
-              title: 'nav.tagManagement',
-              icon: 'PriceTag',
-              showInMenu: true,
-              order: 2
-            }
-          },
-          {
-            path: 'department-management',
-            name: 'DepartmentManagement',
-            component: () => import('@/views/DepartmentManagement.vue'),
-            meta: {
-              title: 'nav.departmentManagement',
-              icon: 'OfficeBuilding',
-              showInMenu: true,
-              order: 3
-            }
-          },
-          {
-            path: 'staff-management',
-            name: 'StaffManagement',
-            component: () => import('@/views/StaffManagement.vue'),
-            meta: {
-              title: 'nav.staffManagement',
-              icon: 'Avatar',
-              showInMenu: true,
-              order: 4
-            }
-          },
-          {
-            path: 'diagnosis-dictionary',
-            name: 'DiagnosisDictionary',
-            component: () => import('@/views/DiagnosisDictionary.vue'),
-            meta: {
-              title: 'nav.diagnosisDictionary',
-              icon: 'Document',
-              showInMenu: true,
-              order: 5
-            }
-          },
-          {
-            path: 'operation-dictionary',
-            name: 'OperationDictionary',
-            component: () => import('@/views/OperationDictionary.vue'),
-            meta: {
-              title: 'nav.operationDictionary',
-              icon: 'Edit',
-              showInMenu: true,
-              order: 6
-            }
-          },
-          {
-            path: 'empi-management',
-            name: 'EmpiManagement',
-            component: () => import('@/views/EmpiManagement.vue'),
-            meta: {
-              title: 'nav.empiManagement',
-              icon: 'UserFilled',
-              showInMenu: true,
-              order: 7
-            }
-          },
-          {
-            path: 'statistics',
-            name: 'Statistics',
-            component: () => import('@/views/StatisticsPage.vue'),
-            meta: {
-              title: 'nav.statistics',
-              icon: 'TrendCharts',
-              showInMenu: true,
-              order: 8
-            }
-          },
-          {
-            path: 'system-settings',
-            name: 'SystemSettings',
-            component: () => import('@/views/SystemSettings.vue'),
-            meta: {
-              title: 'nav.systemSettings',
-              icon: 'Tools',
-              showInMenu: true,
-              order: 9
-            }
-          },
-          {
-            path: 'table-structure',
-            name: 'TableStructure',
-            component: () => import('@/views/TableStructureManagement.vue'),
-            meta: {
-              title: 'nav.tableStructure',
-              icon: 'Grid',
-              showInMenu: true,
-              order: 10
-            }
-          },
-          {
-            path: 'table-structure/create',
-            name: 'TableStructureCreate',
-            component: () => import('@/components/metadata/TableDesigner.vue'),
-            meta: {
-              title: 'tableStructure.createTable',
-              showInMenu: false
-            }
-          },
-          {
-            path: 'table-structure/edit/:id',
-            name: 'TableStructureEdit',
-            component: () => import('@/components/metadata/TableDesigner.vue'),
-            meta: {
-              title: 'tableStructure.editTable',
-              showInMenu: false
-            }
-          },
-          {
-            path: 'table-structure/detail/:id',
-            name: 'TableStructureDetail',
-            component: () => import('@/views/table-structure/detail.vue'),
-            meta: {
-              title: 'tableStructure.viewDetail',
-              showInMenu: false
-            }
-          },
-          {
-            path: 'followup-templates',
-            name: 'FollowUpTemplatesManagement',
-            component: () => import('@/views/follow-up/template-list.vue'),
-            meta: {
-              title: 'nav.templateManagement',
-              icon: 'Tickets',
-              showInMenu: true,
-              order: 11
-            }
-          },
-          {
-            path: 'followup-template/generate',
-            name: 'FollowUpTemplateGeneratePage',
-            component: () => import('@/views/follow-up/template-generate.vue'),
-            meta: {
-              title: 'nav.templateGenerate',
-              showInMenu: false
-            }
-          }
-        ]
-      },
-      {
         path: 'profile',
         name: 'Profile',
         component: () => import('@/views/Profile.vue'),
@@ -529,6 +360,55 @@ const routes: MenuRoute[] = [
         }
       }
     ]
+  },
+  // 旧 /settings/* 兼容重定向 → /config-center/*
+  {
+    path: '/settings',
+    redirect: '/config-center'
+  },
+  {
+    path: '/settings/terminology',
+    redirect: '/config-center/terminology'
+  },
+  {
+    path: '/settings/tag-management',
+    redirect: '/config-center/tag-management'
+  },
+  {
+    path: '/settings/department-management',
+    redirect: '/config-center/department'
+  },
+  {
+    path: '/settings/staff-management',
+    redirect: '/config-center/staff'
+  },
+  {
+    path: '/settings/diagnosis-dictionary',
+    redirect: '/config-center/dictionary'
+  },
+  {
+    path: '/settings/operation-dictionary',
+    redirect: '/config-center/dictionary'
+  },
+  {
+    path: '/settings/empi-management',
+    redirect: '/config-center/empi'
+  },
+  {
+    path: '/settings/statistics',
+    redirect: '/config-center/statistics'
+  },
+  {
+    path: '/settings/system-settings',
+    redirect: '/config-center/settings'
+  },
+  {
+    path: '/settings/table-structure',
+    redirect: '/config-center/table-model'
+  },
+  {
+    path: '/settings/followup-templates',
+    redirect: '/config-center/followup-template'
   }
 ]
 
@@ -573,7 +453,7 @@ export function getMenuRoutes() {
       icon: route.meta?.icon || 'Document'
     }
 
-    if (route.children && route.children.length > 0) {
+    if (route.children && route.children.length > 0 && !route.meta?.hideChildrenInMenu) {
       result.children = route.children
         .filter(child => child.meta?.showInMenu !== false)
         .sort((a, b) => (a.meta?.order || 999) - (b.meta?.order || 999))

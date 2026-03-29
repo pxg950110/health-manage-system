@@ -173,7 +173,7 @@ watch(() => props.mode, (newMode) => {
           <el-button @click="router.back()">
             {{ $t('common.back') }}
           </el-button>
-          <el-button type="primary" @click="router.push(`/settings/table-structure/edit/${tableId}`)">
+          <el-button type="primary" @click="router.push(`/config-center/table-model`)">
             {{ $t('common.edit') }}
           </el-button>
         </template>
