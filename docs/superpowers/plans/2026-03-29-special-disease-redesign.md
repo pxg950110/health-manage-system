@@ -468,6 +468,11 @@ cp frontend/web-admin/src/views/special-disease/index.vue frontend/web-admin/src
 - 点击病种卡片 → `router.push(\`/special-disease/disease/${type.diseaseCode}\`)`
 - 点击「新建档案」→ `router.push('/special-disease/records?action=create')`
 - 点击「类型配置」→ `router.push('/special-disease/types')`
+- **评估动态和风险预警**: `getRecent()` 和 `getRiskAlerts()` API 尚不存在
+  - 使用 `specialDiseaseApi.getStatistics()` 中已有的 `highRisk` 和 `pendingFollowUp` 字段组合展示风险预警
+  - 评估动态暂时显示空状态，或从 `specialDiseaseAssessmentApi.getLatestAssessment()` 遍历已有患者获取
+
+> **注意**: Tasks 4-6 为代码编写任务，浏览器测试延迟到 Task 7（路由注册）完成后进行。
 
 - [ ] **Step 3: 验证页面渲染**
 
@@ -606,24 +611,27 @@ git commit -m "feat(special-disease): add config-driven disease detail page with
 - [ ] **Step 1: 创建 router/modules/special-disease.ts**
 
 ```typescript
+// 遵循现有 chronic-disease.ts 的约定：相对路径，无独立 Layout 导入
 import type { RouteRecordRaw } from 'vue-router'
 
 const routes: RouteRecordRaw[] = [
   {
-    path: '/special-disease',
-    component: () => import('@/views/Layout.vue'),
+    path: 'special-disease',
+    name: 'SpecialDisease',
+    meta: { title: '专病管理', icon: 'special-disease' },
+    redirect: '/special-disease',
     children: [
       {
         path: '',
         name: 'SpecialDiseaseIndex',
         component: () => import('@/views/special-disease/index.vue'),
-        meta: { title: '专病管理中心', showInMenu: false },
+        meta: { title: '专病管理中心', showInMenu: true },
       },
       {
         path: 'records',
         name: 'SpecialDiseaseRecords',
         component: () => import('@/views/special-disease/records/index.vue'),
-        meta: { title: '专病档案', showInMenu: false },
+        meta: { title: '专病档案', showInMenu: true },
       },
       {
         path: 'records/:id',
@@ -635,7 +643,7 @@ const routes: RouteRecordRaw[] = [
         path: 'types',
         name: 'SpecialDiseaseTypes',
         component: () => import('@/views/special-disease/types/index.vue'),
-        meta: { title: '专病类型配置', showInMenu: false },
+        meta: { title: '专病类型配置', showInMenu: true },
       },
       {
         path: 'disease/:code',
@@ -650,21 +658,25 @@ const routes: RouteRecordRaw[] = [
 export default routes
 ```
 
+> **重要**: 使用相对路径 `special-disease`（无前导 `/`），不导入 Layout.vue。
+> 这与现有 `chronic-disease.ts` 约定一致，路由通过 `router/index.ts` 中的根路由 Layout 包裹。
+
 - [ ] **Step 2: 修改 router/index.ts**
 
 在 router/index.ts 中：
-- 导入 `specialDiseaseRoutes` 替代 `chronicDiseaseRoutes`
-- 保留 `...chronicDiseaseRoutes` 展开但改为 `...specialDiseaseRoutes`
+- 新增导入 `specialDiseaseRoutes from './modules/special-disease'`
+- 在 `...chronicDiseaseRoutes` **之后**添加 `...specialDiseaseRoutes`
+- 保留 `chronicDiseaseRoutes` 导入（仍需重定向和 patient 路由）
 
-- [ ] **Step 3: 在 chronic-disease.ts 顶部添加重定向**
+- [ ] **Step 3: 精简 chronic-disease.ts（保留重定向 + patient 路由）**
 
-在现有 `router/modules/chronic-disease.ts` 顶部添加重定向路由:
-```typescript
-// 重定向旧路由到新路径
-{ path: '/chronic-disease', redirect: '/special-disease' },
-{ path: '/chronic-disease/list', redirect: '/special-disease' },
-{ path: '/chronic-disease/disease/:code', redirect: to => `/special-disease/disease/${to.params.code}` },
-```
+修改 `router/modules/chronic-disease.ts`：
+- **保留**: `patient/:empi` 路由及其子组件（IndicatorsTab, HistoryTab, TrendsTab, FollowUpForm）
+- **添加重定向**: `/chronic-disease` → `/special-disease`, `/chronic-disease/list` → `/special-disease`, `/chronic-disease/disease/:code` → `/special-disease/disease/:code`
+- **删除**: 13个独立病种路由（stroke, copd, gout 等），这些已由 DiseaseDetail.vue 统一处理
+- **保留**: config, component-library, research 路由（暂不移除）
+
+> **注意**: chronic-disease.ts **不删除**，仅精简。patient 页面路由继续使用。
 
 - [ ] **Step 4: 验证路由工作**
 
@@ -692,31 +704,43 @@ git commit -m "feat(special-disease): add unified route module with chronic-dise
 - Delete: `views/special-disease/index.vue.bak`
 - Delete: `router/modules/chronic-disease.ts`（重定向已在 special-disease.ts 中）
 
-- [ ] **Step 1: 引用审计**
+- [ ] **Step 1: 引用审计（全面扫描）**
 
 ```bash
-cd frontend/web-admin/src && grep -rn "chronic-disease" --include="*.vue" --include="*.ts" | grep -v "special-disease" | grep -v "api/chronic-disease" | head -30
+cd frontend/web-admin/src && grep -rn "chronic-disease" --include="*.vue" --include="*.ts" | grep -v "api/chronic-disease" | grep -v "node_modules" > /tmp/chronic-refs.txt && cat /tmp/chronic-refs.txt
 ```
 
-检查除了 api/ 层和重定向外，是否还有其他地方引用 chronic-disease。
+审计范围说明：
+- **在范围内（需处理）**: `views/chronic-disease/` 下的页面视图
+- **不在范围内（保留）**: `api/chronic-disease/`（15个文件保留）、`stores/chronic-disease.ts`、`composables/useChronicDiseaseData.ts`、`views/config/ChronicDiseaseConfig/`、`views/config-center/chronic-disease/`
+- **路由**: `router/modules/chronic-disease.ts` 精简（保留重定向和 patient 路由）
 
 - [ ] **Step 2: 修复发现的引用**
 
 如果有其他文件引用 chronic-disease 视图，更新为 special-disease。
 
-- [ ] **Step 3: 删除旧文件**
+- [ ] **Step 3: 删除旧文件（排除 patient/ 目录）**
 
 ```bash
-rm -rf frontend/web-admin/src/views/chronic-disease/
-rm frontend/web-admin/src/views/special-disease/detail.vue
-rm frontend/web-admin/src/views/special-disease/index.vue.bak
-rm frontend/web-admin/src/router/modules/chronic-disease.ts
-```
+# 删除已迁移的 chronic-disease 子目录（保留 patient/ 和 research/）
+rm -rf frontend/web-admin/src/views/chronic-disease/index.vue
+rm -rf frontend/web-admin/src/views/chronic-disease/list/
+rm -rf frontend/web-admin/src/views/chronic-disease/disease/
+rm -rf frontend/web-admin/src/views/chronic-disease/DashboardPage.vue
+rm -rf frontend/web-admin/src/views/chronic-disease/config/
+rm -rf frontend/web-admin/src/views/chronic-disease/components/
+rm -rf frontend/web-admin/src/views/chronic-disease/widgets/
+rm -rf frontend/web-admin/src/views/chronic-disease/README.md
 
-检查 SpecializedDiseaseDetail.vue 是否存在:
-```bash
+# 删除旧 special-disease 文件
+rm -f frontend/web-admin/src/views/special-disease/detail.vue
+rm -f frontend/web-admin/src/views/special-disease/index.vue.bak
+
+# 删除废弃文件
 ls frontend/web-admin/src/views/management/SpecializedDiseaseDetail.vue 2>/dev/null && rm frontend/web-admin/src/views/management/SpecializedDiseaseDetail.vue
 ```
+
+> **不删除**: `views/chronic-disease/patient/`、`api/chronic-disease/`、`stores/chronic-disease.ts`、`router/modules/chronic-disease.ts`（保留重定向和 patient 路由）
 
 - [ ] **Step 4: 验证编译通过**
 
@@ -731,7 +755,7 @@ Expected: 无错误
 
 ```bash
 git add -A
-git commit -m "refactor(special-disease): remove chronic-disease views, redirect routes, clean up old files"
+git commit -m "refactor(special-disease): remove migrated chronic-disease views, clean up old files"
 ```
 
 ---
