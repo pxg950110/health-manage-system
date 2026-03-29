@@ -38,16 +38,34 @@
 ### Modified Files
 | File | Change |
 |------|-------|
-| `router/index.ts` | 导入新路由模块，替换chronicDiseaseRoutes |
-| `views/special-disease/types/index.vue` | 保留，微调（增加患者数字段） |
+| `router/index.ts` | 导入新路由模块（新增 specialDiseaseRoutes，保留 chronicDiseaseRoutes） |
+| `router/modules/chronic-disease.ts` | 精简为仅保留重定向路由 + patient/:empi 路由 |
 
-### Deleted Files (最后阶段)
+### Preserved (不改)
 | File | Reason |
 |------|--------|
-| `views/chronic-disease/` 整个目录 | 合并到 special-disease/ |
+| `api/special-disease.ts` | API层保持不变 |
+| `api/chronic-disease/` | 15个文件保持不变，第二阶段处理 |
+| `views/special-disease/types/index.vue` | 类型配置页保持不变 |
+| `views/chronic-disease/patient/[empi]/` | 患者详情页保留，路由保留在 chronic-disease.ts |
+| `stores/chronic-disease.ts` | Store 层不动 |
+| `composables/useChronicDiseaseData.ts` | 不在本次范围内 |
+| `views/config/ChronicDiseaseConfig/` | 配置中心页面不在本次范围内 |
+
+### Deleted Files (最后阶段，仅删除已迁移确认无引用的部分)
+| File | Reason |
+|------|--------|
 | `views/special-disease/detail.vue` | 迁移到 records/Detail.vue |
 | `views/management/SpecializedDiseaseDetail.vue` | 废弃 |
-| `router/modules/chronic-disease.ts` | 替换为 special-disease.ts |
+| `views/chronic-disease/index.vue` | 已被 special-disease/index.vue 替代 |
+| `views/chronic-disease/list/` | 已被 special-disease/records/ 替代 |
+| `views/chronic-disease/disease/[code]/` | 已被 special-disease/disease/DiseaseDetail.vue 替代 |
+| `views/chronic-disease/DashboardPage.vue` | 已被 special-disease/index.vue 替代 |
+| `views/chronic-disease/config/` | 配置页保留在配置中心 |
+| `views/chronic-disease/components/` | 41个组件已不再被引用 |
+| `views/chronic-disease/widgets/` | Widget 已不再被引用 |
+
+**注意**: `views/chronic-disease/patient/[empi]/` 及其子组件**不删除**，路由保留在 chronic-disease.ts 中。
 
 ### Preserved (不改)
 | File | Reason |
