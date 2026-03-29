@@ -95,7 +95,11 @@
           </template>
         </el-table-column>
         <el-table-column prop="diseaseName" :label="$t('followup.relatedDisease')" min-width="120" />
-        <el-table-column prop="followUpDate" :label="$t('followup.followUpDate')" width="120" />
+        <el-table-column prop="followUpDate" :label="$t('followup.followUpDate')" width="120">
+          <template #default="{ row }">
+            {{ formatDate(row.followUpDate) }}
+          </template>
+        </el-table-column>
         <el-table-column :label="$t('followup.followUpType')" width="100">
           <template #default="{ row }">
             {{ getFollowUpTypeLabel(row.followUpType) }}
@@ -406,6 +410,13 @@ watch(dateRange, (val) => {
 })
 
 // 辅助函数
+function formatDate(dateStr: string): string {
+  if (!dateStr) return '-'
+  const date = new Date(dateStr)
+  if (isNaN(date.getTime())) return dateStr
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
 function getFollowUpTypeLabel(type: string) {
   const map: Record<string, string> = {
     outpatient: t('followup.typeOutpatient'),
