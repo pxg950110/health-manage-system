@@ -1,0 +1,209 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e6]:
+      - img [ref=e8]
+      - generic [ref=e12]: Health Management System
+    - navigation [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]: Main Menu
+        - list [ref=e16]:
+          - listitem [ref=e17] [cursor=pointer]:
+            - img [ref=e19]
+            - generic [ref=e21]: Dashboard
+          - listitem [ref=e22] [cursor=pointer]:
+            - img [ref=e24]
+            - generic [ref=e26]: Patient Management
+          - listitem [ref=e27]:
+            - generic [ref=e28] [cursor=pointer]:
+              - img [ref=e30]
+              - generic [ref=e32]: Chronic Disease Management
+              - img [ref=e34]
+          - listitem [ref=e36] [cursor=pointer]:
+            - img [ref=e38]
+            - generic [ref=e40]: Follow-up Management
+          - listitem [ref=e41] [cursor=pointer]:
+            - img [ref=e43]
+            - generic [ref=e45]: Questionnaires
+          - listitem [ref=e46] [cursor=pointer]:
+            - img [ref=e48]
+            - generic [ref=e50]: CDR Center
+          - listitem [ref=e51] [cursor=pointer]:
+            - img [ref=e53]
+            - generic [ref=e55]: Config Center
+    - button "Collapse" [ref=e57] [cursor=pointer]:
+      - img [ref=e59]
+      - generic [ref=e61]: Collapse
+  - generic [ref=e62]:
+    - banner [ref=e63]:
+      - generic [ref=e64]:
+        - button [ref=e65] [cursor=pointer]:
+          - img [ref=e67]
+        - generic [ref=e69]:
+          - img [ref=e71]
+          - generic [ref=e74]: Terminology
+      - generic [ref=e75]:
+        - button "Sidebar Theme" [ref=e77] [cursor=pointer]:
+          - img [ref=e79]
+        - button [ref=e82] [cursor=pointer]:
+          - img [ref=e84]
+        - button "English" [ref=e87] [cursor=pointer]:
+          - img [ref=e89]
+          - generic [ref=e92]: English
+        - button "A" [ref=e94] [cursor=pointer]:
+          - generic [ref=e95]: A
+          - img [ref=e97]
+    - main [ref=e99]:
+      - generic [ref=e100]:
+        - complementary [ref=e101]:
+          - generic [ref=e102]:
+            - generic [ref=e104]:
+              - img [ref=e106]
+              - generic [ref=e108]: Config Center
+            - menubar [ref=e112]:
+              - menuitem "Overview" [ref=e113] [cursor=pointer]:
+                - img [ref=e115]
+                - generic [ref=e119]: Overview
+              - generic [ref=e120]: Basic Config
+              - menuitem "Dictionaries" [ref=e121] [cursor=pointer]:
+                - img [ref=e123]
+                - generic [ref=e126]: Dictionaries
+              - menuitem "Terminology" [ref=e127] [cursor=pointer]:
+                - img [ref=e129]
+                - generic [ref=e132]: Terminology
+              - menuitem "Tags" [ref=e133] [cursor=pointer]:
+                - img [ref=e135]
+                - generic [ref=e138]: Tags
+              - menuitem "Guidelines" [ref=e139] [cursor=pointer]:
+                - img [ref=e141]
+                - generic [ref=e143]: Guidelines
+              - generic [ref=e145]: Business Config
+              - menuitem "Chronic Disease" [ref=e146] [cursor=pointer]:
+                - img [ref=e148]
+                - generic [ref=e151]: Chronic Disease
+              - menuitem "CDR Models" [ref=e152] [cursor=pointer]:
+                - img [ref=e154]
+                - generic [ref=e156]: CDR Models
+              - menuitem "Table Models" [ref=e157] [cursor=pointer]:
+                - img [ref=e159]
+                - generic [ref=e161]: Table Models
+              - menuitem "AI Models" [ref=e162] [cursor=pointer]:
+                - img [ref=e164]
+                - generic [ref=e167]: AI Models
+              - menuitem "Follow-up Templates" [ref=e168] [cursor=pointer]:
+                - img [ref=e170]
+                - generic [ref=e172]: Follow-up Templates
+              - generic [ref=e174]: Organization
+              - menuitem "Departments" [ref=e175] [cursor=pointer]:
+                - img [ref=e177]
+                - generic [ref=e181]: Departments
+              - menuitem "Staff" [ref=e182] [cursor=pointer]:
+                - img [ref=e184]
+                - generic [ref=e186]: Staff
+              - generic [ref=e188]: System
+              - menuitem "EMPI Management" [ref=e189] [cursor=pointer]:
+                - img [ref=e191]
+                - generic [ref=e194]: EMPI Management
+              - menuitem "Statistics" [ref=e195] [cursor=pointer]:
+                - img [ref=e197]
+                - generic [ref=e199]: Statistics
+              - menuitem "Settings" [ref=e200] [cursor=pointer]:
+                - img [ref=e202]
+                - generic [ref=e204]: Settings
+            - button "Collapse" [ref=e207] [cursor=pointer]:
+              - img [ref=e209]
+              - generic [ref=e211]: Collapse
+        - generic [ref=e212]:
+          - generic [ref=e213]:
+            - generic [ref=e214]:
+              - button [ref=e215] [cursor=pointer]:
+                - img [ref=e217]
+              - navigation "Breadcrumb" [ref=e219]:
+                - generic [ref=e220]:
+                  - link "Config Center" [ref=e221]
+                  - text: /
+                - link "Terminology" [ref=e223]
+            - generic [ref=e224]:
+              - button [ref=e226] [cursor=pointer]:
+                - img [ref=e228]
+              - button "English" [ref=e231] [cursor=pointer]:
+                - img [ref=e233]
+                - generic [ref=e236]: English
+          - main [ref=e237]:
+            - generic [ref=e238]:
+              - generic [ref=e239]:
+                - heading "术语管理" [level=1] [ref=e240]
+                - paragraph [ref=e241]: 医学术语分类和定义管理
+              - generic [ref=e242]:
+                - generic [ref=e243]:
+                  - generic [ref=e244]:
+                    - generic [ref=e245]: 术语分类
+                    - button "新建分类" [ref=e246] [cursor=pointer]:
+                      - generic [ref=e247]:
+                        - img [ref=e249]
+                        - text: 新建分类
+                  - tree [ref=e251]:
+                    - generic [ref=e253]: No Data
+                - generic:
+                  - generic [ref=e254]:
+                    - generic [ref=e255]: 全部术语
+                    - generic [ref=e256]:
+                      - generic [ref=e258]:
+                        - img [ref=e261]
+                        - textbox "搜索术语编码、名称..." [ref=e263]
+                      - button "新建术语" [ref=e264] [cursor=pointer]:
+                        - generic [ref=e265]:
+                          - img [ref=e267]
+                          - text: 新建术语
+                      - button "批量导入" [ref=e269] [cursor=pointer]:
+                        - generic [ref=e270]:
+                          - img [ref=e272]
+                          - text: 批量导入
+                  - generic:
+                    - generic:
+                      - table [ref=e274]:
+                        - rowgroup [ref=e285]:
+                          - row "编码 名称 英文名称 缩写 ICD编码 SNOMED CT 标准术语 状态 操作" [ref=e286]:
+                            - columnheader "编码" [ref=e287]:
+                              - generic [ref=e288]: 编码
+                            - columnheader "名称" [ref=e289]:
+                              - generic [ref=e290]: 名称
+                            - columnheader "英文名称" [ref=e291]:
+                              - generic [ref=e292]: 英文名称
+                            - columnheader "缩写" [ref=e293]:
+                              - generic [ref=e294]: 缩写
+                            - columnheader "ICD编码" [ref=e295]:
+                              - generic [ref=e296]: ICD编码
+                            - columnheader "SNOMED CT" [ref=e297]:
+                              - generic [ref=e298]: SNOMED CT
+                            - columnheader "标准术语" [ref=e299]:
+                              - generic [ref=e300]: 标准术语
+                            - columnheader "状态" [ref=e301]:
+                              - generic [ref=e302]: 状态
+                            - columnheader "操作" [ref=e303]:
+                              - generic [ref=e304]: 操作
+                      - generic [ref=e305]:
+                        - table:
+                          - rowgroup
+                        - generic [ref=e307]: No Data
+                  - generic [ref=e310]:
+                    - generic [ref=e311]: Total 0
+                    - generic [ref=e314] [cursor=pointer]:
+                      - generic:
+                        - combobox [ref=e316]
+                        - generic [ref=e317]: 20/page
+                      - img [ref=e320]
+                    - button "Go to previous page" [disabled] [ref=e322]:
+                      - generic:
+                        - img
+                    - list [ref=e323]:
+                      - listitem "page 1" [ref=e324]: "1"
+                    - button "Go to next page" [disabled] [ref=e325]:
+                      - generic:
+                        - img
+                    - generic [ref=e326]:
+                      - generic [ref=e327]: Go to
+                      - spinbutton "Page" [ref=e330]: "1"
+```

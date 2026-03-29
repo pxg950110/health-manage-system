@@ -1,0 +1,46 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic:
+    - generic:
+      - img
+  - generic [ref=e4]:
+    - heading "智慧健康管理平台" [level=1] [ref=e5]
+    - generic [ref=e6]: SMART HEALTH MANAGEMENT SYSTEM
+  - generic [ref=e7]:
+    - generic [ref=e9]:
+      - button "English" [ref=e12] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e17]: English
+      - heading "用户注册" [level=2] [ref=e18]
+      - paragraph [ref=e19]: 创建您的健康管理账户
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e23]:
+          - generic [ref=e25]:
+            - img [ref=e28]
+            - textbox "请输入账号" [ref=e30]
+          - generic [ref=e31]: 请输入账号
+        - generic [ref=e33]:
+          - generic [ref=e35]:
+            - img [ref=e38]
+            - textbox "请输入邮箱" [ref=e41]
+          - generic [ref=e42]: 请输入邮箱
+        - generic [ref=e44]:
+          - generic [ref=e46]:
+            - img [ref=e49]
+            - textbox "请输入密码" [ref=e52]
+          - generic [ref=e53]: 请输入密码
+        - generic [ref=e55]:
+          - generic [ref=e57]:
+            - img [ref=e60]
+            - textbox "请确认密码" [ref=e63]
+          - generic [ref=e64]: 请再次输入密码
+        - button "立即注册" [active] [ref=e67] [cursor=pointer]:
+          - generic [ref=e68]: 立即注册
+      - generic [ref=e69]:
+        - text: 已有账号？
+        - link "立即登录" [ref=e70] [cursor=pointer]:
+          - /url: /login
+```
