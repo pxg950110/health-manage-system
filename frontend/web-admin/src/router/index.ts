@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import chronicDiseaseRoutes from './modules/chronic-disease'
+import specialDiseaseRoutes from './modules/special-disease'
 import configCenterRoutes from './modules/config-center'
 
 export interface MenuRoute extends RouteRecordRaw {
@@ -72,8 +73,10 @@ const routes: MenuRoute[] = [
           showInMenu: false
         }
       },
-      // 慢性病管理
+      // 慢性病管理（重定向到专病管理）
       ...chronicDiseaseRoutes,
+      // 专病管理（新统一入口）
+      ...specialDiseaseRoutes,
       // 配置中心
       ...configCenterRoutes,
       {
