@@ -122,7 +122,8 @@ public class SpecialDiseaseServiceImpl implements SpecialDiseaseService {
     @Override
     public Page<SpecialDiseaseRecord> search(int page, int size, Long patientId, String patientName,
                                               Long diseaseTypeId, String diseaseName, String status,
-                                              String severity, String riskLevel, Boolean hasFollowUpDue) {
+                                              String severity, String riskLevel, Boolean hasFollowUpDue,
+                                              String diseaseCode) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
 
         Specification<SpecialDiseaseRecord> spec = (root, query, cb) -> {
@@ -148,6 +149,9 @@ public class SpecialDiseaseServiceImpl implements SpecialDiseaseService {
             }
             if (riskLevel != null && !riskLevel.isEmpty()) {
                 predicates.add(cb.equal(root.get("riskLevel"), riskLevel));
+            }
+            if (diseaseCode != null && !diseaseCode.trim().isEmpty()) {
+                predicates.add(cb.equal(root.get("diseaseCode"), diseaseCode.trim()));
             }
             if (Boolean.TRUE.equals(hasFollowUpDue)) {
                 LocalDate today = LocalDate.now();

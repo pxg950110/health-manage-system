@@ -44,7 +44,8 @@ public interface SpecialDiseaseService {
      */
     Page<SpecialDiseaseRecord> search(int page, int size, Long patientId, String patientName,
                                        Long diseaseTypeId, String diseaseName, String status,
-                                       String severity, String riskLevel, Boolean hasFollowUpDue);
+                                       String severity, String riskLevel, Boolean hasFollowUpDue,
+                                       String diseaseCode);
 
     /**
      * 更新状态

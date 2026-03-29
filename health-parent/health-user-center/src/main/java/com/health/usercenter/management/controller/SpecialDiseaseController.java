@@ -79,9 +79,10 @@ public class SpecialDiseaseController {
             @Parameter(description = "状态") @RequestParam(required = false) String status,
             @Parameter(description = "严重程度") @RequestParam(required = false) String severity,
             @Parameter(description = "风险等级") @RequestParam(required = false) String riskLevel,
-            @Parameter(description = "是否有待随访") @RequestParam(required = false) Boolean hasFollowUpDue) {
+            @Parameter(description = "是否有待随访") @RequestParam(required = false) Boolean hasFollowUpDue,
+            @Parameter(description = "专病编码") @RequestParam(required = false) String diseaseCode) {
         Page<SpecialDiseaseRecord> result = specialDiseaseService.search(
-            page, size, patientId, patientName, diseaseTypeId, diseaseName, status, severity, riskLevel, hasFollowUpDue);
+            page, size, patientId, patientName, diseaseTypeId, diseaseName, status, severity, riskLevel, hasFollowUpDue, diseaseCode);
         return Result.success(result);
     }
 
