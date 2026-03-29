@@ -199,15 +199,149 @@ export const diabetesConfig = {
 
 将5种预置专病（糖尿病/高血压/冠心病/脑卒中/慢阻肺）的配置集中管理，替代 `chronic-disease/components/` 下的12个独立目录。
 
-## 删除清单
+## 文件命名说明
 
-- `views/chronic-disease/` 整个目录
-- `views/special-disease/detail.vue`（迁移到 `records/[id].vue`）
-- `views/management/SpecializedDiseaseDetail.vue`
-- `router/modules/chronic-disease.ts`（替换为新路由文件）
+> 注意：目录结构中的 `[id]` 和 `[code]` 是**逻辑占位符**，不是实际文件名。
+> Vue Router 通过路由配置的 `:id`/`:code` 参数匹配，而非文件系统约定。
+> 实际文件命名为 `Detail.vue`、`DiseaseDetail.vue` 等标准 Vue 命名。
+
+## 路由模块定义
+
+创建 `router/modules/special-disease.ts`（替代 `chronic-disease.ts`）：
+
+```typescript
+export default [
+  {
+    path: '/special-disease',
+    component: () => import('@/layouts/MainLayout.vue'),
+    children: [
+      { path: '', name: 'SpecialDiseaseIndex', component: () => import('@/views/special-disease/index.vue'), meta: { title: '专病管理中心' } },
+      { path: 'records', name: 'SpecialDiseaseRecords', component: () => import('@/views/special-disease/records/index.vue'), meta: { title: '专病档案' } },
+      { path: 'records/:id', name: 'SpecialDiseaseRecordDetail', component: () => import('@/views/special-disease/records/Detail.vue'), meta: { title: '档案详情' } },
+      { path: 'types', name: 'SpecialDiseaseTypes', component: () => import('@/views/special-disease/types/index.vue'), meta: { title: '类型配置' } },
+      { path: 'disease/:code', name: 'SpecialDiseaseByType', component: () => import('@/views/special-disease/disease/DiseaseDetail.vue'), meta: { title: '病种详情' } },
+    ]
+  }
+]
+```
+
+旧路由兼容：在 `chronic-disease.ts` 中设置重定向到新路径。
+
+## API 策略
+
+### 保留的 API
+- `@/api/special-disease` — 专病档案、类型、评估、指标的 CRUD API，保持不变
+
+### chronic-disease API 处理
+`api/chronic-disease/` 下有 15 个文件（config.ts, patient.ts, types.ts, research.ts, stroke.ts, copd.ts 等）：
+- **方案**: 保留 `api/chronic-disease/` 目录不动，通用病种详情页通过配置决定调用哪个 API 模块
+- 病种配置 (`diseaseConfigs.ts`) 中指定每个病种的 API 基路径：
+  ```typescript
+  diabetesConfig.apiBase = '/management/special-disease'  // 使用 special-disease API
+  strokeConfig.apiBase = '/management/chronic-disease/stroke'  // 部分病种可能仍用 chronic-disease API
+  ```
+- 后续逐步将 chronic-disease API 整合到 special-disease 后端，前端同步迁移
+
+### 新增后端 API（当前缺失）
+总览仪表盘的「最近评估动态」和「风险预警摘要」需要以下接口：
+- `GET /management/special-disease/recent-assessments?limit=5` — 最近评估记录
+- `GET /management/special-disease/risk-summary` — 风险预警汇总
+
+若后端暂未实现，前端先使用现有 API 组合数据 + mock fallback。
+
+## 病种范围
+
+### 第一阶段（本次实现）
+5 种预置专病：糖尿病、高血压、冠心病、脑卒中、慢阻肺。在 `diseaseConfigs.ts` 中配置完整指标、评估模板、风险规则。
+
+### 第二阶段（后续）
+其他 8 种（高脂血症、痛风、哮喘、慢性支气管炎、肺心病、肺栓塞、乙肝、骨质疏松、类风湿关节炎、甲状腺、慢性肾病）：
+- 仅在类型配置页展示，点击进入时显示「即将上线」占位页
+- 不创建独立组件，待配置完善后加入 `diseaseConfigs.ts` 即可自动生效
+
+### 患者详情页
+现有 `chronic-disease/patient/[empi]/index.vue` 及其子组件（IndicatorsTab, HistoryTab, TrendsTab, FollowUpForm）**保留不动**。
+从新的病种详情页点击患者链接时，跳转到 `/chronic-disease/patient/:empi`（兼容现有路径）。
+
+## Composable 接口
+
+### `useSpecialDisease.ts`
+
+```typescript
+interface UseSpecialDiseaseReturn {
+  // 状态
+  loading: Ref<boolean>
+  diseaseConfig: ComputedRef<DiseaseConfig | null>
+  statistics: Ref<Statistics | null>
+
+  // 方法
+  loadStatistics(): Promise<void>
+  getDiseaseConfig(code: string): DiseaseConfig | undefined
+  getDiseaseColor(code: string): string
+  getDiseaseEmoji(code: string): string
+  getRiskLevel(level: string): { label: string, color: string, type: string }
+  getSeverityInfo(severity: string): { label: string, type: string }
+  isOverdue(date: string): boolean
+}
+```
+
+### `diseaseConfigs.ts`
+
+```typescript
+interface DiseaseConfig {
+  code: string
+  name: string
+  color: string
+  gradient: string
+  emoji: string
+  apiBase: string
+  coreIndicators: IndicatorConfig[]
+  assessmentTemplates: AssessmentConfig[]
+  riskRules: RiskRule[]
+  managementGuidelines?: string
+  followUpDefaultFrequency: number  // 天
+}
+
+// 导出所有配置的 Map
+export const diseaseConfigMap: Record<string, DiseaseConfig>
+```
+
+## 病种详情页组件职责
+
+`disease/[code]/components/` 下的组件是**薄封装层**，委托给 `views/special-disease/components/` 中的通用组件：
+
+```
+DiseaseOverview.vue → 调用 StatsCards + IndicatorTrendChart，传入当前病种 config
+PatientList.vue → 调用通用 PatientList 组件，传入筛选条件
+IndicatorMonitor.vue → 调用 IndicatorTrendChart，传入指标配置和目标区间
+AssessmentManager.vue → 调用 AssessmentTimeline + AssessmentForm
+FollowUpPlan.vue → 调用通用 FollowUpTable
+```
+
+每个封装层仅负责：绑定当前病种的 config 到通用组件的 props。
+
+## 迁移步骤
+
+1. **创建新目录结构** — 建立 `views/special-disease/` 完整目录
+2. **创建通用组件** — 在 `components/` 下实现 StatsCards, DiseaseTypeGrid, IndicatorTrendChart 等
+3. **创建 composables** — 实现 `useSpecialDisease.ts` 和 `diseaseConfigs.ts`
+4. **实现总览仪表盘** — `index.vue`
+5. **迁移档案列表** — 从现有 `special-disease/index.vue` 迁移到 `records/index.vue`
+6. **迁移档案详情** — 从现有 `special-disease/detail.vue` 迁移到 `records/Detail.vue`，增强图表
+7. **实现通用病种详情** — `disease/DiseaseDetail.vue` + 5个封装组件
+8. **创建路由** — `router/modules/special-disease.ts`，设置 chronic-disease 重定向
+9. **引用审计** — grep 所有 `@/views/chronic-disease` 和 `@/views/special-disease` 导入，确保无遗漏
+10. **删除旧文件** — 确认所有引用更新后，删除 `views/chronic-disease/` 目录和旧路由文件
 
 ## 依赖
 
 - 现有API: `@/api/special-disease`（保留不变）
 - ECharts: 用于指标趋势图
 - Element Plus: UI组件库（保持一致）
+
+## 删除清单
+
+- `views/chronic-disease/` 整个目录（迁移完成后）
+- `views/special-disease/detail.vue`（迁移到 `records/Detail.vue`）
+- `views/management/SpecializedDiseaseDetail.vue`
+- `router/modules/chronic-disease.ts`（替换为新路由文件后）
