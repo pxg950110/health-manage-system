@@ -413,8 +413,9 @@ async function loadRecords() {
     params.size = searchParams.size
 
     const response = await specialDiseaseApi.getRecords(params as any)
-    records.value = response.data?.data || response.data || []
-    total.value = response.data?.total || 0
+    const pageData = response.data ?? response
+    records.value = pageData?.content || []
+    total.value = pageData?.totalElements || 0
   } catch (error) {
     console.error('Failed to load records:', error)
     ElMessage.error(t('messages.loadFailed'))

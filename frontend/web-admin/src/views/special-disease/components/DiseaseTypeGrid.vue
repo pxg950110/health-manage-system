@@ -13,7 +13,7 @@
       <div class="type-info">
         <div class="type-name">{{ type.diseaseName }}</div>
         <div class="type-count">
-          {{ statistics?.byDiseaseType?.[type.diseaseCode] || 0 }}
+          {{ recordsByType[type.diseaseCode] || 0 }}
           {{ t('specialDisease.patients') }}
         </div>
       </div>
@@ -26,12 +26,12 @@
 import { useI18n } from 'vue-i18n'
 import { ElIcon } from 'element-plus'
 import { ArrowRight } from '@element-plus/icons-vue'
-import type { SpecialDiseaseType, SpecialDiseaseStatistics } from '@/api/special-disease'
+import type { SpecialDiseaseType } from '@/api/special-disease'
 import { getDiseaseColor, getDiseaseEmoji, getDiseaseConfig } from '../composables/diseaseConfigs'
 
 const props = defineProps<{
   diseaseTypes: SpecialDiseaseType[]
-  statistics: SpecialDiseaseStatistics | null
+  recordsByType: Record<string, number>
 }>()
 
 const emit = defineEmits<{

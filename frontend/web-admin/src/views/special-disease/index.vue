@@ -28,7 +28,7 @@
       <h3 class="section-title">{{ t('specialDisease.quickAccess') }}</h3>
       <DiseaseTypeGrid
         :disease-types="diseaseTypes"
-        :statistics="statistics"
+        :records-by-type="recordsByType"
         @select="handleTypeSelect"
       />
     </div>
@@ -93,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Plus, Setting, Warning, WarningFilled, Clock } from '@element-plus/icons-vue'
@@ -101,11 +101,33 @@ import PageHeader from '@/components/common/PageHeader.vue'
 import StatsCards from './components/StatsCards.vue'
 import DiseaseTypeGrid from './components/DiseaseTypeGrid.vue'
 import { useSpecialDisease } from './composables/useSpecialDisease'
+import { specialDiseaseApi } from '@/api/special-disease'
 import type { SpecialDiseaseType } from '@/api/special-disease'
 
 const router = useRouter()
 const { t } = useI18n()
 const { loading, statistics, diseaseTypes, loadStatistics, loadDiseaseTypes } = useSpecialDisease()
+
+// 加载records用于按病种统计患者数
+const allRecords = ref<any[]>([])
+const recordsByType = computed(() => {
+  const map: Record<string, number> = {}
+  for (const r of allRecords.value) {
+    const code = r.diseaseCode
+    map[code] = (map[code] || 0) + 1
+  }
+  return map
+})
+
+async function loadAllRecords() {
+  try {
+    const res = await specialDiseaseApi.getRecords({ size: 1000, page: 0 })
+    const pageData = res.data ?? res
+    allRecords.value = pageData?.content || []
+  } catch (e) {
+    console.error('Failed to load records for count:', e)
+  }
+}
 
 // 最近活动：基于统计数据生成摘要
 const activityItems = computed(() => {
@@ -183,6 +205,7 @@ function goRecords() {
 onMounted(async () => {
   await loadDiseaseTypes()
   loadStatistics()
+  loadAllRecords()
 })
 </script>
 
