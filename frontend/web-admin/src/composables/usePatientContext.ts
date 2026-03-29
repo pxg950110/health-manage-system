@@ -84,19 +84,8 @@ export function usePatientContext() {
 
   // 需要患者上下文的路由前缀
   const patientRequiredRoutes = [
-    '/chronic-disease/copd',
-    '/chronic-disease/asthma',
-    '/chronic-disease/stroke',
-    '/chronic-disease/osteoporosis',
-    '/chronic-disease/hyperlipidemia',
-    '/chronic-disease/gout',
-    '/chronic-disease/chronic-bronchitis',
-    '/chronic-disease/cor-pulmonale',
-    '/chronic-disease/pulmonary-embolism',
-    '/chronic-disease/hepatitis-b',
-    '/chronic-disease/rheumatoid-arthritis',
-    '/chronic-disease/thyroid',
-    '/chronic-disease/kidney'
+    '/special-disease/disease',
+    '/chronic-disease/patient',
   ]
 
   // 检查当前路由是否需要患者上下文
@@ -107,7 +96,7 @@ export function usePatientContext() {
   // 如果需要患者但未选择，跳转到患者选择
   const ensurePatient = () => {
     if (requiresPatient.value && !hasPatient.value) {
-      router.push('/chronic-disease')
+      router.push('/special-disease')
       return false
     }
     return true
