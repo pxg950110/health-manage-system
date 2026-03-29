@@ -1,0 +1,226 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e6]:
+      - img [ref=e8]
+      - generic [ref=e12]: Health Management System
+    - navigation [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e15]: Main Menu
+        - list [ref=e16]:
+          - listitem [ref=e17] [cursor=pointer]:
+            - img [ref=e19]
+            - generic [ref=e21]: Dashboard
+          - listitem [ref=e22] [cursor=pointer]:
+            - img [ref=e24]
+            - generic [ref=e26]: Patient Management
+          - listitem [ref=e27]:
+            - generic [ref=e28] [cursor=pointer]:
+              - img [ref=e30]
+              - generic [ref=e32]: Chronic Disease Management
+              - img [ref=e34]
+          - listitem [ref=e36] [cursor=pointer]:
+            - img [ref=e38]
+            - generic [ref=e40]: Follow-up Management
+          - listitem [ref=e41] [cursor=pointer]:
+            - img [ref=e43]
+            - generic [ref=e45]: Questionnaires
+          - listitem [ref=e46] [cursor=pointer]:
+            - img [ref=e48]
+            - generic [ref=e50]: CDR Center
+          - listitem [ref=e51] [cursor=pointer]:
+            - img [ref=e53]
+            - generic [ref=e55]: Config Center
+    - button "Collapse" [ref=e57] [cursor=pointer]:
+      - img [ref=e59]
+      - generic [ref=e61]: Collapse
+  - generic [ref=e62]:
+    - banner [ref=e63]:
+      - generic [ref=e65]:
+        - img [ref=e67]
+        - generic [ref=e70]: configCenter.dashboard
+      - generic [ref=e71]:
+        - generic [ref=e73] [cursor=pointer]:
+          - img [ref=e75]
+          - generic [ref=e79]: configCenter.dashboard
+        - button [ref=e81] [cursor=pointer]:
+          - img [ref=e83]
+      - generic [ref=e85]:
+        - button "Sidebar Theme" [ref=e87] [cursor=pointer]:
+          - img [ref=e89]
+        - button [ref=e92] [cursor=pointer]:
+          - img [ref=e94]
+        - button "English" [ref=e97] [cursor=pointer]:
+          - img [ref=e99]
+          - generic [ref=e102]: English
+        - button "A" [ref=e104] [cursor=pointer]:
+          - generic [ref=e105]: A
+          - img [ref=e107]
+    - main [ref=e109]:
+      - generic [ref=e110]:
+        - generic [ref=e112]:
+          - generic [ref=e113]:
+            - heading "中午好，admin" [level=1] [ref=e114]
+            - paragraph [ref=e115]: 2026年3月29日星期日
+          - generic [ref=e116]:
+            - generic [ref=e118]:
+              - img [ref=e121]
+              - textbox "搜索患者、病历、随访..." [ref=e123]
+            - button [ref=e124] [cursor=pointer]:
+              - img [ref=e127]
+            - button "A admin" [ref=e132] [cursor=pointer]:
+              - generic [ref=e133]: A
+              - generic [ref=e134]: admin
+              - img [ref=e136]
+        - generic [ref=e138]:
+          - generic [ref=e143] [cursor=pointer]:
+            - generic [ref=e144]: 0人
+            - generic [ref=e145]: 在管患者
+            - generic [ref=e146]:
+              - img [ref=e148]
+              - generic [ref=e150]: 12%
+          - generic [ref=e152] [cursor=pointer]:
+            - img [ref=e155]
+            - generic [ref=e157]:
+              - generic [ref=e158]: 0人
+              - generic [ref=e159]: 今日新增
+              - generic [ref=e160]:
+                - img [ref=e162]
+                - generic [ref=e164]: 8%
+          - generic [ref=e166] [cursor=pointer]:
+            - img [ref=e169]
+            - generic [ref=e171]:
+              - generic [ref=e172]: 0人
+              - generic [ref=e173]: 待随访
+              - generic [ref=e174]:
+                - img [ref=e176]
+                - generic [ref=e178]: 5%
+          - generic [ref=e180] [cursor=pointer]:
+            - img [ref=e183]
+            - generic [ref=e185]:
+              - generic [ref=e186]: 23人
+              - generic [ref=e187]: 高危患者
+              - generic [ref=e188]:
+                - img [ref=e190]
+                - generic [ref=e192]: 3%
+        - generic [ref=e193]:
+          - generic [ref=e196]:
+            - heading "患者增长趋势" [level=3] [ref=e197]
+            - radiogroup "radio-group" [ref=e198]:
+              - generic [ref=e199]:
+                - radio "本周" [ref=e200]
+                - generic [ref=e201] [cursor=pointer]: 本周
+              - generic [ref=e202]:
+                - radio "本月" [checked] [ref=e203]
+                - generic [ref=e204] [cursor=pointer]: 本月
+              - generic [ref=e205]:
+                - radio "全年" [ref=e206]
+                - generic [ref=e207] [cursor=pointer]: 全年
+          - generic [ref=e213]:
+            - heading "慢病分布" [level=3] [ref=e214]
+            - button "查看详情" [ref=e215] [cursor=pointer]:
+              - generic [ref=e216]: 查看详情
+        - generic [ref=e222]:
+          - generic [ref=e223]:
+            - heading "专病库统计" [level=2] [ref=e224]
+            - button "管理专病库" [ref=e225] [cursor=pointer]:
+              - generic [ref=e226]:
+                - text: 管理专病库
+                - img [ref=e228]
+          - generic [ref=e230]:
+            - generic [ref=e232] [cursor=pointer]:
+              - img [ref=e235]
+              - generic [ref=e237]:
+                - generic [ref=e238]: "2"
+                - generic [ref=e239]: 专病种类
+            - generic [ref=e244] [cursor=pointer]:
+              - generic [ref=e245]: "4"
+              - generic [ref=e246]: 专病患者
+            - generic [ref=e248] [cursor=pointer]:
+              - img [ref=e251]
+              - generic [ref=e253]:
+                - generic [ref=e254]: "156"
+                - generic [ref=e255]: 监测指标
+            - generic [ref=e257] [cursor=pointer]:
+              - img [ref=e260]
+              - generic [ref=e262]:
+                - generic [ref=e263]: "23"
+                - generic [ref=e264]: 高危患者
+          - generic [ref=e265]:
+            - generic [ref=e267]:
+              - heading "专病患者排名" [level=3] [ref=e269]
+              - generic [ref=e270]:
+                - generic [ref=e271]:
+                  - generic [ref=e272]: "1"
+                  - generic [ref=e273]:
+                    - generic [ref=e274]: 冠心病
+                    - progressbar [ref=e275]
+                  - generic [ref=e279]: 3人
+                - generic [ref=e280]:
+                  - generic [ref=e281]: "2"
+                  - generic [ref=e282]:
+                    - generic [ref=e283]: 高血压
+                    - progressbar [ref=e284]
+                  - generic [ref=e288]: 1人
+            - generic [ref=e290]:
+              - heading "风险等级分布" [level=3] [ref=e292]
+              - generic [ref=e296]:
+                - generic [ref=e297]:
+                  - generic [ref=e298]: 高危
+                  - generic [ref=e300]: "23"
+                - generic [ref=e301]:
+                  - generic [ref=e302]: 中危
+                  - generic [ref=e304]: "30"
+                - generic [ref=e305]:
+                  - generic [ref=e306]: 低危
+                  - generic [ref=e308]: "60"
+        - generic [ref=e309]:
+          - generic [ref=e311]:
+            - generic [ref=e312]:
+              - heading "今日待办" [level=3] [ref=e313]
+              - generic [ref=e314]:
+                - button [ref=e315] [cursor=pointer]:
+                  - img [ref=e318]
+                - superscript [ref=e320]: "1"
+            - generic [ref=e322]:
+              - generic [ref=e323] [cursor=pointer]:
+                - generic [ref=e324]:
+                  - checkbox "复查提醒"
+                - generic [ref=e326]: 复查提醒
+              - generic [ref=e327]:
+                - generic [ref=e328]: 需提醒患者复查的项目
+                - generic [ref=e330]: 中等
+          - generic [ref=e332]:
+            - generic [ref=e333]:
+              - heading "最近活动" [level=3] [ref=e334]
+              - button "查看全部" [ref=e335] [cursor=pointer]:
+                - generic [ref=e336]: 查看全部
+            - generic [ref=e337]:
+              - generic [ref=e338]:
+                - img [ref=e341]
+                - generic [ref=e343]:
+                  - generic [ref=e344]: 医生A更新健康档案李四
+                  - generic [ref=e345]: 今日 23:06
+              - generic [ref=e346]:
+                - img [ref=e349]
+                - generic [ref=e351]:
+                  - generic [ref=e352]: 护士B完成随访张三
+                  - generic [ref=e353]: 今日 06:27
+              - generic [ref=e354]:
+                - img [ref=e357]
+                - generic [ref=e359]:
+                  - generic [ref=e360]: 医生A新增患者李四
+                  - generic [ref=e361]: 今日 21:30
+              - generic [ref=e362]:
+                - img [ref=e365]
+                - generic [ref=e367]:
+                  - generic [ref=e368]: 系统更新健康档案体检报告#1024
+                  - generic [ref=e369]: 今日 00:37
+              - generic [ref=e370]:
+                - img [ref=e373]
+                - generic [ref=e375]:
+                  - generic [ref=e376]: 医生A新增患者李四
+                  - generic [ref=e377]: 今日 10:01
+```

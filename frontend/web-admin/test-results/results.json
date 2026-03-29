@@ -1,0 +1,527 @@
+{
+  "config": {
+    "configFile": "E:\\appData\\health-manager-system\\frontend\\web-admin\\playwright.config.ts",
+    "rootDir": "E:/appData/health-manager-system/frontend/web-admin/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/appData/health-manager-system/frontend/web-admin/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "E:/appData/health-manager-system/frontend/web-admin/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "E:/appData/health-manager-system/frontend/web-admin/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "E:/appData/health-manager-system/frontend/web-admin/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "E:/appData/health-manager-system/frontend/web-admin/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "E:/appData/health-manager-system/frontend/web-admin/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "E:/appData/health-manager-system/frontend/web-admin/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "Mobile Chrome",
+        "name": "Mobile Chrome",
+        "testDir": "E:/appData/health-manager-system/frontend/web-admin/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "E:/appData/health-manager-system/frontend/web-admin/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "Mobile Safari",
+        "name": "Mobile Safari",
+        "testDir": "E:/appData/health-manager-system/frontend/web-admin/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "test-results/html-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 4,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "page-interaction.spec.ts",
+      "file": "page-interaction.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "页面操作点击测试",
+          "file": "page-interaction.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "登录页面应该正常加载",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 29080,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/健康管理/\u001b[39m\nReceived string:  \u001b[31m\"Health Management System\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveTitle\" with timeout 5000ms\u001b[22m\n\u001b[2m    8 × unexpected value \"Health Management System\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/健康管理/\u001b[39m\nReceived string:  \u001b[31m\"Health Management System\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveTitle\" with timeout 5000ms\u001b[22m\n\u001b[2m    8 × unexpected value \"Health Management System\"\u001b[22m\n\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:12:24",
+                        "location": {
+                          "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                          "column": 24,
+                          "line": 12
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 10 |\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[90m// 验证页面标题\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveTitle(\u001b[35m/健康管理/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m\n \u001b[90m 14 |\u001b[39m     \u001b[90m// 验证登录表单存在\u001b[39m\n \u001b[90m 15 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForSelector(\u001b[32m'.login-container'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                            "column": 24,
+                            "line": 12
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveTitle\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/健康管理/\u001b[39m\nReceived string:  \u001b[31m\"Health Management System\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveTitle\" with timeout 5000ms\u001b[22m\n\u001b[2m    8 × unexpected value \"Health Management System\"\u001b[22m\n\n\n  10 |\n  11 |     // 验证页面标题\n> 12 |     await expect(page).toHaveTitle(/健康管理/);\n     |                        ^\n  13 |\n  14 |     // 验证登录表单存在\n  15 |     await page.waitForSelector('.login-container', { timeout: 10000 });\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:12:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-29T04:05:18.881Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-登录页面应该正常加载-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-登录页面应该正常加载-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-登录页面应该正常加载-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                        "column": 24,
+                        "line": 12
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "67c0e04d0e42496b7a15-159ab4b46cf942747e4b",
+              "file": "page-interaction.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "登录功能应该正常工作",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 31472,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:38:16",
+                        "location": {
+                          "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                          "column": 16,
+                          "line": 38
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 36 |\u001b[39m\n \u001b[90m 37 |\u001b[39m     \u001b[90m// 等待登录成功跳转\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 38 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForURL(\u001b[32m'**/dashboard'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 39 |\u001b[39m\n \u001b[90m 40 |\u001b[39m     \u001b[90m// 验证跳转到仪表盘页面\u001b[39m\n \u001b[90m 41 |\u001b[39m     expect(page\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mtoContain(\u001b[32m'/dashboard'\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                            "column": 16,
+                            "line": 38
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================\n\n  36 |\n  37 |     // 等待登录成功跳转\n> 38 |     await page.waitForURL('**/dashboard', { timeout: 15000 });\n     |                ^\n  39 |\n  40 |     // 验证跳转到仪表盘页面\n  41 |     expect(page.url()).toContain('/dashboard');\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:38:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-29T04:05:19.681Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-登录功能应该正常工作-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-登录功能应该正常工作-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-登录功能应该正常工作-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                        "column": 16,
+                        "line": 38
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "67c0e04d0e42496b7a15-44c9b96d5b8caafebdeb",
+              "file": "page-interaction.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "仪表盘页面应该显示数据",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "timedOut",
+                      "duration": 35536,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                            "column": 16,
+                            "line": 52
+                          },
+                          "message": "Error: page.waitForURL: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n  navigated to \"http://localhost:3000/\"\n============================================================\n\n  50 |     await page.locator('input[type=\"password\"]').first().fill('admin123');\n  51 |     await page.locator('.login-btn').click();\n> 52 |     await page.waitForURL('**/dashboard', { timeout: 15000 });\n     |                ^\n  53 |\n  54 |     // 等待数据加载\n  55 |     await page.waitForLoadState('networkidle');\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:52:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-29T04:05:28.594Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-仪表盘页面应该显示数据-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-仪表盘页面应该显示数据-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-仪表盘页面应该显示数据-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "67c0e04d0e42496b7a15-36346f307f8b533f5fa5",
+              "file": "page-interaction.spec.ts",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "患者管理页面应该能访问",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 31507,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:72:16",
+                        "location": {
+                          "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                          "column": 16,
+                          "line": 72
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 70 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"password\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mfill(\u001b[32m'admin123'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 71 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.login-btn'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 72 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForURL(\u001b[32m'**/dashboard'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 73 |\u001b[39m\n \u001b[90m 74 |\u001b[39m     \u001b[90m// 点击患者管理菜单\u001b[39m\n \u001b[90m 75 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=患者管理'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m5000\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                            "column": 16,
+                            "line": 72
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================\n\n  70 |     await page.locator('input[type=\"password\"]').first().fill('admin123');\n  71 |     await page.locator('.login-btn').click();\n> 72 |     await page.waitForURL('**/dashboard', { timeout: 15000 });\n     |                ^\n  73 |\n  74 |     // 点击患者管理菜单\n  75 |     await page.click('text=患者管理', { timeout: 5000 });\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:72:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-29T04:05:18.973Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-患者管理页面应该能访问-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-患者管理页面应该能访问-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-患者管理页面应该能访问-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                        "column": 16,
+                        "line": 72
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "67c0e04d0e42496b7a15-1f8a8f3cd79185b59acd",
+              "file": "page-interaction.spec.ts",
+              "line": 64,
+              "column": 3
+            },
+            {
+              "title": "慢病管理页面应该能访问",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 25694,
+                      "error": {
+                        "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================",
+                        "stack": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:91:16",
+                        "location": {
+                          "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                          "column": 16,
+                          "line": 91
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 89 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'input[type=\"password\"]'\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mfill(\u001b[32m'admin123'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.login-btn'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 91 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForURL(\u001b[32m'**/dashboard'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m15000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 92 |\u001b[39m\n \u001b[90m 93 |\u001b[39m     \u001b[90m// 点击慢病管理菜单\u001b[39m\n \u001b[90m 94 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mclick(\u001b[32m'text=慢病管理'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m5000\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                            "column": 16,
+                            "line": 91
+                          },
+                          "message": "TimeoutError: page.waitForURL: Timeout 15000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://localhost:3000/login\"\n  navigated to \"http://localhost:3000/\"\n============================================================\n\n  89 |     await page.locator('input[type=\"password\"]').first().fill('admin123');\n  90 |     await page.locator('.login-btn').click();\n> 91 |     await page.waitForURL('**/dashboard', { timeout: 15000 });\n     |                ^\n  92 |\n  93 |     // 点击慢病管理菜单\n  94 |     await page.click('text=慢病管理', { timeout: 5000 });\n    at E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts:91:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-29T04:06:02.347Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-慢病管理页面应该能访问-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-慢病管理页面应该能访问-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "E:\\appData\\health-manager-system\\frontend\\web-admin\\test-results\\page-interaction-页面操作点击测试-慢病管理页面应该能访问-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "E:\\appData\\health-manager-system\\frontend\\web-admin\\tests\\e2e\\page-interaction.spec.ts",
+                        "column": 16,
+                        "line": 91
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "67c0e04d0e42496b7a15-360e782c17e66acb82dd",
+              "file": "page-interaction.spec.ts",
+              "line": 83,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-03-29T04:05:06.182Z",
+    "duration": 96065.034,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

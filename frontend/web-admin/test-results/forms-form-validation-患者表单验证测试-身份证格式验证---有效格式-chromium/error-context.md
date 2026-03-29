@@ -1,0 +1,42 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - img [ref=e17]
+    - generic [ref=e19]:
+      - img [ref=e21]
+      - heading "智慧健康管理平台" [level=1] [ref=e23]
+      - paragraph [ref=e24]: SMART HEALTH MANAGEMENT PLATFORM
+  - generic [ref=e27]:
+    - generic [ref=e28]:
+      - heading "Welcome" [level=2] [ref=e29]
+      - paragraph [ref=e30]: Please enter your account information
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]: Username
+        - generic [ref=e36]:
+          - img [ref=e39]
+          - textbox "Enter username" [ref=e41]
+      - generic [ref=e43]:
+        - generic [ref=e44]: Password
+        - generic [ref=e46]:
+          - img [ref=e49]
+          - textbox "Enter password" [ref=e52]
+      - generic [ref=e53]:
+        - generic [ref=e54] [cursor=pointer]:
+          - generic [ref=e55]:
+            - checkbox "Remember Me"
+          - generic [ref=e57]: Remember Me
+        - link "Forgot Password?" [ref=e58] [cursor=pointer]:
+          - /url: /forgot-password
+      - button "Login" [ref=e61] [cursor=pointer]:
+        - generic [ref=e62]: Login
+    - generic [ref=e63]:
+      - text: Don't have an account?
+      - link "Go to Register" [ref=e64] [cursor=pointer]:
+        - /url: /register
+    - button "English" [ref=e67] [cursor=pointer]:
+      - img [ref=e69]
+      - generic [ref=e72]: English
+```
