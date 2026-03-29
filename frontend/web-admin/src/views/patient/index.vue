@@ -83,7 +83,7 @@
         </el-table-column>
         <el-table-column :label="$t('patient.gender')" width="70">
           <template #default="{ row }">
-            {{ row.gender === 'male' ? $t('common.male') : row.gender === 'female' ? $t('common.female') : '-' }}
+            {{ row.gender === '男' ? $t('common.male') : row.gender === '女' ? $t('common.female') : '-' }}
           </template>
         </el-table-column>
         <el-table-column prop="age" :label="$t('patient.age')" width="70" />
