@@ -25,7 +25,7 @@
                 {{ patient.patientNo }}
               </span>
               <span class="info-item">
-                {{ patient.gender === 'male' ? $t('common.male') : $t('common.female') }}
+                {{ patient.gender === '男' ? $t('common.male') : patient.gender === '女' ? $t('common.female') : patient.gender || '-' }}
               </span>
               <span class="info-item">{{ patient.age ? `${patient.age}${$t('patient.ageUnit')}` : '-' }}</span>
             </div>

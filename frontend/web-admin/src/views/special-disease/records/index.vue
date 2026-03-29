@@ -409,7 +409,7 @@ async function loadRecords() {
     if (searchParams.diseaseTypeId) params.diseaseTypeId = searchParams.diseaseTypeId
     if (searchParams.riskLevel) params.riskLevel = searchParams.riskLevel
     if (searchParams.status) params.status = searchParams.status
-    params.page = searchParams.page
+    params.page = searchParams.page - 1
     params.size = searchParams.size
 
     const response = await specialDiseaseApi.getRecords(params as any)
