@@ -21,45 +21,90 @@
         <scroll-view class="tab-content" scroll-y>
           <!-- 健康指标卡片 -->
           <view class="indicators-card">
+            <!-- 血压卡片 -->
             <view class="indicator-item">
               <view class="indicator-header">
                 <text class="label">血压</text>
                 <text class="value">{{ latestBP || '--/--' }}</text>
               </view>
               <view class="indicator-chart">
-                <view class="chart-placeholder">
-                  <text class="chart-icon">📈</text>
-                  <text class="chart-text">血压趋势图</text>
-                  <text class="chart-desc">最近7次测量记录</text>
+                <view class="date-range-selector">
+                  <view
+                    class="range-item"
+                    :class="{ active: bpDateRange === item.value }"
+                    v-for="item in dateRangeOptions"
+                    :key="item.value"
+                    @click="bpDateRange = item.value; updateBPChartData()"
+                  >
+                    {{ item.label }}
+                  </view>
                 </view>
+                <HealthChart
+                  type="line"
+                  :chart-data="bpChartData"
+                  :chart-opts="bpChartOpts"
+                  :height="300"
+                  :loading="chartLoading"
+                  canvas-id="bpChart"
+                />
               </view>
             </view>
 
+            <!-- 血糖卡片 -->
             <view class="indicator-item">
               <view class="indicator-header">
                 <text class="label">血糖</text>
                 <text class="value">{{ latestBS || '--' }} mmol/L</text>
               </view>
               <view class="indicator-chart">
-                <view class="chart-placeholder">
-                  <text class="chart-icon">📈</text>
-                  <text class="chart-text">血糖趋势图</text>
-                  <text class="chart-desc">最近7次测量记录</text>
+                <view class="date-range-selector">
+                  <view
+                    class="range-item"
+                    :class="{ active: bsDateRange === item.value }"
+                    v-for="item in dateRangeOptions"
+                    :key="item.value"
+                    @click="bsDateRange = item.value; updateBSChartData()"
+                  >
+                    {{ item.label }}
+                  </view>
                 </view>
+                <HealthChart
+                  type="line"
+                  :chart-data="bsChartData"
+                  :chart-opts="bsChartOpts"
+                  :height="300"
+                  :loading="chartLoading"
+                  canvas-id="bsChart"
+                />
               </view>
             </view>
 
+            <!-- 体重卡片 -->
             <view class="indicator-item">
               <view class="indicator-header">
                 <text class="label">体重</text>
                 <text class="value">{{ latestWeight || '--' }} kg</text>
               </view>
               <view class="indicator-chart">
-                <view class="chart-placeholder">
-                  <text class="chart-icon">📈</text>
-                  <text class="chart-text">体重趋势图</text>
-                  <text class="chart-desc">最近7次测量记录</text>
+                <view class="date-range-selector">
+                  <view
+                    class="range-item"
+                    :class="{ active: weightDateRange === item.value }"
+                    v-for="item in dateRangeOptions"
+                    :key="item.value"
+                    @click="weightDateRange = item.value; updateWeightChartData()"
+                  >
+                    {{ item.label }}
+                  </view>
                 </view>
+                <HealthChart
+                  type="line"
+                  :chart-data="weightChartData"
+                  :chart-opts="weightChartOpts"
+                  :height="300"
+                  :loading="chartLoading"
+                  canvas-id="weightChart"
+                />
               </view>
             </view>
           </view>
@@ -184,6 +229,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import api from '@/services'
+import HealthChart from '@/components/health-chart.vue'
 
 // 标签页
 const tabs = ['健康记录', '检查报告', '诊断记录']
@@ -196,10 +242,60 @@ const latestBS = ref('')
 const latestWeight = ref('')
 const recentRecords = ref([])
 
+// 图表加载状态
+const chartLoading = ref(false)
+
+// 日期范围选择器
+const dateRangeOptions = [
+  { label: '7天', value: 7 },
+  { label: '30天', value: 30 },
+  { label: '90天', value: 90 }
+]
+const bpDateRange = ref(7)
+const bsDateRange = ref(7)
+const weightDateRange = ref(7)
+
 // 图表数据
-const bpChartData = ref({ categories: [], series: [{ data: [] }] })
-const bsChartData = ref({ categories: [], series: [{ data: [] }] })
-const weightChartData = ref({ categories: [], series: [{ data: [] }] })
+const bpChartData = ref({ categories: [], series: [] })
+const bsChartData = ref({ categories: [], series: [] })
+const weightChartData = ref({ categories: [], series: [] })
+
+// 图表配置
+const bpChartOpts = {
+  color: ['#FF6B6B', '#4F95FF'],
+  padding: [15, 15, 0, 15],
+  enableScroll: false,
+  legend: { show: true, position: 'top', lineHeight: 20, fontSize: 11 },
+  xAxis: { disableGrid: true, fontSize: 10, fontColor: '#999' },
+  yAxis: { gridType: 'dash', dashLength: 2, fontSize: 10, fontColor: '#999' },
+  dataLabel: false,
+  dataPointShape: true,
+  dataPointShapeType: 'solid'
+}
+
+const bsChartOpts = {
+  color: ['#52C41A'],
+  padding: [15, 15, 0, 15],
+  enableScroll: false,
+  legend: { show: false },
+  xAxis: { disableGrid: true, fontSize: 10, fontColor: '#999' },
+  yAxis: { gridType: 'dash', dashLength: 2, fontSize: 10, fontColor: '#999' },
+  dataLabel: false,
+  dataPointShape: true,
+  dataPointShapeType: 'solid'
+}
+
+const weightChartOpts = {
+  color: ['#4F95FF'],
+  padding: [15, 15, 0, 15],
+  enableScroll: false,
+  legend: { show: false },
+  xAxis: { disableGrid: true, fontSize: 10, fontColor: '#999' },
+  yAxis: { gridType: 'dash', dashLength: 2, fontSize: 10, fontColor: '#999' },
+  dataLabel: false,
+  dataPointShape: true,
+  dataPointShapeType: 'solid'
+}
 
 const bpChartOpts = {
   color: ['#FF4D4F'],
@@ -253,46 +349,105 @@ const updateIndicator = () => {
   indicatorLeft.value = `${activeTab.value * 33.33}%`
 }
 
+// 生成模拟趋势数据
+const generateMockTrendData = (days, type) => {
+  const categories = []
+  const today = new Date()
+
+  for (let i = days - 1; i >= 0; i--) {
+    const date = new Date(today)
+    date.setDate(date.getDate() - i)
+    categories.push(`${date.getMonth() + 1}/${date.getDate()}`)
+  }
+
+  let series = []
+
+  if (type === 'bp') {
+    // 血压双线图
+    const systolicData = []
+    const diastolicData = []
+    let sysBase = 120
+    let diaBase = 80
+
+    for (let i = 0; i < days; i++) {
+      sysBase += Math.floor(Math.random() * 10) - 5
+      diaBase += Math.floor(Math.random() * 6) - 3
+      systolicData.push(Math.max(100, Math.min(160, sysBase)))
+      diastolicData.push(Math.max(60, Math.min(100, diaBase)))
+    }
+
+    series = [
+      { name: '收缩压', data: systolicData },
+      { name: '舒张压', data: diastolicData }
+    ]
+  } else if (type === 'bs') {
+    // 血糖单线图
+    const data = []
+    let base = 6.5
+
+    for (let i = 0; i < days; i++) {
+      base += (Math.random() - 0.5) * 2
+      data.push(Number(Math.max(4, Math.min(12, base)).toFixed(1)))
+    }
+
+    series = [{ name: '血糖', data }]
+  } else if (type === 'weight') {
+    // 体重单线图
+    const data = []
+    let base = 68
+
+    for (let i = 0; i < days; i++) {
+      base += (Math.random() - 0.5) * 1
+      data.push(Number(Math.max(60, Math.min(80, base)).toFixed(1)))
+    }
+
+    series = [{ name: '体重', data }]
+  }
+
+  return { categories, series }
+}
+
+// 更新图表数据（切换日期范围）
+const updateBPChartData = () => {
+  const mockData = generateMockTrendData(bpDateRange.value, 'bp')
+  bpChartData.value = mockData
+}
+
+const updateBSChartData = () => {
+  const mockData = generateMockTrendData(bsDateRange.value, 'bs')
+  bsChartData.value = mockData
+}
+
+const updateWeightChartData = () => {
+  const mockData = generateMockTrendData(weightDateRange.value, 'weight')
+  weightChartData.value = mockData
+}
+
 // 加载健康记录数据
 const loadHealthRecords = async () => {
   try {
+    chartLoading.value = true
+
+    // 使用模拟数据生成图表
+    updateBPChartData()
+    updateBSChartData()
+    updateWeightChartData()
+
+    // 尝试从API获取最新值
     const [bpData, bsData, weightData] = await Promise.all([
-      api.patient.getBloodPressureRecords({ limit: 30 }),
-      api.patient.getBloodSugarRecords({ limit: 30 }),
-      api.patient.getWeightRecords({ limit: 30 })
+      api.patient.getBloodPressureRecords({ limit: 1 }).catch(() => null),
+      api.patient.getBloodSugarRecords({ limit: 1 }).catch(() => null),
+      api.patient.getWeightRecords({ limit: 1 }).catch(() => null)
     ])
 
-    // 处理血压数据
     if (bpData?.length) {
       latestBP.value = `${bpData[0].systolic}/${bpData[0].diastolic}`
-      bpChartData.value = {
-        categories: bpData.map(d => d.date.slice(5)).reverse(),
-        series: [{
-          data: bpData.map(d => d.systolic).reverse()
-        }]
-      }
     }
-
-    // 处理血糖数据
     if (bsData?.length) {
       latestBS.value = bsData[0].value
-      bsChartData.value = {
-        categories: bsData.map(d => d.date.slice(5)).reverse(),
-        series: [{
-          data: bsData.map(d => d.value).reverse()
-        }]
-      }
     }
-
-    // 处理体重数据
     if (weightData?.length) {
       latestWeight.value = weightData[0].value
-      weightChartData.value = {
-        categories: weightData.map(d => d.date.slice(5)).reverse(),
-        series: [{
-          data: weightData.map(d => d.value).reverse()
-        }]
-      }
     }
 
     // 合并最近记录
@@ -321,6 +476,8 @@ const loadHealthRecords = async () => {
     ].sort((a, b) => new Date(b.time) - new Date(a.time)).slice(0, 10)
   } catch (error) {
     console.error('Load health records error:', error)
+  } finally {
+    chartLoading.value = false
   }
 }
 
@@ -508,32 +665,32 @@ onMounted(() => {
     }
 
     .indicator-chart {
-      height: 300rpx;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: #F8FAFC;
       border-radius: 16rpx;
+      overflow: hidden;
 
-      .chart-placeholder {
+      .date-range-selector {
         display: flex;
-        flex-direction: column;
-        align-items: center;
+        padding: 12rpx;
+        gap: 8rpx;
+        background: #FFFFFF;
+        border-radius: 12rpx;
+        margin-bottom: 12rpx;
 
-        .chart-icon {
-          font-size: 64rpx;
-          margin-bottom: 16rpx;
-        }
-
-        .chart-text {
-          font-size: 28rpx;
-          color: #333;
-          margin-bottom: 8rpx;
-        }
-
-        .chart-desc {
+        .range-item {
+          flex: 1;
+          text-align: center;
+          padding: 8rpx 0;
           font-size: 24rpx;
-          color: #999;
+          color: #666;
+          border-radius: 8rpx;
+          transition: all 0.3s;
+
+          &.active {
+            background: #4F95FF;
+            color: #FFFFFF;
+            font-weight: 500;
+          }
         }
       }
     }

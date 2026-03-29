@@ -61,9 +61,11 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import api from '@/services'
 
 const keyword = ref('')
+const loading = ref(false)
 
 // Extract color from gradient string
 const extractColor = (gradient) => {
@@ -80,8 +82,8 @@ const extractColor = (gradient) => {
   return colors[gradient] || '#4F95FF'
 }
 
-// 预设专病数据
-const diseaseList = ref([
+// 预设专病数据 (Mock fallback)
+const mockDiseaseList = [
   { id: 1, name: '脑卒中', abbr: '🧠', color: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)', patientCount: 128, stage: 'II期' },
   { id: 2, name: '慢阻肺', abbr: '🫁', color: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)', patientCount: 96, stage: '稳定型' },
   { id: 3, name: '高脂血症', abbr: '💉', color: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)', patientCount: 215, stage: 'II型' },
@@ -90,7 +92,34 @@ const diseaseList = ref([
   { id: 6, name: '慢性肾病', abbr: '🫘', color: 'linear-gradient(135deg, #06B6D4 0%, #0891B2 100%)', patientCount: 142, stage: 'CKD 3期' },
   { id: 7, name: '糖尿病', abbr: '🍬', color: 'linear-gradient(135deg, #4F95FF 0%, #3B82F6 100%)', patientCount: 326, stage: '2型' },
   { id: 8, name: '高血压', abbr: '🫀', color: 'linear-gradient(135deg, #F97316 0%, #EA580C 100%)', patientCount: 418, stage: 'II级' }
-])
+]
+
+// 专病列表
+const diseaseList = ref([])
+
+// 加载专病列表
+const loadDiseaseList = async () => {
+  try {
+    loading.value = true
+    const res = await api.specialDisease.getList()
+    if (res?.list && res.list.length > 0) {
+      diseaseList.value = res.list
+    } else {
+      // Use mock data when API returns empty or fails
+      console.warn('API returned empty data, using mock data')
+      diseaseList.value = mockDiseaseList
+    }
+  } catch (error) {
+    console.warn('API failed, using mock data:', error)
+    diseaseList.value = mockDiseaseList
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  loadDiseaseList()
+})
 
 const filteredList = computed(() => {
   if (!keyword.value.trim()) return diseaseList.value

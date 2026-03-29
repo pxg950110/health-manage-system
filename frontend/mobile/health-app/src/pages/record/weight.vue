@@ -95,13 +95,12 @@
         <text class="title">体重趋势</text>
         <text class="period">最近7天</text>
       </view>
-      <view class="trend-chart">
-        <view class="chart-placeholder">
-          <text class="chart-icon">📈</text>
-          <text class="chart-text">体重趋势图</text>
-          <text class="chart-desc">最近7天记录</text>
-        </view>
-      </view>
+      <health-chart
+        type="line"
+        :chart-data="weightTrendData"
+        :height="300"
+        canvas-id="weightTrendChart"
+      />
     </view>
   </view>
 </template>
@@ -109,6 +108,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import api from '@/services'
+import HealthChart from '@/components/health-chart.vue'
 
 const weight = ref('')
 const userHeight = ref(170) // 用户身高（cm）
@@ -117,6 +117,12 @@ const bodyStates = ['正常', '运动后', '饭后', '起床后']
 const bodyStateIndex = ref(0)
 const notes = ref('')
 const saving = ref(false)
+
+// 图表数据 - 7天体重趋势
+const weightTrendData = {
+  categories: ['3/23', '3/24', '3/25', '3/26', '3/27', '3/28', '3/29'],
+  series: [{ name: '体重', data: [72.5, 72.3, 72.8, 72.1, 71.9, 72.0, 71.8] }]
+}
 
 // 图表数据
 const chartData = ref({ categories: [], series: [{ data: [] }] })
@@ -564,37 +570,6 @@ onMounted(() => {
     .period {
       font-size: 24rpx;
       color: #4F95FF;
-    }
-  }
-
-  .trend-chart {
-    height: 300rpx;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #F8F9FA;
-    border-radius: 16rpx;
-
-    .chart-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-
-      .chart-icon {
-        font-size: 64rpx;
-        margin-bottom: 16rpx;
-      }
-
-      .chart-text {
-        font-size: 28rpx;
-        color: #333;
-        margin-bottom: 8rpx;
-      }
-
-      .chart-desc {
-        font-size: 24rpx;
-        color: #999;
-      }
     }
   }
 }

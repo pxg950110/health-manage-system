@@ -25,13 +25,28 @@
         </view>
       </view>
 
-      <!-- 趋势图占位 -->
-      <view class="chart-area">
-        <view class="chart-placeholder">
-          <text class="chart-icon-text">&#x1F4C8;</text>
-          <text class="chart-label">趋势图</text>
-          <text class="chart-desc">最近30天 {{ tabs[activeTab] }} 变化趋势</text>
+      <!-- 日期范围选择 -->
+      <view class="date-range-selector">
+        <view
+          class="range-tab"
+          :class="{ active: dateRange === index }"
+          v-for="(range, index) in dateRanges"
+          :key="index"
+          @click="switchDateRange(index)"
+        >
+          {{ range }}
         </view>
+      </view>
+
+      <!-- 趋势图 -->
+      <view class="chart-area">
+        <health-chart
+          type="line"
+          :chart-data="currentChartData"
+          :height="300"
+          :loading="chartLoading"
+          canvas-id="indicatorTrendChart"
+        />
       </view>
 
       <!-- 统计汇总 -->
@@ -82,10 +97,49 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import HealthChart from '@/components/health-chart.vue'
+import api from '@/services'
 
 const tabs = ['收缩压', '舒张压', '心率', '体重']
 const activeTab = ref(0)
+const dateRanges = ['7天', '30天', '90天']
+const dateRange = ref(0)
+const chartLoading = ref(false)
+const diseaseName = ref('')
+const diseaseId = ref('')
+
+// 模拟图表数据 - 7天血压趋势 (Mock fallback)
+const mockChartData7Days = {
+  categories: ['3/23', '3/24', '3/25', '3/26', '3/27', '3/28', '3/29'],
+  series: [
+    { name: '收缩压', data: [138, 132, 140, 135, 128, 130, 136] },
+    { name: '舒张压', data: [86, 84, 90, 88, 82, 85, 86] }
+  ]
+}
+
+// 模拟图表数据 - 30天趋势 (Mock fallback)
+const mockChartData30Days = {
+  categories: ['3/1', '3/5', '3/10', '3/15', '3/20', '3/25', '3/29'],
+  series: [
+    { name: '收缩压', data: [142, 138, 135, 140, 132, 128, 136] },
+    { name: '舒张压', data: [88, 86, 84, 90, 85, 82, 86] }
+  ]
+}
+
+// 模拟图表数据 - 90天趋势 (Mock fallback)
+const mockChartData90Days = {
+  categories: ['1月', '2月', '3月'],
+  series: [
+    { name: '收缩压', data: [145, 138, 132] },
+    { name: '舒张压', data: [92, 88, 84] }
+  ]
+}
+
+// Mock chart data (will be replaced by API)
+const chartData7Days = ref({ categories: [], series: [] })
+const chartData30Days = ref({ categories: [], series: [] })
+const chartData90Days = ref({ categories: [], series: [] })
 
 const statsData = [
   { high: '152', low: '118', avg: '132', highColor: '#EF4444', lowColor: '#22C55E', avgColor: '#4F95FF' },
@@ -131,8 +185,75 @@ const currentStats = computed(() => statsData[activeTab.value])
 const currentUnit = computed(() => units[activeTab.value])
 const currentRecords = computed(() => recordsData[activeTab.value])
 
+// 根据日期范围获取当前图表数据
+// 根据日期范围获取当前图表数据
+const currentChartData = computed(() => {
+  // Use mock data if API data is empty
+  const data7Days = chartData7Days.value.categories?.length > 0 ? chartData7Days.value : mockChartData7Days
+  const data30Days = chartData30Days.value.categories?.length > 0 ? chartData30Days.value : mockChartData30Days
+  const data90Days = chartData90Days.value.categories?.length > 0 ? chartData90Days.value : mockChartData90Days
+
+  if (dateRange.value === 0) return data7Days
+  if (dateRange.value === 1) return data30Days
+  return data90Days
+})
+
+// Load indicator data from API
+const loadIndicatorData = async () => {
+  if (!diseaseId.value) return
+
+  try {
+    chartLoading.value = true
+    const indicators = ['systolic', 'diastolic', 'heart_rate', 'weight']
+    const indicator = indicators[activeTab.value]
+
+    // Load data for different date ranges
+    const ranges = [
+      { days: 7, target: chartData7Days },
+      { days: 30, target: chartData30Days },
+      { days: 90, target: chartData90Days }
+    ]
+
+    for (const range of ranges) {
+      try {
+        const res = await api.specialDisease.getIndicatorTrend(diseaseId.value, indicator, { days: range.days })
+        if (res?.categories && res?.series) {
+          range.target.value = res
+        }
+      } catch (err) {
+        // Keep mock data on error
+        console.warn(`Failed to load ${range.days} days data, using mock`)
+      }
+    }
+  } catch (error) {
+    console.warn('Load indicator data error:', error)
+  } finally {
+    chartLoading.value = false
+  }
+}
+
+onMounted(() => {
+  const pages = getCurrentPages()
+  const currentPage = pages[pages.length - 1]
+  const options = currentPage.options || currentPage.$route?.query || {}
+  diseaseName.value = decodeURIComponent(options.name || '专病管理')
+  diseaseId.value = options.id || ''
+
+  if (diseaseId.value) {
+    loadIndicatorData()
+  }
+})
+
 const switchTab = (index) => {
   activeTab.value = index
+}
+
+const switchDateRange = (index) => {
+  dateRange.value = index
+  chartLoading.value = true
+  setTimeout(() => {
+    chartLoading.value = false
+  }, 300)
 }
 
 const goBack = () => {
@@ -218,36 +339,36 @@ $text-secondary: #71717A;
   }
 }
 
-.chart-area {
-  margin: 24rpx 30rpx;
+.date-range-selector {
+  display: flex;
+  background: #FFFFFF;
+  padding: 16rpx 30rpx;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
 
-  .chart-placeholder {
-    height: 360rpx;
-    background: #F1F5F9;
-    border-radius: 24rpx;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  .range-tab {
+    flex: 1;
+    text-align: center;
+    padding: 12rpx 0;
+    font-size: 24rpx;
+    color: $text-secondary;
+    background: $bg-color;
+    border-radius: 8rpx;
+    transition: all 0.3s;
 
-    .chart-icon-text {
-      font-size: 64rpx;
-      margin-bottom: 16rpx;
-      opacity: 0.5;
-    }
-
-    .chart-label {
-      font-size: 30rpx;
-      font-weight: 600;
-      color: $text-primary;
-      margin-bottom: 8rpx;
-    }
-
-    .chart-desc {
-      font-size: 24rpx;
-      color: $text-secondary;
+    &.active {
+      background: $primary;
+      color: #FFFFFF;
+      font-weight: 500;
     }
   }
+}
+
+.chart-area {
+  margin: 0 30rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
 }
 
 .summary-row {

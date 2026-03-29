@@ -8,6 +8,7 @@ import questionnaire from './questionnaire'
 import cdr from './cdr'
 import ai from './ai'
 import specialDisease from './special-disease'
+import notification from './notification'
 
 export default {
   auth,
@@ -16,5 +17,6 @@ export default {
   questionnaire,
   cdr,
   ai,
-  specialDisease
+  specialDisease,
+  notification
 }

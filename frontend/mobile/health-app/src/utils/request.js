@@ -44,7 +44,8 @@ const responseInterceptor = (response) => {
   if (statusCode >= 200 && statusCode < 300) {
     // 业务状态码检查
     if (data.code === 0 || data.code === 200) {
-      return data.data || data
+      // 修复: 使用 !== undefined 而不是 || 以保留空数组 []
+      return data.data !== undefined ? data.data : data
     } else if (data.code === 401) {
       // Token 过期，跳转登录
       uni.removeStorageSync('token')
@@ -141,9 +142,9 @@ const http = {
   },
 
   /**
-   * 通用请求方法
+   * 通用请求方法（带重试逻辑）
    */
-  request(config) {
+  request(config, retryCount = 0) {
     // 请求拦截
     const interceptedConfig = requestInterceptor({
       url: BASE_URL_CONFIG + config.url,
@@ -164,7 +165,16 @@ const http = {
             .catch(reject)
         },
         fail: (error) => {
-          errorInterceptor(error).catch(reject)
+          // 网络错误重试逻辑：重试一次，延迟1秒
+          if (retryCount === 0) {
+            setTimeout(() => {
+              this.request(config, 1)
+                .then(resolve)
+                .catch(reject)
+            }, 1000)
+          } else {
+            errorInterceptor(error).catch(reject)
+          }
         }
       })
     })
@@ -189,7 +199,8 @@ const http = {
           try {
             const data = JSON.parse(response.data)
             if (data.code === 0 || data.code === 200) {
-              resolve(data.data || data)
+              // 修复: 使用 !== undefined 以保留空数组 []
+              resolve(data.data !== undefined ? data.data : data)
             } else {
               uni.showToast({
                 title: data.message || '上传失败',

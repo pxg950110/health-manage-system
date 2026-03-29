@@ -56,12 +56,16 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import api from '@/services'
 
+const diseaseName = ref('')
+const diseaseId = ref('')
 const categories = ['全部', '饮食管理', '运动指导', '用药知识']
 const activeCategory = ref(0)
 
-const articleList = ref([
+// Mock education articles
+const mockArticleList = [
   {
     id: 1,
     title: '高血压患者饮食指南：低盐饮食的正确方法',
@@ -135,6 +139,35 @@ const articleList = ref([
     thumbIcon: '🌬️'
   }
 ])
+
+// Education articles list
+const articleList = ref([])
+
+// Load education articles from API
+const loadEducationArticles = async () => {
+  try {
+    const res = await api.specialDisease.getEducationList(diseaseId.value, { limit: 20 })
+    if (res?.list && res.list.length > 0) {
+      articleList.value = res.list
+    } else {
+      console.warn('API returned empty data, using mock data')
+      articleList.value = mockArticleList
+    }
+  } catch (error) {
+    console.warn('API failed, using mock data:', error)
+    articleList.value = mockArticleList
+  }
+}
+
+onMounted(() => {
+  const pages = getCurrentPages()
+  const currentPage = pages[pages.length - 1]
+  const options = currentPage.options || currentPage.$route?.query || {}
+  diseaseName.value = decodeURIComponent(options.name || '专病管理')
+  diseaseId.value = options.id || ''
+
+  loadEducationArticles()
+})
 
 const filteredList = computed(() => {
   if (activeCategory.value === 0) return articleList.value

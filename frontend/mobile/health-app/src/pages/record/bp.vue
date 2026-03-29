@@ -123,12 +123,27 @@
         </view>
       </view>
     </view>
+
+    <!-- 血压趋势图 -->
+    <view class="trend-section">
+      <view class="section-header">
+        <text class="title">血压趋势</text>
+        <text class="period">最近7天</text>
+      </view>
+      <health-chart
+        type="line"
+        :chart-data="bpTrendData"
+        :height="250"
+        canvas-id="bpTrendChart"
+      />
+    </view>
   </view>
 </template>
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import api from '@/services'
+import HealthChart from '@/components/health-chart.vue'
 
 const systolic = ref('')
 const diastolic = ref('')
@@ -140,6 +155,15 @@ const positionIndex = ref(0)
 const notes = ref('')
 const saving = ref(false)
 const historyList = ref([])
+
+// 血压趋势图数据 - 7天
+const bpTrendData = {
+  categories: ['3/23', '3/24', '3/25', '3/26', '3/27', '3/28', '3/29'],
+  series: [
+    { name: '收缩压', data: [138, 132, 140, 135, 128, 130, 136] },
+    { name: '舒张压', data: [86, 84, 90, 88, 82, 85, 86] }
+  ]
+}
 
 const currentDate = computed(() => {
   const date = new Date()
@@ -590,6 +614,30 @@ onMounted(() => {
           color: #FAAD14;
         }
       }
+    }
+  }
+}
+
+.trend-section {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-top: 30rpx;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20rpx;
+
+    .title {
+      font-size: 28rpx;
+      color: #999;
+    }
+
+    .period {
+      font-size: 24rpx;
+      color: #4F95FF;
     }
   }
 }

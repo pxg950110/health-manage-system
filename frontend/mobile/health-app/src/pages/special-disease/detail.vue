@@ -87,12 +87,14 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import api from '@/services'
 
 const diseaseName = ref('')
 const diseaseId = ref('')
+const loading = ref(false)
 
-// 专病信息映射
-const diseaseMap = {
+// 专病信息映射 (Mock fallback)
+const mockDiseaseMap = {
   '脑卒中': { abbr: '🧠', color: '#EF4444', stage: '稳定期', brief: '定期监测血压、血脂，坚持康复训练，预防复发。', intro: '脑卒中（中风）是由于脑部血管突然破裂或血管阻塞导致脑组织损伤的急性脑血管疾病。包括缺血性和出血性两大类。主要危险因素包括高血压、心脏病、糖尿病、高脂血症、吸烟等。预防的关键在于控制危险因素，保持健康的生活方式。', attention: true },
   '慢阻肺': { abbr: '🫁', color: '#8B5CF6', stage: '急性加重期', brief: '避免烟雾刺激，规律使用吸入药物，注意呼吸康复训练。', intro: '慢性阻塞性肺疾病（COPD）是一种常见的、可以预防和治疗的疾病，其特征是持续存在的气流受限。主要症状包括慢性咳嗽、咳痰、气短或呼吸困难。吸烟是最主要的危险因素，职业粉尘和化学物质、空气污染也是重要诱因。', attention: true },
   '高脂血症': { abbr: '💉', color: '#F59E0B', stage: '治疗期', brief: '坚持低脂饮食，规律运动，定期复查血脂水平。', intro: '高脂血症是指血液中胆固醇、甘油三酯等脂质成分异常升高的疾病。长期高血脂可导致动脉粥样硬化，增加心脑血管疾病的风险。主要包括高胆固醇血症、高甘油三酯血症和混合型高脂血症。', attention: false },
@@ -128,6 +130,49 @@ const recentRecords = ref([
   { id: 3, type: '血压', summary: '132/82 mmHg', status: '正常', statusClass: 'normal', date: '03-26 08:15' }
 ])
 
+// Load disease detail from API
+const loadDiseaseDetail = async () => {
+  if (!diseaseId.value) {
+    // Use mock data when no disease ID
+    const info = mockDiseaseMap[diseaseName.value]
+    if (info) {
+      diseaseInfo.value = info
+    }
+    return
+  }
+
+  try {
+    loading.value = true
+    const res = await api.specialDisease.getDetail(diseaseId.value)
+    if (res?.data) {
+      // Map API response to component data
+      diseaseInfo.value = {
+        abbr: res.data.abbr || diseaseInfo.value.abbr,
+        color: res.data.color || diseaseInfo.value.color,
+        stage: res.data.stage || diseaseInfo.value.stage,
+        brief: res.data.brief || diseaseInfo.value.brief,
+        intro: res.data.intro || diseaseInfo.value.intro,
+        attention: res.data.attention ?? diseaseInfo.value.attention
+      }
+    } else {
+      // Fallback to mock data
+      console.warn('API returned empty data, using mock data')
+      const info = mockDiseaseMap[diseaseName.value]
+      if (info) {
+        diseaseInfo.value = info
+      }
+    }
+  } catch (error) {
+    console.warn('API failed, using mock data:', error)
+    const info = mockDiseaseMap[diseaseName.value]
+    if (info) {
+      diseaseInfo.value = info
+    }
+  } finally {
+    loading.value = false
+  }
+}
+
 onMounted(() => {
   const pages = getCurrentPages()
   const currentPage = pages[pages.length - 1]
@@ -135,10 +180,14 @@ onMounted(() => {
   diseaseName.value = decodeURIComponent(options.name || '专病详情')
   diseaseId.value = options.id || ''
 
-  const info = diseaseMap[diseaseName.value]
+  // Initialize with mock data first
+  const info = mockDiseaseMap[diseaseName.value]
   if (info) {
     diseaseInfo.value = info
   }
+
+  // Then try to load from API
+  loadDiseaseDetail()
 })
 
 const goBack = () => {

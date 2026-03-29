@@ -34,6 +34,28 @@
         </view>
       </view>
 
+      <!-- 雷达图 - 多维度风险评估 -->
+      <view class="chart-section">
+        <view class="section-title">多维度风险评估</view>
+        <health-chart
+          type="radar"
+          :chart-data="currentRadarChartData"
+          :height="400"
+          canvas-id="riskRadarChart"
+        />
+      </view>
+
+      <!-- 趋势图 - 风险评分历史 -->
+      <view class="chart-section">
+        <view class="section-title">风险评分趋势</view>
+        <health-chart
+          type="line"
+          :chart-data="currentTrendChartData"
+          :height="250"
+          canvas-id="riskTrendChart"
+        />
+      </view>
+
       <!-- 健康指标卡网格 -->
       <view class="section-title">健康指标</view>
       <view class="indicator-grid">
@@ -79,10 +101,27 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import HealthChart from '@/components/health-chart.vue'
+import api from '@/services'
 
+const diseaseName = ref('')
+const diseaseId = ref('')
 const riskScore = ref(72)
 const lastUpdate = ref('2026-03-28')
+const loading = ref(false)
+
+// 雷达图数据 - 多维度风险评估 (Mock fallback)
+const mockRadarChartData = {
+  categories: ['收缩压', '舒张压', '心率', 'BMI', '血糖', '胆固醇'],
+  series: [{ name: '当前值', data: [85, 90, 75, 70, 78, 82] }]
+}
+
+// 趋势图数据 - 风险评分历史（最近6个月）(Mock fallback)
+const mockTrendChartData = {
+  categories: ['10月', '11月', '12月', '1月', '2月', '3月'],
+  series: [{ name: '风险评分', data: [45, 58, 65, 62, 70, 72] }]
+}
 
 const riskLevelClass = computed(() => {
   if (riskScore.value < 40) return 'low-risk'
@@ -101,6 +140,10 @@ const gaugeRotation = computed(() => {
   return (riskScore.value / 100) * 180 - 90
 })
 
+// Chart data (will be replaced by API)
+const radarChartData = ref({ categories: [], series: [] })
+const trendChartData = ref({ categories: [], series: [] })
+
 const indicatorList = ref([
   { name: '收缩压', value: '138', unit: 'mmHg', status: 'high', statusText: '偏高', color: '#EF4444' },
   { name: '舒张压', value: '86', unit: 'mmHg', status: 'normal', statusText: '正常', color: '#22C55E' },
@@ -116,6 +159,58 @@ const historyList = ref([
   { id: 3, score: 58, summary: '中等风险，需加强饮食控制', date: '2026-03-01', levelClass: 'mid-risk' },
   { id: 4, score: 45, summary: '低风险边缘，各项指标基本正常', date: '2026-02-15', levelClass: 'mid-risk' }
 ])
+
+// Computed properties for chart data with fallback
+const currentRadarChartData = computed(() => {
+  return radarChartData.value.categories?.length > 0 ? radarChartData.value : mockRadarChartData
+})
+
+const currentTrendChartData = computed(() => {
+  return trendChartData.value.categories?.length > 0 ? trendChartData.value : mockTrendChartData
+})
+
+// Load assessment data from API
+const loadAssessmentData = async () => {
+  if (!diseaseId.value) return
+
+  try {
+    loading.value = true
+    const res = await api.specialDisease.getAssessment(diseaseId.value)
+    if (res?.data) {
+      riskScore.value = res.data.score || riskScore.value
+      lastUpdate.value = res.data.lastUpdate || lastUpdate.value
+
+      if (res.data.radarChart) {
+        radarChartData.value = res.data.radarChart
+      }
+      if (res.data.trendChart) {
+        trendChartData.value = res.data.trendChart
+      }
+      if (res.data.indicators) {
+        indicatorList.value = res.data.indicators
+      }
+      if (res.data.history) {
+        historyList.value = res.data.history
+      }
+    }
+  } catch (error) {
+    console.warn('API failed, using mock data:', error)
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  const pages = getCurrentPages()
+  const currentPage = pages[pages.length - 1]
+  const options = currentPage.options || currentPage.$route?.query || {}
+  diseaseName.value = decodeURIComponent(options.name || '专病管理')
+  diseaseId.value = options.id || ''
+
+  if (diseaseId.value) {
+    loadAssessmentData()
+  }
+})
 
 const goBack = () => {
   uni.navigateBack()
@@ -301,6 +396,17 @@ $text-secondary: #71717A;
   font-weight: 600;
   color: $text-primary;
   margin-bottom: 24rpx;
+}
+
+.chart-section {
+  margin-bottom: 32rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 30rpx;
+
+  .section-title {
+    margin-bottom: 20rpx;
+  }
 }
 
 .indicator-grid {

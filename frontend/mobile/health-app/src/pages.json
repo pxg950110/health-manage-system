@@ -129,6 +129,13 @@
         "navigationBarTitleText": "健康教育",
         "navigationStyle": "custom"
       }
+    },
+    {
+      "path": "pages/notification/list",
+      "style": {
+        "navigationBarTitleText": "消息中心",
+        "enablePullDownRefresh": true
+      }
     }
   ],
   "globalStyle": {
