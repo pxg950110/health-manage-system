@@ -1,4 +1,18 @@
-import { DataBoard, Collection, Document, FirstAidKit, DataAnalysis, Grid, Cpu, Setting } from '@element-plus/icons-vue'
+import {
+  DataBoard,
+  Collection,
+  Document,
+  FirstAidKit,
+  DataAnalysis,
+  Grid,
+  Cpu,
+  Setting,
+  ChatDotRound,
+  OfficeBuilding,
+  User,
+  Connection,
+  DataLine
+} from '@element-plus/icons-vue'
 
 export interface MenuItem {
   path: string
@@ -19,7 +33,7 @@ export const menuItems: MenuGroup[] = [
     items: [
       {
         path: '/config-center/dashboard',
-        title: 'configCenter.dashboard',
+        title: 'configCenter.nav.dashboard',
         icon: 'DataBoard'
       }
     ]
@@ -29,12 +43,22 @@ export const menuItems: MenuGroup[] = [
     items: [
       {
         path: '/config-center/dictionary',
-        title: 'configCenter.dictionary',
+        title: 'configCenter.nav.dictionary',
+        icon: 'Collection'
+      },
+      {
+        path: '/config-center/terminology',
+        title: 'configCenter.nav.terminology',
+        icon: 'ChatDotRound'
+      },
+      {
+        path: '/config-center/tag-management',
+        title: 'configCenter.nav.tagManagement',
         icon: 'Collection'
       },
       {
         path: '/config-center/guideline',
-        title: 'configCenter.guideline',
+        title: 'configCenter.nav.guideline',
         icon: 'Document'
       }
     ]
@@ -44,23 +68,43 @@ export const menuItems: MenuGroup[] = [
     items: [
       {
         path: '/config-center/chronic-disease',
-        title: 'configCenter.chronicDisease',
+        title: 'configCenter.nav.chronicDisease',
         icon: 'FirstAidKit'
       },
       {
         path: '/config-center/cdr-model',
-        title: 'configCenter.cdrModel',
+        title: 'configCenter.nav.cdrModel',
         icon: 'DataAnalysis'
       },
       {
         path: '/config-center/table-model',
-        title: 'configCenter.tableModel',
+        title: 'configCenter.nav.tableModel',
         icon: 'Grid'
       },
       {
         path: '/config-center/ai-model',
-        title: 'configCenter.aiModel',
+        title: 'configCenter.nav.aiModel',
         icon: 'Cpu'
+      },
+      {
+        path: '/config-center/followup-template',
+        title: 'configCenter.nav.followupTemplate',
+        icon: 'Document'
+      }
+    ]
+  },
+  {
+    title: 'configCenter.groups.organization',
+    items: [
+      {
+        path: '/config-center/department',
+        title: 'configCenter.nav.department',
+        icon: 'OfficeBuilding'
+      },
+      {
+        path: '/config-center/staff',
+        title: 'configCenter.nav.staff',
+        icon: 'User'
       }
     ]
   },
@@ -68,11 +112,20 @@ export const menuItems: MenuGroup[] = [
     title: 'configCenter.groups.system',
     items: [
       {
+        path: '/config-center/empi',
+        title: 'configCenter.nav.empi',
+        icon: 'Connection'
+      },
+      {
+        path: '/config-center/statistics',
+        title: 'configCenter.nav.statistics',
+        icon: 'DataLine'
+      },
+      {
         path: '/config-center/settings',
-        title: 'configCenter.settings',
+        title: 'configCenter.nav.settings',
         icon: 'Setting'
       }
     ]
   }
 ]
-
