@@ -74,6 +74,8 @@ export default {
     close: '关闭',
     sidebarTheme: '侧边栏主题',
     actions: '操作',
+    fullscreen: '全屏模式',
+    exitFullscreen: '退出全屏',
   },
   nav: {
     mainMenu: '主菜单',

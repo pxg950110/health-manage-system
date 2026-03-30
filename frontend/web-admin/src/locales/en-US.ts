@@ -75,6 +75,8 @@ export default {
     copy: 'Copy',
     close: 'Close',
     sidebarTheme: 'Sidebar Theme',
+    fullscreen: 'Fullscreen',
+    exitFullscreen: 'Exit Fullscreen',
   },
   nav: {
     mainMenu: 'Main Menu',

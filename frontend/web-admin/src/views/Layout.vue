@@ -187,6 +187,11 @@
         </div>
 
         <div class="header-right">
+          <button class="header-action-btn" @click="toggleFullscreen" :title="isFullscreen ? $t('common.exitFullscreen') : $t('common.fullscreen')">
+            <el-icon :size="18">
+              <FullScreen />
+            </el-icon>
+          </button>
           <SidebarThemeSelector />
           <ThemeToggle />
           <LanguageSwitcher />
@@ -257,7 +262,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
-import { Menu } from '@element-plus/icons-vue'
+import { Menu, FullScreen } from '@element-plus/icons-vue'
 import { useRouter, useRoute, RouteLocationNormalized } from 'vue-router'
 import { getIconComponent } from '@/composables/useIcon'
 import { useI18n } from 'vue-i18n'
@@ -290,6 +295,19 @@ const contextMenuVisible = ref(false)
 const contextMenuStyle = ref<Record<string, string>>({})
 const selectedTab = ref<TabItem | null>(null)
 const expandedMenus = ref<string[]>(['/settings'])
+const isFullscreen = ref(false)
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen()
+  } else {
+    document.exitFullscreen()
+  }
+}
+
+function onFullscreenChange() {
+  isFullscreen.value = !!document.fullscreenElement
+}
 
 const menuItems: MenuItem[] = getMenuRoutes()
 const { titleMap: routeTitleMap, iconMap: routeIconMap } = getRouteMetaMaps()
@@ -464,10 +482,12 @@ watch(route, (newRoute) => {
 onMounted(() => {
   tabsStore.initTabs()
   document.addEventListener('click', hideContextMenu)
+  document.addEventListener('fullscreenchange', onFullscreenChange)
 })
 
 onUnmounted(() => {
   document.removeEventListener('click', hideContextMenu)
+  document.removeEventListener('fullscreenchange', onFullscreenChange)
 })
 </script>
 
@@ -783,6 +803,25 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.header-action-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  transition: all 0.2s;
+
+  &:hover {
+    background: var(--hover-overlay);
+    color: var(--color-primary);
+  }
 }
 
 .user-dropdown-btn {
