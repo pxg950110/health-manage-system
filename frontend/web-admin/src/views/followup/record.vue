@@ -457,7 +457,7 @@ onMounted(() => {
 }
 
 .followup-icon.type-outpatient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.followup-icon.type-phone { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+.followup-icon.type-phone { background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); }
 .followup-icon.type-home { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
 .followup-icon.type-wechat { background: linear-gradient(135deg, #00c6fb 0%, #005bea 100%); }
 .followup-icon.type-video { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); }
@@ -544,7 +544,7 @@ onMounted(() => {
 .vital-icon.blood-pressure { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); }
 .vital-icon.heart-rate { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
 .vital-icon.blood-sugar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.vital-icon.weight { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+.vital-icon.weight { background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); }
 
 .vital-info {
   flex: 1;

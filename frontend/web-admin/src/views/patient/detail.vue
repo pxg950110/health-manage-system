@@ -899,7 +899,7 @@ onMounted(async () => {
 }
 
 .normal-text {
-  color: #67C23A;
+  color: var(--color-primary, #3B82F6);
 }
 
 .page-actions-top {
