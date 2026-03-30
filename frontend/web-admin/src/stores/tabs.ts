@@ -8,6 +8,7 @@ export interface TabItem {
   title: string
   icon?: string
   closable: boolean
+  pinned: boolean
   query?: Record<string, string>
 }
 
@@ -20,7 +21,8 @@ export const useTabsStore = defineStore('tabs', () => {
     name: 'Dashboard',
     title: 'nav.dashboard',
     icon: 'HomeFilled',
-    closable: false
+    closable: false,
+    pinned: true
   }
 
   const currentTab = computed(() => {
@@ -48,6 +50,12 @@ export const useTabsStore = defineStore('tabs', () => {
       if (!activeExists) {
         activeTabPath.value = tabs.value[0]?.path || '/'
       }
+
+      // Ensure backward compat: each tab has pinned field
+      tabs.value = tabs.value.map(tab => ({
+        ...tab,
+        pinned: tab.pinned ?? (tab.path === '/')
+      }))
     }
   }
 
@@ -66,6 +74,7 @@ export const useTabsStore = defineStore('tabs', () => {
       title,
       icon,
       closable: path !== '/',
+      pinned: false,
       query: route.query as Record<string, string>
     }
 
@@ -119,6 +128,31 @@ export const useTabsStore = defineStore('tabs', () => {
     }
   }
 
+  function togglePin(path: string) {
+    const tab = tabs.value.find(t => t.path === path)
+    if (!tab) return
+    tab.pinned = !tab.pinned
+    tab.closable = !tab.pinned && tab.path !== '/'
+    // Move pinned tabs to the front
+    const pinned = tabs.value.filter(t => t.pinned)
+    const unpinned = tabs.value.filter(t => !t.pinned)
+    tabs.value = [...pinned, ...unpinned]
+  }
+
+  function reorderTabs(fromIndex: number, toIndex: number) {
+    const pinnedCount = tabs.value.filter(t => t.pinned).length
+    if (toIndex < pinnedCount) return
+    if (tabs.value[fromIndex].pinned) return
+    const [moved] = tabs.value.splice(fromIndex, 1)
+    tabs.value.splice(toIndex, 0, moved)
+  }
+
+  function closeLeftTabs(path: string) {
+    const index = tabs.value.findIndex(tab => tab.path === path)
+    if (index === -1) return
+    tabs.value = tabs.value.filter((tab, i) => i >= index || !tab.closable)
+  }
+
   return {
     tabs,
     activeTabPath,
@@ -130,7 +164,10 @@ export const useTabsStore = defineStore('tabs', () => {
     closeAllTabs,
     closeRightTabs,
     setActiveTab,
-    updateTabTitle
+    updateTabTitle,
+    togglePin,
+    reorderTabs,
+    closeLeftTabs
   }
 }, {
   persist: {
