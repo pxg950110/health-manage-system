@@ -421,9 +421,10 @@ onMounted(() => {
 
 .question-item {
   padding: 24px;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
+  background: #FFFFFF;
+  border: none;
   border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   transition: all 0.3s;
 }
 

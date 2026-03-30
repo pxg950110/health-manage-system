@@ -102,8 +102,8 @@ onMounted(() => {
   margin-bottom: 16px;
   background: var(--color-bg-elevated);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   border-left: 4px solid #3B82F6;
 
   .header-left {
@@ -132,8 +132,8 @@ onMounted(() => {
 
 .detail-tabs {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
   :deep(.el-tabs__content) {
     padding: 20px;

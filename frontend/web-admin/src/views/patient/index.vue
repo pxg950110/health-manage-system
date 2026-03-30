@@ -879,9 +879,9 @@ onMounted(() => {
 
 .page-title {
   font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--color-text-primary);
+  font-size: 20px;
+  font-weight: 600;
+  color: #1F2937;
   margin: 0 0 4px;
 }
 
@@ -898,12 +898,13 @@ onMounted(() => {
 
 .stat-card {
   background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
+  border: none;
+  border-radius: 12px;
   padding: 20px 24px;
   transition: all var(--transition-base);
   position: relative;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .stat-card:hover {
@@ -970,19 +971,21 @@ onMounted(() => {
 
 /* 搜索区域 */
 .search-card {
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: none;
+  border-radius: 12px;
   padding: 20px 24px;
   margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* 表格区域 */
 .table-card {
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: none;
+  border-radius: 12px;
   padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .table-actions {

@@ -357,10 +357,10 @@ onMounted(() => {
 /* 卡片 */
 .card {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: none;
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* 区段头部 */
@@ -540,8 +540,9 @@ onMounted(() => {
 .result-card {
   border-radius: 10px;
   padding: 20px;
-  border: 1px solid #E5E7EB;
+  border: none;
   background: #F9FAFB;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .risk-card.low {
@@ -646,7 +647,8 @@ onMounted(() => {
   padding: 16px;
   background: #FFFFFF;
   border-radius: 10px;
-  border: 1px solid #E5E7EB;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .result-title {

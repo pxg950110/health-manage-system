@@ -546,7 +546,7 @@ onUnmounted(() => {
 }
 
 .sidebar {
-  width: 220px;
+  width: 240px;
   background: var(--sidebar-bg);
   display: flex;
   flex-direction: column;
@@ -601,7 +601,7 @@ onUnmounted(() => {
 
 .logo-text {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   color: #fff;
   white-space: nowrap;
@@ -634,7 +634,7 @@ onUnmounted(() => {
 
 .sidebar-nav {
   flex: 1;
-  padding: 8px 8px;
+  padding: 16px 12px;
   overflow-y: auto;
   overflow-x: hidden;
 }

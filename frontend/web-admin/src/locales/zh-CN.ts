@@ -121,7 +121,11 @@ export default {
     cdrExamReport: '检查报告',
     cdrInpatient: '住院记录',
     templateGenerate: '生成模板',
-    templateManagement: '模板管理'
+    templateManagement: '模板管理',
+    healthAlerts: '健康预警',
+    achievementCenter: '成就中心',
+    leaderboard: '排行榜',
+    pointsMall: '积分商城'
   },
   tabs: {
     refresh: '刷新',

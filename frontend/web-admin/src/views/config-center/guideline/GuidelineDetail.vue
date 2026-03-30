@@ -47,9 +47,10 @@ function goBack() {
 }
 
 .content-area {
-  background: var(--color-bg-elevated);
+  background: #FFFFFF;
   border-radius: 12px;
   padding: 40px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 </style>

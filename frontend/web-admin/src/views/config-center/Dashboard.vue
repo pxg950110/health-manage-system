@@ -209,9 +209,10 @@ onMounted(loadDashboardData)
 }
 
 .page-title {
-  font-size: 24px;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 20px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: #1F2937;
   margin: 0;
 }
 
@@ -244,17 +245,17 @@ onMounted(loadDashboardData)
   align-items: center;
   gap: 16px;
   padding: 20px;
-  background: var(--color-bg-elevated);
+  background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-primary-light-5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .stat-icon {
@@ -319,9 +320,10 @@ onMounted(loadDashboardData)
 }
 
 .card {
-  background: var(--color-bg-elevated);
+  background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   overflow: hidden;
 }
 

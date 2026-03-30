@@ -219,7 +219,8 @@ onMounted(() => {
   padding: 12px 16px;
   background: var(--color-bg-secondary);
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .selector-label {
@@ -233,7 +234,8 @@ onMounted(() => {
   .chart-card {
     border-radius: var(--radius-lg);
     margin-bottom: 16px;
-    border: 1px solid var(--color-border-light);
+    border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   }
 
   .chart-header {

@@ -342,7 +342,8 @@ const getQuestionTypeText = (type: string) => {
     height: calc(100vh - 250px);
     overflow-y: auto;
     border-radius: 12px;
-    border: 1px solid var(--color-border-light);
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   }
 
   .preview-card {
@@ -383,12 +384,12 @@ const getQuestionTypeText = (type: string) => {
         margin-bottom: 15px;
         background: var(--color-bg-page);
         border-radius: 8px;
-        border: 1px solid var(--color-border-light);
+        border: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         transition: all 0.2s ease;
 
         &:hover {
-          border-color: var(--color-primary);
-          box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+          box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
         }
 
         .question-header {
@@ -444,8 +445,9 @@ const getQuestionTypeText = (type: string) => {
           margin-bottom: 10px;
           background: var(--color-bg-page);
           border-radius: 8px;
-          border: 1px solid var(--color-border-light);
+          border: none;
           border-left: 4px solid #3B82F6;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
           .level-header {
             display: flex;

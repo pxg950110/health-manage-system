@@ -1016,7 +1016,7 @@ onUnmounted(() => {
 .stat-card {
   background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid #E5E7EB;
+  border: none;
   padding: 24px;
   display: flex;
   align-items: flex-start;
@@ -1029,7 +1029,6 @@ onUnmounted(() => {
 .stat-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  border-color: #3B82F6;
 }
 
 .stat-icon-box {
@@ -1107,7 +1106,7 @@ onUnmounted(() => {
 .chart-card {
   background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid #E5E7EB;
+  border: none;
   padding: 24px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
@@ -1168,7 +1167,7 @@ onUnmounted(() => {
 .patient-list-card {
   background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid #E5E7EB;
+  border: none;
   padding: 24px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
@@ -1332,11 +1331,11 @@ onUnmounted(() => {
 
 [data-theme='dark'] .stat-card {
   background: #1E293B;
-  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 [data-theme='dark'] .stat-card:hover {
-  border-color: #3B82F6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 [data-theme='dark'] .stat-number {
@@ -1346,7 +1345,7 @@ onUnmounted(() => {
 [data-theme='dark'] .chart-card,
 [data-theme='dark'] .patient-list-card {
   background: #1E293B;
-  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 [data-theme='dark'] .patient-table thead {

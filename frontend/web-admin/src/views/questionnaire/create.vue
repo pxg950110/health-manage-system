@@ -579,7 +579,8 @@ onMounted(() => {
 
 .option-tag {
   background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .ghost {

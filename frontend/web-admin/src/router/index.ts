@@ -183,7 +183,8 @@ const routes: MenuRoute[] = [
         meta: {
           title: 'nav.aiAnalysis',
           icon: 'MagicStick',
-          showInMenu: false
+          showInMenu: true,
+          order: 8
         }
       },
       {
@@ -236,7 +237,12 @@ const routes: MenuRoute[] = [
         path: 'health-alerts',
         name: 'HealthAlerts',
         component: () => import('@/views/HealthAlerts.vue'),
-        meta: { showInMenu: false }
+        meta: {
+          title: 'nav.healthAlerts',
+          icon: 'Bell',
+          showInMenu: true,
+          order: 7
+        }
       },
       // 预警中心路由
       {
@@ -287,7 +293,7 @@ const routes: MenuRoute[] = [
           title: 'nav.cdrCenter',
           icon: 'DataAnalysis',
           showInMenu: true,
-          order: 7
+          order: 5
         }
       },
       {

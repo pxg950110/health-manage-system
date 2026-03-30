@@ -7,7 +7,8 @@ export default [
     meta: {
       title: 'chronicDisease.title',
       icon: 'Stethoscope',
-      order: 3
+      order: 3,
+      showInMenu: false
     },
     children: [
       // 重定向到新的专病管理入口

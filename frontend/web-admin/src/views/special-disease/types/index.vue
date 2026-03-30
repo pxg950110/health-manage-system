@@ -667,8 +667,8 @@ onMounted(() => {
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
   &:hover {
     transform: translateY(-4px);
@@ -768,8 +768,8 @@ onMounted(() => {
 
 .table-card {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 // 对话框
@@ -804,7 +804,8 @@ onMounted(() => {
   padding: 12px;
   background: var(--color-bg-secondary);
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
   .item-header {
     display: flex;
@@ -864,7 +865,8 @@ onMounted(() => {
   background: var(--color-bg-secondary);
   border-radius: var(--radius-md);
   font-size: 13px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .indicator-name {

@@ -59,9 +59,10 @@ function handleSubmitReview() {
   justify-content: space-between;
   align-items: center;
   padding: 16px 24px;
-  background: var(--color-bg-elevated);
+  background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   margin-bottom: 24px;
 }
 
@@ -85,9 +86,10 @@ function handleSubmitReview() {
 
 .editor-content {
   flex: 1;
-  background: var(--color-bg-elevated);
+  background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   display: flex;
   align-items: center;
   justify-content: center;

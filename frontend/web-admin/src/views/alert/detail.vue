@@ -518,11 +518,11 @@ onUnmounted(() => {
 /* 卡片 */
 .card {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: none;
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .card-header {
@@ -716,9 +716,10 @@ onUnmounted(() => {
 
 .timeline-content {
   background: #F9FAFB;
-  border: 1px solid #E5E7EB;
+  border: none;
   border-radius: 8px;
   padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .timeline-header {

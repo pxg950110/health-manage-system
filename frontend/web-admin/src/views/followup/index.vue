@@ -678,9 +678,9 @@ onMounted(() => {
 
 .page-header-content {
   .page-title {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--color-text-primary);
+    font-size: 20px;
+    font-weight: 600;
+    color: #1F2937;
     margin: 0 0 4px 0;
     font-family: 'Space Grotesk', 'Inter', sans-serif;
   }
@@ -699,13 +699,13 @@ onMounted(() => {
 .stat-card {
   border-radius: 12px;
   padding: 20px 24px;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
+  background: #FFFFFF;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   transition: all 0.3s ease;
 
   &:hover {
-    box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
   }
 }
@@ -772,12 +772,14 @@ onMounted(() => {
 .search-card {
   margin-bottom: 20px;
   border-radius: 12px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .table-card {
   border-radius: 12px;
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .followup-form :deep(.el-form-item) {

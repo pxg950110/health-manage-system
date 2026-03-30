@@ -790,30 +790,32 @@ onMounted(async () => {
 
 /* 基本信息卡片 */
 .info-card {
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: none;
+  border-radius: 12px;
   padding: 24px;
   margin-bottom: 16px;
   transition: all var(--transition-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .info-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 /* 当前就诊卡片 */
 .current-visit-card {
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: none;
+  border-radius: 12px;
   padding: 24px;
   margin-bottom: 16px;
   transition: all var(--transition-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .current-visit-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .card-header {
@@ -913,10 +915,11 @@ onMounted(async () => {
 
 /* Tab 卡片 */
 .tab-card {
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border: none;
+  border-radius: 12px;
   padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .tab-header {
@@ -931,16 +934,16 @@ onMounted(async () => {
 
 /* 时间线卡片 */
 .timeline-card {
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border-light);
+  background: #FFFFFF;
+  border: none;
   border-radius: var(--radius-md);
   padding: 16px;
   transition: all var(--transition-base);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .timeline-card:hover {
-  box-shadow: var(--shadow-sm);
-  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .timeline-card h4 {

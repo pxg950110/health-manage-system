@@ -414,11 +414,11 @@ function getQuestionTypeText(type: string) {
 }
 
 .content-card {
-  background: var(--color-bg-elevated);
+  background: #FFFFFF;
   border-radius: 12px;
   padding: 24px;
-  border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0.04);
 }
 
 .toolbar {
@@ -456,12 +456,12 @@ function getQuestionTypeText(type: string) {
     margin-bottom: 12px;
     background: var(--color-bg-page);
     border-radius: 8px;
-    border: 1px solid var(--color-border-light);
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     transition: all 0.2s ease;
 
     &:hover {
-      border-color: var(--color-primary);
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
     }
   }
 
@@ -511,9 +511,10 @@ function getQuestionTypeText(type: string) {
       margin-bottom: 10px;
       background: var(--color-bg-page);
       border-radius: 8px;
-      border-left: 4px solid var(--color-primary);
-      border: 1px solid var(--color-border-light);
       border-left: 4px solid #3B82F6;
+      border: none;
+      border-left: 4px solid #3B82F6;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
     .level-header {

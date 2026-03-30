@@ -463,14 +463,14 @@ onMounted(() => {
 
 .stat-card {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: none;
   border-radius: 12px;
   padding: 20px 24px;
   display: flex;
   align-items: center;
   gap: 16px;
   transition: all 0.3s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .stat-card:hover {
@@ -529,10 +529,10 @@ onMounted(() => {
 /* 卡片 */
 .card {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: none;
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .card-header {

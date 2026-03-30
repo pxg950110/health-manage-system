@@ -258,11 +258,11 @@ onMounted(() => {
 /* 卡片 */
 .card {
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: none;
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .card-header {
@@ -424,7 +424,8 @@ onMounted(() => {
   padding: 16px;
   background: #F9FAFB;
   border-radius: 10px;
-  border: 1px solid #E5E7EB;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .security-info {

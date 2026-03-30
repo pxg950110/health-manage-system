@@ -312,11 +312,14 @@ const getParticleStyle = (index: number) => {
     height: 48px;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    border: 1px solid #e4e7ed;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     transition: all 0.3s;
-    
+}
+
     &:hover {
       border-color: #409eff;
+      box-shadow: 0 4px 12px rgba(64, 158, 255, 0.15);
     }
     
     &.is-focus {

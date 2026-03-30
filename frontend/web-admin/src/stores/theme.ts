@@ -4,7 +4,7 @@ import { ref, computed } from 'vue'
 export type ThemeMode = 'light' | 'dark' | 'auto'
 
 // 侧边栏主题类型
-export type SidebarTheme = 'dark' | 'light' | 'teal' | 'blue' | 'purple' | 'orange'
+export type SidebarTheme = 'dark' | 'light' | 'teal' | 'blue' | 'purple' | 'orange' | 'navy'
 
 // 侧边栏主题配置
 export const SIDEBAR_THEMES: Record<SidebarTheme, {
@@ -24,6 +24,12 @@ export const SIDEBAR_THEMES: Record<SidebarTheme, {
     labelEn: 'Light',
     primary: '#ffffff',
     secondary: '#f8fafc'
+  },
+  navy: {
+    label: '深蓝',
+    labelEn: 'Navy',
+    primary: '#1B2A4A',
+    secondary: '#253A5E'
   },
   teal: {
     label: '青绿',
@@ -60,7 +66,7 @@ export const useThemeStore = defineStore('theme', () => {
 
   // 侧边栏主题
   const sidebarTheme = ref<SidebarTheme>(
-    (localStorage.getItem('sidebar-theme') as SidebarTheme) || 'teal'
+    (localStorage.getItem('sidebar-theme') as SidebarTheme) || 'navy'
   )
 
   // 颜色配置 - 亮色主题

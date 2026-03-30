@@ -212,7 +212,8 @@ onMounted(() => {
   padding: 16px 20px;
   background: var(--color-bg-elevated);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   box-shadow: var(--shadow-sm);
 }
 
@@ -255,7 +256,8 @@ onMounted(() => {
 
 .chart-card {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
   .chart-header {
     display: flex;
@@ -272,7 +274,8 @@ onMounted(() => {
 
 .alert-card {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border-light);
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .alert-list {
