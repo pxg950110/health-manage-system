@@ -77,6 +77,7 @@ export default {
     sidebarTheme: 'Sidebar Theme',
     fullscreen: 'Fullscreen',
     exitFullscreen: 'Exit Fullscreen',
+    notifications: 'Notifications',
   },
   nav: {
     mainMenu: 'Main Menu',
@@ -126,8 +127,9 @@ export default {
     closeOther: 'Close Others',
     closeRight: 'Close Right',
     closeAll: 'Close All',
-    pin: 'Pin',
-    unpin: 'Unpin',
+    pin: 'Pin Tab',
+    unpin: 'Unpin Tab',
+    closeLeft: 'Close Left',
   },
   auth: {
     login: 'Login',
@@ -1874,5 +1876,14 @@ export default {
     blue: 'Blue',
     purple: 'Purple',
     orange: 'Orange'
+  },
+  notifications: {
+    title: 'Notifications',
+    markAllRead: 'Mark all as read',
+    filterAll: 'All',
+    filterUnread: 'Unread',
+    filterSystem: 'System',
+    empty: 'No notifications',
+    viewAll: 'View all notifications'
   }
 }

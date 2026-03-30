@@ -76,6 +76,7 @@ export default {
     actions: '操作',
     fullscreen: '全屏模式',
     exitFullscreen: '退出全屏',
+    notifications: '通知',
   },
   nav: {
     mainMenu: '主菜单',
@@ -128,8 +129,9 @@ export default {
     closeOther: '关闭其他',
     closeRight: '关闭右侧',
     closeAll: '关闭所有',
-    pin: '固定',
+    pin: '固定标签',
     unpin: '取消固定',
+    closeLeft: '关闭左侧',
   },
   auth: {
     login: '登录',
@@ -1874,5 +1876,14 @@ export default {
     blue: '蓝色',
     purple: '紫色',
     orange: '橙色'
+  },
+  notifications: {
+    title: '通知中心',
+    markAllRead: '全部标为已读',
+    filterAll: '全部',
+    filterUnread: '未读',
+    filterSystem: '系统',
+    empty: '暂无通知',
+    viewAll: '查看全部通知'
   }
 }

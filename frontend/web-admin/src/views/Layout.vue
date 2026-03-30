@@ -142,24 +142,36 @@
         <!-- Tab页签区域整合到Header -->
         <div class="header-tabs">
           <div class="tabs-wrapper">
-            <div
-              v-for="tab in tabsStore.tabs"
-              :key="tab.path"
-              class="tab-item"
-              :class="{ active: tab.path === tabsStore.activeTabPath }"
-              @click="handleTabClick(tab)"
-              @contextmenu.prevent="showContextMenu($event, tab)"
+            <draggable
+              v-model="tabsStore.tabs"
+              item-key="path"
+              :animation="200"
+              ghost-class="tab-ghost"
+              @end="handleTabDragEnd"
+              class="tabs-draggable"
             >
-              <el-icon v-if="tab.icon" class="tab-icon"><component :is="tab.icon" /></el-icon>
-              <span class="tab-title">{{ $t(tab.title) }}</span>
-              <button
-                v-if="tab.closable"
-                class="tab-close"
-                @click.stop="handleTabClose(tab)"
-              >
-                <el-icon><Close /></el-icon>
-              </button>
-            </div>
+              <template #item="{ element: tab }">
+                <div
+                  class="tab-item"
+                  :class="{ active: tab.path === tabsStore.activeTabPath }"
+                  @click="handleTabClick(tab)"
+                  @dblclick="handleTabDblClick(tab)"
+                  @contextmenu.prevent="showContextMenu($event, tab)"
+                  @mousedown.middle.prevent="handleTabMiddleClick(tab)"
+                >
+                  <el-icon v-if="tab.icon" class="tab-icon"><component :is="resolveIcon(tab.icon)" /></el-icon>
+                  <span class="tab-title">{{ $t(tab.title) }}</span>
+                  <el-icon v-if="tab.pinned" class="tab-pin-icon"><component :is="getIconComponent('PushPin')" /></el-icon>
+                  <button
+                    v-if="tab.closable && !tab.pinned"
+                    class="tab-close"
+                    @click.stop="handleTabClose(tab)"
+                  >
+                    <el-icon><Close /></el-icon>
+                  </button>
+                </div>
+              </template>
+            </draggable>
           </div>
           <el-dropdown trigger="click" @command="handleTabsCommand" class="tabs-dropdown">
             <button class="tabs-more-btn">
@@ -189,6 +201,7 @@
         </div>
 
         <div class="header-right">
+          <NotificationBell />
           <button class="header-action-btn" @click="toggleFullscreen" :title="isFullscreen ? $t('common.exitFullscreen') : $t('common.fullscreen')">
             <el-icon :size="18">
               <FullScreen />
@@ -245,6 +258,10 @@
           <el-icon><Refresh /></el-icon>
           {{ $t('tabs.refresh') }}
         </div>
+        <div class="context-menu-item" @click="handleContextAction('pin')">
+          <el-icon><component :is="getIconComponent('PushPin')" /></el-icon>
+          {{ selectedTab?.pinned ? t('tabs.unpin') : t('tabs.pin') }}
+        </div>
         <div class="context-menu-item" @click="handleContextAction('close')">
           <el-icon><Close /></el-icon>
           {{ $t('tabs.close') }}
@@ -257,6 +274,10 @@
           <el-icon><DArrowRight /></el-icon>
           {{ $t('tabs.closeRight') }}
         </div>
+        <div class="context-menu-item" @click="handleContextAction('closeLeft')">
+          <el-icon><DArrowLeft /></el-icon>
+          {{ $t('tabs.closeLeft') }}
+        </div>
       </div>
     </Teleport>
   </div>
@@ -265,6 +286,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { Menu, FullScreen } from '@element-plus/icons-vue'
+import draggable from 'vuedraggable'
 import { useRouter, useRoute, RouteLocationNormalized } from 'vue-router'
 import { getIconComponent } from '@/composables/useIcon'
 import { useI18n } from 'vue-i18n'
@@ -277,6 +299,7 @@ import ThemeToggle from '@/components/ThemeToggle.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import SidebarThemeSelector from '@/components/SidebarThemeSelector.vue'
 import SidebarSearch from '@/components/SidebarSearch.vue'
+import NotificationBell from '@/components/NotificationBell.vue'
 
 interface MenuItem {
   path: string
@@ -370,6 +393,22 @@ function handleTabClose(tab: TabItem) {
   }
 }
 
+function handleTabDblClick(tab: TabItem) {
+  if (tab.closable && !tab.pinned) {
+    handleTabClose(tab)
+  }
+}
+
+function handleTabMiddleClick(tab: TabItem) {
+  if (tab.closable && !tab.pinned) {
+    handleTabClose(tab)
+  }
+}
+
+function handleTabDragEnd(evt: { oldIndex: number; newIndex: number }) {
+  tabsStore.reorderTabs(evt.oldIndex, evt.newIndex)
+}
+
 function handleTabsCommand(command: string) {
   switch (command) {
     case 'refresh':
@@ -413,6 +452,9 @@ function handleContextAction(action: string) {
         router.go(0)
       }
       break
+    case 'pin':
+      tabsStore.togglePin(selectedTab.value.path)
+      break
     case 'close':
       if (selectedTab.value.closable) {
         const newPath = tabsStore.closeTab(selectedTab.value.path)
@@ -429,6 +471,9 @@ function handleContextAction(action: string) {
       break
     case 'closeRight':
       tabsStore.closeRightTabs(selectedTab.value.path)
+      break
+    case 'closeLeft':
+      tabsStore.closeLeftTabs(selectedTab.value.path)
       break
   }
   hideContextMenu()
@@ -964,6 +1009,24 @@ onUnmounted(() => {
   }
 }
 
+.tabs-draggable {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+:deep(.tab-ghost) {
+  opacity: 0.4;
+  background: var(--color-primary-light) !important;
+  border-radius: 6px;
+}
+
+.tab-pin-icon {
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.7;
+}
+
 // 移动端隐藏header-tabs
 @media (max-width: 768px) {
   .header-tabs {
@@ -1139,5 +1202,10 @@ onUnmounted(() => {
 
 .submenu-popover .popover-submenu-item .nav-icon {
   font-size: 18px;
+}
+
+.notification-popover {
+  padding: 16px !important;
+  border-radius: 12px !important;
 }
 </style>
