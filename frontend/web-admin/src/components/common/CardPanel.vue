@@ -26,19 +26,20 @@ defineProps<{
 
 <style scoped>
 .card-panel {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+  background: var(--color-bg-elevated);
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
 .card-panel.is-clickable {
   cursor: pointer;
-  transition: all 0.3s;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
 }
 
 .card-panel.is-clickable:hover {
-  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
@@ -47,18 +48,19 @@ defineProps<{
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .card-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
+  color: var(--color-text-primary);
 }
 
 .card-extra {
   font-size: 14px;
-  color: #909399;
+  color: var(--color-text-tertiary);
 }
 
 .card-body {
@@ -71,7 +73,7 @@ defineProps<{
 
 .card-footer {
   padding: 12px 20px;
-  border-top: 1px solid #ebeef5;
-  background: #fafafa;
+  border-top: 1px solid var(--color-border-light);
+  background: var(--color-bg-secondary);
 }
 </style>

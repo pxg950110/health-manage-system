@@ -5,13 +5,14 @@
     :width="width"
     :destroy-on-close="destroyOnClose"
     :close-on-click-modal="closeOnClickModal"
+    class="form-dialog"
     @close="handleClose"
   >
     <slot></slot>
     <template v-if="showFooter" #footer>
       <div class="dialog-footer">
         <el-button @click="handleCancel">{{ cancelText }}</el-button>
-        <el-button type="primary" :loading="confirmLoading" @click="handleConfirm">
+        <el-button class="dialog-confirm-btn" type="primary" :loading="confirmLoading" @click="handleConfirm">
           {{ confirmText }}
         </el-button>
       </div>
@@ -69,9 +70,39 @@ const handleClose = () => {
 </script>
 
 <style scoped>
+.form-dialog :deep(.el-dialog) {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.form-dialog :deep(.el-dialog__header) {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border-light);
+  margin-right: 0;
+}
+
+.form-dialog :deep(.el-dialog__body) {
+  padding: 24px;
+}
+
+.form-dialog :deep(.el-dialog__footer) {
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border-light);
+}
+
 .dialog-footer {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+.dialog-confirm-btn {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border: none;
+  border-radius: 8px;
+}
+
+.dialog-confirm-btn:hover {
+  opacity: 0.9;
 }
 </style>

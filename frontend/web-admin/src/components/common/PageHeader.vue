@@ -24,7 +24,7 @@ defineProps<{
   align-items: flex-start;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #ebeef5;
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .header-left {
@@ -33,16 +33,17 @@ defineProps<{
 
 .page-title {
   margin: 0;
-  font-size: 24px;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 20px;
   font-weight: 600;
-  color: #303133;
+  color: var(--color-text-primary);
   line-height: 1.4;
 }
 
 .page-subtitle {
   margin: 8px 0 0;
   font-size: 14px;
-  color: #909399;
+  color: var(--color-text-secondary);
 }
 
 .header-right {

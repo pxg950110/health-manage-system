@@ -9,8 +9,8 @@
 
 <style scoped>
 .page-container {
-  padding: 20px;
+  padding: 24px;
   min-height: calc(100vh - 60px);
-  background: #f5f7fa;
+  background: #F5F7FA;
 }
 </style>
