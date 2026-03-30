@@ -18,7 +18,7 @@ const elementLocale = computed(() => {
 </script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
 
 * {
   margin: 0;
@@ -33,7 +33,7 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: 'DM Sans', 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   background-color: var(--color-bg-page);
   background-image: var(--bg-gradient, linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%));
   min-height: 100vh;
@@ -99,16 +99,16 @@ input, textarea, select {
   --el-button-hover-border-color: var(--color-primary-light);
   --el-button-active-bg-color: var(--color-primary-dark);
   --el-button-active-border-color: var(--color-primary-dark);
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   border: none;
 }
 
 .el-button--primary:hover {
-  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
 }
 
 .el-button--primary:active {
-  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary-dark) 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #2563EB 100%);
 }
 
 .el-card {
@@ -128,11 +128,11 @@ input, textarea, select {
 }
 
 .el-input__wrapper:focus-within {
-  box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.2);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
 
 .el-select .el-input.is-focus .el-input__wrapper {
-  box-shadow: 0 0 0 2px rgba(0, 212, 170, 0.2) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
 }
 
 /* 搜索表单中的下拉框和输入框宽度统一 */

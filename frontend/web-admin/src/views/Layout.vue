@@ -5,9 +5,7 @@
         <div class="logo">
           <div class="logo-icon">
             <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
-              <path d="M16 8v8l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="16" cy="16" r="3" fill="currentColor"/>
+              <path d="M4 16h5l3-8 4 16 3-8h9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <Transition name="fade">
@@ -540,7 +538,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
 
 .app-layout {
   display: flex;
@@ -550,7 +548,7 @@ onUnmounted(() => {
 }
 
 .sidebar {
-  width: 180px;
+  width: 220px;
   background: var(--sidebar-bg);
   display: flex;
   flex-direction: column;
@@ -565,11 +563,18 @@ onUnmounted(() => {
   width: 56px;
 }
 
+.sidebar.collapsed .sidebar-header {
+  justify-content: center;
+  padding: 0 8px;
+}
+
 .sidebar-header {
-  padding: 20px 16px;
+  height: 56px;
+  padding: 0 16px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
 }
 
 .logo {
@@ -580,8 +585,8 @@ onUnmounted(() => {
 }
 
 .logo-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   color: var(--color-primary);
   flex-shrink: 0;
 }
@@ -592,10 +597,10 @@ onUnmounted(() => {
 }
 
 .logo-text {
-  font-family: 'Outfit', sans-serif;
-  font-size: 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
   font-weight: 600;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -604,9 +609,9 @@ onUnmounted(() => {
 
 .collapse-btn {
   width: 100%;
-  height: 44px;
+  height: 40px;
   border: none;
-  background: var(--sidebar-item-hover);
+  background: transparent;
   color: var(--sidebar-text-muted);
   cursor: pointer;
   display: flex;
@@ -618,9 +623,8 @@ onUnmounted(() => {
 }
 
 .collapse-btn:hover {
-  background: var(--sidebar-item-hover);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--sidebar-text);
-  opacity: 0.8;
 }
 
 .collapse-text {
@@ -630,7 +634,7 @@ onUnmounted(() => {
 
 .sidebar-nav {
   flex: 1;
-  padding: 16px 12px;
+  padding: 8px 8px;
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -654,8 +658,8 @@ onUnmounted(() => {
   color: var(--sidebar-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 0 12px;
-  margin-bottom: 8px;
+  padding: 8px 12px 4px;
+  margin-bottom: 4px;
   display: block;
 }
 
@@ -669,8 +673,9 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 16px;
-  border-radius: 10px;
+  padding: 0 12px;
+  height: 40px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
   margin-bottom: 4px;
@@ -680,18 +685,18 @@ onUnmounted(() => {
 
 .sidebar.collapsed .nav-item {
   justify-content: center;
-  padding: 12px;
+  padding: 0;
 }
 
 .nav-item:hover {
-  background: var(--sidebar-item-hover);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--sidebar-text);
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 .nav-item.active::before {
@@ -701,7 +706,7 @@ onUnmounted(() => {
   top: 50%;
   transform: translateY(-50%);
   width: 4px;
-  height: 24px;
+  height: 20px;
   background: #fff;
   border-radius: 0 4px 4px 0;
 }
@@ -709,6 +714,11 @@ onUnmounted(() => {
 .nav-icon {
   font-size: 20px;
   flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.nav-item.active .nav-icon {
+  opacity: 1;
 }
 
 // 自定义 SVG 图标样式
@@ -722,6 +732,11 @@ onUnmounted(() => {
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
+  opacity: 0.8;
+}
+
+.nav-item.active .nav-text {
+  opacity: 1;
 }
 
 .nav-badge {
@@ -755,14 +770,15 @@ onUnmounted(() => {
 
 .nav-submenu {
   list-style: none;
-  padding: 4px 0 4px 20px;
+  padding: 4px 0 4px 12px;
   margin: 0;
-  border-left: 2px solid var(--sidebar-submenu-border);
-  margin-left: 26px;
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  margin-left: 18px;
 }
 
 .nav-sub-item {
-  padding: 10px 14px;
+  padding: 0 12px;
+  height: 36px;
   font-size: 13px;
 }
 
@@ -772,12 +788,12 @@ onUnmounted(() => {
 
 /* 底部折叠按钮区域 */
 .sidebar-footer {
-  padding: 12px;
+  padding: 8px 12px;
   border-top: 1px solid var(--sidebar-border);
 }
 
 .sidebar.collapsed .sidebar-footer {
-  padding: 12px 8px;
+  padding: 8px 4px;
 }
 
 .sidebar.collapsed .collapse-btn {
@@ -795,9 +811,9 @@ onUnmounted(() => {
 }
 
 .app-header {
-  height: 44px;
+  height: 48px;
   background: var(--header-bg);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border-light);
   display: flex;
   align-items: center;
@@ -844,13 +860,13 @@ onUnmounted(() => {
 
 .breadcrumb-icon {
   color: var(--color-primary);
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .header-action-btn {
@@ -912,7 +928,7 @@ onUnmounted(() => {
     gap: 4px;
     flex: 1;
     overflow-x: auto;
-    padding: 4px 0;
+    padding: 2px 0;
 
     &::-webkit-scrollbar {
       height: 4px;
@@ -928,13 +944,13 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 3px 8px;
+    padding: 0 10px;
     background: var(--color-bg-secondary);
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
     white-space: nowrap;
-    height: 26px;
+    height: 28px;
     color: var(--color-text-secondary);
     font-size: 13px;
 
@@ -943,9 +959,9 @@ onUnmounted(() => {
     }
 
     &.active {
-      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.25);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
     }
   }
 
@@ -1143,8 +1159,8 @@ onUnmounted(() => {
   }
 
   .app-header {
-    height: 52px;
-    padding: 0 16px;
+    height: 48px;
+    padding: 0 12px;
   }
 
   .header-right {
