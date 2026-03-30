@@ -5,30 +5,30 @@
 /* CSS变量 - 由theme.js动态设置 */
 :root {
   /* 主色调 */
-  --color-primary: #10B981;
-  --color-primary-light: #34D399;
-  --color-primary-dark: #059669;
-  --color-primary-bg: #D1FAE5;
+  --color-primary: #3B82F6;
+  --color-primary-light: #2563EB;
+  --color-primary-dark: #2563EB;
+  --color-primary-bg: #EFF6FF;
 
   /* 背景色 */
-  --color-bg-page: #F8FAFC;
+  --color-bg-page: #F5F7FA;
   --color-bg-primary: #FFFFFF;
-  --color-bg-secondary: #F8FAFC;
+  --color-bg-secondary: #F5F7FA;
   --color-bg-tertiary: #F1F5F9;
   --color-bg-elevated: #FFFFFF;
 
   /* 文字颜色 */
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #94A3B8;
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #6B7280;
+  --color-text-tertiary: #9CA3AF;
   --color-text-disabled: #CBD5E1;
 
   /* 边框颜色 */
-  --color-border-light: #E2E8F0;
-  --color-border-medium: #CBD5E1;
+  --color-border-light: #F3F4F6;
+  --color-border-medium: #E5E7EB;
 
   /* 功能色 */
-  --color-success: #10B981;
+  --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-danger: #EF4444;
   --color-info: #3B82F6;
@@ -40,10 +40,10 @@
   --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.16);
 
   /* 圆角 */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
   /* 过渡 */
   --transition-fast: 0.15s ease;
@@ -51,12 +51,12 @@
   --transition-slow: 0.5s ease;
 
   /* 页面背景 */
-  --color-bg-page: #F8FAFC;
+  --color-bg-page: #F5F7FA;
 
   /* Layout 特定变量 */
-  --sidebar-bg: linear-gradient(180deg, #1a1f36 0%, #252d4a 100%);
+  --sidebar-bg: linear-gradient(180deg, #1B2A4A 0%, #253A5E 100%);
   --header-bg: rgba(255, 255, 255, 0.95);
-  --popover-bg: #252d4a;
+  --popover-bg: #253A5E;
   --popover-border: rgba(255, 255, 255, 0.1);
   --popover-title-color: rgba(255, 255, 255, 0.5);
   --popover-item-color: rgba(255, 255, 255, 0.75);
@@ -121,9 +121,9 @@
   --disease-thyroid-gradient: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
 
   /* 泌尿系统 */
-  --disease-kidney: #10B981;
-  --disease-kidney-light: #34D399;
-  --disease-kidney-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --disease-kidney: #14B8A6;
+  --disease-kidney-light: #2DD4BF;
+  --disease-kidney-gradient: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
 
   /* ============================================
      指标卡片颜色
@@ -133,7 +133,7 @@
   --metric-info: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   --metric-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
   --metric-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
-  --metric-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --metric-success: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
   --metric-purple: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
   --metric-cyan: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
   --metric-pink: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
@@ -141,11 +141,11 @@
 
 /* 暗色主题覆盖 */
 [data-theme='dark'] {
-  /* 主色调 - 保持绿色 */
-  --color-primary: #10B981;
-  --color-primary-light: #34D399;
-  --color-primary-dark: #059669;
-  --color-primary-bg: rgba(16, 185, 129, 0.15);
+  /* 主色调 - 保持蓝色 */
+  --color-primary: #3B82F6;
+  --color-primary-light: #60A5FA;
+  --color-primary-dark: #2563EB;
+  --color-primary-bg: rgba(59, 130, 246, 0.15);
 
   /* 背景色 - 暗色 */
   --color-bg-page: #0F172A;
@@ -165,7 +165,7 @@
   --color-border-medium: rgba(255, 255, 255, 0.15);
 
   /* 功能色 - 保持不变 */
-  --color-success: #10B981;
+  --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-danger: #EF4444;
   --color-info: #3B82F6;
@@ -234,16 +234,16 @@
   --disease-thyroid-light: #38BDF8;
   --disease-thyroid-gradient: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
 
-  --disease-kidney: #10B981;
-  --disease-kidney-light: #34D399;
-  --disease-kidney-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --disease-kidney: #14B8A6;
+  --disease-kidney-light: #2DD4BF;
+  --disease-kidney-gradient: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
 
   /* 指标卡片颜色 - 暗色模式保持相同 */
   --metric-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   --metric-info: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   --metric-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
   --metric-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
-  --metric-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --metric-success: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
   --metric-purple: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
   --metric-cyan: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
   --metric-pink: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
@@ -261,6 +261,7 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Headings use Space Grotesk via utility classes or inline styles */
   background-color: var(--color-bg-secondary);
   color: var(--color-text-primary);
   transition: background-color var(--transition-base),
@@ -298,7 +299,7 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
 }
 
 /* 输入框 */
@@ -592,7 +593,7 @@ body.theme-transitioning * {
 .tech-input :deep(.el-input__wrapper:hover),
 .tech-input :deep(.el-input__wrapper.is-focus) {
   border-color: var(--color-primary);
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
 }
 
 /* ============================================
@@ -1019,13 +1020,13 @@ pre,
   background-color: var(--color-primary) !important;
   border-color: var(--color-primary) !important;
   color: #fff !important;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
 /* Focus state */
 .el-radio-button__inner:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 /* Disabled state */
@@ -1064,7 +1065,7 @@ pre,
   background-color: var(--color-primary) !important;
   border-color: var(--color-primary) !important;
   color: #fff !important;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
 }
 
 /* Checkbox */
