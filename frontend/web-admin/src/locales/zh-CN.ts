@@ -1689,8 +1689,6 @@ export default {
     tableModel: '表结构管理',
     aiModel: 'AI模型',
     settings: '系统设置',
-    dictionary: {
-    },
     guideline: {
       list: '指南文件'
     },
