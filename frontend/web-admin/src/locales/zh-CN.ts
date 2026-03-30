@@ -79,6 +79,8 @@ export default {
   },
   nav: {
     mainMenu: '主菜单',
+    searchMenu: '搜索菜单...',
+    noResults: '未找到匹配菜单',
     dashboard: '仪表板',
     healthRecords: '健康记录',
     questionnaires: '健康问卷',

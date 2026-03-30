@@ -80,6 +80,8 @@ export default {
   },
   nav: {
     mainMenu: 'Main Menu',
+    searchMenu: 'Search menu...',
+    noResults: 'No matching menus found',
     dashboard: 'Dashboard',
     healthRecords: 'Health Records',
     questionnaires: 'Questionnaires',

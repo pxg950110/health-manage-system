@@ -16,6 +16,8 @@
         </div>
       </div>
 
+      <SidebarSearch :menu-items="menuItems" :collapsed="sidebarCollapsed" @select="handleMenuClick" />
+
       <nav class="sidebar-nav">
         <div class="nav-section">
           <span v-if="!sidebarCollapsed" class="nav-section-title">{{ $t('nav.mainMenu') }}</span>
@@ -274,6 +276,7 @@ import { getMenuRoutes, getRouteMetaMaps } from '@/router'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import SidebarThemeSelector from '@/components/SidebarThemeSelector.vue'
+import SidebarSearch from '@/components/SidebarSearch.vue'
 
 interface MenuItem {
   path: string
