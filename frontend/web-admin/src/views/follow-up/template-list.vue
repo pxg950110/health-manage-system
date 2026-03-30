@@ -1,8 +1,20 @@
 <template>
   <div class="follow-up-templates">
     <div class="page-header">
-      <h1>{{ t('template.title') }}</h1>
-      <p class="subtitle">{{ t('template.subtitle') }}</p>
+      <div class="page-header-content">
+        <h1>{{ t('template.title') }}</h1>
+        <p class="subtitle">{{ t('template.subtitle') }}</p>
+      </div>
+      <div class="page-header-actions">
+        <el-button type="primary" @click="handleGenerate">
+          <el-icon><MagicStick /></el-icon>
+          {{ t('template.aiGenerate') }}
+        </el-button>
+        <el-button @click="handleImport">
+          <el-icon><Upload /></el-icon>
+          {{ t('template.import') }}
+        </el-button>
+      </div>
     </div>
 
     <div class="content-card">
@@ -32,16 +44,6 @@
           </el-select>
           <el-button type="primary" style="margin-left: 12px" @click="handleSearch">
             {{ t('common.search') }}
-          </el-button>
-        </div>
-        <div class="action-area">
-          <el-button type="primary" @click="handleGenerate">
-            <el-icon><MagicStick /></el-icon>
-            {{ t('template.aiGenerate') }}
-          </el-button>
-          <el-button @click="handleImport">
-            <el-icon><Upload /></el-icon>
-            {{ t('template.import') }}
           </el-button>
         </div>
       </div>
@@ -380,23 +382,33 @@ function getQuestionTypeText(type: string) {
 
 <style scoped lang="scss">
 .follow-up-templates {
-  padding: 24px;
-  background: var(--color-bg-page);
+  padding: 0;
 }
 
 .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 24px;
 }
 
-.page-header h1 {
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin: 0 0 8px 0;
+.page-header-content {
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 4px 0;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+}
+
+.page-header-actions {
+  display: flex;
+  gap: 12px;
 }
 
 .subtitle {
-  color: var(--color-text-secondary);
+  color: var(--color-text-tertiary);
   font-size: 14px;
   margin: 0;
 }
@@ -405,7 +417,8 @@ function getQuestionTypeText(type: string) {
   background: var(--color-bg-elevated);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .toolbar {
@@ -420,11 +433,6 @@ function getQuestionTypeText(type: string) {
   align-items: center;
 }
 
-.action-area {
-  display: flex;
-  gap: 12px;
-}
-
 .template-detail {
   .template-info {
     margin-bottom: 20px;
@@ -434,6 +442,7 @@ function getQuestionTypeText(type: string) {
     h4 {
       margin: 0 0 16px 0;
       color: var(--color-text-primary);
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
     }
   }
 
@@ -443,10 +452,17 @@ function getQuestionTypeText(type: string) {
   }
 
   .question-item {
-    padding: 12px;
+    padding: 14px;
     margin-bottom: 12px;
     background: var(--color-bg-page);
     border-radius: 8px;
+    border: 1px solid var(--color-border-light);
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+    }
   }
 
   .question-header {
@@ -485,6 +501,7 @@ function getQuestionTypeText(type: string) {
     h4 {
       margin: 0 0 16px 0;
       color: var(--color-text-primary);
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
     }
   }
 
@@ -495,6 +512,8 @@ function getQuestionTypeText(type: string) {
       background: var(--color-bg-page);
       border-radius: 8px;
       border-left: 4px solid var(--color-primary);
+      border: 1px solid var(--color-border-light);
+      border-left: 4px solid #3B82F6;
     }
 
     .level-header {
@@ -509,7 +528,8 @@ function getQuestionTypeText(type: string) {
     }
 
     .level-range {
-      color: var(--color-primary);
+      color: #3B82F6;
+      font-weight: 500;
     }
 
     .level-desc {

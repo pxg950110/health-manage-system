@@ -1,42 +1,73 @@
 <template>
   <PageContainer>
     <PageHeader title="健康预警" subtitle="异常数据预警管理" />
-    
-    <el-row :gutter="20" class="mb-4">
+
+    <!-- 统计卡片 -->
+    <el-row :gutter="20" class="stat-row">
       <el-col :span="6">
-        <StatCard title="总预警数" :value="summary.total_alerts" icon="Bell" color="#409EFF" />
+        <div class="stat-card">
+          <div class="stat-icon total">
+            <el-icon :size="24"><Bell /></el-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ summary.total_alerts }}</span>
+            <span class="stat-label">总预警数</span>
+          </div>
+        </div>
       </el-col>
       <el-col :span="6">
-        <StatCard title="未读预警" :value="summary.unread_alerts" icon="Message" color="#E6A23C" />
+        <div class="stat-card">
+          <div class="stat-icon critical">
+            <el-icon :size="24"><Warning /></el-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ summary.critical_alerts }}</span>
+            <span class="stat-label">高危预警</span>
+          </div>
+        </div>
       </el-col>
       <el-col :span="6">
-        <StatCard title="严重预警" :value="summary.critical_alerts" icon="Warning" color="#F56C6C" />
+        <div class="stat-card">
+          <div class="stat-icon warning">
+            <el-icon :size="24"><InfoFilled /></el-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ summary.unread_alerts }}</span>
+            <span class="stat-label">中危预警</span>
+          </div>
+        </div>
       </el-col>
       <el-col :span="6">
-        <StatCard title="一般预警" :value="summary.warning_alerts" icon="InfoFilled" color="#909399" />
+        <div class="stat-card">
+          <div class="stat-icon info">
+            <el-icon :size="24"><Message /></el-icon>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ summary.warning_alerts }}</span>
+            <span class="stat-label">低危预警</span>
+          </div>
+        </div>
       </el-col>
     </el-row>
-    
-    <el-tabs v-model="activeTab">
+
+    <el-tabs v-model="activeTab" class="alert-tabs">
       <el-tab-pane label="预警列表" name="alerts">
-        <el-card>
-          <template #header>
-            <div class="flex justify-between items-center">
-              <span>预警记录</span>
-              <div>
-                <el-select v-model="filterSeverity" placeholder="严重程度" clearable class="mr-2" style="width: 120px">
-                  <el-option label="严重" value="critical" />
-                  <el-option label="警告" value="warning" />
-                  <el-option label="信息" value="info" />
-                </el-select>
-                <el-button @click="markAllRead" :disabled="summary.unread_alerts === 0">
-                  全部已读
-                </el-button>
-              </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">预警记录</span>
+            <div class="card-actions">
+              <el-select v-model="filterSeverity" placeholder="严重程度" clearable class="filter-select">
+                <el-option label="严重" value="critical" />
+                <el-option label="警告" value="warning" />
+                <el-option label="信息" value="info" />
+              </el-select>
+              <el-button @click="markAllRead" :disabled="summary.unread_alerts === 0" class="btn-secondary">
+                全部已读
+              </el-button>
             </div>
-          </template>
-          
-          <el-table :data="alerts" v-loading="loading">
+          </div>
+
+          <el-table :data="alerts" v-loading="loading" class="data-table">
             <el-table-column prop="id" label="ID" width="80" />
             <el-table-column prop="metric_name" label="指标名称" width="150" />
             <el-table-column prop="detected_value" label="检测值" width="100" />
@@ -47,17 +78,17 @@
             </el-table-column>
             <el-table-column prop="severity" label="严重程度" width="100">
               <template #default="{ row }">
-                <el-tag :type="getSeverityType(row.severity)">
+                <span class="severity-tag" :class="row.severity">
                   {{ getSeverityLabel(row.severity) }}
-                </el-tag>
+                </span>
               </template>
             </el-table-column>
             <el-table-column prop="message" label="消息" show-overflow-tooltip />
             <el-table-column prop="is_read" label="状态" width="80">
               <template #default="{ row }">
-                <el-tag :type="row.is_read ? 'info' : 'warning'" size="small">
+                <span class="status-tag" :class="row.is_read ? 'read' : 'unread'">
                   {{ row.is_read ? '已读' : '未读' }}
-                </el-tag>
+                </span>
               </template>
             </el-table-column>
             <el-table-column prop="created_at" label="时间" width="180">
@@ -67,35 +98,33 @@
             </el-table-column>
             <el-table-column label="操作" width="150">
               <template #default="{ row }">
-                <el-button size="small" @click="markRead(row)" v-if="!row.is_read">标记已读</el-button>
-                <el-button size="small" type="success" @click="resolveAlert(row)" v-if="!row.is_resolved">
+                <el-button link type="primary" size="small" @click="markRead(row)" v-if="!row.is_read">标记已读</el-button>
+                <el-button link type="primary" size="small" @click="resolveAlert(row)" v-if="!row.is_resolved">
                   解决
                 </el-button>
               </template>
             </el-table-column>
           </el-table>
-        </el-card>
+        </div>
       </el-tab-pane>
-      
+
       <el-tab-pane label="预警规则" name="rules">
-        <el-card>
-          <template #header>
-            <div class="flex justify-between items-center">
-              <span>预警规则配置</span>
-              <el-button type="primary" @click="showRuleDialog()">
-                <el-icon><Plus /></el-icon>
-                新增规则
-              </el-button>
-            </div>
-          </template>
-          
-          <el-table :data="rules" v-loading="loadingRules">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">预警规则配置</span>
+            <el-button type="primary" @click="showRuleDialog()" class="btn-primary">
+              <el-icon><Plus /></el-icon>
+              新增规则
+            </el-button>
+          </div>
+
+          <el-table :data="rules" v-loading="loadingRules" class="data-table">
             <el-table-column prop="id" label="ID" width="80" />
             <el-table-column prop="data_type" label="数据类型" width="120" />
             <el-table-column prop="metric_name" label="指标名称" width="150" />
             <el-table-column prop="rule_type" label="规则类型" width="100">
               <template #default="{ row }">
-                <el-tag size="small">{{ getRuleTypeLabel(row.rule_type) }}</el-tag>
+                <span class="type-tag">{{ getRuleTypeLabel(row.rule_type) }}</span>
               </template>
             </el-table-column>
             <el-table-column label="范围" width="150">
@@ -105,63 +134,68 @@
             </el-table-column>
             <el-table-column prop="severity" label="严重程度" width="100">
               <template #default="{ row }">
-                <el-tag :type="getSeverityType(row.severity)" size="small">
+                <span class="severity-tag" :class="row.severity">
                   {{ getSeverityLabel(row.severity) }}
-                </el-tag>
+                </span>
               </template>
             </el-table-column>
             <el-table-column prop="is_enabled" label="状态" width="80">
               <template #default="{ row }">
-                <el-tag :type="row.is_enabled ? 'success' : 'info'" size="small">
+                <span class="status-tag" :class="row.is_enabled ? 'enabled' : 'disabled'">
                   {{ row.is_enabled ? '启用' : '禁用' }}
-                </el-tag>
+                </span>
               </template>
             </el-table-column>
             <el-table-column prop="description" label="描述" show-overflow-tooltip />
             <el-table-column label="操作" width="150">
               <template #default="{ row }">
-                <el-button size="small" @click="showRuleDialog(row)" :disabled="row.user_id === null">编辑</el-button>
-                <el-button size="small" type="danger" @click="deleteRule(row)" :disabled="row.user_id === null">
+                <el-button link type="primary" size="small" @click="showRuleDialog(row)" :disabled="row.user_id === null">编辑</el-button>
+                <el-button link type="danger" size="small" @click="deleteRule(row)" :disabled="row.user_id === null">
                   删除
                 </el-button>
               </template>
             </el-table-column>
           </el-table>
-        </el-card>
+        </div>
       </el-tab-pane>
-      
+
       <el-tab-pane label="通知设置" name="preferences">
-        <el-card>
-          <el-form :model="preferences" label-width="120px" v-loading="loadingPrefs">
-            <el-form-item label="邮件通知">
-              <el-switch v-model="preferences.email_enabled" />
-            </el-form-item>
-            <el-form-item label="短信通知">
-              <el-switch v-model="preferences.sms_enabled" />
-            </el-form-item>
-            <el-form-item label="推送通知">
-              <el-switch v-model="preferences.push_enabled" />
-            </el-form-item>
-            <el-form-item label="通知频率">
-              <el-select v-model="preferences.frequency" style="width: 150px">
-                <el-option label="实时" value="realtime" />
-                <el-option label="每日" value="daily" />
-                <el-option label="每周" value="weekly" />
-              </el-select>
-            </el-form-item>
-            <el-form-item label="免打扰时段">
-              <el-time-select v-model="preferences.quiet_hours_start" placeholder="开始时间" :max-time="preferences.quiet_hours_end" style="width: 120px" />
-              <span class="mx-2">至</span>
-              <el-time-select v-model="preferences.quiet_hours_end" placeholder="结束时间" :min-time="preferences.quiet_hours_start" style="width: 120px" />
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="savePreferences">保存设置</el-button>
-            </el-form-item>
-          </el-form>
-        </el-card>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">通知设置</span>
+          </div>
+          <div class="card-body">
+            <el-form :model="preferences" label-width="120px" v-loading="loadingPrefs" class="settings-form">
+              <el-form-item label="邮件通知">
+                <el-switch v-model="preferences.email_enabled" />
+              </el-form-item>
+              <el-form-item label="短信通知">
+                <el-switch v-model="preferences.sms_enabled" />
+              </el-form-item>
+              <el-form-item label="推送通知">
+                <el-switch v-model="preferences.push_enabled" />
+              </el-form-item>
+              <el-form-item label="通知频率">
+                <el-select v-model="preferences.frequency" style="width: 150px">
+                  <el-option label="实时" value="realtime" />
+                  <el-option label="每日" value="daily" />
+                  <el-option label="每周" value="weekly" />
+                </el-select>
+              </el-form-item>
+              <el-form-item label="免打扰时段">
+                <el-time-select v-model="preferences.quiet_hours_start" placeholder="开始时间" :max-time="preferences.quiet_hours_end" style="width: 120px" />
+                <span class="time-separator">至</span>
+                <el-time-select v-model="preferences.quiet_hours_end" placeholder="结束时间" :min-time="preferences.quiet_hours_start" style="width: 120px" />
+              </el-form-item>
+              <el-form-item>
+                <el-button type="primary" @click="savePreferences" class="btn-primary">保存设置</el-button>
+              </el-form-item>
+            </el-form>
+          </div>
+        </div>
       </el-tab-pane>
     </el-tabs>
-    
+
     <el-dialog v-model="ruleDialogVisible" :title="editingRule ? '编辑规则' : '新增规则'" width="500px">
       <el-form :model="ruleForm" label-width="100px">
         <el-form-item label="数据类型" required>
@@ -212,7 +246,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Plus } from '@element-plus/icons-vue'
+import { Plus, Bell, Warning, Message, InfoFilled } from '@element-plus/icons-vue'
 import { PageContainer, PageHeader, StatCard } from '@/components'
 import { healthAlertApi, type HealthAlert, type AlertRule, type AlertPreference, type AlertSummary } from '@/api/healthAlert'
 
@@ -422,23 +456,222 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.flex {
+/* 统计卡片行 */
+.stat-row {
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 20px 24px;
   display: flex;
-}
-.justify-between {
-  justify-content: space-between;
-}
-.items-center {
   align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
-.mb-4 {
-  margin-bottom: 1rem;
+
+.stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
 }
-.mr-2 {
-  margin-right: 0.5rem;
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
-.mx-2 {
-  margin-left: 0.5rem;
-  margin-right: 0.5rem;
+
+.stat-icon.total {
+  background: #EFF6FF;
+  color: #3B82F6;
+}
+
+.stat-icon.critical {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+.stat-icon.warning {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+.stat-icon.info {
+  background: #F0FDF4;
+  color: #22C55E;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1F2937;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #6B7280;
+  margin-top: 4px;
+}
+
+/* 卡片 */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-body {
+  padding-top: 8px;
+}
+
+/* 过滤选择器 */
+.filter-select {
+  width: 120px;
+}
+
+/* 按钮 */
+.btn-primary {
+  background: #3B82F6;
+  border-color: #3B82F6;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background: #2563EB;
+  border-color: #2563EB;
+}
+
+.btn-secondary {
+  border-radius: 8px;
+}
+
+/* 预警级别标签 */
+.severity-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.severity-tag.critical {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+.severity-tag.warning {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+.severity-tag.info {
+  background: #F0FDF4;
+  color: #22C55E;
+}
+
+/* 状态标签 */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-tag.unread {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+.status-tag.read {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+.status-tag.enabled {
+  background: #F0FDF4;
+  color: #22C55E;
+}
+
+.status-tag.disabled {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+/* 类型标签 */
+.type-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #EFF6FF;
+  color: #3B82F6;
+}
+
+/* Tab样式 */
+.alert-tabs :deep(.el-tabs__header) {
+  margin-bottom: 20px;
+}
+
+/* 表格 */
+.data-table :deep(th) {
+  background: #F9FAFB !important;
+  color: #6B7280 !important;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.data-table :deep(td) {
+  color: #1F2937;
+}
+
+/* 设置表单 */
+.settings-form {
+  max-width: 600px;
+}
+
+.time-separator {
+  margin: 0 8px;
+  color: #6B7280;
 }
 </style>

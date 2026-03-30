@@ -43,11 +43,11 @@ const { t } = useI18n()
 
 function timelineColor(level?: string): string {
   const map: Record<string, string> = {
-    low: '#67c23a',
-    medium: '#e6a23c',
-    high: '#f56c6c',
+    low: '#22C55E',
+    medium: '#F59E0B',
+    high: '#EF4444',
   }
-  return map[level || ''] || '#909399'
+  return map[level || ''] || '#9CA3AF'
 }
 </script>
 
@@ -57,10 +57,10 @@ function timelineColor(level?: string): string {
 }
 
 .timeline-content {
-  background: var(--el-bg-color);
-  border-radius: 8px;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
   padding: 12px 16px;
-  border: 1px solid var(--el-border-color-lighter);
+  border: 1px solid var(--color-border-light);
 }
 
 .timeline-header {
@@ -73,18 +73,18 @@ function timelineColor(level?: string): string {
 .assessment-type {
   font-size: 15px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
 }
 
 .timeline-score {
   font-size: 13px;
-  color: var(--el-text-color-regular);
+  color: var(--color-text-secondary);
   margin-bottom: 6px;
 }
 
 .timeline-recommendations {
   font-size: 13px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   line-height: 1.6;
 }
 </style>

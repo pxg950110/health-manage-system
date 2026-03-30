@@ -1,37 +1,40 @@
 <template>
   <div class="alert-detail-page">
-    <el-page-header @back="goBack" :title="alert?.title || '预警详情'">
-      <template #content>
-        <div class="page-header-content">
-          <el-tag :type="getSeverityType(alert?.severity)" size="large">
-            {{ getSeverityLabel(alert?.severity) }}
-          </el-tag>
-          <span class="alert-id">#{{ alertId }}</span>
-        </div>
-      </template>
-    </el-page-header>
+    <!-- 页面头部 -->
+    <div class="page-top-bar">
+      <el-button @click="goBack" class="back-btn">
+        <el-icon><ArrowLeft /></el-icon>
+        返回列表
+      </el-button>
+      <div class="page-top-info">
+        <span class="severity-badge" :class="getSeverityClass(alert?.severity)">
+          {{ getSeverityLabel(alert?.severity) }}
+        </span>
+        <span class="alert-id">预警 #{{ alertId }}</span>
+      </div>
+    </div>
 
     <el-row :gutter="20" class="detail-content" v-loading="loading">
       <el-col :span="16">
         <!-- 预警基本信息 -->
-        <el-card class="detail-card">
-          <template #header>
-            <span>预警信息</span>
-          </template>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">预警信息</h3>
+          </div>
           <el-descriptions :column="2" border>
             <el-descriptions-item label="预警ID">{{ alert?.id }}</el-descriptions-item>
             <el-descriptions-item label="预警类型">
-              <el-tag>{{ getTypeLabel(alert?.alertType) }}</el-tag>
+              <span class="type-tag">{{ getTypeLabel(alert?.alertType) }}</span>
             </el-descriptions-item>
             <el-descriptions-item label="严重程度">
-              <el-tag :type="getSeverityType(alert?.severity)">
+              <span class="severity-badge small" :class="getSeverityClass(alert?.severity)">
                 {{ getSeverityLabel(alert?.severity) }}
-              </el-tag>
+              </span>
             </el-descriptions-item>
             <el-descriptions-item label="当前状态">
-              <el-tag :type="getStatusType(alert?.status)">
+              <span class="status-badge" :class="getStatusClass(alert?.status)">
                 {{ getStatusLabel(alert?.status) }}
-              </el-tag>
+              </span>
             </el-descriptions-item>
             <el-descriptions-item label="检测值">
               <span class="alert-value">{{ alert?.value }} {{ alert?.unit }}</span>
@@ -51,26 +54,24 @@
           </el-descriptions>
 
           <div class="alert-actions">
-            <el-button type="primary" @click="showHandleDialog" :disabled="alert?.status === 'RESOLVED'">
+            <el-button type="primary" @click="showHandleDialog" :disabled="alert?.status === 'RESOLVED'" class="btn-primary">
               处理预警
             </el-button>
-            <el-button @click="assignToMe" v-if="!alert?.assignedTo">
+            <el-button @click="assignToMe" v-if="!alert?.assignedTo" class="btn-secondary">
               分配给我
             </el-button>
-            <el-button @click="toggleStatus">
+            <el-button @click="toggleStatus" class="btn-secondary">
               {{ alert?.status === 'RESOLVED' ? '重新打开' : '标记解决' }}
             </el-button>
           </div>
-        </el-card>
+        </div>
 
         <!-- 患者信息 -->
-        <el-card class="detail-card" v-if="patientInfo">
-          <template #header>
-            <div class="card-header">
-              <span>患者信息</span>
-              <el-button type="text" @click="viewPatientDetail">查看详情</el-button>
-            </div>
-          </template>
+        <div class="card" v-if="patientInfo">
+          <div class="card-header">
+            <h3 class="card-title">患者信息</h3>
+            <el-button link type="primary" @click="viewPatientDetail">查看详情</el-button>
+          </div>
           <el-descriptions :column="3" border>
             <el-descriptions-item label="患者ID">{{ patientInfo.id }}</el-descriptions-item>
             <el-descriptions-item label="姓名">{{ patientInfo.name }}</el-descriptions-item>
@@ -78,42 +79,39 @@
             <el-descriptions-item label="性别">{{ patientInfo.gender }}</el-descriptions-item>
             <el-descriptions-item label="联系电话">{{ patientInfo.phone }}</el-descriptions-item>
             <el-descriptions-item label="慢性病">
-              <el-tag v-for="disease in patientInfo.chronicDiseases" :key="disease" size="small" class="mr-1">
+              <span v-for="disease in patientInfo.chronicDiseases" :key="disease" class="disease-tag">
                 {{ disease }}
-              </el-tag>
-              <span v-if="!patientInfo.chronicDiseases?.length">无</span>
+              </span>
+              <span v-if="!patientInfo.chronicDiseases?.length" class="text-muted">无</span>
             </el-descriptions-item>
           </el-descriptions>
-        </el-card>
+        </div>
 
         <!-- 健康趋势 -->
-        <el-card class="detail-card">
-          <template #header>
-            <span>健康趋势</span>
-          </template>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">健康趋势</h3>
+          </div>
           <div ref="trendChartRef" class="trend-chart"></div>
-        </el-card>
+        </div>
 
         <!-- 处理记录 -->
-        <el-card class="detail-card">
-          <template #header>
-            <span>处理记录</span>
-          </template>
-          <el-timeline>
-            <el-timeline-item
-              v-for="handling in handlings"
-              :key="handling.id"
-              :timestamp="formatDateTime(handling.createdAt)"
-              placement="top"
-            >
-              <el-card>
-                <div class="handling-header">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">处理记录</h3>
+          </div>
+          <div class="timeline-section">
+            <div v-for="handling in handlings" :key="handling.id" class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="timeline-header">
                   <span class="handler-name">{{ handling.handlerName }}</span>
-                  <el-tag :type="getStatusType(handling.status)" size="small">
+                  <span class="status-badge small" :class="getStatusClass(handling.status)">
                     {{ getStatusLabel(handling.status) }}
-                  </el-tag>
+                  </span>
+                  <span class="timeline-time">{{ formatDateTime(handling.createdAt) }}</span>
                 </div>
-                <div class="handling-content">
+                <div class="timeline-body">
                   <p><strong>处理方式:</strong> {{ getHandlingTypeLabel(handling.handlingType) }}</p>
                   <p><strong>处理结果:</strong> {{ getResultLabel(handling.result) }}</p>
                   <p><strong>说明:</strong> {{ handling.notes }}</p>
@@ -121,29 +119,29 @@
                     <strong>下次跟进:</strong> {{ formatDateTime(handling.followUpDate) }}
                   </p>
                 </div>
-              </el-card>
-            </el-timeline-item>
-            <el-timeline-item v-if="!handlings?.length" timestamp="无记录" placement="top">
-              <span class="text-gray">暂无处理记录</span>
-            </el-timeline-item>
-          </el-timeline>
-        </el-card>
+              </div>
+            </div>
+            <div v-if="!handlings?.length" class="empty-timeline">
+              <span class="text-muted">暂无处理记录</span>
+            </div>
+          </div>
+        </div>
       </el-col>
 
       <el-col :span="8">
         <!-- 风险评分 -->
-        <el-card class="detail-card">
-          <template #header>
-            <span>风险评估</span>
-          </template>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">风险评估</h3>
+          </div>
           <RiskScore :patient-id="alert?.patientId" />
-        </el-card>
+        </div>
 
         <!-- 相关预警 -->
-        <el-card class="detail-card">
-          <template #header>
-            <span>相关预警</span>
-          </template>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">相关预警</h3>
+          </div>
           <div class="related-alerts">
             <div
               v-for="relatedAlert in relatedAlerts"
@@ -151,36 +149,42 @@
               class="related-alert-item"
               @click="goToAlert(relatedAlert.id)"
             >
-              <el-tag :type="getSeverityType(relatedAlert.severity)" size="small">
+              <span class="severity-badge small" :class="getSeverityClass(relatedAlert.severity)">
                 {{ getSeverityLabel(relatedAlert.severity) }}
-              </el-tag>
+              </span>
               <span class="related-alert-title">{{ relatedAlert.title }}</span>
               <span class="related-alert-time">{{ formatRelativeTime(relatedAlert.createdAt) }}</span>
             </div>
-            <el-empty v-if="!relatedAlerts?.length" description="暂无相关预警" :image-size="80" />
+            <div v-if="!relatedAlerts?.length" class="empty-related">
+              <span class="text-muted">暂无相关预警</span>
+            </div>
           </div>
-        </el-card>
+        </div>
 
         <!-- 快速操作 -->
-        <el-card class="detail-card">
-          <template #header>
-            <span>快速操作</span>
-          </template>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">快速操作</h3>
+          </div>
           <div class="quick-actions">
-            <el-button type="primary" icon="Phone" @click="quickCall" :disabled="!patientInfo?.phone">
+            <el-button type="primary" @click="quickCall" :disabled="!patientInfo?.phone" class="action-btn">
+              <el-icon><Phone /></el-icon>
               电话联系
             </el-button>
-            <el-button icon="Message" @click="quickMessage">
+            <el-button @click="quickMessage" class="action-btn secondary">
+              <el-icon><ChatDotRound /></el-icon>
               发送消息
             </el-button>
-            <el-button icon="Calendar" @click="scheduleFollowUp">
+            <el-button @click="scheduleFollowUp" class="action-btn secondary">
+              <el-icon><Calendar /></el-icon>
               预约随访
             </el-button>
-            <el-button icon="Document" @click="createHealthRecord">
+            <el-button @click="createHealthRecord" class="action-btn secondary">
+              <el-icon><Document /></el-icon>
               新增记录
             </el-button>
           </div>
-        </el-card>
+        </div>
       </el-col>
     </el-row>
 
@@ -199,6 +203,7 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { ArrowLeft, Phone, ChatDotRound, Calendar, Document } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
 import { AlertHandleForm, RiskScore } from '@/components/alert'
 import { alertServiceApi, type Alert, type AlertHandling, AlertSeverity, AlertStatus, AlertType } from '@/api/alertService'
@@ -253,7 +258,7 @@ function initTrendChart() {
     title: {
       text: '近期趋势',
       left: 'center',
-      textStyle: { fontSize: 14 }
+      textStyle: { fontSize: 14, color: '#1F2937' }
     },
     tooltip: {
       trigger: 'axis'
@@ -271,14 +276,25 @@ function initTrendChart() {
         type: 'line',
         data: [120, 132, 101, 134, 90, 230, 210],
         smooth: true,
-        itemStyle: { color: '#409eff' }
+        itemStyle: { color: '#3B82F6' },
+        lineStyle: { width: 2 },
+        areaStyle: {
+          color: {
+            type: 'linear',
+            x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [
+              { offset: 0, color: 'rgba(59, 130, 246, 0.25)' },
+              { offset: 1, color: 'rgba(59, 130, 246, 0.02)' }
+            ]
+          }
+        }
       },
       {
         name: '正常范围上限',
         type: 'line',
         data: [140, 140, 140, 140, 140, 140, 140],
-        lineStyle: { type: 'dashed', color: '#3B82F6' },
-        itemStyle: { color: '#3B82F6' }
+        lineStyle: { type: 'dashed', color: '#EF4444', width: 1.5 },
+        itemStyle: { color: '#EF4444' }
       }
     ]
   }
@@ -315,7 +331,7 @@ async function handleHandlingSubmitAndNext() {
 
 async function assignToMe() {
   try {
-    await alertServiceApi.updateAlert(Number(alertId.value), { assignedTo: 1 }) // 假设当前用户ID为1
+    await alertServiceApi.updateAlert(Number(alertId.value), { assignedTo: 1 })
     ElMessage.success('已分配给我')
     loadAlertDetail()
   } catch (error) {
@@ -351,35 +367,35 @@ function createHealthRecord() {
 }
 
 // 辅助函数
-function getSeverityType(severity?: string) {
+function getSeverityClass(severity?: string) {
   const map: Record<string, string> = {
-    LOW: 'success',
-    MEDIUM: 'warning',
-    HIGH: 'danger',
-    CRITICAL: 'danger'
+    LOW: 'low',
+    MEDIUM: 'medium',
+    HIGH: 'high',
+    CRITICAL: 'critical'
   }
-  return map[severity || ''] || 'info'
+  return map[severity || ''] || 'low'
 }
 
 function getSeverityLabel(severity?: string) {
   const map: Record<string, string> = {
-    LOW: '低',
-    MEDIUM: '中',
-    HIGH: '高',
+    LOW: '低危',
+    MEDIUM: '中危',
+    HIGH: '高危',
     CRITICAL: '紧急'
   }
   return map[severity || ''] || severity
 }
 
-function getStatusType(status?: string) {
+function getStatusClass(status?: string) {
   const map: Record<string, string> = {
-    PENDING: 'warning',
-    PROCESSING: 'primary',
-    RESOLVED: 'success',
-    IGNORED: 'info',
-    REFERRED: 'warning'
+    PENDING: 'pending',
+    PROCESSING: 'processing',
+    RESOLVED: 'resolved',
+    IGNORED: 'ignored',
+    REFERRED: 'referred'
   }
-  return map[status || ''] || 'info'
+  return map[status || ''] || 'pending'
 }
 
 function getStatusLabel(status?: string) {
@@ -459,68 +475,286 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .alert-detail-page {
-  padding: 20px;
+  padding: 24px;
+  background: #F5F7FA;
+  min-height: calc(100vh - 120px);
 }
 
-.page-header-content {
+/* 顶部导航栏 */
+.page-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  color: #6B7280;
+  border: 1px solid #E5E7EB;
+}
+
+.back-btn:hover {
+  color: #3B82F6;
+  border-color: #3B82F6;
+}
+
+.page-top-info {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 .alert-id {
-  color: var(--color-text-tertiary);
   font-size: 14px;
+  color: #9CA3AF;
 }
 
-.detail-content {
-  margin-top: 20px;
-}
-
-.detail-card {
+/* 卡片 */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 24px;
   margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F3F4F6;
 }
 
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+/* 预警级别标签 */
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.severity-badge.small {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.severity-badge.critical {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+.severity-badge.high {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+.severity-badge.medium {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+.severity-badge.low {
+  background: #F0FDF4;
+  color: #22C55E;
+}
+
+/* 状态标签 */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.small {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+
+.status-badge.pending {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+.status-badge.processing {
+  background: #EFF6FF;
+  color: #3B82F6;
+}
+
+.status-badge.resolved {
+  background: #F0FDF4;
+  color: #22C55E;
+}
+
+.status-badge.ignored {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+.status-badge.referred {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+/* 类型标签 */
+.type-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #EFF6FF;
+  color: #3B82F6;
+}
+
+/* 疾病标签 */
+.disease-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  background: #EFF6FF;
+  color: #3B82F6;
+  margin-right: 6px;
+}
+
+/* 预警值 */
 .alert-value {
   font-size: 18px;
   font-weight: 600;
-  color: #f56c6c;
+  color: #EF4444;
 }
 
+.text-muted {
+  color: #9CA3AF;
+}
+
+/* 操作按钮 */
 .alert-actions {
-  margin-top: 20px;
+  margin-top: 24px;
   display: flex;
   gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #F3F4F6;
 }
 
+.btn-primary {
+  background: #3B82F6;
+  border-color: #3B82F6;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background: #2563EB;
+  border-color: #2563EB;
+}
+
+.btn-secondary {
+  border-radius: 8px;
+}
+
+.btn-secondary:hover {
+  color: #3B82F6;
+  border-color: #3B82F6;
+}
+
+/* 趋势图表 */
 .trend-chart {
   height: 250px;
 }
 
-.handling-header {
+/* 时间轴 */
+.timeline-section {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 24px;
+  padding-left: 20px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3B82F6;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 2px #E5E7EB;
+}
+
+.timeline-content {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.timeline-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 12px;
 }
 
 .handler-name {
-  font-weight: 500;
+  font-weight: 600;
+  color: #1F2937;
 }
 
-.handling-content p {
-  margin: 8px 0;
-  color: var(--color-text-secondary);
+.timeline-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: #9CA3AF;
 }
 
+.timeline-body p {
+  margin: 6px 0;
+  color: #6B7280;
+  font-size: 13px;
+}
+
+.timeline-body strong {
+  color: #1F2937;
+}
+
+.empty-timeline {
+  padding: 24px;
+  text-align: center;
+}
+
+/* 相关预警 */
 .related-alerts {
   max-height: 300px;
   overflow-y: auto;
@@ -537,12 +771,13 @@ onUnmounted(() => {
 }
 
 .related-alert-item:hover {
-  background: var(--color-bg-page);
+  background: #F9FAFB;
 }
 
 .related-alert-title {
   flex: 1;
   font-size: 14px;
+  color: #1F2937;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -550,24 +785,48 @@ onUnmounted(() => {
 
 .related-alert-time {
   font-size: 12px;
-  color: var(--color-text-tertiary);
+  color: #9CA3AF;
+  flex-shrink: 0;
 }
 
+.empty-related {
+  padding: 24px;
+  text-align: center;
+}
+
+/* 快速操作 */
 .quick-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-.quick-actions .el-button {
-  width: 100%;
+.action-btn {
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
-.mr-1 {
-  margin-right: 4px;
+.action-btn.secondary {
+  color: #1F2937;
+  border-color: #E5E7EB;
 }
 
-.text-gray {
-  color: var(--color-text-tertiary);
+.action-btn.secondary:hover {
+  color: #3B82F6;
+  border-color: #3B82F6;
+  background: #EFF6FF;
+}
+
+/* Element Plus Descriptions 覆盖 */
+:deep(.el-descriptions__label) {
+  color: #6B7280 !important;
+  font-weight: 500;
+}
+
+:deep(.el-descriptions__content) {
+  color: #1F2937 !important;
 }
 </style>

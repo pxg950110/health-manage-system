@@ -12,7 +12,7 @@
     </PageActions>
     <template v-if="patient">
       <!-- 患者基本信息卡片 -->
-      <el-card shadow="never" class="info-card">
+      <div class="info-card">
         <div class="patient-header">
           <div class="avatar">
             {{ patient.name?.charAt(0) }}
@@ -24,9 +24,11 @@
                 <el-icon><User /></el-icon>
                 {{ patient.patientNo }}
               </span>
+              <span class="info-divider">|</span>
               <span class="info-item">
                 {{ patient.gender === '男' ? $t('common.male') : patient.gender === '女' ? $t('common.female') : patient.gender || '-' }}
               </span>
+              <span class="info-divider">|</span>
               <span class="info-item">{{ patient.age ? `${patient.age}${$t('patient.ageUnit')}` : '-' }}</span>
             </div>
           </div>
@@ -74,19 +76,20 @@
             <template v-else>-</template>
           </el-descriptions-item>
         </el-descriptions>
-      </el-card>
+      </div>
 
       <!-- 当前就诊信息卡片 -->
-      <el-card class="current-visit-card" v-if="currentVisit" shadow="never">
-        <template #header>
-          <div class="card-header">
+      <div class="current-visit-card" v-if="currentVisit">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="title-indicator"></span>
             <span>当前就诊</span>
-            <el-button type="primary" link @click="viewVisitDetail(currentVisit)">
-              查看详情
-            </el-button>
           </div>
-        </template>
-        
+          <el-button type="primary" link @click="viewVisitDetail(currentVisit)">
+            查看详情
+          </el-button>
+        </div>
+
         <el-descriptions :column="4" border>
           <el-descriptions-item label="就诊号">
             {{ currentVisit.visitNo }}
@@ -122,7 +125,7 @@
             {{ currentVisit.diagnosis || '-' }}
           </el-descriptions-item>
         </el-descriptions>
-        
+
         <div class="visit-actions">
           <el-button type="primary" size="small" @click="addFollowUpForVisit(currentVisit)">
             添加随访
@@ -131,10 +134,10 @@
             更新状态
           </el-button>
         </div>
-      </el-card>
+      </div>
 
       <!-- Tab 页签 -->
-      <el-card shadow="never" class="tab-card">
+      <div class="tab-card">
         <el-tabs v-model="activeTab">
           <!-- 就诊历史 -->
           <el-tab-pane name="visits" label="就诊历史">
@@ -144,7 +147,7 @@
                 新建就诊
               </el-button>
             </div>
-            
+
             <el-table :data="visits" v-loading="visitLoading" stripe>
               <el-table-column prop="visitNo" label="就诊号" width="140" />
               <el-table-column label="类型" width="80">
@@ -238,10 +241,10 @@
                 :type="event.type"
                 placement="top"
               >
-                <el-card shadow="hover">
+                <div class="timeline-card">
                   <h4>{{ event.title }}</h4>
                   <p>{{ event.content }}</p>
-                </el-card>
+                </div>
               </el-timeline-item>
             </el-timeline>
           </el-tab-pane>
@@ -387,7 +390,7 @@
             <el-empty v-if="!cdrInpatientLoading && cdrInpatientRecords.length === 0" :description="$t('common.noData')" />
           </el-tab-pane>
         </el-tabs>
-      </el-card>
+      </div>
     </template>
   </div>
 </template>
@@ -781,30 +784,62 @@ onMounted(async () => {
   padding: 0;
 }
 
-.info-card {
+.page-actions-top {
   margin-bottom: 16px;
-  border-radius: 16px;
-  transition: box-shadow 0.3s ease;
+}
+
+/* 基本信息卡片 */
+.info-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: all var(--transition-base);
 }
 
 .info-card:hover {
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+  box-shadow: var(--shadow-md);
 }
 
+/* 当前就诊卡片 */
 .current-visit-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
   margin-bottom: 16px;
-  border-radius: 16px;
-  transition: box-shadow 0.3s ease;
+  transition: all var(--transition-base);
 }
 
 .current-visit-card:hover {
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+  box-shadow: var(--shadow-md);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.title-indicator {
+  width: 4px;
+  height: 20px;
+  background: var(--color-primary);
+  border-radius: 2px;
 }
 
 .visit-actions {
@@ -825,15 +860,16 @@ onMounted(async () => {
 .avatar {
   width: 80px;
   height: 80px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 32px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 .basic-info {
@@ -843,15 +879,17 @@ onMounted(async () => {
 .basic-info h2 {
   margin: 0 0 8px;
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text-primary);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .info-row {
   display: flex;
-  gap: 16px;
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 12px;
   color: var(--color-text-secondary);
+  font-size: 14px;
 }
 
 .info-item {
@@ -860,9 +898,8 @@ onMounted(async () => {
   gap: 4px;
 }
 
-.status-tags {
-  display: flex;
-  gap: 8px;
+.info-divider {
+  color: var(--color-border-medium);
 }
 
 .quick-actions {
@@ -874,8 +911,12 @@ onMounted(async () => {
   margin-top: 16px;
 }
 
+/* Tab 卡片 */
 .tab-card {
-  border-radius: 12px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
 }
 
 .tab-header {
@@ -886,6 +927,35 @@ onMounted(async () => {
 
 .mr-1 {
   margin-right: 4px;
+}
+
+/* 时间线卡片 */
+.timeline-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: all var(--transition-base);
+}
+
+.timeline-card:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-primary);
+}
+
+.timeline-card h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.timeline-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
 }
 
 .el-timeline {
@@ -899,10 +969,6 @@ onMounted(async () => {
 }
 
 .normal-text {
-  color: var(--color-primary, #3B82F6);
-}
-
-.page-actions-top {
-  margin-bottom: 16px;
+  color: var(--color-primary);
 }
 </style>

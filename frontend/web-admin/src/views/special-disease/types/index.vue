@@ -386,8 +386,8 @@ const presetTypeConfigs = [
     diseaseName: '2型糖尿病',
     category: 'metabolic',
     description: '2型糖尿病是一种慢性代谢性疾病，以高血糖为主要特征',
-    color: '#E74C3C',
-    gradient: 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)',
+    color: '#EF4444',
+    gradient: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
     emoji: '🩺'
   },
   {
@@ -395,8 +395,8 @@ const presetTypeConfigs = [
     diseaseName: '原发性高血压',
     category: 'cardiovascular',
     description: '原发性高血压是以血压升高为主要临床表现的综合征',
-    color: '#3498DB',
-    gradient: 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)',
+    color: '#3B82F6',
+    gradient: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)',
     emoji: '💓'
   },
   {
@@ -404,8 +404,8 @@ const presetTypeConfigs = [
     diseaseName: '冠状动脉粥样硬化性心脏病',
     category: 'cardiovascular',
     description: '冠心病是由于冠状动脉粥样硬化使血管腔狭窄或阻塞',
-    color: '#9B59B6',
-    gradient: 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)',
+    color: '#8B5CF6',
+    gradient: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
     emoji: '❤️'
   },
   {
@@ -413,8 +413,8 @@ const presetTypeConfigs = [
     diseaseName: '脑卒中',
     category: 'cerebrovascular',
     description: '脑卒中是由于脑血管突然破裂或阻塞导致脑组织损伤',
-    color: '#1ABC9C',
-    gradient: 'linear-gradient(135deg, #1ABC9C 0%, #16A085 100%)',
+    color: '#EC4899',
+    gradient: 'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
     emoji: '🧠'
   },
   {
@@ -422,8 +422,8 @@ const presetTypeConfigs = [
     diseaseName: '慢性阻塞性肺疾病',
     category: 'respiratory',
     description: '慢阻肺是一种常见的、可预防和可治疗的疾病',
-    color: '#F39C12',
-    gradient: 'linear-gradient(135deg, #F39C12 0%, #E67E22 100%)',
+    color: '#F59E0B',
+    gradient: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
     emoji: '🫁'
   }
 ]
@@ -490,7 +490,7 @@ function getCategoryLabel(category?: string) {
 
 function getTypeGradient(code?: string) {
   const config = presetTypeConfigs.find(c => c.diseaseCode === code)
-  return config?.gradient || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+  return config?.gradient || 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)'
 }
 
 function getTypeEmoji(code?: string) {
@@ -646,7 +646,7 @@ onMounted(() => {
 .section-title {
   font-size: 16px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
   margin-bottom: 16px;
 }
 
@@ -662,17 +662,18 @@ onMounted(() => {
 }
 
 .type-card {
-  background: var(--el-bg-color);
-  border-radius: 16px;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 
   &:hover {
     transform: translateY(-4px);
     border-color: var(--type-color);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-lg);
 
     .type-footer {
       opacity: 1;
@@ -715,12 +716,12 @@ onMounted(() => {
   font-size: 16px;
   font-weight: 600;
   margin: 0 0 8px;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
 }
 
 .type-desc {
   font-size: 13px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   margin: 0 0 12px;
   line-height: 1.5;
   display: -webkit-box;
@@ -740,7 +741,7 @@ onMounted(() => {
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: var(--el-text-color-placeholder);
+  color: var(--color-text-tertiary);
 }
 
 .type-footer {
@@ -748,7 +749,7 @@ onMounted(() => {
   justify-content: center;
   gap: 16px;
   padding: 12px 20px;
-  background: var(--el-fill-color-light);
+  background: var(--color-bg-secondary);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -766,7 +767,9 @@ onMounted(() => {
 }
 
 .table-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 // 对话框
@@ -799,8 +802,9 @@ onMounted(() => {
 
 .assessment-item {
   padding: 12px;
-  background: var(--el-fill-color-light);
-  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
 
   .item-header {
     display: flex;
@@ -809,6 +813,7 @@ onMounted(() => {
     margin-bottom: 8px;
     font-size: 13px;
     font-weight: 500;
+    color: var(--color-text-primary);
   }
 }
 
@@ -841,7 +846,7 @@ onMounted(() => {
     font-size: 14px;
     font-weight: 600;
     margin-bottom: 12px;
-    color: var(--el-text-color-primary);
+    color: var(--color-text-primary);
   }
 }
 
@@ -856,22 +861,24 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: var(--el-fill-color-light);
-  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
   font-size: 13px;
+  border: 1px solid var(--color-border-light);
 }
 
 .indicator-name {
   font-weight: 500;
+  color: var(--color-text-primary);
 }
 
 .indicator-unit {
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
 }
 
 .indicator-target {
   margin-left: auto;
-  color: var(--el-color-primary);
+  color: var(--color-primary);
   font-weight: 500;
 }
 

@@ -217,20 +217,23 @@ onMounted(() => {
   align-items: flex-start;
   gap: 12px;
   padding: 12px 16px;
-  background: var(--el-fill-color-lighter);
-  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
 }
 
 .selector-label {
   font-weight: 500;
   white-space: nowrap;
   line-height: 32px;
+  color: var(--color-text-primary);
 }
 
 .charts-area {
   .chart-card {
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     margin-bottom: 16px;
+    border: 1px solid var(--color-border-light);
   }
 
   .chart-header {
@@ -242,6 +245,7 @@ onMounted(() => {
   .chart-title {
     font-weight: 600;
     font-size: 14px;
+    color: var(--color-text-primary);
   }
 }
 
@@ -263,11 +267,12 @@ onMounted(() => {
     font-size: 15px;
     font-weight: 600;
     margin-bottom: 12px;
+    color: var(--color-text-primary);
   }
 }
 
 .value-abnormal {
-  color: #f56c6c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 </style>

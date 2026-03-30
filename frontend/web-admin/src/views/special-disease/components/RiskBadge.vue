@@ -11,10 +11,10 @@ const props = defineProps<{
 }>()
 
 const colorMap: Record<string, { color: string; label: string }> = {
-  low: { color: '#67c23a', label: '低危' },
-  medium: { color: '#e6a23c', label: '中危' },
-  high: { color: '#f56c6c', label: '高危' },
-  very_high: { color: '#c45656', label: '极高危' },
+  low: { color: '#22C55E', label: '低危' },
+  medium: { color: '#F59E0B', label: '中危' },
+  high: { color: '#EF4444', label: '高危' },
+  very_high: { color: '#DC2626', label: '极高危' },
 }
 </script>
 
@@ -39,18 +39,18 @@ const colorMap: Record<string, { color: string; label: string }> = {
 }
 
 .risk-low {
-  color: #67c23a;
+  color: #22C55E;
 }
 
 .risk-medium {
-  color: #e6a23c;
+  color: #F59E0B;
 }
 
 .risk-high {
-  color: #f56c6c;
+  color: #EF4444;
 }
 
 .risk-very_high {
-  color: #c45656;
+  color: #DC2626;
 }
 </style>

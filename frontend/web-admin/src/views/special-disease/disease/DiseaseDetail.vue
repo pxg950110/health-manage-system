@@ -1,7 +1,7 @@
 <template>
   <div class="disease-detail-page">
     <!-- 页面头部 -->
-    <div class="detail-header" :style="{ borderLeftColor: diseaseConfig?.color || '#409EFF' }">
+    <div class="detail-header" :style="{ borderLeftColor: diseaseConfig?.color || '#3B82F6' }">
       <div class="header-left">
         <el-button text @click="goBack">
           <el-icon><ArrowLeft /></el-icon>
@@ -100,9 +100,11 @@ onMounted(() => {
   align-items: center;
   padding: 16px 20px;
   margin-bottom: 16px;
-  background: var(--el-bg-color);
-  border-radius: 12px;
-  border-left: 4px solid #409eff;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid #3B82F6;
 
   .header-left {
     display: flex;
@@ -118,7 +120,7 @@ onMounted(() => {
     margin: 0;
     font-size: 20px;
     font-weight: 600;
-    color: var(--el-text-color-primary);
+    color: var(--color-text-primary);
   }
 
   .header-right {
@@ -129,7 +131,9 @@ onMounted(() => {
 }
 
 .detail-tabs {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 
   :deep(.el-tabs__content) {
     padding: 20px;

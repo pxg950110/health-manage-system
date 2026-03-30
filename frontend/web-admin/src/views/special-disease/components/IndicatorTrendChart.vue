@@ -163,7 +163,7 @@ function buildOptions(): echarts.EChartsOption {
       show: props.showLegend,
       bottom: 0,
       data: legendData,
-      textStyle: { fontSize: 11, color: '#909399' },
+      textStyle: { fontSize: 11, color: '#9CA3AF' },
       itemWidth: 16,
       itemHeight: 10,
     },
@@ -179,20 +179,20 @@ function buildOptions(): echarts.EChartsOption {
       boundaryGap: false,
       axisLabel: {
         fontSize: 11,
-        color: '#909399',
+        color: '#9CA3AF',
         formatter(value: string) {
           // 日期太长时只显示月-日
           if (value.length > 10) return value.slice(5, 10)
           return value
         },
       },
-      axisLine: { lineStyle: { color: '#E4E7ED' } },
+      axisLine: { lineStyle: { color: '#E5E7EB' } },
       axisTick: { show: false },
     },
     yAxis: {
       type: 'value',
-      axisLabel: { fontSize: 11, color: '#909399' },
-      splitLine: { lineStyle: { color: '#EBEEF5', type: 'dashed' } },
+      axisLabel: { fontSize: 11, color: '#9CA3AF' },
+      splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
     },
     series: [
       {
@@ -202,12 +202,12 @@ function buildOptions(): echarts.EChartsOption {
         smooth: true,
         symbol: 'circle',
         symbolSize: 6,
-        lineStyle: { color: '#4F95FF', width: 2 },
-        itemStyle: { color: '#4F95FF' },
+        lineStyle: { color: '#3B82F6', width: 2 },
+        itemStyle: { color: '#3B82F6' },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(79, 149, 255, 0.25)' },
-            { offset: 1, color: 'rgba(79, 149, 255, 0.02)' },
+            { offset: 0, color: 'rgba(59, 130, 246, 0.25)' },
+            { offset: 1, color: 'rgba(59, 130, 246, 0.02)' },
           ]),
         },
         markArea: markAreaData.length
@@ -223,7 +223,7 @@ function buildOptions(): echarts.EChartsOption {
         data: scatterData,
         symbolSize: 10,
         itemStyle: {
-          color: '#f56c6c',
+          color: '#EF4444',
           borderColor: '#fff',
           borderWidth: 2,
         },
@@ -234,7 +234,7 @@ function buildOptions(): echarts.EChartsOption {
             const date = p.axisValue ?? ''
             const val = p.value ?? ''
             return `<b>${date}</b><br/>` +
-              `<span style="color:#f56c6c;font-weight:bold">${val} ${props.unit}</span><br/>` +
+              `<span style="color:#EF4444;font-weight:bold">${val} ${props.unit}</span><br/>` +
               `超出正常范围 (${props.normalRange} ${props.unit})`
           },
         },

@@ -140,35 +140,35 @@ const activityItems = computed(() => {
     items.push({
       text: `当前共管理 ${stats.total} 名专病患者`,
       time: '刚刚更新',
-      color: '#409EFF',
+      color: '#3B82F6',
     })
   }
   if (stats.highRisk > 0) {
     items.push({
       text: `${stats.highRisk} 名患者处于高危状态，请及时关注`,
       time: '系统提示',
-      color: '#F56C6C',
+      color: '#EF4444',
     })
   }
   if (stats.pendingFollowUp > 0) {
     items.push({
       text: `${stats.pendingFollowUp} 名患者待随访`,
       time: '系统提示',
-      color: '#E6A23C',
+      color: '#F59E0B',
     })
   }
   if (stats.worsening > 0) {
     items.push({
       text: `${stats.worsening} 名患者病情进展中`,
       time: '系统提示',
-      color: '#F56C6C',
+      color: '#EF4444',
     })
   }
   if (stats.controlled > 0) {
     items.push({
       text: `${stats.controlled} 名患者病情已控制`,
       time: '系统提示',
-      color: '#67C23A',
+      color: '#22C55E',
     })
   }
 
@@ -221,7 +221,7 @@ onMounted(async () => {
 .section-title {
   font-size: 16px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
   margin-bottom: 16px;
 }
 
@@ -235,7 +235,9 @@ onMounted(async () => {
 
 .activity-card,
 .risk-summary-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .card-header {
@@ -247,12 +249,12 @@ onMounted(async () => {
 .card-title {
   font-size: 16px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
 }
 
 .activity-text {
   font-size: 14px;
-  color: var(--el-text-color-regular);
+  color: var(--color-text-secondary);
   line-height: 1.6;
 }
 
@@ -268,7 +270,7 @@ onMounted(async () => {
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   transition: all 0.2s;
 
   &:hover {
@@ -277,27 +279,27 @@ onMounted(async () => {
 }
 
 .risk-item-danger {
-  background: linear-gradient(135deg, rgba(245, 108, 108, 0.1) 0%, rgba(245, 108, 108, 0.05) 100%);
-  .risk-summary-icon { color: #F56C6C; }
-  .risk-summary-value { color: #F56C6C; }
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+  .risk-summary-icon { color: var(--color-danger); }
+  .risk-summary-value { color: var(--color-danger); }
 }
 
 .risk-item-warning {
-  background: linear-gradient(135deg, rgba(230, 162, 60, 0.1) 0%, rgba(230, 162, 60, 0.05) 100%);
-  .risk-summary-icon { color: #E6A23C; }
-  .risk-summary-value { color: #E6A23C; }
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+  .risk-summary-icon { color: var(--color-warning); }
+  .risk-summary-value { color: var(--color-warning); }
 }
 
 .risk-item-info {
-  background: linear-gradient(135deg, rgba(64, 158, 255, 0.1) 0%, rgba(64, 158, 255, 0.05) 100%);
-  .risk-summary-icon { color: #409EFF; }
-  .risk-summary-value { color: #409EFF; }
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+  .risk-summary-icon { color: var(--color-primary); }
+  .risk-summary-value { color: var(--color-primary); }
 }
 
 .risk-summary-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.6);
   display: flex;
   align-items: center;
@@ -313,7 +315,7 @@ onMounted(async () => {
 
 .risk-summary-label {
   font-size: 13px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   margin-top: 4px;
 }
 

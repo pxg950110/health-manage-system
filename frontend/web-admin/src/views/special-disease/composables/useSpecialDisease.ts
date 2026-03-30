@@ -48,12 +48,12 @@ export function useSpecialDisease() {
 
   function getRiskLevel(level: string): { label: string; color: string; type: string } {
     const map: Record<string, { label: string; color: string; type: string }> = {
-      low: { label: '低风险', color: '#67C23A', type: 'success' },
-      medium: { label: '中风险', color: '#E6A23C', type: 'warning' },
-      high: { label: '高风险', color: '#F56C6C', type: 'danger' },
-      very_high: { label: '极高风险', color: '#C0392B', type: 'danger' },
+      low: { label: '低风险', color: '#22C55E', type: 'success' },
+      medium: { label: '中风险', color: '#F59E0B', type: 'warning' },
+      high: { label: '高风险', color: '#EF4444', type: 'danger' },
+      very_high: { label: '极高风险', color: '#DC2626', type: 'danger' },
     }
-    return map[level] ?? { label: '未知', color: '#909399', type: 'info' }
+    return map[level] ?? { label: '未知', color: '#9CA3AF', type: 'info' }
   }
 
   function getSeverityInfo(severity: string): { label: string; type: string } {

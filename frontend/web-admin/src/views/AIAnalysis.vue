@@ -1,25 +1,9 @@
 <template>
   <div class="ai-analysis-page">
-    <div class="page-background">
-      <div class="gradient-orb orb-1"></div>
-      <div class="gradient-orb orb-2"></div>
-      <div class="grid-pattern"></div>
-    </div>
-
+    <!-- 页面头部 -->
     <div class="page-header">
       <div class="header-icon">
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="20" stroke="url(#gradient1)" stroke-width="2"/>
-          <circle cx="24" cy="24" r="12" stroke="url(#gradient1)" stroke-width="1.5" opacity="0.6"/>
-          <circle cx="24" cy="24" r="4" fill="url(#gradient1)"/>
-          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="url(#gradient1)" stroke-width="1.5" stroke-linecap="round"/>
-          <defs>
-            <linearGradient id="gradient1" x1="0" y1="0" x2="48" y2="48">
-              <stop offset="0%" stop-color="#3B82F6"/>
-              <stop offset="100%" stop-color="#0ea5e9"/>
-            </linearGradient>
-          </defs>
-        </svg>
+        <el-icon :size="28"><MagicStick /></el-icon>
       </div>
       <div class="header-content">
         <h1 class="page-title">{{ $t('ai.aiAnalysis') }}</h1>
@@ -28,52 +12,42 @@
     </div>
 
     <div class="main-content">
-      <div class="input-section">
+      <!-- 左侧输入面板 -->
+      <div class="card input-section">
         <div class="section-header">
-          <div class="section-icon">
+          <div class="section-icon blue">
             <el-icon><Edit /></el-icon>
           </div>
-          <h2>{{ $t('ai.input') }}</h2>
+          <h2 class="section-title">{{ $t('ai.input') }}</h2>
         </div>
-        
+
         <div class="input-container">
-          <div class="input-wrapper">
-            <textarea
-              v-model="form.conversation"
-              :placeholder="$t('ai.inputPlaceholder')"
-              rows="6"
-              class="health-input"
-            ></textarea>
-            <div class="input-decoration">
-              <div class="corner top-left"></div>
-              <div class="corner top-right"></div>
-              <div class="corner bottom-left"></div>
-              <div class="corner bottom-right"></div>
-            </div>
-          </div>
-          
+          <textarea
+            v-model="form.conversation"
+            :placeholder="$t('ai.inputPlaceholder')"
+            rows="6"
+            class="health-input"
+          ></textarea>
+
           <div class="input-actions">
-            <button 
-              class="analyze-btn" 
+            <button
+              class="analyze-btn"
               :class="{ analyzing: isAnalyzing }"
               :disabled="!form.conversation || isAnalyzing"
               @click="startAnalysis"
             >
-              <span class="btn-content">
-                <el-icon class="btn-icon" :class="{ rotating: isAnalyzing }">
-                  <component :is="isAnalyzing ? 'Loading' : 'MagicStick'" />
-                </el-icon>
-                <span>{{ isAnalyzing ? $t('ai.analyzing') : $t('ai.startAnalysis') }}</span>
-              </span>
-              <div class="btn-glow"></div>
+              <el-icon class="btn-icon" :class="{ rotating: isAnalyzing }">
+                <component :is="isAnalyzing ? 'Loading' : 'MagicStick'" />
+              </el-icon>
+              <span>{{ isAnalyzing ? $t('ai.analyzing') : $t('ai.startAnalysis') }}</span>
             </button>
           </div>
         </div>
 
         <div class="quick-prompts">
           <span class="prompts-label">{{ $t('ai.quickPrompts') }}:</span>
-          <button 
-            v-for="prompt in quickPrompts" 
+          <button
+            v-for="prompt in quickPrompts"
             :key="prompt.id"
             class="prompt-chip"
             @click="form.conversation = prompt.text"
@@ -83,12 +57,13 @@
         </div>
       </div>
 
-      <div class="results-section">
+      <!-- 右侧结果面板 -->
+      <div class="card results-section">
         <div class="section-header">
-          <div class="section-icon results">
+          <div class="section-icon green">
             <el-icon><DataAnalysis /></el-icon>
           </div>
-          <h2>{{ $t('ai.analysisResult') }}</h2>
+          <h2 class="section-title">{{ $t('ai.analysisResult') }}</h2>
           <div class="confidence-badge" v-if="currentResult">
             <span class="confidence-value">{{ Math.round((currentResult.confidence_score || 0.85) * 100) }}%</span>
             <span class="confidence-label">{{ $t('ai.confidence') }}</span>
@@ -96,6 +71,7 @@
         </div>
 
         <div class="results-container" v-if="currentResult">
+          <!-- 风险评估卡片 -->
           <div class="result-card risk-card" :class="riskLevel">
             <div class="risk-header">
               <div class="risk-icon">
@@ -118,34 +94,34 @@
             </div>
           </div>
 
+          <!-- 可能的病症 -->
           <div class="result-section" v-if="currentResult.result?.possible_conditions?.length">
             <h3 class="result-title">
               <el-icon><Warning /></el-icon>
               {{ $t('ai.possibleConditions') }}
             </h3>
             <div class="condition-tags">
-              <span 
-                v-for="(condition, index) in currentResult.result.possible_conditions" 
+              <span
+                v-for="(condition, index) in currentResult.result.possible_conditions"
                 :key="index"
                 class="condition-tag"
-                :style="{ animationDelay: index * 0.1 + 's' }"
               >
                 {{ condition }}
               </span>
             </div>
           </div>
 
+          <!-- 健康建议 -->
           <div class="result-section" v-if="recommendations.length">
             <h3 class="result-title">
               <el-icon><DocumentChecked /></el-icon>
               {{ $t('ai.recommendations') || '健康建议' }}
             </h3>
             <div class="recommendations-list">
-              <div 
-                v-for="(rec, index) in recommendations" 
+              <div
+                v-for="(rec, index) in recommendations"
                 :key="index"
                 class="recommendation-item"
-                :style="{ animationDelay: index * 0.15 + 's' }"
               >
                 <div class="rec-number">{{ index + 1 }}</div>
                 <div class="rec-content">{{ rec }}</div>
@@ -153,14 +129,15 @@
             </div>
           </div>
 
+          <!-- 建议检查 -->
           <div class="result-section" v-if="currentResult.result?.tests?.length">
             <h3 class="result-title">
               <el-icon><FirstAidKit /></el-icon>
               {{ $t('ai.tests') }}
             </h3>
             <div class="tests-grid">
-              <div 
-                v-for="(test, index) in currentResult.result.tests" 
+              <div
+                v-for="(test, index) in currentResult.result.tests"
                 :key="index"
                 class="test-item"
               >
@@ -171,12 +148,13 @@
           </div>
         </div>
 
+        <!-- 空状态 -->
         <div class="empty-state" v-else>
           <div class="empty-illustration">
             <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="100" cy="100" r="80" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="8 4"/>
-              <circle cx="100" cy="100" r="60" stroke="#e5e7eb" stroke-width="1.5" opacity="0.5"/>
-              <circle cx="100" cy="100" r="40" stroke="#e5e7eb" stroke-width="1" opacity="0.3"/>
+              <circle cx="100" cy="100" r="80" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="8 4"/>
+              <circle cx="100" cy="100" r="60" stroke="#E5E7EB" stroke-width="1.5" opacity="0.5"/>
+              <circle cx="100" cy="100" r="40" stroke="#E5E7EB" stroke-width="1" opacity="0.3"/>
               <circle cx="100" cy="100" r="8" fill="#3B82F6" opacity="0.5"/>
               <path d="M60 140 L100 100 L140 60" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
             </svg>
@@ -187,17 +165,18 @@
       </div>
     </div>
 
-    <div class="history-section">
+    <!-- 分析历史 -->
+    <div class="card history-section">
       <div class="section-header">
-        <div class="section-icon history">
+        <div class="section-icon purple">
           <el-icon><Clock /></el-icon>
         </div>
-        <h2>{{ $t('ai.analysisHistory') }}</h2>
+        <h2 class="section-title">{{ $t('ai.analysisHistory') }}</h2>
       </div>
-      
+
       <div class="history-grid">
-        <div 
-          v-for="analysis in analyses" 
+        <div
+          v-for="analysis in analyses"
           :key="analysis.id"
           class="history-card"
           :class="{ active: currentResult?.id === analysis.id }"
@@ -275,7 +254,7 @@ const riskPercentage = computed(() => {
 })
 
 const recommendations = computed(() => {
-  return currentResult.value?.recommendations?.recommendations || 
+  return currentResult.value?.recommendations?.recommendations ||
          currentResult.value?.result?.recommendations || []
 })
 
@@ -327,107 +306,64 @@ onMounted(() => {
 })
 </script>
 
-<style scoped lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
+<style scoped>
 .ai-analysis-page {
-  position: relative;
+  padding: 24px;
+  background: #F5F7FA;
   min-height: calc(100vh - 120px);
-  padding: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  overflow: hidden;
 }
 
-.page-background {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.gradient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.4;
-}
-
-.orb-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, #3B82F6 0%, transparent 70%);
-  top: -200px;
-  right: -100px;
-  animation: float 20s ease-in-out infinite;
-}
-
-.orb-2 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
-  bottom: -150px;
-  left: -100px;
-  animation: float 25s ease-in-out infinite reverse;
-}
-
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -30px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-}
-
-.grid-pattern {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-}
-
+/* 页面头部 */
 .page-header {
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-bottom: 32px;
-  position: relative;
-  z-index: 1;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .header-icon {
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
   flex-shrink: 0;
 }
 
-.header-icon svg {
-  width: 100%;
-  height: 100%;
-}
-
 .page-title {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: #1F2937;
   margin: 0;
-  letter-spacing: -0.5px;
 }
 
 .page-subtitle {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: #6B7280;
   margin: 4px 0 0;
-  max-width: 600px;
 }
 
+/* 主内容区 */
 .main-content {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 24px;
-  position: relative;
-  z-index: 1;
+  margin-bottom: 24px;
 }
 
+/* 卡片 */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* 区段头部 */
 .section-header {
   display: flex;
   align-items: center;
@@ -443,134 +379,84 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   font-size: 20px;
+  color: #FFFFFF;
+}
+
+.section-icon.blue {
   background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-  color: #fff;
 }
 
-.section-icon.results {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+.section-icon.green {
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
 }
 
-.section-icon.history {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+.section-icon.purple {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
 }
 
-.section-header h2 {
-  font-size: 18px;
+.section-title {
+  font-size: 16px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: #1F2937;
   margin: 0;
 }
 
-.input-section {
-  background: var(--color-bg-elevated);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 24px;
-  border: 1px solid rgba(59, 130, 246, 0.1);
-}
-
+/* 输入区 */
 .input-container {
-  position: relative;
-}
-
-.input-wrapper {
-  position: relative;
+  margin-bottom: 16px;
 }
 
 .health-input {
   width: 100%;
-  padding: 20px;
-  font-size: 15px;
-  font-family: 'Space Grotesk', sans-serif;
-  border: 2px solid var(--color-border-light);
-  border-radius: 16px;
+  padding: 16px;
+  font-size: 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
   resize: none;
   transition: all 0.3s;
-  background: var(--color-bg-page);
-  color: var(--color-text-primary);
+  background: #F9FAFB;
+  color: #1F2937;
   line-height: 1.6;
+  font-family: inherit;
+  box-sizing: border-box;
 }
 
 .health-input:focus {
   outline: none;
   border-color: #3B82F6;
-  background: var(--color-bg-elevated);
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 .health-input::placeholder {
-  color: #9ca3af;
+  color: #9CA3AF;
 }
 
-.input-decoration {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.corner {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border: 2px solid transparent;
-}
-
-.corner.top-left {
-  top: -2px;
-  left: -2px;
-  border-top-color: #3B82F6;
-  border-left-color: #3B82F6;
-  border-radius: 16px 0 0 0;
-}
-
-.corner.top-right {
-  top: -2px;
-  right: -2px;
-  border-top-color: #3B82F6;
-  border-right-color: #3B82F6;
-  border-radius: 0 16px 0 0;
-}
-
-.corner.bottom-left {
-  bottom: -2px;
-  left: -2px;
-  border-bottom-color: #0ea5e9;
-  border-left-color: #0ea5e9;
-  border-radius: 0 0 0 16px;
-}
-
-.corner.bottom-right {
-  bottom: -2px;
-  right: -2px;
-  border-bottom-color: #0ea5e9;
-  border-right-color: #0ea5e9;
-  border-radius: 0 0 16px 0;
-}
-
+/* 分析按钮 */
 .input-actions {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .analyze-btn {
   width: 100%;
-  padding: 16px 24px;
-  font-size: 16px;
+  padding: 14px 24px;
+  font-size: 15px;
   font-weight: 600;
-  font-family: 'Space Grotesk', sans-serif;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
   background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-  color: #fff;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   transition: all 0.3s;
 }
 
 .analyze-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+  transform: translateY(-1px);
 }
 
 .analyze-btn:disabled {
@@ -579,20 +465,7 @@ onMounted(() => {
 }
 
 .analyze-btn.analyzing {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-}
-
-.btn-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  position: relative;
-  z-index: 1;
-}
-
-.btn-icon {
-  font-size: 20px;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
 }
 
 .btn-icon.rotating {
@@ -604,42 +477,26 @@ onMounted(() => {
   to { transform: rotate(360deg); }
 }
 
-.btn-glow {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transform: translateX(-100%);
-}
-
-.analyze-btn:hover .btn-glow {
-  animation: shimmer 1.5s infinite;
-}
-
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-
+/* 快捷提示 */
 .quick-prompts {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .prompts-label {
   font-size: 13px;
-  color: var(--color-text-secondary);
+  color: #6B7280;
 }
 
 .prompt-chip {
-  padding: 8px 14px;
+  padding: 6px 14px;
   font-size: 13px;
-  font-family: 'Space Grotesk', sans-serif;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid #E5E7EB;
   border-radius: 20px;
-  background: var(--color-bg-elevated);
-  color: var(--color-text-secondary);
+  background: #F9FAFB;
+  color: #6B7280;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -647,98 +504,88 @@ onMounted(() => {
 .prompt-chip:hover {
   border-color: #3B82F6;
   color: #3B82F6;
-  background: rgba(59, 130, 246, 0.05);
+  background: #EFF6FF;
 }
 
-.results-section {
-  background: var(--color-bg-elevated);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 24px;
-  border: 1px solid rgba(14, 165, 233, 0.1);
-}
-
+/* 置信度徽章 */
 .confidence-badge {
   margin-left: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 8px 16px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
-  border-radius: 10px;
+  padding: 6px 14px;
+  background: #EFF6FF;
+  border-radius: 8px;
 }
 
 .confidence-value {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: #3B82F6;
 }
 
 .confidence-label {
   font-size: 11px;
-  color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: #6B7280;
 }
 
+/* 结果容器 */
 .results-container {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
+/* 风险卡片 */
 .result-card {
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 20px;
-  border: 1px solid var(--color-border-light);
-}
-
-.risk-card {
-  background: var(--color-bg-page);
+  border: 1px solid #E5E7EB;
+  background: #F9FAFB;
 }
 
 .risk-card.low {
-  border-left: 4px solid #3B82F6;
+  border-left: 4px solid #22C55E;
 }
 
 .risk-card.medium {
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid #F59E0B;
 }
 
 .risk-card.high {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid #EF4444;
 }
 
 .risk-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 16px;
 }
 
 .risk-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .risk-card.low .risk-icon {
-  background: rgba(59, 130, 246, 0.15);
-  color: #3B82F6;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22C55E;
 }
 
 .risk-card.medium .risk-icon {
   background: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
+  color: #F59E0B;
 }
 
 .risk-card.high .risk-icon {
   background: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
+  color: #EF4444;
 }
 
 .risk-info {
@@ -748,22 +595,22 @@ onMounted(() => {
 
 .risk-label {
   font-size: 13px;
-  color: var(--color-text-secondary);
+  color: #6B7280;
 }
 
 .risk-value {
   font-size: 20px;
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: #1F2937;
 }
 
 .risk-meter {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .meter-track {
   height: 8px;
-  background: var(--color-border-light);
+  background: #E5E7EB;
   border-radius: 4px;
   overflow: hidden;
 }
@@ -775,101 +622,89 @@ onMounted(() => {
 }
 
 .risk-card.low .meter-fill {
-  background: linear-gradient(90deg, #3B82F6, #2563EB);
+  background: linear-gradient(90deg, #22C55E, #16A34A);
 }
 
 .risk-card.medium .meter-fill {
-  background: linear-gradient(90deg, #f59e0b, #d97706);
+  background: linear-gradient(90deg, #F59E0B, #D97706);
 }
 
 .risk-card.high .meter-fill {
-  background: linear-gradient(90deg, #ef4444, #dc2626);
+  background: linear-gradient(90deg, #EF4444, #DC2626);
 }
 
 .meter-labels {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 11px;
-  color: var(--color-text-tertiary);
+  color: #9CA3AF;
 }
 
+/* 结果区段 */
 .result-section {
-  padding: 20px;
-  background: var(--color-bg-elevated);
-  border-radius: 16px;
-  border: 1px solid var(--color-border-light);
+  padding: 16px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
 }
 
 .result-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 16px;
+  gap: 8px;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--color-text-primary);
-  margin: 0 0 16px;
+  color: #1F2937;
+  margin: 0 0 14px;
 }
 
 .result-title .el-icon {
-  color: #0ea5e9;
+  color: #3B82F6;
 }
 
+/* 病症标签 */
 .condition-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .condition-tag {
-  padding: 10px 16px;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
-  border-radius: 10px;
-  font-size: 14px;
+  padding: 8px 14px;
+  background: #EFF6FF;
+  border-radius: 8px;
+  font-size: 13px;
   font-weight: 500;
-  color: var(--color-text-primary);
-  animation: fadeInUp 0.5s ease forwards;
-  opacity: 0;
+  color: #1F2937;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* 建议列表 */
 .recommendations-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .recommendation-item {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 16px;
-  background: var(--color-bg-page);
-  border-radius: 12px;
-  animation: fadeInUp 0.5s ease forwards;
-  opacity: 0;
+  gap: 12px;
+  padding: 14px;
+  background: #F9FAFB;
+  border-radius: 8px;
 }
 
 .rec-number {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
   background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-  color: #fff;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -880,41 +715,43 @@ onMounted(() => {
   line-height: 1.6;
 }
 
+/* 建议检查 */
 .tests-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .test-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background: var(--color-bg-page);
-  border-radius: 10px;
-  font-size: 14px;
-  color: var(--color-text-primary);
+  gap: 8px;
+  padding: 10px 14px;
+  background: #F9FAFB;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #1F2937;
 }
 
 .test-item .el-icon {
   color: #3B82F6;
-  font-size: 18px;
+  font-size: 16px;
 }
 
+/* 空状态 */
 .empty-state {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 48px 20px;
   text-align: center;
 }
 
 .empty-illustration {
-  width: 160px;
-  height: 160px;
-  margin-bottom: 24px;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 20px;
 }
 
 .empty-illustration svg {
@@ -923,66 +760,61 @@ onMounted(() => {
 }
 
 .empty-state h3 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: #1F2937;
   margin: 0 0 8px;
 }
 
 .empty-state p {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: #6B7280;
   margin: 0;
 }
 
+/* 历史区段 */
 .history-section {
-  margin-top: 24px;
-  background: var(--color-bg-elevated);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 24px;
-  border: 1px solid rgba(139, 92, 246, 0.1);
-  position: relative;
-  z-index: 1;
+  margin-top: 0;
 }
 
 .history-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
 }
 
 .history-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
-  background: var(--color-bg-page);
-  border-radius: 14px;
+  gap: 12px;
+  padding: 14px;
+  background: #F9FAFB;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s;
   border: 2px solid transparent;
 }
 
 .history-card:hover {
-  background: var(--color-bg-subtle);
+  background: #EFF6FF;
 }
 
 .history-card.active {
   border-color: #3B82F6;
-  background: rgba(59, 130, 246, 0.05);
+  background: #EFF6FF;
 }
 
 .history-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  color: #8b5cf6;
+  font-size: 18px;
+  color: #8B5CF6;
+  flex-shrink: 0;
 }
 
 .history-info {
@@ -994,7 +826,7 @@ onMounted(() => {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: #1F2937;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1003,14 +835,15 @@ onMounted(() => {
 .history-date {
   display: block;
   font-size: 12px;
-  color: var(--color-text-secondary);
+  color: #6B7280;
   margin-top: 2px;
 }
 
 .history-score {
-  padding: 6px 12px;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
-  border-radius: 8px;
+  padding: 4px 10px;
+  background: #EFF6FF;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .score-value {
@@ -1019,11 +852,12 @@ onMounted(() => {
   color: #3B82F6;
 }
 
+/* 响应式 */
 @media (max-width: 1024px) {
   .main-content {
     grid-template-columns: 1fr;
   }
-  
+
   .tests-grid {
     grid-template-columns: 1fr;
   }
@@ -1034,16 +868,16 @@ onMounted(() => {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .header-icon {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
   }
-  
+
   .page-title {
-    font-size: 24px;
+    font-size: 20px;
   }
-  
+
   .quick-prompts {
     justify-content: center;
   }

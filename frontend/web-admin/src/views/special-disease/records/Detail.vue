@@ -467,13 +467,13 @@ function getDiseaseGradient(code?: string) {
     if (cfg?.gradient) return cfg.gradient
   }
   const fallbacks: Record<string, string> = {
-    DIABETES: 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)',
-    HYPERTENSION: 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)',
-    CHD: 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)',
-    STROKE: 'linear-gradient(135deg, #1ABC9C 0%, #16A085 100%)',
-    COPD: 'linear-gradient(135deg, #F39C12 0%, #E67E22 100%)',
+    DIABETES: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
+    HYPERTENSION: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)',
+    CHD: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
+    STROKE: 'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
+    COPD: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
   }
-  return fallbacks[code || ''] || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+  return fallbacks[code || ''] || 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)'
 }
 
 function getTypeEmoji(code?: string) {
@@ -717,8 +717,10 @@ onMounted(() => {
 // ===== 头部卡片 =====
 .header-card {
   margin-bottom: 20px;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .record-header {
@@ -767,20 +769,20 @@ onMounted(() => {
   font-size: 24px;
   font-weight: 700;
   margin: 0;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
 }
 
 .patient-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   font-size: 14px;
   flex-wrap: wrap;
 }
 
 .patient-no {
-  color: var(--el-text-color-placeholder);
+  color: var(--color-text-tertiary);
 }
 
 .info-item {
@@ -798,23 +800,23 @@ onMounted(() => {
 .stat-item {
   text-align: center;
   padding: 8px 16px;
-  border-radius: 12px;
-  background: var(--el-fill-color-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
 
   &.text-danger .stat-value {
-    color: #f56c6c;
+    color: var(--color-danger);
   }
 }
 
 .stat-value {
   font-size: 20px;
   font-weight: 700;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
 }
 
 .stat-label {
   font-size: 12px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 
@@ -839,7 +841,9 @@ onMounted(() => {
 
 // ===== Tab 卡片 =====
 .tab-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .content-tabs {
@@ -873,14 +877,14 @@ onMounted(() => {
 .target-values-section {
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 1px solid var(--el-border-color-light);
+  border-top: 1px solid var(--color-border-light);
 }
 
 .section-title {
   font-size: 16px;
   font-weight: 600;
   margin-bottom: 16px;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
 }
 
 .indicators-grid {
@@ -891,9 +895,9 @@ onMounted(() => {
 
 .indicator-card {
   padding: 16px;
-  background: var(--el-fill-color-light);
-  border-radius: 12px;
-  border: 1px solid var(--el-border-color-lighter);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
 }
 
 .indicator-header {
@@ -906,7 +910,7 @@ onMounted(() => {
 }
 
 .indicator-unit {
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   font-size: 13px;
 }
 
@@ -918,14 +922,14 @@ onMounted(() => {
 }
 
 .target-label {
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
 }
 
 .target-value {
   font-weight: 500;
 
   &.primary {
-    color: var(--el-color-primary);
+    color: var(--color-primary);
   }
 }
 
@@ -955,8 +959,9 @@ onMounted(() => {
 
 .chart-card {
   padding: 16px;
-  background: var(--el-fill-color-lighter);
-  border-radius: 12px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
 }
 
 .chart-header {
@@ -969,11 +974,12 @@ onMounted(() => {
 .chart-title {
   font-weight: 600;
   font-size: 14px;
+  color: var(--color-text-primary);
 }
 
 .chart-target {
   font-size: 12px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
 }
 
 .indicator-table {
@@ -984,7 +990,9 @@ onMounted(() => {
 .guide-card,
 .actions-card,
 .status-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .card-header {
@@ -992,12 +1000,13 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .guide-content {
   font-size: 13px;
   line-height: 1.8;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   white-space: pre-wrap;
 }
 
@@ -1014,12 +1023,12 @@ onMounted(() => {
 
 // ===== 通用 =====
 .text-danger {
-  color: #f56c6c;
+  color: var(--color-danger);
 }
 
 .unit-label {
   margin-left: 8px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
 }
 
 // ===== 响应式 =====

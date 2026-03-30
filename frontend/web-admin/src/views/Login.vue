@@ -2,41 +2,23 @@
   <div class="login-container">
     <!-- 左侧品牌展示区 -->
     <div class="brand-section">
-      <!-- 背景装饰圆环 -->
-      <div class="bg-ring ring-1"></div>
-      <div class="bg-ring ring-2"></div>
-
-      <!-- DNA螺旋装饰 -->
-      <div class="dna-decoration">
-        <div class="dna-dot" v-for="i in 8" :key="i" :style="{ animationDelay: (i * 0.2) + 's' }"></div>
-      </div>
-
-      <!-- 心电图装饰 -->
-      <div class="ecg-decoration">
-        <svg viewBox="0 0 200 60">
-          <path class="ecg-path" d="M0,30 L40,30 L50,30 L60,10 L70,50 L80,5 L90,55 L100,30 L140,30 L150,30 L160,15 L170,45 L180,30 L200,30"/>
-        </svg>
-      </div>
-
-      <!-- 品牌内容 -->
       <div class="brand-content">
+        <!-- Logo -->
         <div class="brand-logo">
-          <svg viewBox="0 0 24 24">
-            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
-          </svg>
+          <el-icon :size="40" color="#fff"><span class="material-icon">local_hospital</span></el-icon>
+          <span class="brand-logo-text">HealthManager</span>
         </div>
-        <h1 class="brand-title">智慧健康管理平台</h1>
-        <p class="brand-subtitle">SMART HEALTH MANAGEMENT PLATFORM</p>
+        <!-- 标题 -->
+        <h1 class="brand-title">智能健康管理系统</h1>
+        <p class="brand-subtitle">全面的慢病管理与健康监测平台<br>助力医疗机构实现数字化健康管理</p>
       </div>
     </div>
 
     <!-- 右侧登录表单区 -->
     <div class="login-section">
-      <el-card class="login-card">
-        <div class="login-header">
-          <h2>{{ $t('auth.welcomeLogin') }}</h2>
-          <p>{{ $t('auth.loginDesc') }}</p>
-        </div>
+      <div class="login-form-wrapper">
+        <h2 class="form-title">{{ $t('auth.welcomeLogin') }}</h2>
+        <p class="form-subtitle">{{ $t('auth.loginDesc') }}</p>
 
         <el-form
           ref="formRef"
@@ -45,7 +27,7 @@
           label-width="0"
           @submit.prevent="handleLogin"
         >
-          <el-form-item prop="username" class="form-item-with-gap">
+          <el-form-item prop="username">
             <label class="form-label">{{ $t('auth.username') }}</label>
             <el-input
               v-model="form.username"
@@ -57,7 +39,7 @@
             />
           </el-form-item>
 
-          <el-form-item prop="password" class="form-item-with-gap">
+          <el-form-item prop="password">
             <label class="form-label">{{ $t('auth.password') }}</label>
             <el-input
               v-model="form.password"
@@ -72,9 +54,11 @@
             />
           </el-form-item>
 
-          <!-- 选项行：记住密码 / 忘记密码 -->
+          <!-- 记住我 / 忘记密码 -->
           <div class="options-row">
-            <el-checkbox v-model="rememberMe" :label="$t('auth.rememberMe')" />
+            <el-checkbox v-model="rememberMe">
+              <span class="remember-text">{{ $t('auth.rememberMe') }}</span>
+            </el-checkbox>
             <router-link to="/forgot-password" class="forgot-link">
               {{ $t('auth.forgotPassword') }}
             </router-link>
@@ -85,7 +69,7 @@
               type="primary"
               size="large"
               :loading="loading"
-              class="login-btn"
+              class="submit-btn"
               @click="handleLogin"
             >
               {{ $t('auth.login') }}
@@ -93,15 +77,11 @@
           </el-form-item>
         </el-form>
 
-        <div class="login-footer">
-          <span>{{ $t('auth.noAccount') }}</span>
-          <router-link to="/register">{{ $t('auth.goToRegister') }}</router-link>
+        <div class="form-footer">
+          <span class="footer-text">{{ $t('auth.noAccount') }}</span>
+          <router-link to="/register" class="footer-link">{{ $t('auth.goToRegister') }}</router-link>
         </div>
-
-        <div class="language-switcher">
-          <LanguageSwitcher />
-        </div>
-      </el-card>
+      </div>
     </div>
   </div>
 </template>
@@ -112,7 +92,6 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
-import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -140,7 +119,6 @@ async function handleLogin() {
       try {
         await authStore.login(form)
 
-        // 处理记住密码功能
         if (rememberMe.value) {
           localStorage.setItem('rememberedUsername', form.username)
           localStorage.setItem('rememberMe', 'true')
@@ -160,7 +138,6 @@ async function handleLogin() {
   })
 }
 
-// 恢复记住的用户名
 onMounted(() => {
   const savedRememberMe = localStorage.getItem('rememberMe')
   if (savedRememberMe === 'true') {
@@ -171,198 +148,119 @@ onMounted(() => {
 </script>
 
 <style scoped>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 .login-container {
   min-height: 100vh;
   display: flex;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* ========== 左侧品牌区 ========== */
 .brand-section {
   width: 50%;
-  background: linear-gradient(135deg, #0F172A 0%, #0C4A6E 50%, #164E63 100%);
+  background: #3B82F6;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: relative;
-  overflow: hidden;
+  padding: 80px;
 }
 
-/* 背景装饰圆环 */
-.bg-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(14, 165, 233, 0.1);
-}
-
-.ring-1 {
-  width: 600px;
-  height: 600px;
-  top: -100px;
-  right: -200px;
-}
-
-.ring-2 {
-  width: 400px;
-  height: 400px;
-  bottom: -100px;
-  left: -100px;
-  border-color: rgba(6, 182, 212, 0.1);
-}
-
-/* DNA螺旋装饰 */
-.dna-decoration {
-  position: absolute;
-  right: 10%;
-  top: 25%;
+.brand-content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-.dna-dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #0EA5E9;
-  box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
-  animation: dnaFloat 4s ease-in-out infinite;
-}
-
-.dna-dot:nth-child(even) {
-  background: #06B6D4;
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
-  margin-left: 40px;
-}
-
-@keyframes dnaFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-}
-
-/* 心电图装饰 */
-.ecg-decoration {
-  position: absolute;
-  bottom: 15%;
-  left: 5%;
-  width: 200px;
-  height: 60px;
-}
-
-.ecg-decoration svg {
-  width: 100%;
-  height: 100%;
-}
-
-.ecg-path {
-  stroke: #0EA5E9;
-  stroke-width: 2;
-  fill: none;
-  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.6));
-  stroke-dasharray: 500;
-  animation: ecgDraw 2s linear infinite;
-}
-
-@keyframes ecgDraw {
-  0% { stroke-dashoffset: 500; }
-  100% { stroke-dashoffset: 0; }
-}
-
-/* 品牌内容 */
-.brand-content {
-  text-align: center;
-  z-index: 10;
-  padding: 40px;
+  align-items: center;
+  gap: 32px;
 }
 
 .brand-logo {
-  width: 120px;
-  height: 120px;
-  background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
-  border-radius: 30px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin: 0 auto 30px;
-  box-shadow: 0 20px 60px rgba(14, 165, 233, 0.3);
+  gap: 12px;
 }
 
-.brand-logo svg {
-  width: 60px;
-  height: 60px;
-  fill: white;
+.brand-logo .material-icon {
+  font-family: 'Material Symbols Rounded';
+  font-size: 40px;
+  color: #fff;
+  line-height: 1;
+}
+
+.brand-logo-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
 }
 
 .brand-title {
-  font-size: 42px;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 12px;
-  letter-spacing: 4px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -1px;
+  text-align: center;
+  margin: 0;
 }
 
 .brand-subtitle {
+  font-family: 'Inter', sans-serif;
   font-size: 16px;
-  color: #7DD3FC;
-  letter-spacing: 8px;
-  text-transform: uppercase;
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0;
 }
 
 /* ========== 右侧登录区 ========== */
 .login-section {
   width: 50%;
-  background: #F0F9FF;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 80px;
 }
 
-.login-card {
-  width: 100%;
-  max-width: 420px;
-  background: white;
-  border-radius: 24px;
-  padding: 48px;
-  box-shadow: 0 25px 50px rgba(14, 165, 233, 0.1);
-  border: none;
+.login-form-wrapper {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
-.login-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.login-header h2 {
+.form-title {
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 28px;
   font-weight: 600;
-  color: #0F172A;
-  margin-bottom: 8px;
+  color: #1F2937;
+  margin: 0;
 }
 
-.login-header p {
-  color: #64748B;
-  font-size: 15px;
+.form-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: normal;
+  color: #6B7280;
+  margin: 0;
+}
+
+/* 使标题和副标题间距小 */
+.login-form-wrapper > :first-child {
+  margin-bottom: -20px;
 }
 
 .form-label {
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #475569;
+  color: #1F2937;
   margin-bottom: 8px;
 }
 
-/* 表单项间距 - 防止验证错误提示重叠 */
-.form-item-with-gap {
-  margin-bottom: 24px;
+:deep(.el-form-item) {
+  margin-bottom: 20px;
 }
 
 :deep(.el-form-item__error) {
@@ -371,152 +269,115 @@ onMounted(() => {
 }
 
 :deep(.form-input .el-input__wrapper) {
-  height: 52px;
-  padding: 0 16px;
-  border: 2px solid #E2E8F0;
-  border-radius: 12px;
-  font-size: 15px;
-  background: #F8FAFC;
+  height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
   box-shadow: none;
-  transition: all 0.3s;
+  transition: all 0.2s;
 }
 
 :deep(.form-input .el-input__wrapper:hover) {
-  border-color: #CBD5E1;
+  border-color: #D1D5DB;
 }
 
 :deep(.form-input .el-input__wrapper.is-focus) {
-  border-color: #0EA5E9;
-  background: white;
-  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
 :deep(.form-input .el-input__inner) {
-  color: #0F172A;
+  color: #1F2937;
 }
 
 :deep(.form-input .el-input__inner::placeholder) {
-  color: #94A3B8;
+  color: #9CA3AF;
 }
 
-/* 输入框前缀图标样式 */
 :deep(.form-input .el-input__prefix) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #94A3B8;
-  font-size: 20px;
-  margin-right: 12px;
-  height: 100%;
+  color: #9CA3AF;
 }
 
-:deep(.form-input .el-input__prefix-inner) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #94A3B8;
-}
-
-:deep(.form-input .el-input__prefix-inner .el-icon) {
-  font-size: 20px;
-  color: #94A3B8;
-  width: 20px;
-  height: 20px;
-}
-
-:deep(.form-input .el-input__prefix svg) {
-  width: 20px;
-  height: 20px;
-  color: #94A3B8;
-}
-
-/* 选项行：记住密码 / 忘记密码 */
+/* 选项行 */
 .options-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
-.options-row :deep(.el-checkbox__label) {
-  color: #64748B;
-  font-size: 14px;
+.remember-text {
+  color: #6B7280;
+  font-size: 13px;
 }
 
 .forgot-link {
-  color: #0EA5E9;
-  font-size: 14px;
+  color: #3B82F6;
+  font-size: 13px;
   text-decoration: none;
   cursor: pointer;
 }
 
 .forgot-link:hover {
-  color: #06B6D4;
+  color: #2563EB;
 }
 
-.login-btn {
+/* 登录按钮 */
+.submit-btn {
   width: 100%;
-  height: 52px;
-  background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+  height: 48px;
+  background: #3B82F6;
   border: none;
-  border-radius: 12px;
-  color: white;
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  margin-top: 8px;
-  transition: all 0.3s;
+  transition: all 0.2s;
 }
 
-.login-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.4);
+.submit-btn:hover {
+  background: #2563EB;
 }
 
-.login-footer {
-  text-align: center;
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid #E2E8F0;
-  color: #64748B;
-  font-size: 14px;
+/* 底部注册链接 */
+.form-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
 }
 
-.login-footer a {
-  color: #0EA5E9;
-  text-decoration: none;
+.footer-text {
+  color: #6B7280;
+  font-size: 13px;
+}
+
+.footer-link {
+  color: #3B82F6;
+  font-size: 13px;
   font-weight: 500;
-  margin-left: 4px;
+  text-decoration: none;
 }
 
-.login-footer a:hover {
-  color: #06B6D4;
-}
-
-.language-switcher {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+.footer-link:hover {
+  color: #2563EB;
 }
 
 /* ========== 响应式布局 ========== */
 @media (max-width: 1024px) {
+  .brand-section {
+    padding: 60px 40px;
+  }
+
   .brand-title {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .brand-subtitle {
     font-size: 14px;
-    letter-spacing: 6px;
-  }
-
-  .brand-logo {
-    width: 100px;
-    height: 100px;
-  }
-
-  .brand-logo svg {
-    width: 50px;
-    height: 50px;
   }
 }
 
@@ -531,46 +392,23 @@ onMounted(() => {
     padding: 40px 20px;
   }
 
-  .dna-decoration,
-  .ecg-decoration {
-    display: none;
-  }
-
   .brand-title {
-    font-size: 28px;
-    letter-spacing: 2px;
+    font-size: 24px;
   }
 
-  .brand-subtitle {
-    font-size: 12px;
-    letter-spacing: 4px;
-  }
-
-  .brand-logo {
-    width: 80px;
-    height: 80px;
-    border-radius: 20px;
-    margin-bottom: 20px;
-  }
-
-  .brand-logo svg {
-    width: 40px;
-    height: 40px;
+  .brand-logo-text {
+    font-size: 22px;
   }
 
   .login-section {
     width: 100%;
     min-height: 60vh;
-    padding: 20px;
+    padding: 40px 20px;
   }
 
-  .login-card {
-    padding: 32px 24px;
-    border-radius: 20px;
-  }
-
-  .login-header h2 {
-    font-size: 24px;
+  .login-form-wrapper {
+    width: 100%;
+    max-width: 400px;
   }
 }
 </style>

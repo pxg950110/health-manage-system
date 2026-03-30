@@ -42,7 +42,7 @@ const { t } = useI18n()
 
 function getIconGradient(code: string): string {
   const config = getDiseaseConfig(code)
-  return config?.gradient || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+  return config?.gradient || 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)'
 }
 </script>
 
@@ -58,14 +58,16 @@ function getIconGradient(code: string): string {
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: var(--el-bg-color);
-  border-radius: 12px;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 
   &:hover {
     border-color: var(--type-color);
+    box-shadow: var(--shadow-md);
 
     .type-arrow {
       opacity: 1;
@@ -96,7 +98,7 @@ function getIconGradient(code: string): string {
 .type-name {
   font-size: 14px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -104,7 +106,7 @@ function getIconGradient(code: string): string {
 
 .type-count {
   font-size: 12px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 

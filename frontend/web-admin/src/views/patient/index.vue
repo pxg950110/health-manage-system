@@ -1,36 +1,42 @@
 <template>
   <div class="patient-list-page">
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <h1 class="page-title">{{ $t('patient.patientManagement') }}</h1>
+      <p class="page-subtitle">{{ $t('patient.patientManagementDesc') }}</p>
+    </div>
+
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
       <el-col :span="6" v-for="stat in statisticsCards" :key="stat.key">
-        <el-card shadow="hover" class="stat-card" :class="stat.class">
+        <div class="stat-card" :class="stat.class">
           <div class="stat-content">
             <div class="stat-icon">
-              <el-icon :size="32"><component :is="stat.icon" /></el-icon>
+              <el-icon :size="28"><component :is="stat.icon" /></el-icon>
             </div>
             <div class="stat-info">
               <div class="stat-value">{{ stat.value }}</div>
               <div class="stat-label">{{ $t(stat.label) }}</div>
             </div>
           </div>
-        </el-card>
+        </div>
       </el-col>
     </el-row>
 
     <!-- 搜索区域 -->
-    <el-card shadow="never" class="search-card">
+    <div class="search-card">
       <el-form :model="searchForm" inline>
         <el-form-item :label="$t('patient.patientName')">
-          <el-input v-model="searchForm.name" :placeholder="$t('common.pleaseInput')" clearable />
+          <el-input v-model="searchForm.name" :placeholder="$t('common.pleaseInput')" clearable style="width: 200px" />
         </el-form-item>
         <el-form-item :label="$t('patient.patientNo')">
-          <el-input v-model="searchForm.patientNo" :placeholder="$t('common.pleaseInput')" clearable />
+          <el-input v-model="searchForm.patientNo" :placeholder="$t('common.pleaseInput')" clearable style="width: 200px" />
         </el-form-item>
         <el-form-item :label="$t('patient.phone')">
-          <el-input v-model="searchForm.phone" :placeholder="$t('common.pleaseInput')" clearable />
+          <el-input v-model="searchForm.phone" :placeholder="$t('common.pleaseInput')" clearable style="width: 200px" />
         </el-form-item>
         <el-form-item :label="$t('patient.managementStatus')">
-          <el-select v-model="searchForm.managementStatus" :placeholder="$t('common.pleaseSelect')" clearable>
+          <el-select v-model="searchForm.managementStatus" :placeholder="$t('common.pleaseSelect')" clearable style="width: 180px">
             <el-option :label="$t('patient.statusPendingFollowUp')" value="pending_follow_up" />
             <el-option :label="$t('patient.statusInManagement')" value="in_management" />
             <el-option :label="$t('patient.statusNotManaged')" value="not_managed" />
@@ -44,10 +50,10 @@
           <el-button @click="handleReset">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
-    </el-card>
+    </div>
 
     <!-- 数据表格 -->
-    <el-card shadow="never" class="table-card">
+    <div class="table-card">
       <PageActions class="table-actions">
         <el-button @click="showTestDataDialog = true" type="warning" plain>
           <el-icon><MagicStick /></el-icon>
@@ -155,7 +161,7 @@
           </template>
         </el-table-column>
       </DataTable>
-    </el-card>
+    </div>
 
     <!-- 新增/编辑弹窗 -->
     <FormDialog
@@ -866,35 +872,66 @@ onMounted(() => {
   padding: 0;
 }
 
-.table-actions {
-  margin-bottom: 16px;
+/* 页面标题 */
+.page-header {
+  margin-bottom: 24px;
 }
 
+.page-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 4px;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* 统计卡片 */
 .stat-cards {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .stat-card {
-  border-radius: 12px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
 }
 
-.stat-card.card-blue :deep(.el-card__body) {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-card.card-blue {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+  border-color: transparent;
   color: #fff;
 }
 
-.stat-card.card-green :deep(.el-card__body) {
-  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+.stat-card.card-green {
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+  border-color: transparent;
   color: #fff;
 }
 
-.stat-card.card-orange :deep(.el-card__body) {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+.stat-card.card-orange {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  border-color: transparent;
   color: #fff;
 }
 
-.stat-card.card-red :deep(.el-card__body) {
-  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+.stat-card.card-red {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  border-color: transparent;
   color: #fff;
 }
 
@@ -905,13 +942,13 @@ onMounted(() => {
 }
 
 .stat-icon {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .stat-info {
@@ -919,24 +956,37 @@ onMounted(() => {
 }
 
 .stat-value {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
   font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .stat-label {
-  font-size: 14px;
+  font-size: 13px;
   opacity: 0.9;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
+/* 搜索区域 */
 .search-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
   margin-bottom: 16px;
-  border-radius: 12px;
 }
 
+/* 表格区域 */
 .table-card {
-  border-radius: 12px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.table-actions {
+  margin-bottom: 16px;
 }
 
 .tag-item {
@@ -954,17 +1004,17 @@ onMounted(() => {
 
 /* 对话式检索样式 */
 .btn-chat {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   border: none;
   color: #fff;
 }
 
 .btn-chat:hover {
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
 }
 
 .chat-drawer :deep(.el-drawer__header) {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
   padding: 20px;
   margin-bottom: 0;
@@ -996,7 +1046,7 @@ onMounted(() => {
   overflow-y: auto;
   padding: 16px;
   background: var(--color-bg-page);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   margin-bottom: 16px;
 }
 
@@ -1033,7 +1083,7 @@ onMounted(() => {
 }
 
 .chat-message.assistant .message-avatar {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
 }
 
@@ -1054,7 +1104,7 @@ onMounted(() => {
 }
 
 .chat-message.user .message-content {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
   border-radius: 16px 4px 16px 16px;
   padding: 12px 16px;
@@ -1137,10 +1187,10 @@ onMounted(() => {
 
 .search-results {
   background: var(--color-bg-elevated);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 16px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
 }
 
 .results-header {
@@ -1166,13 +1216,13 @@ onMounted(() => {
   align-items: center;
   padding: 10px 12px;
   background: var(--color-bg-page);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .result-item:hover {
-  background: var(--color-bg-hover);
+  background: var(--color-primary-bg);
 }
 
 .result-name {
@@ -1207,7 +1257,7 @@ onMounted(() => {
 }
 
 .quick-tag:hover {
-  background: var(--color-bg-hover);
-  color: #7c3aed;
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
 }
 </style>

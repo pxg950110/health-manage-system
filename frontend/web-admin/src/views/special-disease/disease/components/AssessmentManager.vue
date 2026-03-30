@@ -223,13 +223,16 @@ onMounted(async () => {
 }
 
 .timeline-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 
   .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 600;
+    color: var(--color-text-primary);
   }
 }
 

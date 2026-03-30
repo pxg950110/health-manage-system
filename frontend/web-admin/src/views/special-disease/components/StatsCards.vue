@@ -39,26 +39,26 @@ const cards = computed(() => [
   {
     key: 'total',
     icon: User,
-    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    class: 'card-purple',
+    gradient: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)',
+    class: 'card-blue',
   },
   {
     key: 'active',
     icon: DataAnalysis,
-    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-    class: 'card-pink',
+    gradient: 'linear-gradient(135deg, #22C55E 0%, #16A34A 100%)',
+    class: 'card-green',
   },
   {
     key: 'highRisk',
     icon: Warning,
-    gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+    gradient: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
     class: 'card-red',
   },
   {
     key: 'pendingFollowUp',
     icon: Calendar,
-    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-    class: 'card-blue',
+    gradient: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+    class: 'card-warning',
   },
 ])
 </script>
@@ -75,15 +75,17 @@ const cards = computed(() => [
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  background: var(--el-bg-color);
-  border-radius: 16px;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-xl);
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: 1px solid var(--el-border-color-light);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
   }
 }
 
@@ -98,16 +100,20 @@ const cards = computed(() => [
   flex-shrink: 0;
 }
 
+.stat-content {
+  flex: 1;
+}
+
 .stat-value {
   font-size: 28px;
   font-weight: 700;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
   line-height: 1.2;
 }
 
 .stat-label {
   font-size: 13px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   margin-top: 4px;
 }
 

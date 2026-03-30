@@ -1,19 +1,31 @@
 <template>
   <div class="followup-list-page">
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <div class="page-header-content">
+        <h1 class="page-title">{{ $t('followup.title') }}</h1>
+        <p class="page-subtitle">{{ $t('followup.subtitle') }}</p>
+      </div>
+      <el-button type="primary" @click="handleCreate">
+        <el-icon><Plus /></el-icon>
+        {{ $t('followup.addFollowUp') }}
+      </el-button>
+    </div>
+
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
       <el-col :span="6" v-for="stat in statisticsCards" :key="stat.key">
-        <el-card shadow="hover" class="stat-card" :class="stat.class">
+        <div class="stat-card" :class="stat.class">
           <div class="stat-content">
             <div class="stat-icon">
-              <el-icon :size="32"><component :is="stat.icon" /></el-icon>
+              <el-icon :size="28"><component :is="stat.icon" /></el-icon>
             </div>
             <div class="stat-info">
               <div class="stat-value">{{ stat.value }}</div>
               <div class="stat-label">{{ $t(stat.label) }}</div>
             </div>
           </div>
-        </el-card>
+        </div>
       </el-col>
     </el-row>
 
@@ -73,13 +85,6 @@
 
     <!-- 数据表格 -->
     <el-card shadow="never" class="table-card">
-      <PageActions class="table-actions">
-        <el-button type="primary" @click="handleCreate">
-          <el-icon><Plus /></el-icon>
-          {{ $t('followup.addFollowUp') }}
-        </el-button>
-      </PageActions>
-
       <DataTable
         :data="tableData"
         :loading="loading"
@@ -320,8 +325,6 @@ import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
 import { followUpApi, type FollowUpRecord, type FollowUpFormData, type FollowUpStatistics } from '@/api/followup'
 import { patientApi, type Patient } from '@/api/patient'
-import PageActions from '@/components/common/PageActions.vue'
-
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
@@ -660,37 +663,75 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .followup-list-page {
   padding: 0;
 }
 
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 0 4px;
+}
+
+.page-header-content {
+  .page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 4px 0;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--color-text-tertiary);
+    margin: 0;
+  }
+}
+
 .stat-cards {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .stat-card {
   border-radius: 12px;
+  padding: 20px 24px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
 }
 
-.stat-card.card-blue :deep(.el-card__body) {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.stat-card.card-blue {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
+  border: none;
 }
 
-.stat-card.card-green :deep(.el-card__body) {
-  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+.stat-card.card-green {
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
   color: #fff;
+  border: none;
 }
 
-.stat-card.card-orange :deep(.el-card__body) {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+.stat-card.card-orange {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
   color: #fff;
+  border: none;
 }
 
-.stat-card.card-red :deep(.el-card__body) {
-  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+.stat-card.card-red {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
   color: #fff;
+  border: none;
 }
 
 .stat-content {
@@ -700,45 +741,46 @@ onMounted(() => {
 }
 
 .stat-icon {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.2);
   border-radius: 12px;
+  flex-shrink: 0;
 }
 
 .stat-info {
   flex: 1;
+  min-width: 0;
 }
 
 .stat-value {
   font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .stat-label {
-  font-size: 14px;
+  font-size: 13px;
   opacity: 0.9;
   margin-top: 4px;
 }
 
 .search-card {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   border-radius: 12px;
+  border: 1px solid var(--color-border-light);
 }
 
 .table-card {
   border-radius: 12px;
+  border: 1px solid var(--color-border-light);
 }
 
 .followup-form :deep(.el-form-item) {
   margin-bottom: 18px;
-}
-
-.table-actions {
-  margin-bottom: 16px;
 }
 </style>

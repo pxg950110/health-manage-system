@@ -44,8 +44,8 @@ export interface DiseaseConfig {
 const DIABETES: DiseaseConfig = {
   code: 'DIABETES',
   name: '2型糖尿病',
-  color: '#E74C3C',
-  gradient: 'linear-gradient(135deg, #E74C3C 0%, #C0392B 100%)',
+  color: '#EF4444',
+  gradient: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)',
   emoji: '\u{1FA7A}',
   apiBase: '/management/special-disease',
   coreIndicators: [
@@ -108,8 +108,8 @@ const DIABETES: DiseaseConfig = {
 const HYPERTENSION: DiseaseConfig = {
   code: 'HYPERTENSION',
   name: '原发性高血压',
-  color: '#3498DB',
-  gradient: 'linear-gradient(135deg, #3498DB 0%, #2980B9 100%)',
+  color: '#3B82F6',
+  gradient: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)',
   emoji: '\u{1FA78}',
   apiBase: '/management/special-disease',
   coreIndicators: [
@@ -163,8 +163,8 @@ const HYPERTENSION: DiseaseConfig = {
 const CHD: DiseaseConfig = {
   code: 'CHD',
   name: '冠心病',
-  color: '#9B59B6',
-  gradient: 'linear-gradient(135deg, #9B59B6 0%, #8E44AD 100%)',
+  color: '#8B5CF6',
+  gradient: 'linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%)',
   emoji: '\u2764\uFE0F',
   apiBase: '/management/special-disease',
   coreIndicators: [
@@ -216,8 +216,8 @@ const CHD: DiseaseConfig = {
 const STROKE: DiseaseConfig = {
   code: 'STROKE',
   name: '脑卒中',
-  color: '#1ABC9C',
-  gradient: 'linear-gradient(135deg, #1ABC9C 0%, #16A085 100%)',
+  color: '#EC4899',
+  gradient: 'linear-gradient(135deg, #EC4899 0%, #DB2777 100%)',
   emoji: '\u{1F9E0}',
   apiBase: '/management/special-disease',
   coreIndicators: [
@@ -262,8 +262,8 @@ const STROKE: DiseaseConfig = {
 const COPD: DiseaseConfig = {
   code: 'COPD',
   name: '慢阻肺',
-  color: '#F39C12',
-  gradient: 'linear-gradient(135deg, #F39C12 0%, #E67E22 100%)',
+  color: '#F59E0B',
+  gradient: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
   emoji: '\u{1FAB1}',
   apiBase: '/management/special-disease',
   coreIndicators: [
@@ -329,7 +329,7 @@ export function getDiseaseConfig(code: string): DiseaseConfig | undefined {
 }
 
 export function getDiseaseColor(code: string): string {
-  return diseaseConfigMap[code]?.color ?? '#909399'
+  return diseaseConfigMap[code]?.color ?? '#9CA3AF'
 }
 
 export function getDiseaseEmoji(code: string): string {

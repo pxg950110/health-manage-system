@@ -1,6 +1,6 @@
 <template>
   <div class="follow-up-template-generate">
-    <el-card class="header-card">
+    <div class="page-header">
       <div class="header-content">
         <div class="title">
           <el-icon :size="24"><MagicStick /></el-icon>
@@ -8,7 +8,7 @@
         </div>
         <div class="desc">{{ t('template.generateDesc') }}</div>
       </div>
-    </el-card>
+    </div>
 
     <el-row :gutter="20">
       <el-col :span="12">
@@ -311,15 +311,16 @@ const getQuestionTypeText = (type: string) => {
 
 <style scoped lang="scss">
 .follow-up-template-generate {
-  padding: 20px;
+  padding: 0;
 
-  .header-card {
+  .page-header {
     margin-bottom: 20px;
-    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
-    
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    border-radius: 12px;
+    padding: 24px;
+    color: #fff;
+
     .header-content {
-      color: white;
-      
       .title {
         display: flex;
         align-items: center;
@@ -327,8 +328,9 @@ const getQuestionTypeText = (type: string) => {
         font-size: 20px;
         font-weight: 600;
         margin-bottom: 8px;
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
       }
-      
+
       .desc {
         font-size: 14px;
         opacity: 0.9;
@@ -339,6 +341,8 @@ const getQuestionTypeText = (type: string) => {
   .form-card, .preview-card {
     height: calc(100vh - 250px);
     overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid var(--color-border-light);
   }
 
   .preview-card {
@@ -354,6 +358,7 @@ const getQuestionTypeText = (type: string) => {
       h3 {
         margin: 0 0 10px 0;
         color: var(--color-text-primary);
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
       }
 
       p {
@@ -370,6 +375,7 @@ const getQuestionTypeText = (type: string) => {
       h4 {
         margin: 0 0 15px 0;
         color: var(--color-text-primary);
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
       }
 
       .question-item {
@@ -377,6 +383,13 @@ const getQuestionTypeText = (type: string) => {
         margin-bottom: 15px;
         background: var(--color-bg-page);
         border-radius: 8px;
+        border: 1px solid var(--color-border-light);
+        transition: all 0.2s ease;
+
+        &:hover {
+          border-color: var(--color-primary);
+          box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+        }
 
         .question-header {
           display: flex;
@@ -391,7 +404,8 @@ const getQuestionTypeText = (type: string) => {
 
           .question-score {
             font-size: 12px;
-            color: #e6a23c;
+            color: #F59E0B;
+            font-weight: 500;
           }
         }
 
@@ -421,6 +435,7 @@ const getQuestionTypeText = (type: string) => {
       h4 {
         margin: 0 0 15px 0;
         color: var(--color-text-primary);
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
       }
 
       .score-levels {
@@ -429,7 +444,8 @@ const getQuestionTypeText = (type: string) => {
           margin-bottom: 10px;
           background: var(--color-bg-page);
           border-radius: 8px;
-          border-left: 4px solid #409eff;
+          border: 1px solid var(--color-border-light);
+          border-left: 4px solid #3B82F6;
 
           .level-header {
             display: flex;
@@ -442,7 +458,8 @@ const getQuestionTypeText = (type: string) => {
             }
 
             .level-range {
-              color: #409eff;
+              color: #3B82F6;
+              font-weight: 500;
             }
           }
 

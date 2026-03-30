@@ -545,7 +545,9 @@ onMounted(async () => {
 // 搜索卡片
 .search-card {
   margin-bottom: 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .search-form {
@@ -565,7 +567,9 @@ onMounted(async () => {
 
 // 表格卡片
 .table-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .data-table {
@@ -579,7 +583,7 @@ onMounted(async () => {
 }
 
 .patient-avatar {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: white;
   font-weight: 600;
   flex-shrink: 0;
@@ -591,7 +595,7 @@ onMounted(async () => {
 
 .patient-no {
   font-size: 12px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
 }
 
 // 指标标签
@@ -606,12 +610,12 @@ onMounted(async () => {
 }
 
 .text-muted {
-  color: var(--el-text-color-placeholder);
+  color: var(--color-text-tertiary);
 }
 
 // 超期
 .overdue-text {
-  color: #f56c6c;
+  color: var(--color-danger);
   font-weight: 500;
 }
 
@@ -639,7 +643,7 @@ onMounted(async () => {
 
 .unit-label {
   margin-left: 8px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
 }
 
 // 响应式
@@ -657,9 +661,9 @@ onMounted(async () => {
 <style lang="scss">
 // 超期行红色高亮（非scoped）
 .el-table .overdue-row {
-  --el-table-tr-bg-color: rgba(245, 108, 108, 0.06);
+  --el-table-tr-bg-color: rgba(239, 68, 68, 0.06);
   td {
-    background: rgba(245, 108, 108, 0.06) !important;
+    background: rgba(239, 68, 68, 0.06) !important;
   }
 }
 </style>

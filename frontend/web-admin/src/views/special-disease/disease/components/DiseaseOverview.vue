@@ -111,10 +111,10 @@ const statsCards = computed(() => {
   }).length
 
   return [
-    { key: 'total', label: '管理患者', value: total, icon: User, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-    { key: 'active', label: '活跃管理', value: active, icon: DataAnalysis, gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
-    { key: 'highRisk', label: '高危', value: highRisk, icon: Warning, gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' },
-    { key: 'pending', label: '待随访', value: pendingFollowUp, icon: Calendar, gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
+    { key: 'total', label: '管理患者', value: total, icon: User, gradient: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)' },
+    { key: 'active', label: '活跃管理', value: active, icon: DataAnalysis, gradient: 'linear-gradient(135deg, #22C55E 0%, #16A34A 100%)' },
+    { key: 'highRisk', label: '高危', value: highRisk, icon: Warning, gradient: 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)' },
+    { key: 'pending', label: '待随访', value: pendingFollowUp, icon: Calendar, gradient: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)' },
   ]
 })
 
@@ -210,15 +210,16 @@ onMounted(() => {
   align-items: center;
   gap: 14px;
   padding: 16px 20px;
-  background: var(--el-bg-color);
-  border-radius: 12px;
-  border: 1px solid var(--el-border-color-lighter);
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .stat-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -235,14 +236,14 @@ onMounted(() => {
 
 .stat-label {
   font-size: 13px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
   margin-top: 2px;
 }
 
 .section-title {
   font-size: 16px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
   margin-top: 4px;
 }
 
@@ -253,7 +254,8 @@ onMounted(() => {
 }
 
 .chart-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
 
   .chart-header {
     display: flex;
@@ -264,11 +266,13 @@ onMounted(() => {
   .chart-title {
     font-weight: 600;
     font-size: 14px;
+    color: var(--color-text-primary);
   }
 }
 
 .alert-card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
 }
 
 .alert-list {

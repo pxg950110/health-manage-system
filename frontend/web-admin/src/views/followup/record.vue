@@ -435,6 +435,7 @@ onMounted(() => {
 .lifestyle-card {
   margin-bottom: 16px;
   border-radius: 12px;
+  border: 1px solid var(--color-border-light);
 }
 
 .followup-header {
@@ -447,21 +448,22 @@ onMounted(() => {
 }
 
 .followup-icon {
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
+  flex-shrink: 0;
 }
 
-.followup-icon.type-outpatient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.followup-icon.type-phone { background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); }
-.followup-icon.type-home { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-.followup-icon.type-wechat { background: linear-gradient(135deg, #00c6fb 0%, #005bea 100%); }
-.followup-icon.type-video { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); }
-.followup-icon.type-other { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; }
+.followup-icon.type-outpatient { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
+.followup-icon.type-phone { background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%); }
+.followup-icon.type-home { background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); }
+.followup-icon.type-wechat { background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%); }
+.followup-icon.type-video { background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%); }
+.followup-icon.type-other { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
 
 .basic-info {
   flex: 1;
@@ -469,8 +471,10 @@ onMounted(() => {
 
 .basic-info h2 {
   margin: 0 0 8px;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .info-row {
@@ -478,6 +482,7 @@ onMounted(() => {
   gap: 16px;
   margin-bottom: 8px;
   color: var(--color-text-secondary);
+  font-size: 14px;
 }
 
 .info-item {
@@ -519,6 +524,8 @@ onMounted(() => {
 
 .card-header {
   font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: 16px;
 }
 
 .vital-item {
@@ -528,6 +535,7 @@ onMounted(() => {
   padding: 16px;
   background: var(--color-bg-page);
   border-radius: 12px;
+  border: 1px solid var(--color-border-light);
 }
 
 .vital-icon {
@@ -539,12 +547,13 @@ onMounted(() => {
   justify-content: center;
   color: #fff;
   font-size: 20px;
+  flex-shrink: 0;
 }
 
-.vital-icon.blood-pressure { background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%); }
-.vital-icon.heart-rate { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-.vital-icon.blood-sugar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-.vital-icon.weight { background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%); }
+.vital-icon.blood-pressure { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+.vital-icon.heart-rate { background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%); }
+.vital-icon.blood-sugar { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+.vital-icon.weight { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
 
 .vital-info {
   flex: 1;
@@ -561,6 +570,7 @@ onMounted(() => {
   font-size: 20px;
   font-weight: 600;
   color: var(--color-text-primary);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .vital-info .unit {

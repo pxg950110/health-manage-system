@@ -4,12 +4,10 @@
       <div class="sidebar-header">
         <div class="logo">
           <div class="logo-icon">
-            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 16h5l3-8 4 16 3-8h9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
           </div>
           <Transition name="fade">
-            <span v-if="!sidebarCollapsed" class="logo-text">{{ $t('common.appName') }}</span>
+            <span v-if="!sidebarCollapsed" class="logo-text">HealthManager</span>
           </Transition>
         </div>
       </div>
@@ -587,7 +585,12 @@ onUnmounted(() => {
 .logo-icon {
   width: 32px;
   height: 32px;
-  color: var(--color-primary);
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
   flex-shrink: 0;
 }
 
@@ -598,12 +601,9 @@ onUnmounted(() => {
 
 .logo-text {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
-  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #fff;
   white-space: nowrap;
 }
 

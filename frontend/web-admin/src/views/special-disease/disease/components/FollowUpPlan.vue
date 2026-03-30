@@ -286,12 +286,12 @@ onMounted(() => {
   gap: 6px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--el-text-color-primary);
+  color: var(--color-text-primary);
 }
 
 .pending-table,
 .plan-table {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .patient-cell {
@@ -301,7 +301,7 @@ onMounted(() => {
 }
 
 .patient-avatar {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: white;
   font-weight: 600;
   flex-shrink: 0;
@@ -313,11 +313,11 @@ onMounted(() => {
 
 .patient-no {
   font-size: 12px;
-  color: var(--el-text-color-secondary);
+  color: var(--color-text-secondary);
 }
 
 .overdue-text {
-  color: #f56c6c;
+  color: var(--color-danger);
   font-weight: 500;
 }
 
