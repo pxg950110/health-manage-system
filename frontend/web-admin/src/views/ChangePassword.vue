@@ -120,7 +120,7 @@ const strengthColor = computed(() => {
   const strength = passwordStrength.value
   if (strength < 40) return '#f56c6c'
   if (strength < 70) return '#e6a23c'
-  return '#67c23a'
+  return '#3B82F6'
 })
 
 const strengthText = computed(() => {

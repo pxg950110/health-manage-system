@@ -574,7 +574,7 @@ onMounted(() => {
 }
 
 .stat-card.card-green :deep(.el-card__body) {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
   color: #fff;
 }
 

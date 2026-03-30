@@ -23,7 +23,7 @@
           :title="$t('cdr.processedAlerts')"
           :value="stats.processed"
           icon="CircleCheck"
-          color="#67C23A"
+          color="#3B82F6"
         />
       </el-col>
       <el-col :xs="12" :sm="6">

@@ -15,7 +15,7 @@
           <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="url(#gradient1)" stroke-width="1.5" stroke-linecap="round"/>
           <defs>
             <linearGradient id="gradient1" x1="0" y1="0" x2="48" y2="48">
-              <stop offset="0%" stop-color="#00d4aa"/>
+              <stop offset="0%" stop-color="#3B82F6"/>
               <stop offset="100%" stop-color="#0ea5e9"/>
             </linearGradient>
           </defs>
@@ -177,8 +177,8 @@
               <circle cx="100" cy="100" r="80" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="8 4"/>
               <circle cx="100" cy="100" r="60" stroke="#e5e7eb" stroke-width="1.5" opacity="0.5"/>
               <circle cx="100" cy="100" r="40" stroke="#e5e7eb" stroke-width="1" opacity="0.3"/>
-              <circle cx="100" cy="100" r="8" fill="#00d4aa" opacity="0.5"/>
-              <path d="M60 140 L100 100 L140 60" stroke="#00d4aa" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="100" cy="100" r="8" fill="#3B82F6" opacity="0.5"/>
+              <path d="M60 140 L100 100 L140 60" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
             </svg>
           </div>
           <h3>{{ $t('ai.noAnalysis') }}</h3>
@@ -355,7 +355,7 @@ onMounted(() => {
 .orb-1 {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, #00d4aa 0%, transparent 70%);
+  background: radial-gradient(circle, #3B82F6 0%, transparent 70%);
   top: -200px;
   right: -100px;
   animation: float 20s ease-in-out infinite;
@@ -380,8 +380,8 @@ onMounted(() => {
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
@@ -443,7 +443,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
 }
 
@@ -467,7 +467,7 @@ onMounted(() => {
   backdrop-filter: blur(10px);
   border-radius: 20px;
   padding: 24px;
-  border: 1px solid rgba(0, 212, 170, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.1);
 }
 
 .input-container {
@@ -494,9 +494,9 @@ onMounted(() => {
 
 .health-input:focus {
   outline: none;
-  border-color: #00d4aa;
+  border-color: #3B82F6;
   background: var(--color-bg-elevated);
-  box-shadow: 0 0 0 4px rgba(0, 212, 170, 0.1);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
 }
 
 .health-input::placeholder {
@@ -519,16 +519,16 @@ onMounted(() => {
 .corner.top-left {
   top: -2px;
   left: -2px;
-  border-top-color: #00d4aa;
-  border-left-color: #00d4aa;
+  border-top-color: #3B82F6;
+  border-left-color: #3B82F6;
   border-radius: 16px 0 0 0;
 }
 
 .corner.top-right {
   top: -2px;
   right: -2px;
-  border-top-color: #00d4aa;
-  border-right-color: #00d4aa;
+  border-top-color: #3B82F6;
+  border-right-color: #3B82F6;
   border-radius: 0 16px 0 0;
 }
 
@@ -563,14 +563,14 @@ onMounted(() => {
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
   transition: all 0.3s;
 }
 
 .analyze-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 212, 170, 0.4);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
 }
 
 .analyze-btn:disabled {
@@ -645,9 +645,9 @@ onMounted(() => {
 }
 
 .prompt-chip:hover {
-  border-color: #00d4aa;
-  color: #00d4aa;
-  background: rgba(0, 212, 170, 0.05);
+  border-color: #3B82F6;
+  color: #3B82F6;
+  background: rgba(59, 130, 246, 0.05);
 }
 
 .results-section {
@@ -664,14 +664,14 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 8px 16px;
-  background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
   border-radius: 10px;
 }
 
 .confidence-value {
   font-size: 20px;
   font-weight: 700;
-  color: #00d4aa;
+  color: #3B82F6;
 }
 
 .confidence-label {
@@ -698,7 +698,7 @@ onMounted(() => {
 }
 
 .risk-card.low {
-  border-left: 4px solid #00d4aa;
+  border-left: 4px solid #3B82F6;
 }
 
 .risk-card.medium {
@@ -727,8 +727,8 @@ onMounted(() => {
 }
 
 .risk-card.low .risk-icon {
-  background: rgba(0, 212, 170, 0.15);
-  color: #00d4aa;
+  background: rgba(59, 130, 246, 0.15);
+  color: #3B82F6;
 }
 
 .risk-card.medium .risk-icon {
@@ -775,7 +775,7 @@ onMounted(() => {
 }
 
 .risk-card.low .meter-fill {
-  background: linear-gradient(90deg, #00d4aa, #00b894);
+  background: linear-gradient(90deg, #3B82F6, #2563EB);
 }
 
 .risk-card.medium .meter-fill {
@@ -823,7 +823,7 @@ onMounted(() => {
 
 .condition-tag {
   padding: 10px 16px;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(0, 212, 170, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
   border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
@@ -864,7 +864,7 @@ onMounted(() => {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -898,7 +898,7 @@ onMounted(() => {
 }
 
 .test-item .el-icon {
-  color: #00d4aa;
+  color: #3B82F6;
   font-size: 18px;
 }
 
@@ -969,8 +969,8 @@ onMounted(() => {
 }
 
 .history-card.active {
-  border-color: #00d4aa;
-  background: rgba(0, 212, 170, 0.05);
+  border-color: #3B82F6;
+  background: rgba(59, 130, 246, 0.05);
 }
 
 .history-icon {
@@ -1009,14 +1009,14 @@ onMounted(() => {
 
 .history-score {
   padding: 6px 12px;
-  background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
   border-radius: 8px;
 }
 
 .score-value {
   font-size: 14px;
   font-weight: 600;
-  color: #00d4aa;
+  color: #3B82F6;
 }
 
 @media (max-width: 1024px) {

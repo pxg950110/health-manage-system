@@ -220,7 +220,7 @@ function formatTime(time: string): string {
 }
 
 .normal-text {
-  color: #67C23A;
+  color: #3B82F6;
 }
 
 .pagination {

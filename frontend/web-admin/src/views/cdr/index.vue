@@ -15,7 +15,7 @@
           :title="$t('cdr.totalPatients')"
           :value="dashboard.totalPatients"
           icon="User"
-          color="#67C23A"
+          color="#3B82F6"
         />
       </el-col>
       <el-col :xs="24" :sm="12" :md="6">
@@ -114,7 +114,7 @@
         </el-col>
         <el-col :xs="12" :sm="8" :md="6" :lg="3">
           <div class="action-item" @click="$router.push('/cdr/lab-trend')">
-            <el-icon :size="32" color="#67C23A"><TrendCharts /></el-icon>
+            <el-icon :size="32" color="#3B82F6"><TrendCharts /></el-icon>
             <span>{{ $t('cdr.labTrend') }}</span>
           </div>
         </el-col>
@@ -271,7 +271,7 @@ function formatTime(time: string): string {
   }
 
   .count {
-    color: #67C23A;
+    color: var(--color-primary);
     font-weight: bold;
   }
 }

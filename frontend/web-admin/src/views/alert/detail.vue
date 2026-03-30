@@ -277,8 +277,8 @@ function initTrendChart() {
         name: '正常范围上限',
         type: 'line',
         data: [140, 140, 140, 140, 140, 140, 140],
-        lineStyle: { type: 'dashed', color: '#67c23a' },
-        itemStyle: { color: '#67c23a' }
+        lineStyle: { type: 'dashed', color: '#3B82F6' },
+        itemStyle: { color: '#3B82F6' }
       }
     ]
   }

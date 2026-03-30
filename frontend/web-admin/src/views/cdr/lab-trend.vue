@@ -199,7 +199,7 @@ function getChartOption(trend: LabTrend) {
         {
           yAxis: trend.referenceMin,
           name: t('cdr.lowerLimit'),
-          lineStyle: { color: '#67C23A', type: 'dashed' },
+          lineStyle: { color: '#3B82F6', type: 'dashed' },
           label: { formatter: t('cdr.lowerLimit') }
         },
         {
@@ -311,7 +311,7 @@ function getTrendDirection(trend: LabTrend): { text: string; class: string } {
     }
 
     &.down {
-      color: #67C23A;
+      color: #3B82F6;
     }
 
     &.stable {

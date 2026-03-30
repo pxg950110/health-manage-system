@@ -223,7 +223,7 @@ const formatMoney = (value: number) => {
 
   .header-card {
     margin-bottom: 20px;
-    background: linear-gradient(135deg, #67c23a 0%, #85ce61 100%);
+    background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
 
     .header-content {
       color: white;
@@ -261,8 +261,8 @@ const formatMoney = (value: number) => {
       border-left: 4px solid #409eff;
 
       &.active {
-        border-left-color: #67c23a;
-        background: linear-gradient(to right, rgba(103, 194, 58, 0.05) 0%, var(--color-bg-elevated) 30%);
+        border-left-color: #3B82F6;
+        background: linear-gradient(to right, rgba(59, 130, 246, 0.05) 0%, var(--color-bg-elevated) 30%);
       }
 
       &:hover {
