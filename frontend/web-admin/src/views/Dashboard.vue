@@ -357,8 +357,8 @@ const mainStats = ref<StatItem[]>([
     unit: '人',
     trend: 0,
     color: 'green',
-    iconBg: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
-    iconColor: '#10B981',
+    iconBg: 'linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)',
+    iconColor: '#3B82F6',
     path: '/patient'
   },
   {
@@ -419,7 +419,7 @@ interface SeverityItem {
 const severityData = ref<SeverityItem[]>([
   { label: '高危', value: 0, color: '#EF4444' },
   { label: '中危', value: 0, color: '#F59E0B' },
-  { label: '低危', value: 0, color: '#10B981' }
+  { label: '低危', value: 0, color: '#3B82F6' }
 ])
 
 // Today Tasks
@@ -498,7 +498,7 @@ function handleUserCommand(command: string) {
 }
 
 function getRankingColor(index: number): string {
-  const colors = ['#10B981', '#3B82F6', '#F59E0B', '#8B5CF6', '#EC4899']
+  const colors = ['#3B82F6', '#2563EB', '#F59E0B', '#8B5CF6', '#EC4899']
   return colors[index] || '#64748B'
 }
 
@@ -551,7 +551,7 @@ function initTrendChart() {
       smooth: true,
       data: [12, 18, 15, 22, 28, 20, 25],
       lineStyle: {
-        color: '#10B981',
+        color: '#3B82F6',
         width: 3
       },
       areaStyle: {
@@ -559,12 +559,12 @@ function initTrendChart() {
           type: 'linear',
           x: 0, y: 0, x2: 0, y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(16, 185, 129, 0.3)' },
-            { offset: 1, color: 'rgba(16, 185, 129, 0)' }
+            { offset: 0, color: 'rgba(59, 130, 246, 0.3)' },
+            { offset: 1, color: 'rgba(59, 130, 246, 0)' }
           ]
         }
       },
-      itemStyle: { color: '#10B981' },
+      itemStyle: { color: '#3B82F6' },
       itemSize: 8
     }]
   }
@@ -592,7 +592,7 @@ function initPieChart() {
         itemStyle: { color: getRankingColor(index) }
       }))
     : [
-        { name: '高血压', value: 1245, itemStyle: { color: '#10B981' } },
+        { name: '高血压', value: 1245, itemStyle: { color: '#3B82F6' } },
         { name: '糖尿病', value: 892, itemStyle: { color: '#3B82F6' } },
         { name: '冠心病', value: 567, itemStyle: { color: '#F59E0B' } },
         { name: '脑卒中', value: 315, itemStyle: { color: '#EF4444' } },
@@ -657,7 +657,7 @@ function initRiskChart() {
     : [
         { value: 286, itemStyle: { color: '#EF4444' } },
         { value: 892, itemStyle: { color: '#F59E0B' } },
-        { value: 2664, itemStyle: { color: '#10B981' } }
+        { value: 2664, itemStyle: { color: '#3B82F6' } }
       ]
 
   const option = {
@@ -738,8 +738,8 @@ async function fetchDashboardData() {
           unit: '人',
           trend: overviewStats.totalGrowth || overviewStats.total_growth || 0,
           color: 'green',
-          iconBg: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)',
-          iconColor: '#10B981',
+          iconBg: 'linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)',
+          iconColor: '#3B82F6',
           path: '/patient'
         },
         {
@@ -789,7 +789,7 @@ async function fetchDashboardData() {
       severityData.value = [
         { label: '高危', value: overviewStats.highRisk || overviewStats.high_risk || 0, color: '#EF4444' },
         { label: '中危', value: Math.floor((overviewStats.totalPatients || overviewStats.total_patients || 0) * 0.3), color: '#F59E0B' },
-        { label: '低危', value: Math.floor((overviewStats.totalPatients || overviewStats.total_patients || 0) * 0.6), color: '#10B981' }
+        { label: '低危', value: Math.floor((overviewStats.totalPatients || overviewStats.total_patients || 0) * 0.6), color: '#3B82F6' }
       ]
     }
 
@@ -1108,7 +1108,7 @@ onUnmounted(() => {
     border-color: var(--color-primary-light);
     color: var(--color-primary);
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
   }
 
   :deep(.el-radio-button__original-radio:checked + .el-radio-button__inner) {
@@ -1116,12 +1116,12 @@ onUnmounted(() => {
     border-color: var(--color-primary) !important;
     color: #fff !important;
     font-weight: 600;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
     transform: translateY(-1px);
   }
 
   :deep(.el-radio-button__inner:focus) {
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
   }
 }
 
@@ -1194,8 +1194,8 @@ onUnmounted(() => {
 }
 
 .specialty-card.specialty-green .specialty-icon {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-  color: #10B981;
+  background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+  color: #3B82F6;
 }
 
 .specialty-card.specialty-blue .specialty-icon {
@@ -1445,8 +1445,8 @@ onUnmounted(() => {
 }
 
 .activity-icon.activity-success {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-  color: #10B981;
+  background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+  color: #3B82F6;
 }
 
 .activity-icon.activity-primary {
