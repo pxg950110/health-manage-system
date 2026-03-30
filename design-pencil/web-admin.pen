@@ -23010,7 +23010,8 @@
                       "fill": "#FFFFFF80",
                       "content": "数据概览",
                       "fontFamily": "Inter",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -23079,7 +23080,8 @@
                       "fill": "#FFFFFF80",
                       "content": "患者管理",
                       "fontFamily": "Inter",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -23113,7 +23115,8 @@
                       "fill": "#FFFFFF80",
                       "content": "健康监测",
                       "fontFamily": "Inter",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -23147,7 +23150,8 @@
                       "fill": "#FFFFFF80",
                       "content": "专病管理",
                       "fontFamily": "Inter",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -31528,7 +31532,8 @@
                       "fill": "#ffffffcc",
                       "content": "Patient Management",
                       "fontFamily": "$font-body",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -31563,7 +31568,8 @@
                       "fill": "#ffffffcc",
                       "content": "Follow-up",
                       "fontFamily": "$font-body",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -31598,7 +31604,8 @@
                       "fill": "#ffffffcc",
                       "content": "Questionnaire",
                       "fontFamily": "$font-body",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 },
@@ -31633,7 +31640,8 @@
                       "fill": "#ffffffcc",
                       "content": "CDR Center",
                       "fontFamily": "$font-body",
-                      "fontSize": 14
+                      "fontSize": 14,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -32946,7 +32954,8 @@
                       "width": "fill_container",
                       "content": "Patient Zhang Wei's blood pressure exceeded 180/110 mmHg...",
                       "fontFamily": "Inter",
-                      "fontSize": 12
+                      "fontSize": 12,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -32955,7 +32964,8 @@
                       "fill": "$text-muted",
                       "content": "5 min ago",
                       "fontFamily": "Inter",
-                      "fontSize": 11
+                      "fontSize": 11,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -33016,7 +33026,8 @@
                       "width": "fill_container",
                       "content": "3 patients have follow-up tasks due today",
                       "fontFamily": "Inter",
-                      "fontSize": 12
+                      "fontSize": 12,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -33025,7 +33036,8 @@
                       "fill": "$text-muted",
                       "content": "30 min ago",
                       "fontFamily": "Inter",
-                      "fontSize": 11
+                      "fontSize": 11,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -33085,7 +33097,8 @@
                       "width": "fill_container",
                       "content": "Blood test results for Li Ming have been processed",
                       "fontFamily": "Inter",
-                      "fontSize": 12
+                      "fontSize": 12,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -33094,7 +33107,8 @@
                       "fill": "$text-muted",
                       "content": "2 hours ago",
                       "fontFamily": "Inter",
-                      "fontSize": 11
+                      "fontSize": 11,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
@@ -33154,7 +33168,8 @@
                       "width": "fill_container",
                       "content": "Platform maintenance scheduled for tonight 02:00-04:00",
                       "fontFamily": "Inter",
-                      "fontSize": 12
+                      "fontSize": 12,
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -33163,7 +33178,8 @@
                       "fill": "$text-muted",
                       "content": "Yesterday",
                       "fontFamily": "Inter",
-                      "fontSize": 11
+                      "fontSize": 11,
+                      "fontWeight": "normal"
                     }
                   ]
                 }
