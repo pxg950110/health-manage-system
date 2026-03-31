@@ -1,16 +1,17 @@
 <template>
   <div class="followup-list-page">
-    <!-- 页面标题 -->
-    <div class="page-header">
-      <div class="page-header-content">
-        <h1 class="page-title">{{ $t('followup.title') }}</h1>
-        <p class="page-subtitle">{{ $t('followup.subtitle') }}</p>
-      </div>
-      <el-button type="primary" @click="handleCreate">
-        <el-icon><Plus /></el-icon>
-        {{ $t('followup.addFollowUp') }}
-      </el-button>
-    </div>
+    <PageBar :title="$t('nav.followUpManagement')" icon="Calendar">
+      <template #actions>
+        <el-button @click="$router.push('/followup/templates')">
+          <el-icon><Tickets /></el-icon>
+          {{ $t('nav.templateManagement') }}
+        </el-button>
+        <el-button type="primary" @click="handleCreate">
+          <el-icon><Plus /></el-icon>
+          {{ $t('common.create') }}
+        </el-button>
+      </template>
+    </PageBar>
 
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
@@ -320,9 +321,10 @@ import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
-import { Plus, Search, View, Edit, Calendar, Timer, CircleCheck, Warning } from '@element-plus/icons-vue'
+import { Plus, Search, View, Edit, Calendar, Timer, CircleCheck, Warning, Tickets } from '@element-plus/icons-vue'
 import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
+import PageBar from '@/components/common/PageBar.vue'
 import { followUpApi, type FollowUpRecord, type FollowUpFormData, type FollowUpStatistics } from '@/api/followup'
 import { patientApi, type Patient } from '@/api/patient'
 const { t } = useI18n()
@@ -668,29 +670,6 @@ onMounted(() => {
   padding: 0;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-  padding: 0 4px;
-}
-
-.page-header-content {
-  .page-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #1F2937;
-    margin: 0 0 4px 0;
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
-  }
-
-  .page-subtitle {
-    font-size: 14px;
-    color: var(--color-text-tertiary);
-    margin: 0;
-  }
-}
 
 .stat-cards {
   margin-bottom: 20px;

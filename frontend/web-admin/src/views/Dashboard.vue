@@ -1,58 +1,11 @@
 <template>
   <div class="health-dashboard">
-    <!-- Top Header Bar -->
-    <div class="dashboard-top-header">
-      <div class="top-header-inner">
-        <div class="header-left">
-          <h1 class="page-title">工作台</h1>
-          <el-input
-            v-model="searchText"
-            placeholder="搜索患者、病历、随访..."
-            prefix-icon="Search"
-            class="header-search"
-            clearable
-            @keyup.enter="handleSearch"
-          />
-        </div>
-        <div class="header-right">
-          <el-badge :value="notificationCount" :max="99" class="notification-badge">
-            <el-button class="notification-btn" circle>
-              <el-icon :size="18"><Bell /></el-icon>
-            </el-button>
-          </el-badge>
-          <el-dropdown trigger="click" @command="handleUserCommand">
-            <div class="user-profile">
-              <el-avatar :size="32" :src="userAvatar">
-                {{ authStore.user?.username?.[0]?.toUpperCase() }}
-              </el-avatar>
-              <span class="username">{{ authStore.user?.username || '用户' }}</span>
-              <el-icon class="dropdown-icon"><ArrowDown /></el-icon>
-            </div>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="profile">
-                  <el-icon><User /></el-icon>
-                  个人资料
-                </el-dropdown-item>
-                <el-dropdown-item command="settings">
-                  <el-icon><Setting /></el-icon>
-                  设置
-                </el-dropdown-item>
-                <el-dropdown-item divided command="logout">
-                  <el-icon><SwitchButton /></el-icon>
-                  退出登录
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </div>
-      </div>
-    </div>
+    <PageBar title="工作台" icon="HomeFilled" />
 
     <!-- Main Content -->
     <div class="dashboard-content">
       <!-- Statistics Cards Row -->
-      <div class="stats-row">
+      <div class="stats-row" v-loading="loading">
         <div
           v-for="(stat, index) in displayStats"
           :key="index"
@@ -100,7 +53,7 @@
       </div>
 
       <!-- Patient List Card -->
-      <div class="patient-list-card">
+      <div class="patient-list-card" v-loading="loading">
         <div class="card-header">
           <h3 class="card-title">患者列表</h3>
           <el-button link type="primary" @click="$router.push('/patient')">查看全部</el-button>
@@ -153,6 +106,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme'
+import PageBar from '@/components/common/PageBar.vue'
 import * as echarts from 'echarts'
 import type { ECharts } from 'echarts'
 import {
@@ -875,126 +829,6 @@ onUnmounted(() => {
 }
 
 /* ============================================
-   Top Header
-   ============================================ */
-.dashboard-top-header {
-  background: #FFFFFF;
-  border-bottom: 1px solid #E5E7EB;
-  padding: 0 32px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-.top-header-inner {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.page-title {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: #1F2937;
-  margin: 0;
-  white-space: nowrap;
-}
-
-.header-search {
-  width: 320px;
-}
-
-:deep(.header-search .el-input__wrapper) {
-  border-radius: 8px;
-  background: #F5F7FA;
-  border: 1px solid #E5E7EB;
-  padding: 6px 14px;
-  box-shadow: none;
-}
-
-:deep(.header-search .el-input__wrapper:hover) {
-  border-color: #3B82F6;
-}
-
-:deep(.header-search .el-input__wrapper.is-focus) {
-  border-color: #3B82F6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-:deep(.header-search .el-input__inner) {
-  color: #1F2937;
-  font-size: 14px;
-}
-
-:deep(.header-search .el-input__inner::placeholder) {
-  color: #9CA3AF;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.notification-badge :deep(.el-badge__content) {
-  background: #EF4444;
-}
-
-.notification-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: transparent;
-  border: 1px solid #E5E7EB;
-  color: #6B7280;
-  transition: all 0.2s;
-}
-
-.notification-btn:hover {
-  color: #3B82F6;
-  border-color: #3B82F6;
-  background: #EFF6FF;
-}
-
-.user-profile {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px 4px 4px;
-  border-radius: 8px;
-  border: 1px solid #E5E7EB;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: #FFFFFF;
-}
-
-.user-profile:hover {
-  border-color: #3B82F6;
-  background: #EFF6FF;
-}
-
-.username {
-  font-size: 14px;
-  font-weight: 500;
-  color: #1F2937;
-}
-
-.dropdown-icon {
-  font-size: 12px;
-  color: #6B7280;
-}
-
-/* ============================================
    Main Content
    ============================================ */
 .dashboard-content {
@@ -1277,10 +1111,6 @@ onUnmounted(() => {
   .charts-row {
     grid-template-columns: 1fr;
   }
-
-  .header-search {
-    width: 240px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -1288,24 +1118,8 @@ onUnmounted(() => {
     padding: 16px;
   }
 
-  .dashboard-top-header {
-    padding: 0 16px;
-  }
-
   .stats-row {
     grid-template-columns: 1fr;
-  }
-
-  .header-left {
-    gap: 12px;
-  }
-
-  .header-search {
-    width: 180px;
-  }
-
-  .page-title {
-    font-size: 18px;
   }
 
   .stat-number {
@@ -1320,15 +1134,6 @@ onUnmounted(() => {
 /* ============================================
    Dark Mode Adjustments
    ============================================ */
-[data-theme='dark'] .dashboard-top-header {
-  background: #1E293B;
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme='dark'] .page-title {
-  color: #F1F5F9;
-}
-
 [data-theme='dark'] .stat-card {
   background: #1E293B;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -1364,40 +1169,6 @@ onUnmounted(() => {
 
 [data-theme='dark'] .patient-table tbody tr:hover {
   background: rgba(255, 255, 255, 0.05);
-}
-
-[data-theme='dark'] .user-profile {
-  background: #1E293B;
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme='dark'] .user-profile:hover {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: #3B82F6;
-}
-
-[data-theme='dark'] .username {
-  color: #F1F5F9;
-}
-
-[data-theme='dark'] :deep(.header-search .el-input__wrapper) {
-  background: #334155;
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme='dark'] :deep(.header-search .el-input__inner) {
-  color: #F1F5F9;
-}
-
-[data-theme='dark'] .notification-btn {
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #94A3B8;
-}
-
-[data-theme='dark'] .notification-btn:hover {
-  color: #3B82F6;
-  border-color: #3B82F6;
-  background: rgba(59, 130, 246, 0.1);
 }
 
 [data-theme='dark'] .card-header :deep(.el-radio-button__inner) {

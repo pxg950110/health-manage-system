@@ -694,21 +694,9 @@ onUnmounted(() => {
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  background: #3B82F6;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 20px;
-  background: #fff;
-  border-radius: 0 4px 4px 0;
+  border-radius: 8px;
 }
 
 .nav-icon {
