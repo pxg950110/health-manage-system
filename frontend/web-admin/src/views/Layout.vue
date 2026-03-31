@@ -721,10 +721,12 @@ onUnmounted(() => {
   font-weight: 500;
   white-space: nowrap;
   opacity: 0.8;
+  color: inherit;
 }
 
 .nav-item.active .nav-text {
   opacity: 1;
+  color: inherit;
 }
 
 .nav-badge {

@@ -54,7 +54,7 @@
   --color-bg-page: #F5F7FA;
 
   /* Layout 特定变量 */
-  --sidebar-bg: linear-gradient(180deg, #1B2A4A 0%, #253A5E 100%);
+  --sidebar-bg: #1B2A4A;
   --header-bg: rgba(255, 255, 255, 0.95);
   --popover-bg: #253A5E;
   --popover-border: rgba(255, 255, 255, 0.1);
@@ -174,7 +174,7 @@
   --color-info: #3B82F6;
 
   /* Layout 特定变量 - 暗色 */
-  --sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  --sidebar-bg: #0f172a;
   --header-bg: rgba(15, 23, 42, 0.95);
   --popover-bg: #1e293b;
   --popover-border: rgba(255, 255, 255, 0.1);

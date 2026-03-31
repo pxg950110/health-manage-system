@@ -48,7 +48,7 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/Dashboard.vue'),
         meta: {
           title: 'nav.dashboard',
-          icon: 'HomeFilled',
+          icon: 'LayoutDashboard',
           showInMenu: true,
           order: 1
         }
@@ -59,7 +59,7 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/patient/index.vue'),
         meta: {
           title: 'nav.patientManagement',
-          icon: 'User',
+          icon: 'Users',
           showInMenu: true,
           order: 2
         }
@@ -85,7 +85,7 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/followup/index.vue'),
         meta: {
           title: 'nav.followUpManagement',
-          icon: 'Calendar',
+          icon: 'ClipboardList', // lucide icon
           showInMenu: true,
           order: 4
         }
@@ -124,7 +124,7 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/questionnaire/index.vue'),
         meta: {
           title: 'nav.questionnaireManagement',
-          icon: 'Document',
+          icon: 'FileText',
           showInMenu: true,
           order: 6
         }
@@ -182,7 +182,7 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/AIAnalysis.vue'),
         meta: {
           title: 'nav.aiAnalysis',
-          icon: 'MagicStick',
+          icon: 'Brain',
           showInMenu: true,
           order: 8
         }
@@ -291,7 +291,7 @@ const routes: MenuRoute[] = [
         component: () => import('@/views/cdr/index.vue'),
         meta: {
           title: 'nav.cdrCenter',
-          icon: 'DataAnalysis',
+          icon: 'Database',
           showInMenu: true,
           order: 5
         }

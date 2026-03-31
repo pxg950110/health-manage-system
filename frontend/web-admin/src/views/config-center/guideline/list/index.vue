@@ -1,732 +1,176 @@
 <template>
-  <div class="guideline-list">
-    <!-- Page Header -->
-    <div class="page-header">
-      <h1>{{ t('configCenter.guideline.title') }}</h1>
-      <p class="subtitle">{{ t('configCenter.guideline.subtitle') }}</p>
+  <div class="guideline-list-page">
+    <!-- Toolbar -->
+    <div class="toolbar-row">
+      <el-input
+        v-model="searchKeyword"
+        placeholder="搜索指南名称..."
+        :prefix-icon="Search"
+        clearable
+        style="width: 280px"
+        @keyup.enter="handleSearch"
+        @clear="handleSearch"
+      />
+      <div style="flex: 1" />
+      <el-button type="primary" :icon="Plus" @click="handleAdd">新增</el-button>
     </div>
 
-    <!-- Statistics Cards -->
-    <div class="stats-cards">
-      <div class="stat-card">
-        <div class="stat-icon total-icon">
-          <el-icon><Reading /></el-icon>
-        </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ stats.total }}</div>
-          <div class="stat-label">{{ t('configCenter.guideline.stats.total') }}</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon clinical-icon">
-          <el-icon><Document /></el-icon>
-        </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ stats.clinicalGuideline }}</div>
-          <div class="stat-label">{{ t('configCenter.guideline.stats.clinicalGuideline') }}</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon operation-icon">
-          <el-icon><Notebook /></el-icon>
-        </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ stats.operationManual }}</div>
-          <div class="stat-label">{{ t('configCenter.guideline.stats.operationManual') }}</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon policy-icon">
-          <el-icon><Tickets /></el-icon>
-        </div>
-        <div class="stat-content">
-          <div class="stat-value">{{ stats.policy }}</div>
-          <div class="stat-label">{{ t('configCenter.guideline.stats.policy') }}</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Content Card -->
-    <div class="content-card">
-      <!-- Type Tabs -->
-      <div class="type-tabs">
-        <el-radio-group v-model="activeType" @change="handleTypeChange">
-          <el-radio-button value="">{{ t('common.all') }}</el-radio-button>
-          <el-radio-button value="CLINICAL_GUIDELINE">{{ t('configCenter.guideline.types.clinicalGuideline') }}</el-radio-button>
-          <el-radio-button value="OPERATION_MANUAL">{{ t('configCenter.guideline.types.operationManual') }}</el-radio-button>
-          <el-radio-button value="POLICY">{{ t('configCenter.guideline.types.policy') }}</el-radio-button>
-        </el-radio-group>
-      </div>
-
-      <!-- Toolbar -->
-      <div class="toolbar">
-        <div class="search-area">
-          <el-input
-            v-model="searchKeyword"
-            :placeholder="t('configCenter.guideline.searchPlaceholder')"
-            prefix-icon="Search"
-            clearable
-            style="width: 300px"
-            @keyup.enter="handleSearch"
-          />
-          <el-select
-            v-model="filterStatus"
-            :placeholder="t('common.status')"
-            clearable
-            style="width: 150px; margin-left: 12px"
-            @change="handleSearch"
-          >
-            <el-option :label="t('common.all')" value="" />
-            <el-option :label="t('configCenter.guideline.status.draft')" value="DRAFT" />
-            <el-option :label="t('configCenter.guideline.status.reviewing')" value="REVIEWING" />
-            <el-option :label="t('configCenter.guideline.status.published')" value="PUBLISHED" />
-            <el-option :label="t('configCenter.guideline.status.archived')" value="ARCHIVED" />
-          </el-select>
-          <el-button type="primary" style="margin-left: 12px" @click="handleSearch">
-            {{ t('common.search') }}
-          </el-button>
-          <el-button @click="handleReset">
-            {{ t('common.reset') }}
-          </el-button>
-        </div>
-        <div class="action-area">
-          <el-button type="primary" @click="handleAdd">
-            <el-icon><Plus /></el-icon>
-            {{ t('configCenter.guideline.actions.add') }}
-          </el-button>
-        </div>
-      </div>
-
-      <!-- Data Table -->
-      <el-table
-        v-loading="loading"
-        :data="tableData"
-        style="width: 100%"
-        border
-        row-key="id"
-      >
-        <el-table-column prop="title" :label="t('configCenter.guideline.fields.title')" min-width="200">
+    <!-- Table -->
+    <div class="table-card">
+      <el-table :data="filteredData" style="width: 100%">
+        <el-table-column prop="name" label="指南名称" min-width="260">
           <template #default="{ row }">
-            <div class="title-cell">
-              <el-link type="primary" @click="handleView(row)">{{ row.title }}</el-link>
-            </div>
+            <span class="primary-text">{{ row.name }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="type" :label="t('configCenter.guideline.fields.type')" width="140">
+        <el-table-column prop="version" label="版本" width="80" align="center">
           <template #default="{ row }">
-            <el-tag :type="getTypeTagType(row.type)">
-              {{ getTypeLabel(row.type) }}
-            </el-tag>
+            <span class="version-badge">{{ row.version }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="category" :label="t('configCenter.guideline.fields.category')" width="150">
+        <el-table-column prop="type" label="类型" width="100" align="center">
           <template #default="{ row }">
-            <span>{{ row.category || '-' }}</span>
+            <el-tag size="small">{{ row.type }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="currentVersion" :label="t('configCenter.guideline.fields.version')" width="100" align="center">
+        <el-table-column prop="publishDate" label="发布日期" width="120">
           <template #default="{ row }">
-            <span v-if="row.currentVersion" class="version-badge">{{ row.currentVersion }}</span>
-            <span v-else>-</span>
+            <span class="secondary-text">{{ row.publishDate || '-' }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="status" :label="t('common.status')" width="100" align="center">
+        <el-table-column prop="status" label="状态" width="80" align="center">
           <template #default="{ row }">
-            <el-tag :type="getStatusTagType(row.status)">
-              {{ getStatusLabel(row.status) }}
-            </el-tag>
+            <el-tag v-if="row.status === 'published'" type="success" size="small">已发布</el-tag>
+            <el-tag v-else-if="row.status === 'reviewing'" type="warning" size="small">审核中</el-tag>
+            <el-tag v-else type="info" size="small">草稿</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="updatedAt" :label="t('common.updateTime')" width="180">
+        <el-table-column label="操作" width="120" align="center">
           <template #default="{ row }">
-            {{ formatDate(row.updatedAt) }}
-          </template>
-        </el-table-column>
-        <el-table-column :label="t('common.operation')" width="280" fixed="right">
-          <template #default="{ row }">
-            <el-button type="primary" link size="small" @click="handleView(row)">
-              {{ t('common.view') }}
-            </el-button>
-            <el-button type="primary" link size="small" @click="handleEdit(row)">
-              {{ t('common.edit') }}
-            </el-button>
-            <el-button
-              v-if="row.status === 'DRAFT'"
-              type="warning"
-              link
-              size="small"
-              @click="handleSubmitReview(row)"
-            >
-              {{ t('configCenter.guideline.actions.submitReview') }}
-            </el-button>
-            <el-button
-              v-if="row.status === 'REVIEWING'"
-              type="success"
-              link
-              size="small"
-              @click="handlePublish(row)"
-            >
-              {{ t('configCenter.guideline.actions.publish') }}
-            </el-button>
-            <el-button
-              v-if="row.status === 'PUBLISHED'"
-              type="info"
-              link
-              size="small"
-              @click="handleArchive(row)"
-            >
-              {{ t('configCenter.guideline.actions.archive') }}
-            </el-button>
-            <el-button
-              v-if="row.status === 'DRAFT'"
-              type="danger"
-              link
-              size="small"
-              @click="handleDelete(row)"
-            >
-              {{ t('common.delete') }}
-            </el-button>
+            <el-button type="primary" link size="small" @click="handleEdit(row)">编辑</el-button>
+            <el-divider direction="vertical" />
+            <el-button type="danger" link size="small" @click="handleDelete(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
-
-      <!-- Pagination -->
-      <div class="pagination-wrapper">
-        <el-pagination
-          v-model:current-page="pagination.pageNum"
-          v-model:page-size="pagination.pageSize"
-          :page-sizes="[10, 20, 50, 100]"
-          :total="pagination.total"
-          layout="total, sizes, prev, pager, next, jumper"
-          @size-change="handleSizeChange"
-          @current-change="handlePageChange"
-        />
-      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
+import { ref, computed } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Reading, Document, Notebook, Tickets, Plus } from '@element-plus/icons-vue'
-import { guidelineApi } from '@/api/config-center/guideline'
-import type { GuidelineDocument, GuidelineType, GuidelineStatus } from '@/api/config-center/guideline/types'
+import { Search, Plus } from 'lucide-vue-next'
 
-const { t } = useI18n()
-const router = useRouter()
+interface GuidelineItem {
+  name: string
+  version: string
+  type: string
+  publishDate: string
+  status: 'published' | 'reviewing' | 'draft'
+}
 
-// State
-const loading = ref(false)
-const tableData = ref<GuidelineDocument[]>([])
 const searchKeyword = ref('')
-const filterStatus = ref<GuidelineStatus | ''>('')
-const activeType = ref<GuidelineType | ''>('')
 
-// Pagination
-const pagination = reactive({
-  pageNum: 1,
-  pageSize: 20,
-  total: 0
+const mockData = ref<GuidelineItem[]>([
+  { name: '高血压防治指南(2024修订版)', version: 'v3.2', type: '临床指南', publishDate: '2026-03-20', status: 'published' },
+  { name: '2型糖尿病诊疗指南', version: 'v2.1', type: '临床指南', publishDate: '2026-03-15', status: 'published' },
+  { name: 'COPD诊断与治疗指南', version: 'v1.0', type: '临床指南', publishDate: '', status: 'reviewing' },
+  { name: '冠心病介入治疗操作规范', version: 'v4.0', type: '操作规范', publishDate: '2026-02-28', status: 'published' },
+  { name: '慢性肾病筛查指南', version: 'v1.5', type: '筛查指南', publishDate: '', status: 'draft' }
+])
+
+const filteredData = computed(() => {
+  if (!searchKeyword.value) return mockData.value
+  const kw = searchKeyword.value.toLowerCase()
+  return mockData.value.filter(item => item.name.toLowerCase().includes(kw))
 })
-
-// Statistics
-const stats = reactive({
-  total: 0,
-  clinicalGuideline: 0,
-  operationManual: 0,
-  policy: 0
-})
-
-// Mock data for development
-const mockGuidelines: GuidelineDocument[] = [
-  {
-    id: 1,
-    title: '高血压防治指南（2018年修订版）',
-    type: 'CLINICAL_GUIDELINE',
-    category: '心血管疾病',
-    subCategory: '高血压',
-    relatedDiseases: ['高血压'],
-    currentVersion: 'v2.0.0',
-    status: 'PUBLISHED',
-    author: '张医生',
-    publishedAt: '2024-01-15 10:00:00',
-    createdAt: '2024-01-01 09:00:00',
-    updatedAt: '2024-01-15 10:00:00'
-  },
-  {
-    id: 2,
-    title: '糖尿病诊疗规范',
-    type: 'CLINICAL_GUIDELINE',
-    category: '内分泌疾病',
-    subCategory: '糖尿病',
-    relatedDiseases: ['糖尿病'],
-    currentVersion: 'v1.5.0',
-    status: 'PUBLISHED',
-    author: '李医生',
-    publishedAt: '2024-02-20 14:30:00',
-    createdAt: '2024-02-01 10:00:00',
-    updatedAt: '2024-02-20 14:30:00'
-  },
-  {
-    id: 3,
-    title: 'COPD慢阻肺管理指南',
-    type: 'CLINICAL_GUIDELINE',
-    category: '呼吸系统疾病',
-    subCategory: '慢阻肺',
-    relatedDiseases: ['COPD', '慢性支气管炎'],
-    currentVersion: 'v1.0.0',
-    status: 'REVIEWING',
-    author: '王医生',
-    reviewer: '刘主任',
-    createdAt: '2024-03-01 09:00:00',
-    updatedAt: '2024-03-10 16:00:00'
-  },
-  {
-    id: 4,
-    title: '患者随访操作手册',
-    type: 'OPERATION_MANUAL',
-    category: '患者管理',
-    subCategory: '随访',
-    relatedDiseases: [],
-    currentVersion: 'v1.2.0',
-    status: 'PUBLISHED',
-    author: '管理员',
-    publishedAt: '2024-02-15 09:00:00',
-    createdAt: '2024-02-01 10:00:00',
-    updatedAt: '2024-02-15 09:00:00'
-  },
-  {
-    id: 5,
-    title: '健康档案管理规范',
-    type: 'OPERATION_MANUAL',
-    category: '档案管理',
-    subCategory: '健康档案',
-    relatedDiseases: [],
-    status: 'DRAFT',
-    author: '管理员',
-    createdAt: '2024-03-05 10:00:00',
-    updatedAt: '2024-03-05 10:00:00'
-  },
-  {
-    id: 6,
-    title: '慢性病管理政策文件',
-    type: 'POLICY',
-    category: '慢性病管理',
-    subCategory: '政策',
-    relatedDiseases: ['高血压', '糖尿病', 'COPD'],
-    currentVersion: 'v3.0.0',
-    status: 'PUBLISHED',
-    author: '卫健委',
-    publishedAt: '2024-01-01 00:00:00',
-    createdAt: '2024-01-01 00:00:00',
-    updatedAt: '2024-01-01 00:00:00'
-  },
-  {
-    id: 7,
-    title: '家庭医生签约服务规范',
-    type: 'POLICY',
-    category: '服务规范',
-    subCategory: '家庭医生',
-    relatedDiseases: [],
-    currentVersion: 'v1.0.0',
-    status: 'ARCHIVED',
-    author: '卫健委',
-    publishedAt: '2023-06-01 00:00:00',
-    createdAt: '2023-06-01 00:00:00',
-    updatedAt: '2023-12-01 00:00:00'
-  }
-]
-
-// Lifecycle
-onMounted(() => {
-  fetchData()
-  fetchStats()
-})
-
-// Methods
-const fetchData = async () => {
-  loading.value = true
-  try {
-    // Try to fetch from API, fallback to mock data
-    try {
-      const result = await guidelineApi.getList({
-        keyword: searchKeyword.value || undefined,
-        status: filterStatus.value || undefined,
-        type: activeType.value || undefined,
-        pageNum: pagination.pageNum,
-        pageSize: pagination.pageSize
-      })
-      tableData.value = result.list
-      pagination.total = result.total
-    } catch {
-      // Use mock data when API is not available
-      console.log('API not available, using mock data')
-      let filteredData = [...mockGuidelines]
-
-      // Apply filters
-      if (searchKeyword.value) {
-        const keyword = searchKeyword.value.toLowerCase()
-        filteredData = filteredData.filter(
-          item => item.title.toLowerCase().includes(keyword)
-        )
-      }
-      if (activeType.value) {
-        filteredData = filteredData.filter(item => item.type === activeType.value)
-      }
-      if (filterStatus.value) {
-        filteredData = filteredData.filter(item => item.status === filterStatus.value)
-      }
-
-      // Apply pagination
-      pagination.total = filteredData.length
-      const start = (pagination.pageNum - 1) * pagination.pageSize
-      const end = start + pagination.pageSize
-      tableData.value = filteredData.slice(start, end)
-    }
-  } catch (error) {
-    console.error('Failed to fetch data:', error)
-    ElMessage.error(t('messages.loadFailed'))
-  } finally {
-    loading.value = false
-  }
-}
-
-const fetchStats = async () => {
-  try {
-    // Calculate stats from mock data
-    stats.total = mockGuidelines.length
-    stats.clinicalGuideline = mockGuidelines.filter(g => g.type === 'CLINICAL_GUIDELINE').length
-    stats.operationManual = mockGuidelines.filter(g => g.type === 'OPERATION_MANUAL').length
-    stats.policy = mockGuidelines.filter(g => g.type === 'POLICY').length
-  } catch (error) {
-    console.error('Failed to fetch stats:', error)
-  }
-}
-
-const handleTypeChange = () => {
-  pagination.pageNum = 1
-  fetchData()
-}
 
 const handleSearch = () => {
-  pagination.pageNum = 1
-  fetchData()
-}
-
-const handleReset = () => {
-  searchKeyword.value = ''
-  filterStatus.value = ''
-  activeType.value = ''
-  pagination.pageNum = 1
-  fetchData()
-}
-
-const handleSizeChange = (size: number) => {
-  pagination.pageSize = size
-  fetchData()
-}
-
-const handlePageChange = (page: number) => {
-  pagination.pageNum = page
-  fetchData()
+  // Filtering is reactive via computed
 }
 
 const handleAdd = () => {
-  router.push('/config-center/guideline/new/edit')
+  ElMessage.info('新增指南（待实现）')
 }
 
-const handleView = (row: GuidelineDocument) => {
-  router.push(`/config-center/guideline/${row.id}`)
+const handleEdit = (row: GuidelineItem) => {
+  ElMessage.info(`编辑指南: ${row.name}`)
 }
 
-const handleEdit = (row: GuidelineDocument) => {
-  router.push(`/config-center/guideline/${row.id}/edit`)
-}
-
-const handleSubmitReview = async (row: GuidelineDocument) => {
-  try {
-    await ElMessageBox.confirm(
-      t('configCenter.guideline.messages.submitReviewConfirm', { title: row.title }),
-      t('common.confirm'),
-      { type: 'warning' }
-    )
-
-    await guidelineApi.submitReview(row.id)
-    ElMessage.success(t('configCenter.guideline.messages.submitReviewSuccess'))
-    fetchData()
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to submit review:', error)
-      ElMessage.error(t('messages.operationFailed'))
-    }
-  }
-}
-
-const handlePublish = async (row: GuidelineDocument) => {
-  try {
-    await ElMessageBox.confirm(
-      t('configCenter.guideline.messages.publishConfirm', { title: row.title }),
-      t('common.confirm'),
-      { type: 'warning' }
-    )
-
-    await guidelineApi.publish(row.id)
-    ElMessage.success(t('configCenter.guideline.messages.publishSuccess'))
-    fetchData()
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to publish:', error)
-      ElMessage.error(t('messages.operationFailed'))
-    }
-  }
-}
-
-const handleArchive = async (row: GuidelineDocument) => {
-  try {
-    await ElMessageBox.confirm(
-      t('configCenter.guideline.messages.archiveConfirm', { title: row.title }),
-      t('common.confirm'),
-      { type: 'warning' }
-    )
-
-    await guidelineApi.archive(row.id)
-    ElMessage.success(t('configCenter.guideline.messages.archiveSuccess'))
-    fetchData()
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to archive:', error)
-      ElMessage.error(t('messages.operationFailed'))
-    }
-  }
-}
-
-const handleDelete = async (row: GuidelineDocument) => {
-  try {
-    await ElMessageBox.confirm(
-      t('configCenter.guideline.messages.deleteConfirm', { title: row.title }),
-      t('common.confirm'),
-      { type: 'warning' }
-    )
-
-    await guidelineApi.delete(row.id)
-    ElMessage.success(t('configCenter.guideline.messages.deleteSuccess'))
-    fetchData()
-  } catch (error) {
-    if (error !== 'cancel') {
-      console.error('Failed to delete:', error)
-      ElMessage.error(t('messages.operationFailed'))
-    }
-  }
-}
-
-// Helper functions
-const getTypeTagType = (type: GuidelineType): 'primary' | 'success' | 'warning' | 'info' => {
-  const types: Record<GuidelineType, 'primary' | 'success' | 'warning' | 'info'> = {
-    CLINICAL_GUIDELINE: 'primary',
-    OPERATION_MANUAL: 'success',
-    POLICY: 'warning'
-  }
-  return types[type] || 'info'
-}
-
-const getTypeLabel = (type: GuidelineType): string => {
-  const labels: Record<GuidelineType, string> = {
-    CLINICAL_GUIDELINE: t('configCenter.guideline.types.clinicalGuideline'),
-    OPERATION_MANUAL: t('configCenter.guideline.types.operationManual'),
-    POLICY: t('configCenter.guideline.types.policy')
-  }
-  return labels[type] || type
-}
-
-const getStatusTagType = (status: GuidelineStatus): 'success' | 'warning' | 'info' | 'danger' => {
-  const types: Record<GuidelineStatus, 'success' | 'warning' | 'info' | 'danger'> = {
-    PUBLISHED: 'success',
-    DRAFT: 'info',
-    REVIEWING: 'warning',
-    ARCHIVED: 'info'
-  }
-  return types[status] || 'info'
-}
-
-const getStatusLabel = (status: GuidelineStatus): string => {
-  const labels: Record<GuidelineStatus, string> = {
-    DRAFT: t('configCenter.guideline.status.draft'),
-    REVIEWING: t('configCenter.guideline.status.reviewing'),
-    PUBLISHED: t('configCenter.guideline.status.published'),
-    ARCHIVED: t('configCenter.guideline.status.archived')
-  }
-  return labels[status] || status
-}
-
-const formatDate = (dateStr: string): string => {
-  if (!dateStr) return '-'
-  const date = new Date(dateStr)
-  return date.toLocaleString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit'
-  })
+const handleDelete = (row: GuidelineItem) => {
+  ElMessageBox.confirm(`确定删除指南"${row.name}"吗？`, '提示', {
+    type: 'warning',
+    confirmButtonText: '确定',
+    cancelButtonText: '取消'
+  }).then(() => {
+    mockData.value = mockData.value.filter(item => item.name !== row.name)
+    ElMessage.success('删除成功')
+  }).catch(() => {})
 }
 </script>
 
 <style scoped>
-.guideline-list {
-  padding: 24px;
+.guideline-list-page {
+  padding: 0;
 }
 
-.page-header {
-  margin-bottom: 24px;
-}
-
-.page-header h1 {
-  font-size: 24px;
-  font-weight: 600;
-  color: #303133;
-  margin: 0 0 8px 0;
-}
-
-.page-header .subtitle {
-  font-size: 14px;
-  color: #909399;
-  margin: 0;
-}
-
-.stats-cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.stat-card {
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px;
+.toolbar-row {
   display: flex;
   align-items: center;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.stat-icon {
-  width: 56px;
-  height: 56px;
+.table-card {
+  background: #ffffff;
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 16px;
-  font-size: 24px;
-  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
 }
 
-.stat-icon.total-icon {
-  background: #ecf5ff;
-  color: #409eff;
-}
-
-.stat-icon.clinical-icon {
-  background: #fef0f0;
-  color: #f56c6c;
-}
-
-.stat-icon.operation-icon {
-  background: #f0f9eb;
-  color: #67c23a;
-}
-
-.stat-icon.policy-icon {
-  background: #fdf6ec;
-  color: #e6a23c;
-}
-
-.stat-content .stat-value {
-  font-size: 28px;
-  font-weight: 600;
-  color: #303133;
-  line-height: 1.2;
-}
-
-.stat-content .stat-label {
-  font-size: 14px;
-  color: #909399;
-  margin-top: 4px;
-}
-
-.content-card {
-  background: #fff;
-  border-radius: 8px;
-  padding: 24px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
-}
-
-.type-tabs {
-  margin-bottom: 20px;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.search-area {
-  display: flex;
-  align-items: center;
-}
-
-.action-area {
-  display: flex;
-  gap: 8px;
-}
-
-.title-cell .el-link {
+.primary-text {
+  color: #1F2937;
   font-weight: 500;
+}
+
+.secondary-text {
+  color: #9CA3AF;
+  font-size: 13px;
 }
 
 .version-badge {
   display: inline-block;
   padding: 2px 8px;
-  background: #f3f4f6;
+  background: #F3F4F6;
   border-radius: 4px;
   font-size: 12px;
-  color: #6b7280;
+  color: #6B7280;
 }
 
-.pagination-wrapper {
-  margin-top: 20px;
-  display: flex;
-  justify-content: flex-end;
+:deep(.el-table th.el-table__cell) {
+  background: #F9FAFB !important;
+  color: #6B7280 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 14px 0 !important;
 }
 
-@media (max-width: 1200px) {
-  .stats-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
+:deep(.el-table td.el-table__cell) {
+  padding: 14px 0 !important;
+  color: #1F2937;
+  font-size: 14px;
 }
 
-@media (max-width: 768px) {
-  .stats-cards {
-    grid-template-columns: 1fr;
-  }
+:deep(.el-table) {
+  --el-table-border-color: #F3F4F6;
+}
 
-  .toolbar {
-    flex-direction: column;
-    gap: 12px;
-    align-items: stretch;
-  }
+:deep(.el-table::before) {
+  display: none;
+}
 
-  .search-area {
-    flex-wrap: wrap;
-  }
-
-  .action-area {
-    justify-content: flex-end;
-  }
+:deep(.el-table .el-table__inner-wrapper::before) {
+  display: none;
 }
 </style>

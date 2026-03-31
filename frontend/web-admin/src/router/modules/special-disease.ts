@@ -5,7 +5,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: 'special-disease',
     name: 'SpecialDisease',
-    meta: { title: '专病管理', icon: 'Stethoscope', order: 3 },
+    meta: { title: '专病管理', icon: 'HeartPulse', order: 3 },
     redirect: '/special-disease',
     children: [
       {

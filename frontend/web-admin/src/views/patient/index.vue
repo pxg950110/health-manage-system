@@ -2,161 +2,137 @@
   <div class="patient-list-page">
     <PageBar :title="$t('patient.patientManagement')" icon="User" />
 
-    <!-- 统计卡片 -->
-    <el-row :gutter="16" class="stat-cards">
-      <el-col :span="6" v-for="stat in statisticsCards" :key="stat.key">
-        <div class="stat-card" :class="stat.class">
-          <div class="stat-content">
-            <div class="stat-icon">
-              <el-icon :size="28"><component :is="stat.icon" /></el-icon>
-            </div>
-            <div class="stat-info">
-              <div class="stat-value">{{ stat.value }}</div>
-              <div class="stat-label">{{ $t(stat.label) }}</div>
-            </div>
-          </div>
+    <!-- Filter toolbar -->
+    <div class="filter-row">
+      <div class="filter-left">
+        <div class="search-input-wrapper">
+          <Search class="search-icon" :size="16" />
+          <input
+            v-model="searchForm.keyword"
+            type="text"
+            class="search-input"
+            placeholder="搜索姓名、身份证、手机号..."
+            @keyup.enter="handleSearch"
+          />
         </div>
-      </el-col>
-    </el-row>
-
-    <!-- 搜索区域 -->
-    <div class="search-card">
-      <el-form :model="searchForm" inline>
-        <el-form-item :label="$t('patient.patientName')">
-          <el-input v-model="searchForm.name" :placeholder="$t('common.pleaseInput')" clearable style="width: 200px" />
-        </el-form-item>
-        <el-form-item :label="$t('patient.patientNo')">
-          <el-input v-model="searchForm.patientNo" :placeholder="$t('common.pleaseInput')" clearable style="width: 200px" />
-        </el-form-item>
-        <el-form-item :label="$t('patient.phone')">
-          <el-input v-model="searchForm.phone" :placeholder="$t('common.pleaseInput')" clearable style="width: 200px" />
-        </el-form-item>
-        <el-form-item :label="$t('patient.managementStatus')">
-          <el-select v-model="searchForm.managementStatus" :placeholder="$t('common.pleaseSelect')" clearable style="width: 180px">
-            <el-option :label="$t('patient.statusPendingFollowUp')" value="pending_follow_up" />
-            <el-option :label="$t('patient.statusInManagement')" value="in_management" />
-            <el-option :label="$t('patient.statusNotManaged')" value="not_managed" />
-          </el-select>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handleSearch">
-            <el-icon><Search /></el-icon>
-            {{ $t('common.search') }}
-          </el-button>
-          <el-button @click="handleReset">{{ $t('common.reset') }}</el-button>
-        </el-form-item>
-      </el-form>
+        <el-select
+          v-model="searchForm.disease"
+          placeholder="全部病种"
+          clearable
+          class="filter-select"
+          :suffix-icon="ChevronDown"
+        >
+          <el-option label="高血压" value="高血压" />
+          <el-option label="糖尿病" value="糖尿病" />
+          <el-option label="COPD" value="COPD" />
+          <el-option label="冠心病" value="冠心病" />
+          <el-option label="慢性肾病" value="慢性肾病" />
+          <el-option label="骨质疏松" value="骨质疏松" />
+        </el-select>
+        <el-select
+          v-model="searchForm.status"
+          placeholder="全部状态"
+          clearable
+          class="filter-select"
+          :suffix-icon="ChevronDown"
+        >
+          <el-option label="管理中" value="managed" />
+          <el-option label="待随访" value="pending" />
+          <el-option label="逾期" value="overdue" />
+        </el-select>
+      </div>
+      <div class="filter-right">
+        <button class="reset-btn" @click="handleReset">
+          <RotateCcw :size="14" />
+          <span>重置</span>
+        </button>
+      </div>
     </div>
 
-    <!-- 数据表格 -->
+    <!-- Data table card -->
     <div class="table-card">
-      <PageActions class="table-actions">
-        <el-button @click="showTestDataDialog = true" type="warning" plain>
-          <el-icon><MagicStick /></el-icon>
-          生成测试数据
-        </el-button>
-        <el-button @click="showChatDrawer = true" class="btn-chat">
-          <el-icon><ChatDotRound /></el-icon>
-          {{ $t('patient.chatSearch') }}
-        </el-button>
-        <el-button @click="handleImport">
-          <el-icon><Upload /></el-icon>
-          {{ $t('common.import') }}
-        </el-button>
-        <el-button type="primary" @click="handleCreate">
-          <el-icon><Plus /></el-icon>
-          {{ $t('patient.addPatient') }}
-        </el-button>
-      </PageActions>
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th style="width: 220px">患者信息</th>
+              <th style="width: 100px">性别/年龄</th>
+              <th style="width: 120px">病种</th>
+              <th style="width: 140px">联系电话</th>
+              <th style="width: 120px">最近随访</th>
+              <th style="width: 100px">状态</th>
+              <th style="width: 120px">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in tableData" :key="row.id || row.name">
+              <td>
+                <div class="patient-info">
+                  <div class="patient-avatar" :style="{ backgroundColor: row.avatarColor }">
+                    {{ row.avatarText }}
+                  </div>
+                  <div class="patient-meta">
+                    <span class="patient-name">{{ row.name }}</span>
+                    <span class="patient-id">{{ row.id }}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="text-secondary">{{ row.gender }} / {{ row.age }}岁</td>
+              <td class="text-primary-dark">{{ row.disease }}</td>
+              <td class="text-secondary">{{ row.phone }}</td>
+              <td class="text-secondary">{{ row.lastFollowup }}</td>
+              <td>
+                <span class="status-badge" :class="'status-' + row.status">
+                  {{ getStatusLabel(row.status) }}
+                </span>
+              </td>
+              <td>
+                <div class="action-links">
+                  <span class="action-link" @click="handleView(row)">查看</span>
+                  <span class="action-link" @click="handleEditRow(row)">编辑</span>
+                </div>
+              </td>
+            </tr>
+            <tr v-if="tableData.length === 0">
+              <td colspan="7" class="empty-cell">
+                <el-empty description="暂无数据" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <DataTable
-        :data="tableData"
-        :loading="loading"
-        :total="pagination.total"
-        :page="pagination.page"
-        :limit="pagination.size"
-        @pagination="handlePagination"
-      >
-        <el-table-column prop="patientNo" :label="$t('patient.patientNo')" width="120" />
-        <el-table-column prop="name" :label="$t('patient.patientName')" width="100">
-          <template #default="{ row }">
-            <el-link type="primary" @click="handleView(row)">{{ row.name }}</el-link>
-          </template>
-        </el-table-column>
-        <el-table-column :label="$t('patient.gender')" width="70">
-          <template #default="{ row }">
-            {{ row.gender === '男' ? $t('common.male') : row.gender === '女' ? $t('common.female') : '-' }}
-          </template>
-        </el-table-column>
-        <el-table-column prop="age" :label="$t('patient.age')" width="70" />
-        <el-table-column prop="phone" :label="$t('patient.phone')" width="130" />
-        <el-table-column :label="$t('patient.managementStatus')" width="120">
-          <template #default="{ row }">
-            <el-tag :type="getManagementStatusType(row.managementStatus)" size="small">
-              {{ getManagementStatusLabel(row.managementStatus) }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column :label="$t('patient.chronicDiseases')" min-width="180">
-          <template #default="{ row }">
-            <el-tag
-              v-for="disease in row.chronicDiseases?.slice(0, 3)"
-              :key="disease.id"
-              :style="{ backgroundColor: disease.color || '#409EFF', borderColor: disease.color || '#409EFF', color: '#fff' }"
-              size="small"
-              class="tag-item"
-            >
-              {{ disease.name }}{{ disease.stage ? ` (${disease.stage})` : '' }}
-            </el-tag>
-            <el-tag v-if="row.chronicDiseases?.length > 3" size="small" type="info">
-              +{{ row.chronicDiseases.length - 3 }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="departmentName" :label="$t('patient.department')" width="120" />
-        <el-table-column :label="$t('common.operation')" width="200" fixed="right">
-          <template #default="{ row }">
-            <el-button type="primary" link size="small" @click="handleView(row)">
-              <el-icon><View /></el-icon>
-              {{ $t('common.view') }}
-            </el-button>
-            <el-button type="primary" link size="small" @click="handleEdit(row)">
-              <el-icon><Edit /></el-icon>
-              {{ $t('common.edit') }}
-            </el-button>
-            <el-dropdown trigger="click" @command="(cmd: string) => handleCommand(cmd, row)">
-              <el-button type="primary" link size="small">
-                {{ $t('common.more') }}
-                <el-icon class="el-icon--right"><ArrowDown /></el-icon>
-              </el-button>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item command="chronic">
-                    <el-icon><FirstAidKit /></el-icon>
-                    {{ $t('patient.viewChronic') }}
-                  </el-dropdown-item>
-                  <el-dropdown-item command="followUp">
-                    <el-icon><Calendar /></el-icon>
-                    {{ $t('patient.addFollowUp') }}
-                  </el-dropdown-item>
-                  <el-dropdown-item command="tags">
-                    <el-icon><PriceTag /></el-icon>
-                    {{ $t('patient.manageTags') }}
-                  </el-dropdown-item>
-                  <el-dropdown-item command="export" divided>
-                    <el-icon><Download /></el-icon>
-                    {{ $t('common.export') }}
-                  </el-dropdown-item>
-                  <el-dropdown-item command="archive" v-if="row.status !== 'archived'">
-                    <el-icon><FolderOpened /></el-icon>
-                    {{ $t('patient.archive') }}
-                  </el-dropdown-item>
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown>
-          </template>
-        </el-table-column>
-      </DataTable>
+      <!-- Pagination -->
+      <div class="pagination-row">
+        <div class="pagination-info">
+          共 {{ pagination.total.toLocaleString() }} 条记录 &nbsp; 第 {{ pagination.page }}/{{ totalPages }} 页
+        </div>
+        <div class="pagination-buttons">
+          <button
+            class="page-btn"
+            :disabled="pagination.page <= 1"
+            @click="changePage(pagination.page - 1)"
+          >
+            <ChevronLeft :size="14" />
+          </button>
+          <button
+            v-for="p in visiblePages"
+            :key="p"
+            class="page-btn"
+            :class="{ active: p === pagination.page }"
+            @click="changePage(p)"
+          >
+            {{ p }}
+          </button>
+          <button
+            class="page-btn"
+            :disabled="pagination.page >= totalPages"
+            @click="changePage(pagination.page + 1)"
+          >
+            <ChevronRight :size="14" />
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- 新增/编辑弹窗 -->
@@ -345,45 +321,6 @@
         </div>
       </div>
     </el-drawer>
-
-    <!-- 测试数据生成对话框 -->
-    <el-dialog
-      v-model="showTestDataDialog"
-      title="生成测试数据"
-      width="500px"
-    >
-      <el-alert type="warning" :closable="false" style="margin-bottom: 20px">
-        此功能仅用于开发测试环境，生成的数据为模拟数据
-      </el-alert>
-
-      <el-form label-width="100px">
-        <el-form-item label="生成数量">
-          <el-input-number
-            v-model="testDataCount"
-            :min="1"
-            :max="100"
-            :step="10"
-          />
-          <span style="margin-left: 10px; color: var(--color-text-secondary)">条记录</span>
-        </el-form-item>
-
-        <el-form-item label="数据选项">
-          <el-checkbox-group v-model="testDataOptions">
-            <el-checkbox label="randomAge">随机年龄</el-checkbox>
-            <el-checkbox label="randomManagementStatus">随机管理状态</el-checkbox>
-            <el-checkbox label="withAllergies">包含过敏史</el-checkbox>
-          </el-checkbox-group>
-        </el-form-item>
-      </el-form>
-
-      <template #footer>
-        <el-button @click="showTestDataDialog = false">取消</el-button>
-        <el-button type="primary" @click="generateTestData" :loading="testDataGenerating">
-          <el-icon><MagicStick /></el-icon>
-          生成数据
-        </el-button>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -393,38 +330,118 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
-  Plus, Upload, Search, View, Edit, ArrowDown,
+  Plus, Upload, Search as ElSearch, View, Edit, ArrowDown,
   FirstAidKit, Calendar, PriceTag, Download, FolderOpened,
   User, CircleCheck, Warning, Timer, ChatDotRound,
   Service, Promotion, Refresh, MagicStick
 } from '@element-plus/icons-vue'
-import PageActions from '@/components/common/PageActions.vue'
+import { Search, RotateCcw, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import PageBar from '@/components/common/PageBar.vue'
-import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
-import { patientApi, type Patient, type PatientFormData, type PatientStatistics, type PatientQuery, type ChatSession, type ChatMessage } from '@/api/patient'
+import { patientApi, type Patient, type PatientFormData, type PatientStatistics, type PatientQuery, type ChatSession, type ChatMessage as ChatMessageType } from '@/api/patient'
 
 const { t } = useI18n()
 const router = useRouter()
 
-// 状态
+// Status label map
+function getStatusLabel(status: string): string {
+  const map: Record<string, string> = {
+    managed: '管理中',
+    pending: '待随访',
+    overdue: '逾期'
+  }
+  return map[status] || status
+}
+
+// Mock data
+interface MockPatient {
+  id: string
+  name: string
+  gender: string
+  age: number
+  disease: string
+  phone: string
+  lastFollowup: string
+  status: string
+  avatarColor: string
+  avatarText: string
+}
+
+const mockData: MockPatient[] = [
+  { id: '320102****1234', name: '张明华', gender: '男', age: 58, disease: '高血压', phone: '138****5678', lastFollowup: '2026-03-28', status: 'managed', avatarColor: '#DBEAFE', avatarText: '张' },
+  { id: '320104****5678', name: '李秀英', gender: '女', age: 65, disease: '糖尿病', phone: '139****9012', lastFollowup: '2026-03-27', status: 'pending', avatarColor: '#FEF3C7', avatarText: '李' },
+  { id: '320106****9012', name: '王建国', gender: '男', age: 72, disease: 'COPD', phone: '136****3456', lastFollowup: '2026-03-25', status: 'overdue', avatarColor: '#FCE7F3', avatarText: '王' },
+  { id: '320108****3456', name: '赵丽芳', gender: '女', age: 54, disease: '冠心病', phone: '137****7890', lastFollowup: '2026-03-24', status: 'managed', avatarColor: '#EDE9FE', avatarText: '赵' },
+  { id: '320110****7890', name: '陈大明', gender: '男', age: 68, disease: '高血压', phone: '135****2345', lastFollowup: '2026-03-22', status: 'pending', avatarColor: '#DBEAFE', avatarText: '陈' },
+  { id: '320112****2345', name: '刘桂兰', gender: '女', age: 76, disease: '糖尿病', phone: '133****6789', lastFollowup: '2026-03-20', status: 'managed', avatarColor: '#FEF3C7', avatarText: '刘' },
+  { id: '320114****6789', name: '孙伟强', gender: '男', age: 61, disease: '慢性肾病', phone: '131****0123', lastFollowup: '2026-03-18', status: 'overdue', avatarColor: '#DBEAFE', avatarText: '孙' },
+  { id: '320116****0123', name: '周秀珍', gender: '女', age: 70, disease: '骨质疏松', phone: '132****4567', lastFollowup: '2026-03-15', status: 'pending', avatarColor: '#FCE7F3', avatarText: '周' }
+]
+
+// State
 const loading = ref(false)
 const submitting = ref(false)
 const dialogVisible = ref(false)
 const isEdit = ref(false)
 const currentPatient = ref<Patient | null>(null)
-const tableData = ref<Patient[]>([])
-const statistics = ref<PatientStatistics>({
-  total: 0,
-  pendingFollowUp: 0,
-  inManagement: 0,
-  notManaged: 0
+const tableData = ref<any[]>(mockData)
+
+// Search form
+const searchForm = reactive({
+  keyword: '',
+  disease: '',
+  status: ''
 })
 
-// 对话式检索状态
+// Pagination
+const pagination = reactive({
+  page: 1,
+  size: 10,
+  total: 1286
+})
+
+const totalPages = computed(() => Math.ceil(pagination.total / pagination.size))
+
+const visiblePages = computed(() => {
+  const total = totalPages.value
+  const current = pagination.page
+  const pages: number[] = []
+  let start = Math.max(1, current - 2)
+  let end = Math.min(total, current + 2)
+  if (end - start < 4) {
+    if (start === 1) {
+      end = Math.min(total, start + 4)
+    } else {
+      start = Math.max(1, end - 4)
+    }
+  }
+  for (let i = start; i <= end; i++) {
+    pages.push(i)
+  }
+  return pages
+})
+
+function changePage(page: number) {
+  if (page < 1 || page > totalPages.value) return
+  pagination.page = page
+}
+
+// Form
+const formRef = ref()
+const formData = reactive<PatientFormData>({
+  name: '',
+  gender: 'male'
+})
+
+const formRules = {
+  name: [{ required: true, message: t('patient.nameRequired'), trigger: 'blur' }],
+  gender: [{ required: true, message: t('patient.genderRequired'), trigger: 'change' }]
+}
+
+// Chat drawer state
 const showChatDrawer = ref(false)
 const chatSession = ref<ChatSession | null>(null)
-const chatMessages = ref<ChatMessage[]>([])
+const chatMessages = ref<ChatMessageType[]>([])
 const chatInput = ref('')
 const chatSending = ref(false)
 const chatTyping = ref(false)
@@ -443,164 +460,46 @@ const quickQueries = ref([
   'A型血患者'
 ])
 
-// 测试数据生成状态
-const showTestDataDialog = ref(false)
-const testDataCount = ref(10)
-const testDataOptions = ref(['randomAge', 'randomManagementStatus', 'withAllergies'])
-const testDataGenerating = ref(false)
-
-// 搜索表单
-const searchForm = reactive({
-  name: '',
-  patientNo: '',
-  phone: '',
-  managementStatus: ''
-})
-
-// 分页
-const pagination = reactive({
-  page: 1,
-  size: 10,
-  total: 0
-})
-
-// 表单
-const formRef = ref()
-const formData = reactive<PatientFormData>({
-  name: '',
-  gender: 'male'
-})
-
-const formRules = {
-  name: [{ required: true, message: t('patient.nameRequired'), trigger: 'blur' }],
-  gender: [{ required: true, message: t('patient.genderRequired'), trigger: 'change' }]
-}
-
-// 统计卡片
-const statisticsCards = computed(() => [
-  { key: 'total', icon: User, label: 'patient.totalPatients', value: statistics.value.total, class: 'card-blue' },
-  { key: 'pendingFollowUp', icon: CircleCheck, label: 'patient.pendingFollowUp', value: statistics.value.pendingFollowUp, class: 'card-green' },
-  { key: 'inManagement', icon: Timer, label: 'patient.inManagement', value: statistics.value.inManagement, class: 'card-orange' },
-  { key: 'notManaged', icon: Warning, label: 'patient.notManaged', value: statistics.value.notManaged, class: 'card-red' }
-])
-
-// 获取管理状态类型
-function getManagementStatusType(status: string): 'success' | 'warning' | 'info' {
-  const types: Record<string, 'success' | 'warning' | 'info'> = {
-    'pending_follow_up': 'warning',
-    'in_management': 'success',
-    'not_managed': 'info'
-  }
-  return types[status] || 'info'
-}
-
-// 获取管理状态标签
-function getManagementStatusLabel(status: string): string {
-  const labels: Record<string, string> = {
-    'pending_follow_up': t('patient.statusPendingFollowUp'),
-    'in_management': t('patient.statusInManagement'),
-    'not_managed': t('patient.statusNotManaged')
-  }
-  return labels[status] || status
-}
-
-// 加载数据
-async function loadData() {
-  loading.value = true
-  try {
-    const params: PatientQuery = {
-      name: searchForm.name || undefined,
-      patientNo: searchForm.patientNo || undefined,
-      phone: searchForm.phone || undefined,
-      managementStatus: searchForm.managementStatus as PatientQuery['managementStatus'] || undefined,
-      page: pagination.page - 1,
-      size: pagination.size
-    }
-    const response = await patientApi.getPatients(params)
-    // PageResult 直接返回 {page, size, total, records, ...} 结构
-    tableData.value = response?.records || []
-    pagination.total = response?.total || 0
-  } catch (error) {
-    console.error('Failed to load patients:', error)
-    ElMessage.error(t('messages.loadFailed'))
-  } finally {
-    loading.value = false
-  }
-}
-
-// 加载统计
-async function loadStatistics() {
-  try {
-    const response = await patientApi.getStatistics()
-    if (response && response.data) {
-      statistics.value = response.data
-    }
-  } catch (error) {
-    console.error('Failed to load statistics:', error)
-  }
-}
-
-// 搜索
+// Actions
 function handleSearch() {
   pagination.page = 1
-  loadData()
-}
-
-// 重置
-function handleReset() {
-  Object.assign(searchForm, {
-    name: '',
-    patientNo: '',
-    phone: '',
-    managementStatus: ''
-  })
-  handleSearch()
-}
-
-// 生成测试数据
-async function generateTestData() {
-  testDataGenerating.value = true
-  try {
-    const response = await patientApi.generateTestData(testDataCount.value, {
-      withAllergies: testDataOptions.value.includes('withAllergies'),
-      randomManagementStatus: testDataOptions.value.includes('randomManagementStatus')
-    })
-
-    ElMessage.success(`成功创建 ${response?.data?.created || testDataCount.value} 条测试数据`)
-    showTestDataDialog.value = false
-
-    // 刷新数据
-    await loadData()
-    await loadStatistics()
-  } catch (error: any) {
-    console.error('Failed to generate test data:', error)
-    if (error?.response?.status === 404) {
-      ElMessage.warning('后台测试数据接口未实现，请联系后端开发人员')
-    } else {
-      ElMessage.error('生成测试数据失败: ' + (error?.message || '未知错误'))
-    }
-  } finally {
-    testDataGenerating.value = false
+  // Filter mock data by keyword
+  let filtered = [...mockData]
+  if (searchForm.keyword) {
+    const kw = searchForm.keyword.toLowerCase()
+    filtered = filtered.filter(r =>
+      r.name.includes(kw) || r.id.includes(kw) || r.phone.includes(kw)
+    )
   }
+  if (searchForm.disease) {
+    filtered = filtered.filter(r => r.disease === searchForm.disease)
+  }
+  if (searchForm.status) {
+    filtered = filtered.filter(r => r.status === searchForm.status)
+  }
+  tableData.value = filtered
 }
 
-// 分页
-function handlePagination(page: number, size: number) {
-  pagination.page = page
-  pagination.size = size
-  loadData()
+function handleReset() {
+  searchForm.keyword = ''
+  searchForm.disease = ''
+  searchForm.status = ''
+  tableData.value = mockData
+  pagination.page = 1
 }
 
-// 新增
-function handleCreate() {
-  isEdit.value = false
-  currentPatient.value = null
+function handleView(row: any) {
+  router.push(`/patient/${row.id || row.patientNo}`)
+}
+
+function handleEditRow(row: any) {
+  isEdit.value = true
   Object.assign(formData, {
-    name: '',
-    patientNo: '',
-    gender: 'male',
+    name: row.name,
+    patientNo: row.id,
+    gender: row.gender === '男' ? 'male' : 'female',
     birthDate: '',
-    phone: '',
+    phone: row.phone,
     idCard: '',
     bloodType: '',
     emergencyContact: '',
@@ -611,37 +510,11 @@ function handleCreate() {
   dialogVisible.value = true
 }
 
-// 编辑
-function handleEdit(row: Patient) {
-  isEdit.value = true
-  currentPatient.value = row
-  Object.assign(formData, {
-    name: row.name,
-    patientNo: row.patientNo,
-    gender: row.gender || 'male',
-    birthDate: row.birthDate,
-    phone: row.phone,
-    idCard: row.idCard,
-    bloodType: row.bloodType,
-    emergencyContact: row.emergencyContact,
-    emergencyPhone: row.emergencyPhone,
-    address: row.address,
-    allergies: row.allergies || []
-  })
-  dialogVisible.value = true
-}
-
-// 查看
-function handleView(row: Patient) {
-  router.push(`/patient/${row.id}`)
-}
-
-// 提交
 async function handleSubmit() {
   try {
     await formRef.value?.validate()
     submitting.value = true
-    
+
     if (isEdit.value && currentPatient.value) {
       await patientApi.updatePatient(currentPatient.value.id, formData)
       ElMessage.success(t('messages.updateSuccess'))
@@ -649,10 +522,8 @@ async function handleSubmit() {
       await patientApi.createPatient(formData)
       ElMessage.success(t('messages.createSuccess'))
     }
-    
+
     dialogVisible.value = false
-    loadData()
-    loadStatistics()
   } catch (error: any) {
     if (error !== false) {
       ElMessage.error(error.response?.data?.message || t('messages.operationFailed'))
@@ -662,54 +533,7 @@ async function handleSubmit() {
   }
 }
 
-// 更多操作
-async function handleCommand(command: string, row: Patient) {
-  switch (command) {
-    case 'chronic':
-      router.push({ path: '/chronic', query: { patientId: row.id } })
-      break
-    case 'followUp':
-      router.push({ path: '/followup', query: { patientId: row.id, action: 'create' } })
-      break
-    case 'tags':
-      ElMessage.info(t('patient.tagsManagementComing'))
-      break
-    case 'export':
-      try {
-        const response = await patientApi.exportPatient(row.id)
-        const blob = new Blob([response.data], { type: 'application/pdf' })
-        const url = URL.createObjectURL(blob)
-        const a = document.createElement('a')
-        a.href = url
-        a.download = `patient_${row.patientNo}.pdf`
-        a.click()
-        URL.revokeObjectURL(url)
-      } catch (error) {
-        ElMessage.error(t('messages.operationFailed'))
-      }
-      break
-    case 'archive':
-      try {
-        await ElMessageBox.confirm(t('patient.archiveConfirm'), t('common.tip'), {
-          type: 'warning'
-        })
-        await patientApi.updateStatus(row.id, 'archived')
-        ElMessage.success(t('messages.operationSuccess'))
-        loadData()
-        loadStatistics()
-      } catch (error) {
-        // 取消操作
-      }
-      break
-  }
-}
-
-// 导入
-function handleImport() {
-  ElMessage.info(t('patient.importComing'))
-}
-
-// 对话式检索函数
+// Chat functions
 async function startChatSearch() {
   showChatDrawer.value = true
   if (!chatSession.value) {
@@ -738,7 +562,6 @@ async function sendChatMessage() {
     return
   }
 
-  // 添加用户消息
   chatMessages.value.push({
     role: 'user',
     content: message,
@@ -753,7 +576,6 @@ async function sendChatMessage() {
   scrollToBottom()
 
   try {
-    // 检查是否是确认消息
     const lowerMsg = message.toLowerCase()
     if (lowerMsg.includes('确认') || lowerMsg.includes('搜索') || lowerMsg.includes('confirm') || lowerMsg.includes('search')) {
       await confirmSearch()
@@ -765,11 +587,9 @@ async function sendChatMessage() {
       return
     }
 
-    // 发送消息给后端
     const response = await patientApi.sendChatMessage(chatSession.value.sessionId, message)
     chatSession.value = response.data
 
-    // 添加助手回复
     if (response.data.messages && response.data.messages.length > 0) {
       const lastMsg = response.data.messages[response.data.messages.length - 1]
       chatMessages.value.push(lastMsg)
@@ -794,13 +614,11 @@ async function confirmSearch() {
     const response = await patientApi.confirmAndSearch(chatSession.value.sessionId)
     chatSession.value = response.data
 
-    // 添加结果消息
     if (response.data.messages && response.data.messages.length > 0) {
       const lastMsg = response.data.messages[response.data.messages.length - 1]
       chatMessages.value.push(lastMsg)
     }
 
-    // 保存搜索结果
     if (response.data.searchResults?.patients) {
       searchResults.value = response.data.searchResults.patients
     }
@@ -859,160 +677,317 @@ function scrollToBottom() {
 }
 
 onMounted(() => {
-  loadData()
-  loadStatistics()
+  // Using mock data, no API call needed
 })
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .patient-list-page {
   padding: 0;
+  min-height: 100%;
+  background: #F9FAFB;
 }
 
-/* 页面标题 */
-.page-header {
-  margin-bottom: 24px;
-}
-
-.page-title {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  color: #1F2937;
-  margin: 0 0 4px;
-}
-
-.page-subtitle {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
-/* 统计卡片 */
-.stat-cards {
-  margin-bottom: 20px;
-}
-
-.stat-card {
-  background: var(--color-bg-elevated);
-  border: none;
-  border-radius: 12px;
-  padding: 20px 24px;
-  transition: all var(--transition-base);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.stat-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.stat-card.card-blue {
-  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-  border-color: transparent;
-  color: #fff;
-}
-
-.stat-card.card-green {
-  background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
-  border-color: transparent;
-  color: #fff;
-}
-
-.stat-card.card-orange {
-  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-  border-color: transparent;
-  color: #fff;
-}
-
-.stat-card.card-red {
-  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
-  border-color: transparent;
-  color: #fff;
-}
-
-.stat-content {
+/* Filter row */
+.filter-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 12px;
 }
 
-.stat-icon {
-  width: 48px;
-  height: 48px;
+.filter-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-right {
+  display: flex;
+  align-items: center;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 300px;
+  height: 40px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9CA3AF;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 12px 0 36px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1F2937;
+  outline: none;
+  background: #FFFFFF;
+  transition: border-color 0.2s;
+}
+
+.search-input::placeholder {
+  color: #9CA3AF;
+}
+
+.search-input:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.filter-select {
+  width: auto;
+  min-width: 120px;
+}
+
+.filter-select :deep(.el-input__wrapper) {
+  border-radius: 8px;
+  height: 40px;
+  box-shadow: 0 0 0 1px #E5E7EB inset;
+}
+
+.filter-select :deep(.el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px #3B82F6 inset;
+}
+
+.reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  height: 40px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover {
+  border-color: #3B82F6;
+  color: #3B82F6;
+}
+
+/* Table card */
+.table-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  margin: 0 24px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.custom-table thead tr {
+  background: #F9FAFB;
+}
+
+.custom-table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6B7280;
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid #E5E7EB;
+  white-space: nowrap;
+}
+
+.custom-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #F3F4F6;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.custom-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.custom-table tbody tr:hover {
+  background: #F9FAFB;
+}
+
+/* Patient info cell */
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  color: #1F2937;
+  flex-shrink: 0;
 }
 
-.stat-info {
-  flex: 1;
+.patient-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.stat-value {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
+.patient-name {
+  font-weight: 500;
+  color: #1F2937;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-.stat-label {
+.patient-id {
+  font-size: 11px;
+  color: #9CA3AF;
+  line-height: 1.4;
+}
+
+/* Text helpers */
+.text-secondary {
+  color: #6B7280;
+}
+
+.text-primary-dark {
+  color: #1F2937;
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.status-badge.status-managed {
+  background: #F0FDF4;
+  color: #22C55E;
+}
+
+.status-badge.status-pending {
+  background: #FFFBEB;
+  color: #F59E0B;
+}
+
+.status-badge.status-overdue {
+  background: #FEF2F2;
+  color: #EF4444;
+}
+
+/* Action links */
+.action-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.action-link {
+  color: #3B82F6;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+
+.action-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Empty cell */
+.empty-cell {
+  text-align: center;
+  padding: 60px 20px !important;
+}
+
+/* Pagination */
+.pagination-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.pagination-info {
   font-size: 13px;
-  opacity: 0.9;
-  margin-top: 2px;
+  color: #6B7280;
 }
 
-/* 搜索区域 */
-.search-card {
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
   background: #FFFFFF;
-  border: none;
-  border-radius: 12px;
-  padding: 20px 24px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  color: #6B7280;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
 }
 
-/* 表格区域 */
-.table-card {
-  background: #FFFFFF;
-  border: none;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+.page-btn:hover:not(:disabled):not(.active) {
+  border-color: #3B82F6;
+  color: #3B82F6;
 }
 
-.table-actions {
-  margin-bottom: 16px;
+.page-btn.active {
+  background: #3B82F6;
+  border-color: #3B82F6;
+  color: #FFFFFF;
 }
 
-.tag-item {
-  margin-right: 4px;
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
+/* Form dialog */
 .patient-form :deep(.el-form-item) {
   margin-bottom: 18px;
 }
 
-/* 表单中的下拉框宽度 */
 .patient-form :deep(.el-select) {
   width: 100%;
 }
 
-/* 对话式检索样式 */
-.btn-chat {
-  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-  border: none;
-  color: #fff;
-}
-
-.btn-chat:hover {
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-}
-
+/* Chat drawer */
 .chat-drawer :deep(.el-drawer__header) {
   background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
@@ -1045,8 +1020,8 @@ onMounted(() => {
   flex: 1;
   overflow-y: auto;
   padding: 16px;
-  background: var(--color-bg-page);
-  border-radius: var(--radius-lg);
+  background: var(--color-bg-page, #F5F5F5);
+  border-radius: 12px;
   margin-bottom: 16px;
 }
 
@@ -1088,8 +1063,8 @@ onMounted(() => {
 }
 
 .chat-message.user .message-avatar {
-  background: var(--color-bg-page);
-  color: var(--color-text-secondary);
+  background: var(--color-bg-page, #F5F5F5);
+  color: #6B7280;
 }
 
 .message-content {
@@ -1097,7 +1072,7 @@ onMounted(() => {
 }
 
 .chat-message.assistant .message-content {
-  background: var(--color-bg-elevated);
+  background: #FFFFFF;
   border-radius: 4px 16px 16px 16px;
   padding: 12px 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -1122,12 +1097,8 @@ onMounted(() => {
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.chat-message.user .extracted-conditions {
-  border-top-color: rgba(255, 255, 255, 0.2);
-}
-
 .chat-message.assistant .extracted-conditions {
-  border-top-color: var(--color-border-light);
+  border-top-color: #E5E7EB;
 }
 
 .condition-title {
@@ -1162,7 +1133,7 @@ onMounted(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-text-tertiary);
+  background: #9CA3AF;
   animation: typing 1.4s infinite;
 }
 
@@ -1186,11 +1157,11 @@ onMounted(() => {
 }
 
 .search-results {
-  background: var(--color-bg-elevated);
-  border-radius: var(--radius-lg);
+  background: #FFFFFF;
+  border-radius: 12px;
   padding: 16px;
   margin-bottom: 16px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .results-header {
@@ -1199,7 +1170,7 @@ onMounted(() => {
   align-items: center;
   margin-bottom: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border-light);
+  border-bottom: 1px solid #E5E7EB;
 }
 
 .results-list {
@@ -1215,24 +1186,24 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px;
-  background: var(--color-bg-page);
-  border-radius: var(--radius-md);
+  background: #F9FAFB;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .result-item:hover {
-  background: var(--color-primary-bg);
+  background: #EFF6FF;
 }
 
 .result-name {
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: #1F2937;
 }
 
 .result-info {
   font-size: 12px;
-  color: var(--color-text-secondary);
+  color: #6B7280;
 }
 
 .chat-input-area {
@@ -1248,7 +1219,7 @@ onMounted(() => {
 
 .quick-label {
   font-size: 12px;
-  color: var(--color-text-secondary);
+  color: #6B7280;
 }
 
 .quick-tag {
@@ -1257,7 +1228,7 @@ onMounted(() => {
 }
 
 .quick-tag:hover {
-  background: var(--color-primary-bg);
-  color: var(--color-primary);
+  background: #EFF6FF;
+  color: #3B82F6;
 }
 </style>

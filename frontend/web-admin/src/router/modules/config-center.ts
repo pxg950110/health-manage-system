@@ -7,7 +7,7 @@ export default [
     redirect: '/config-center/dashboard',
     meta: {
       title: 'configCenter.title',
-      icon: 'Setting',
+      icon: 'Settings',
       order: 10,
       hideChildrenInMenu: true
     },
@@ -147,7 +147,7 @@ export default [
       {
         path: 'terminology',
         name: 'ConfigCenterTerminology',
-        component: () => import('@/views/TerminologyManagement.vue'),
+        component: () => import('@/views/config-center/terminology/index.vue'),
         meta: {
           title: 'configCenter.nav.terminology',
           icon: 'Reading',
