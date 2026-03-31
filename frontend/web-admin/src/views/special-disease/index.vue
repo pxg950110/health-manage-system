@@ -1,10 +1,7 @@
 <template>
   <div class="special-disease-dashboard">
     <!-- 页面头部 -->
-    <PageHeader
-      title="专病管理中心"
-      :subtitle="t('specialDisease.subtitle')"
-    >
+    <PageBar title="专病管理中心" icon="Stethoscope">
       <template #actions>
         <el-button type="primary" @click="handleCreate">
           <el-icon><Plus /></el-icon>
@@ -15,7 +12,7 @@
           类型配置
         </el-button>
       </template>
-    </PageHeader>
+    </PageBar>
 
     <!-- 统计卡片 -->
     <StatsCards
@@ -97,7 +94,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Plus, Setting, Warning, WarningFilled, Clock } from '@element-plus/icons-vue'
-import PageHeader from '@/components/common/PageHeader.vue'
+import PageBar from '@/components/common/PageBar.vue'
 import StatsCards from './components/StatsCards.vue'
 import DiseaseTypeGrid from './components/DiseaseTypeGrid.vue'
 import { useSpecialDisease } from './composables/useSpecialDisease'

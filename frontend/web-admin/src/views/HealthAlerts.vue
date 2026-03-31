@@ -1,54 +1,51 @@
 <template>
-  <PageContainer>
-    <PageHeader title="健康预警" subtitle="异常数据预警管理" />
+  <div class="health-alerts-page">
+    <PageBar title="健康预警" icon="Bell">
+      <template #badge>
+        <span class="alert-count-badge" v-if="summary.unread_alerts > 0">{{ summary.unread_alerts }} 条待处理</span>
+      </template>
+    </PageBar>
 
-    <!-- 统计卡片 -->
-    <el-row :gutter="20" class="stat-row">
-      <el-col :span="6">
+    <div class="alerts-content">
+      <!-- 统计卡片 -->
+      <div class="stats-row">
         <div class="stat-card">
-          <div class="stat-icon total">
-            <el-icon :size="24"><Bell /></el-icon>
+          <div class="stat-icon-box" style="background: #EFF6FF">
+            <el-icon :size="22" color="#3B82F6"><Bell /></el-icon>
           </div>
-          <div class="stat-info">
-            <span class="stat-value">{{ summary.total_alerts }}</span>
-            <span class="stat-label">总预警数</span>
+          <div class="stat-body">
+            <div class="stat-label">总预警数</div>
+            <div class="stat-number">{{ summary.total_alerts }}</div>
           </div>
         </div>
-      </el-col>
-      <el-col :span="6">
         <div class="stat-card">
-          <div class="stat-icon critical">
-            <el-icon :size="24"><Warning /></el-icon>
+          <div class="stat-icon-box" style="background: #FEF2F2">
+            <el-icon :size="22" color="#EF4444"><Warning /></el-icon>
           </div>
-          <div class="stat-info">
-            <span class="stat-value">{{ summary.critical_alerts }}</span>
-            <span class="stat-label">高危预警</span>
+          <div class="stat-body">
+            <div class="stat-label">高危预警</div>
+            <div class="stat-number">{{ summary.critical_alerts }}</div>
           </div>
         </div>
-      </el-col>
-      <el-col :span="6">
         <div class="stat-card">
-          <div class="stat-icon warning">
-            <el-icon :size="24"><InfoFilled /></el-icon>
+          <div class="stat-icon-box" style="background: #FFFBEB">
+            <el-icon :size="22" color="#F59E0B"><InfoFilled /></el-icon>
           </div>
-          <div class="stat-info">
-            <span class="stat-value">{{ summary.unread_alerts }}</span>
-            <span class="stat-label">中危预警</span>
+          <div class="stat-body">
+            <div class="stat-label">中危预警</div>
+            <div class="stat-number">{{ summary.unread_alerts }}</div>
           </div>
         </div>
-      </el-col>
-      <el-col :span="6">
         <div class="stat-card">
-          <div class="stat-icon info">
-            <el-icon :size="24"><Message /></el-icon>
+          <div class="stat-icon-box" style="background: #F0FDF4">
+            <el-icon :size="22" color="#22C55E"><Message /></el-icon>
           </div>
-          <div class="stat-info">
-            <span class="stat-value">{{ summary.warning_alerts }}</span>
-            <span class="stat-label">低危预警</span>
+          <div class="stat-body">
+            <div class="stat-label">低危预警</div>
+            <div class="stat-number">{{ summary.warning_alerts }}</div>
           </div>
         </div>
-      </el-col>
-    </el-row>
+      </div>
 
     <el-tabs v-model="activeTab" class="alert-tabs">
       <el-tab-pane label="预警列表" name="alerts">
@@ -67,44 +64,33 @@
             </div>
           </div>
 
-          <el-table :data="alerts" v-loading="loading" class="data-table">
-            <el-table-column prop="id" label="ID" width="80" />
-            <el-table-column prop="metric_name" label="指标名称" width="150" />
-            <el-table-column prop="detected_value" label="检测值" width="100" />
-            <el-table-column label="正常范围" width="150">
-              <template #default="{ row }">
-                {{ row.normal_min || '-' }} ~ {{ row.normal_max || '-' }}
-              </template>
-            </el-table-column>
-            <el-table-column prop="severity" label="严重程度" width="100">
-              <template #default="{ row }">
-                <span class="severity-tag" :class="row.severity">
-                  {{ getSeverityLabel(row.severity) }}
-                </span>
-              </template>
-            </el-table-column>
-            <el-table-column prop="message" label="消息" show-overflow-tooltip />
-            <el-table-column prop="is_read" label="状态" width="80">
-              <template #default="{ row }">
-                <span class="status-tag" :class="row.is_read ? 'read' : 'unread'">
-                  {{ row.is_read ? '已读' : '未读' }}
-                </span>
-              </template>
-            </el-table-column>
-            <el-table-column prop="created_at" label="时间" width="180">
-              <template #default="{ row }">
-                {{ formatTime(row.created_at) }}
-              </template>
-            </el-table-column>
-            <el-table-column label="操作" width="150">
-              <template #default="{ row }">
-                <el-button link type="primary" size="small" @click="markRead(row)" v-if="!row.is_read">标记已读</el-button>
-                <el-button link type="primary" size="small" @click="resolveAlert(row)" v-if="!row.is_resolved">
-                  解决
-                </el-button>
-              </template>
-            </el-table-column>
-          </el-table>
+          <!-- 卡片列表布局 -->
+          <div class="alert-card-list" v-loading="loading">
+            <div v-for="alert in alerts" :key="alert.id" class="alert-card" :class="'severity-' + alert.severity">
+              <div class="alert-card-color-bar" />
+              <div class="alert-card-body">
+                <div class="alert-card-header">
+                  <span class="alert-indicator">{{ alert.metric_name }}</span>
+                  <span class="alert-severity-tag" :class="alert.severity">{{ getSeverityLabel(alert.severity) }}</span>
+                </div>
+                <div class="alert-card-info">
+                  <span>检测值: <strong>{{ alert.detected_value }}</strong></span>
+                  <span>正常范围: {{ alert.normal_min || '-' }} ~ {{ alert.normal_max || '-' }}</span>
+                </div>
+                <div class="alert-card-message" v-if="alert.message">{{ alert.message }}</div>
+                <div class="alert-card-footer">
+                  <span class="alert-time">{{ formatTime(alert.created_at) }}</span>
+                  <div class="alert-card-actions">
+                    <el-tag v-if="!alert.is_read" size="small" type="danger" effect="plain">未读</el-tag>
+                    <el-tag v-else size="small" type="info" effect="plain">已读</el-tag>
+                    <el-button v-if="!alert.is_read" link type="primary" size="small" @click="markRead(alert)">标记已读</el-button>
+                    <el-button v-if="!alert.is_resolved" link type="primary" size="small" @click="resolveAlert(alert)">处理</el-button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <el-empty v-if="!loading && alerts.length === 0" description="暂无预警数据" />
+          </div>
         </div>
       </el-tab-pane>
 
@@ -240,14 +226,15 @@
         <el-button type="primary" @click="saveRule">保存</el-button>
       </template>
     </el-dialog>
-  </PageContainer>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Bell, Warning, Message, InfoFilled } from '@element-plus/icons-vue'
-import { PageContainer, PageHeader, StatCard } from '@/components'
+import PageBar from '@/components/common/PageBar.vue'
 import { healthAlertApi, type HealthAlert, type AlertRule, type AlertPreference, type AlertSummary } from '@/api/healthAlert'
 
 const activeTab = ref('alerts')
@@ -456,14 +443,39 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* 页面容器 */
+.health-alerts-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.alerts-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* 待处理 badge */
+.alert-count-badge {
+  background: #FEF2F2;
+  color: #EF4444;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
 /* 统计卡片行 */
-.stat-row {
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   margin-bottom: 24px;
 }
 
 .stat-card {
   background: #FFFFFF;
-  border: none;
   border-radius: 12px;
   padding: 20px 24px;
   display: flex;
@@ -478,9 +490,9 @@ onMounted(() => {
   transform: translateY(-2px);
 }
 
-.stat-icon {
-  width: 52px;
-  height: 52px;
+.stat-icon-box {
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -488,32 +500,12 @@ onMounted(() => {
   flex-shrink: 0;
 }
 
-.stat-icon.total {
-  background: #EFF6FF;
-  color: #3B82F6;
-}
-
-.stat-icon.critical {
-  background: #FEF2F2;
-  color: #EF4444;
-}
-
-.stat-icon.warning {
-  background: #FFFBEB;
-  color: #F59E0B;
-}
-
-.stat-icon.info {
-  background: #F0FDF4;
-  color: #22C55E;
-}
-
-.stat-info {
+.stat-body {
   display: flex;
   flex-direction: column;
 }
 
-.stat-value {
+.stat-number {
   font-size: 28px;
   font-weight: 700;
   color: #1F2937;
@@ -581,29 +573,148 @@ onMounted(() => {
   border-radius: 8px;
 }
 
-/* 预警级别标签 */
-.severity-tag {
-  display: inline-flex;
+/* 预警卡片列表 */
+.alert-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  display: flex;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.alert-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.alert-card.severity-critical .alert-card-color-bar {
+  background: #EF4444;
+}
+
+.alert-card.severity-warning .alert-card-color-bar {
+  background: #F59E0B;
+}
+
+.alert-card.severity-info .alert-card-color-bar {
+  background: #3B82F6;
+}
+
+.alert-card-color-bar {
+  width: 4px;
+  flex-shrink: 0;
+}
+
+.alert-card-body {
+  flex: 1;
+  padding: 16px 20px;
+}
+
+.alert-card-header {
+  display: flex;
   align-items: center;
-  padding: 4px 12px;
-  border-radius: 6px;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.alert-indicator {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.alert-severity-tag {
+  padding: 2px 10px;
+  border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
 }
 
-.severity-tag.critical {
+.alert-severity-tag.critical {
   background: #FEF2F2;
   color: #EF4444;
 }
 
-.severity-tag.warning {
+.alert-severity-tag.warning {
   background: #FFFBEB;
   color: #F59E0B;
 }
 
-.severity-tag.info {
-  background: #F0FDF4;
-  color: #22C55E;
+.alert-severity-tag.info {
+  background: #EFF6FF;
+  color: #3B82F6;
+}
+
+.alert-card-info {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: #6B7280;
+  margin-bottom: 6px;
+}
+
+.alert-card-info strong {
+  color: #1F2937;
+}
+
+.alert-card-message {
+  font-size: 13px;
+  color: #9CA3AF;
+  margin-bottom: 8px;
+}
+
+.alert-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.alert-time {
+  font-size: 12px;
+  color: #9CA3AF;
+}
+
+.alert-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Tab样式 */
+.alert-tabs :deep(.el-tabs__header) {
+  margin-bottom: 20px;
+}
+
+/* 规则表格 */
+.data-table :deep(th) {
+  background: #F9FAFB !important;
+  color: #6B7280 !important;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.data-table :deep(td) {
+  color: #1F2937;
+}
+
+/* 类型标签 */
+.type-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #EFF6FF;
+  color: #3B82F6;
 }
 
 /* 状态标签 */
@@ -636,35 +747,6 @@ onMounted(() => {
   color: #9CA3AF;
 }
 
-/* 类型标签 */
-.type-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  background: #EFF6FF;
-  color: #3B82F6;
-}
-
-/* Tab样式 */
-.alert-tabs :deep(.el-tabs__header) {
-  margin-bottom: 20px;
-}
-
-/* 表格 */
-.data-table :deep(th) {
-  background: #F9FAFB !important;
-  color: #6B7280 !important;
-  font-weight: 500;
-  font-size: 13px;
-}
-
-.data-table :deep(td) {
-  color: #1F2937;
-}
-
 /* 设置表单 */
 .settings-form {
   max-width: 600px;
@@ -673,5 +755,17 @@ onMounted(() => {
 .time-separator {
   margin: 0 8px;
   color: #6B7280;
+}
+
+@media (max-width: 1200px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

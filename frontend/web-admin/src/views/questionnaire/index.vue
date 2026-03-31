@@ -1,11 +1,13 @@
 <template>
   <div class="questionnaire-list-page">
-    <PageActions class="page-actions-top">
-      <el-button type="primary" @click="handleCreate">
-        <el-icon><Plus /></el-icon>
-        {{ $t('questionnaire.addQuestionnaire') }}
-      </el-button>
-    </PageActions>
+    <PageBar :title="$t('nav.questionnaireManagement')" icon="Document">
+      <template #actions>
+        <el-button type="primary" @click="handleCreate">
+          <el-icon><Plus /></el-icon>
+          {{ $t('questionnaire.addQuestionnaire') }}
+        </el-button>
+      </template>
+    </PageBar>
 
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
@@ -287,6 +289,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Search, View, Edit, ArrowDown, CopyDocument, Switch, Delete, MagicStick, DataAnalysis, Document, CircleCheck, Warning, Timer } from '@element-plus/icons-vue'
 import { questionnaireApi, type Questionnaire, type QuestionnaireFill, type QuestionnaireStatistics } from '@/api/questionnaire'
 import PageActions from '@/components/common/PageActions.vue'
+import PageBar from '@/components/common/PageBar.vue'
 
 const { t } = useI18n()
 const router = useRouter()

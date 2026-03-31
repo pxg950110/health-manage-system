@@ -1,15 +1,6 @@
 <template>
   <div class="ai-analysis-page">
-    <!-- 页面头部 -->
-    <div class="page-header">
-      <div class="header-icon">
-        <el-icon :size="28"><MagicStick /></el-icon>
-      </div>
-      <div class="header-content">
-        <h1 class="page-title">{{ $t('ai.aiAnalysis') }}</h1>
-        <p class="page-subtitle">{{ $t('ai.disclaimer') }}</p>
-      </div>
-    </div>
+    <PageBar :title="$t('ai.aiAnalysis')" icon="MagicStick" />
 
     <div class="main-content">
       <!-- 左侧输入面板 -->
@@ -203,6 +194,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
 import { aiApi, type AIAnalysis } from '@/api/health'
+import PageBar from '@/components/common/PageBar.vue'
 
 const { t } = useI18n()
 

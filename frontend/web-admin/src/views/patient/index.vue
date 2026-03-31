@@ -1,10 +1,6 @@
 <template>
   <div class="patient-list-page">
-    <!-- 页面标题 -->
-    <div class="page-header">
-      <h1 class="page-title">{{ $t('patient.patientManagement') }}</h1>
-      <p class="page-subtitle">{{ $t('patient.patientManagementDesc') }}</p>
-    </div>
+    <PageBar :title="$t('patient.patientManagement')" icon="User" />
 
     <!-- 统计卡片 -->
     <el-row :gutter="16" class="stat-cards">
@@ -403,6 +399,7 @@ import {
   Service, Promotion, Refresh, MagicStick
 } from '@element-plus/icons-vue'
 import PageActions from '@/components/common/PageActions.vue'
+import PageBar from '@/components/common/PageBar.vue'
 import DataTable from '@/components/common/DataTable.vue'
 import FormDialog from '@/components/common/FormDialog.vue'
 import { patientApi, type Patient, type PatientFormData, type PatientStatistics, type PatientQuery, type ChatSession, type ChatMessage } from '@/api/patient'

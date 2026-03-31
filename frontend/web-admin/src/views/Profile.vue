@@ -1,5 +1,7 @@
 <template>
   <div class="profile-page">
+    <PageBar title="个人中心" icon="User" />
+
     <!-- 用户头像 + 基本信息 -->
     <div class="card profile-card">
       <div class="card-header">
@@ -120,6 +122,7 @@ import { useRouter } from 'vue-router'
 import { Key } from '@element-plus/icons-vue'
 import { ElMessage, type FormInstance, type FormRules, type UploadProps } from 'element-plus'
 import { userApi, type UserProfile } from '@/api/user'
+import PageBar from '@/components/common/PageBar.vue'
 
 const router = useRouter()
 const formRef = ref<FormInstance>()

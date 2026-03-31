@@ -132,6 +132,8 @@ export interface CdrDashboard {
   totalPatients: number
   totalLabReports: number
   totalDiagnoses: number
+  totalPrescriptions: number
+  totalExamReports: number
   pendingAlerts: number
   recentSyncs: {
     time: string
